@@ -1,0 +1,2501 @@
+{
+  "schema": "bounded_refit260_boundary_diagnostic_v1",
+  "scenario_id": 260,
+  "signal_day_open_ms": 1745020800000,
+  "boundary_time_ms": 1745157600000,
+  "boundary_price": 12.977,
+  "level": 13.002791440098173,
+  "prior_label": {
+    "label": "long",
+    "split": "train",
+    "cutoff_ms": 1745157600000,
+    "source": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_confirmation_zone_20261007/training_states.jsonl"
+  },
+  "accepted_author_early_entry": {
+    "schema": "author_260_early_entry_approval_v1",
+    "author_text": "насчёт 260 - ранний вход разрешен\nв 307 я не понял где ты там увидел шорт, покажи картинку",
+    "scenario260": {
+      "early_long_permitted": true,
+      "closed_H1_confirmation_utc": "2025-04-20T06:00:00+00:00",
+      "first_saved_M1_zone_quote_utc": "2025-04-20T06:01:00+00:00",
+      "first_saved_M1_zone_price": 13.035,
+      "exact_exchange_fill_claimed": false
+    },
+    "scenario307": {
+      "chart_requested": true,
+      "earlier_short_approved": false,
+      "earlier_short_rejected": false,
+      "awaiting_author_interpretation_after_chart": true
+    }
+  },
+  "author_corrections": [
+    {
+      "id": "D03",
+      "cases": [
+        "general",
+        260
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "json_pointer": "author_text_verbatim",
+          "key_lines": [
+            4
+          ],
+          "quote": "смотри, что бы выбрать правильное направление мы смотрим на предпосылки, если предпосылок в лонг больше чем в шорт, то открываем в лонг и т.д.\n\nнапример  у нас на графике 10 предпосылок и 7 из них указывают на лонг ,а 3 на шорт. Соответственно в лонг больше предпосылок и поэтому мы выбираем в лонг.",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            299
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "majority"
+      ],
+      "exact_meaning": "Считать различные подтверждённые предпосылки в каждую сторону и сравнивать числа.",
+      "scope_limits": "7:3 — пример, не обязательные10 признаков; одна предпосылка не размножается по барам. Выбор стороны отдельно от ТВХ.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_prerequisite_majority.py",
+          "sha256": "bb3dc6331220fdeae3c0874deac396f30a986ecd7dfa3a9570580b2d31b95d61",
+          "needle": "def count_prerequisites",
+          "excerpts": [
+            {
+              "line": 27,
+              "text": "def count_prerequisites(facts, cutoff_ms):"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "needle": "excluded_derived_votes",
+          "excerpts": [
+            {
+              "line": 125,
+              "text": "        excluded_derived_votes=['mere_close_above_or_below','three_closes_same_side',"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [],
+      "scenario_ids": [
+        260
+      ]
+    },
+    {
+      "id": "D04",
+      "cases": [
+        "general",
+        260
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "json_pointer": "author_text_verbatim",
+          "key_lines": [
+            4
+          ],
+          "quote": "Поджтие снизу - это когда нижние хвосты баров выше предыдущих, но если у одного из баров хвост опустился ниже предыдущего бара, но этот бар закрылся выше предыдущего бара, то поджатие сохраняется .",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            334,
+            531
+          ]
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "json_pointer": "mirror_confirmation_verbatim",
+          "key_lines": [
+            5
+          ],
+          "quote": "то же самое поджатие работает и в шорт, только зеркально",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            56
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "compression"
+      ],
+      "exact_meaning": "LONG: растут минимумы, либо минимум ниже, но закрытие выше предыдущего. SHORT зеркально по максимумам и закрытиям.",
+      "scope_limits": "Равенство экстремумов не оговорено; лимит числа исключений не выдуман. Старое AND-определение лекции не отменяет поправку.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_author_compression.py",
+          "sha256": "18e1f3ddc77c9bb511ee331b18ab9fc61187e1d71a16a7f026ffe9ba3e120109",
+          "needle": "if extreme_progress > 0:",
+          "excerpts": [
+            {
+              "line": 93,
+              "text": "            if extreme_progress > 0:"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/scenario_author_compression.py",
+          "sha256": "18e1f3ddc77c9bb511ee331b18ab9fc61187e1d71a16a7f026ffe9ba3e120109",
+          "needle": "elif extreme_progress < 0 and close_progress > 0:",
+          "excerpts": [
+            {
+              "line": 95,
+              "text": "            elif extreme_progress < 0 and close_progress > 0:"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [],
+      "scenario_ids": [
+        260
+      ]
+    },
+    {
+      "id": "D05",
+      "cases": [
+        260
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "json_pointer": "author_text_verbatim",
+          "key_lines": [
+            4
+          ],
+          "quote": "В данном случае мы видим поджатие 4 бара подряд (послединй бар - это бар с ложным пробоем), 5-й бар не считаем т.к. там мы уже входим в сделку",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            533,
+            675
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "compression"
+      ],
+      "exact_meaning": "В №260 учитываются4 закрытых D1, включая ЛП; пятый день входа исключён.",
+      "scope_limits": "Четыре бара — подтверждённое окно №260. Окно4 в автоматических других случаях остаётся конвенцией, не новым универсальным минимумом.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "needle": "known = signal_daily_open + DAY",
+          "excerpts": [
+            {
+              "line": 33,
+              "text": "    known = signal_daily_open + DAY"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "needle": "observation_window=4",
+          "excerpts": [
+            {
+              "line": 42,
+              "text": "    compression = analyze_author_compression(d, level, observation_window=4)"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [],
+      "scenario_ids": [
+        260
+      ]
+    },
+    {
+      "id": "D24",
+      "cases": [
+        260
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_instruction.json",
+          "sha256": "e9d3c1835a33430d02af800b705d8bc12b11230afb100b318fa33500ce55e15e",
+          "json_pointer": "author_text",
+          "key_lines": [
+            3
+          ],
+          "quote": "насчёт 260 - ранний вход разрешен",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            33
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "whole_bar",
+        "D1_context"
+      ],
+      "exact_meaning": "Ранний LONG разрешён после показанного закрытого H1 и цены в ранее заданной зоне.",
+      "scope_limits": "06:01 — первая сохранённая M1котировка зоны после подтверждения06:00, а не дословно заданное автором время или биржевой fill; окноM1 начинается05:00.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_full_h1_zone_tie.py",
+          "sha256": "a7663bc26fbfb0d92d135cfb6a614619f35f12982ebeff2b2ac3685c0b781f51",
+          "needle": "def apply_full_h1_zone_tie",
+          "excerpts": [
+            {
+              "line": 28,
+              "text": "def apply_full_h1_zone_tie(base, daily, hourly, level, cutoff, signal_daily_open, *,"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_author_approved_entry_context",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/false_breakout_retest307_20261007/minute_replay.json",
+          "sha256": "55fa06cb988be60121126def6bfb8f683419953661fa0b9003fb72931a9735f8"
+        }
+      ],
+      "scenario_ids": [
+        260
+      ]
+    }
+  ],
+  "primary_knowledge_context": [
+    {
+      "id": "majority",
+      "path": "knowledge/catalog/lectures/68b149bb85ef14d2adb891a9a12f82cce9f08c543d98c6abc5d2586d8beec3f4/transcript_segment-0002.md",
+      "sha256": "afaca4781ecde85d8a3b0714119273fcece2438a5c1cbfdc11edf6b4216f104c",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "Several premises and the whole context support direction. The lecture is not the source of the author's exact unweighted7:3 example.",
+      "windows": [
+        {
+          "start": 221,
+          "end": 259,
+          "text": "<a id=\"e-e8dbb87f305e64621bd0a3bbc35eea701b78a13a4acdd9c4f0c45f7dd18185a7\"></a>\n\n## 01:04:51.760 - 01:05:18.320\n\nВторой момент – это закрытие вблизи уровня\\. Мы этот момент рассмотрим именно детально, что значит вблизи уровня и для чего это нужно, и насколько вблизи уровня считается закрытие вблизи уровня\\. Закрытие под самый минимум бара, то есть бар закрылся не вот здесь, а на своих лаях закрылся\\. Это у нас уже первая предпосылка, это ближний ретест, вторая предпосылка\\.\n\n<a id=\"e-9eb35e268ab24820513cadb6b1068cfded362dfdabdff00b2a25822bf8068884\"></a>\n\n## 01:05:18.700 - 01:05:44.930\n\nЭто закрытие вблизи уровня\\. Третья предпосылка закрытие на лоях\\. Четвертая предпосылка это накопление\\. Это четвертая предпосылка\\. Пятая предпосылка это ложный пробой локального уровня\\. Это то, что ведет к пробою\\. Мы это рассмотрим\\. Но я сейчас хочу показать, насколько важно иметь несколько факторов, которые\\.\\.\\.\n\n[Открыть кадр](../../../blobs/ad/ad122e1d6526243703e8d8cdbcf59f5996d25cb02538a74460d60931ba1e8a04)\n\n<a id=\"e-a8bbb48f8ac6716492dfe030c0031aa681827b16ce03da4f854a6b71d5cf6cc7\"></a>\n\n## 01:05:45.930 - 01:06:14.450\n\nкак бы на вашей стороне, не просто один фактор, вот закрытие вблизи уровня, все, надо шарфить\\. Нет, есть моменты, которые надо учитывать, и чтобы в копилке этого графика было больше в пользу того, что здесь должно произойти, например, какое\\-то событие, как шот\\. То пятая предпосылка – это ложный пробой локального уровня и возврат к основному уровню\\. И в целом это ближний ретест\\.\n\n<a id=\"e-df3b6a261edb5c33a8caed7175560521c0ce5e74fbb2a29ce1775bfb414d703c\"></a>\n\n## 01:06:14.830 - 01:06:39.140\n\nто это ведет к пробою тоже\\. Потом, например, шестая предпосылка, это внизу хороший запас хода\\. И это из таких важнейших моментов, это наличие запаса хода\\. Если нету куда идти, и тут сразу же встречается уровень сильный, например, из истории, когда\\-то там взят\\.\n\n[Открыть кадр](../../../blobs/99/99316e7f7cdf2684f0e030bf08d5558615304fded2033730e1ba5f73e74abe69)\n\n<a id=\"e-47da74db69f00bd1e0295d7664a2de8e220ba2c0aa2aa4090113ce111f3d817d\"></a>\n\n## 01:06:39.520 - 01:07:05.360\n\nМы понимаем, что если и будет какое\\-то движение, то максимум сюда\\. И поэтому, видя этот уровень, многие будут закрываться перед ним, и тут вполне выроятен вот такой ложный пробой\\. И поэтому одна предпосылка, она сама по себе будет слабенькой для того, чтобы решить, заходить в сделку или нет\\. Или рассматривать это в лонг или в шот\\. И поэтому нужно иметь несколько предпосылок\\.\n\n<a id=\"e-00486014aec3010d3d5e3a2fff707b6e14bab5d09461e6cac86c69ff1547ee69\"></a>\n\n## 01:07:05.870 - 01:07:33.430\n\nЧем больше будет предпосылок к тому, что здесь должно произойти вот это событие, тем будет сильнее эта сделка\\. И поэтому, просто видя закрытие выше уровня, этого недостаточно\\. Важно рассматривать в целом ситуацию\\. Теперь поговорим про дальний ретест\\. Сейчас мы рассмотрели ближний ретест и рассмотрим дальний ретест, а потом рассмотрим\\.\\.\\."
+        },
+        {
+          "start": 595,
+          "end": 615,
+          "text": "и подошли резко большими барами, это тоже приводит к развороту\\. То есть в совокупности мы уже видим несколько предпосылок, которые в пользу того, чтобы здесь не было пробоя и чтобы здесь ловить ложный пробой\\. И поэтому, когда мы видим, например, вот такую картинку, дальний ретест, пройдено много баров, пока пришли обратно сюда, подходы резкими барами, большими барами, это ведет к развороту, пришли сдалека, то есть\\.\\.\\.\n\n<a id=\"e-e3ef55ad30aaaf1bd98c32c7cf3599e0450ef5959494fcb30dd75aabdd2a74e3\"></a>\n\n## 01:30:38.170 - 01:31:06.800\n\nМного прошли\\. Давно здесь не были\\. Вернулись сюда\\. Много прошли\\. С самого низа идет\\. Без откатов\\. И пришли к сильному уровню\\. Резко подошли\\. Это к ложному пробою\\. И поэтому, если вдруг встретится предпосылка закрытия выше уровня, то эта предпосылка, сама по себе этот кусочек, это продолжение\\. Сам по себе этот фрагмент, этот кусочек\\.\n\n[Открыть кадр](../../../blobs/05/05af013bf5c0efb8b2047104035324be1728a2743aef4daf43dc668581e8dd99)\n\n<a id=\"e-ffbe6c8559624cba63448abb79f0923acd2a8e9d0fa8efe82e6484e0bf733bbe\"></a>\n\n## 01:31:07.150 - 01:31:35.990\n\nто, что закрылись выше уровня, это к тому, что здесь может быть продолжение\\. Это сильная предпосылка к продолжению\\. Но будем ли мы рассматривать это продолжение, когда мы видим, что это дальний ретест, то есть пробили уровень на дальнем ретесте, давно здесь не были, и сдалека пришли, много прошли, резко подошли\\.\n\n<a id=\"e-76b742178790451fd35510313705f3821282090698ceab43d9f05342d615a5e9\"></a>\n\n## 01:31:36.410 - 01:32:06.680\n\nи пробили уровень, то то, что тут закрылись выше уровня, это уже такой фактор, который будет слабее, чем остальные предпосылки\\. Тут больше факторов, которые ведут к развороту\\. И поэтому тут вполне вероятен вот такой сценарий\\. Поэтому важно учитывать несколько факторов\\. И еще последнее на сегодня, то, что мы рассмотрим дальний ретест и ближний ретест в одной картинке\\."
+        }
+      ]
+    },
+    {
+      "id": "compression",
+      "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/transcript_segment-0001.md",
+      "sha256": "c36771673b95897defde7a7c68a664b1d36f30a2539e7763114a09e9203bc2ab",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "Compression is a sequence near a level. The older higher-lows AND higher-closes example is superseded by the author's explicit adverse-wick exception.",
+      "windows": [
+        {
+          "start": 231,
+          "end": 249,
+          "text": "этот бар появился, и видно, что там был рост, вот там можно было зайти\\. Нет, просто вы будете понимать, почему здесь произошло движение\\. И такое можно поймать только у уровня, понять, где будет это движение, и почему именно будет это движение, это только когда есть у нас уровень\\. Если убрать уровень, нет уровня, то вообще просто кардиограмма, просто было движение\\.\n\n[Открыть кадр](../../../blobs/56/567f8cb7178ebff658e5281a70378381e395cd809a8e4855a4b50804ea762f89)\n\n<a id=\"e-b4f5f179ad7feca80968df74c1ca5d59ada65ad0808993a0dbb13b977295d37f\"></a>\n\n## 00:13:43.610 - 00:14:08.890\n\nЕсли уровня нет, то на графике просто кардиограмма\\. Движение вниз, наверх, вниз, и потом тут почему\\-то какое\\-то сильное движение произошло\\. Вот как туда зайти? Если есть уровень, есть понимание уровня, откуда берется уровень, то там можем мы рассматривать такие моменты, как, например, поджатие\\.\n\n[Открыть кадр](../../../blobs/5d/5d937159c3e4b1e11939bd0518814da408ac5aa594bd57effd74706ea879dec9)\n\n[Открыть кадр](../../../blobs/a6/a6bcd588c5ce780e98d224c79e0df5100e37dfc740ad452cdeed5eed121c512f)\n\n<a id=\"e-9f38dda2feb8d24d17bde1dbd1b76872c331541e997d05b0d8026f6835a3d52c\"></a>\n\n## 00:14:14.790 - 00:14:43.140\n\nХаи все выше и выше, вот этот бар, его лоу выше, чем предыдущие, лои восходящие этих баров\\. То есть каждый лоу выше предыдущего лоу бара\\. И каждое закрытие выше предыдущего\\. И такие моменты можно рассматривать только у уровня, а не просто в воздухе\\. То есть здесь это поджатие к уровню\\. Это одна из предпосылок к пробою\\."
+        }
+      ]
+    },
+    {
+      "id": "whole_bar",
+      "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0002.md",
+      "sha256": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "A whole bar on one side including wicks confirms who won the local fight. Author260 approval supplies this example's permission; the lecture does not set its price zone or exact time.",
+      "windows": [
+        {
+          "start": 7,
+          "end": 21,
+          "text": "## 00:42:46.760 - 00:43:14.020\n\nто этот уровень приобретает силу, то есть этот уровень становится сильнее\\. А что такое уровень сильный, сейчас мы чуть позже это обсудим\\. Но этот уровень становится сильнее, когда у этого уровня происходила вот такая борьба\\. В будущем, когда вернется цена к этому уровню, учитывая, что после непонятной ситуации, когда была борьба, после этого подтвердили одним баром, который целиком\\.\\.\\.\n\n<a id=\"e-9c61071934c3cbca3f8849c6abbfcc5e48b4e20abd82cc0c79798327dae33c21\"></a>\n\n## 00:43:14.600 - 00:43:42.200\n\nкоторый оказался выше уровня в данном случае и не пробил уровень, и произошло движение\\. То есть после борьбы есть кто победил\\. А когда цена вернется к этой точке, мы уже можем торговать этот уровень, так как последний раз, когда были у этого уровня, последний раз его подтвердили\\. То есть пока уровень пилится вот таким образом, как здесь, мы туда не лезем\\. Но когда появился такой бар, который не пробил уровень,\n\n<a id=\"e-e277cf5ffdd02e16e7c7b299b84cb12a65468f0e225366166269ead392621ea4\"></a>\n\n## 00:43:42.620 - 00:44:13.790\n\nПолностью он оказался за пределами уровня\\. Его тело полностью, то есть и хвост, верхний, нижний, и закрытие, и открытие полностью в одной из плоскостей\\. После этого мы имеем право торговать этот уровень\\. И мы понимаем, что последний раз были, его подтвердили\\. Но именно в момент вот такого распила мы туда не лезем\\. Сейчас поговорим про уровни и дойдем до этого уровня\\. Это уровень называется уровень проторговки\\."
+        }
+      ]
+    },
+    {
+      "id": "D1_context",
+      "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0003.md",
+      "sha256": "1e199f9ec75942f3c5b85fac5f9e8766c080880c4d5e0384a6cee6e39a66f8a6",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "Waiting for LONG does not mean opening SHORT. Opposite local H1 signals can conflict with a daily nearby-retest/no-reaction plan; this explains307 without inventing votes.",
+      "windows": [
+        {
+          "start": 413,
+          "end": 469,
+          "text": "## 02:01:38.380 - 02:02:18.840\n\nэто если дневка в пользу пробоя\\. То есть самое первое, надо рассматривать, почему здесь может произойти пробой\\. Кроме сам факта закрытия прошлого дня, например, 50% АТР, кроме этого, если есть здесь, если есть уровень, и есть здесь, например, сильное накопление, долго стояли, копили, и, например, даже вот уровень,\n\n<a id=\"e-4855cfefba5e15795c7ae565955abb47312065ba091ace54c1d4cfd5a3aa1a43\"></a>\n\n## 02:02:19.920 - 02:02:48.910\n\nи вот прошли 50% АТР, идет в сторону уровня, то мы понимаем, что в целом картинка — это накопление на дневке, ближний ретест на дневке, например\\. Там был ложный пробой, нет реакции на ложный пробой\\. То мы понимаем, что этот уровень, если будет пробит, то это движение пойдет вверх\\. То есть самое главное — это направление дневки, потому что точка входа или часовик, он может в моменте показать,\n\n[Открыть кадр](../../../blobs/d4/d47ca12aabeacb777dbbb9f20f528f4eab7efd6520bd72daaf3c1e9775b7a449)\n\n<a id=\"e-0b1eaad585968556f0a724703ecf711deb27fac173a578371db5643cd46fb978\"></a>\n\n## 02:02:49.260 - 02:03:05.440\n\nи противоположную сторону, и нужную сторону\\. То есть самое главное — это, как сказать, общая картинка на дневке\\. А дальше то, что, например, на часовике, если даже рисуют лимит, то\\.\\.\\.\n\n<a id=\"e-517f4ab3e6cb0a8c64fb55ba74f5e280327a035ca9bb348699794c44b4db5db2\"></a>\n\n## 02:03:05.260 - 02:03:27.320\n\nНадо смотреть ситуацию, когда уже, это рассмотрим в точке входа, когда уже более выроятен пробой\\. Я рисовал, не идея была рисунка лимит, я, может, рисовал вот так, суть не лимит, а суть то, что бары, которые стоят возле уровня, после того, как подошли сюда\\.\n\n[Открыть кадр](../../../blobs/c2/c256a10801fef617e19d693ccc3b01d15174ac423333cb1b09f9e5ec0b7a3524)\n\n<a id=\"e-fdc4a045c9c10a6d982be745e0968c05b4cb8a8579efd2b2edde0a2b8455cf1f\"></a>\n\n## 02:03:28.470 - 02:03:55.730\n\nстоят возле уровня, это больше приводит к тому, что будет пробой\\. Не всегда лимит – это к отбою\\. Да, можно пробовать шортить от лимита, но это будет локальная ситуация, но она будет противоречить глобальной картинке\\. Поэтому интереснее посмотреть, даже если будет лимит, посмотреть, может, будут поджатия, то интереснее зайти в пробой, даже если есть лимит\\. Ну и что, лимит может не выдержать\\. Самое главное – это основная картинка\\.\n\n<a id=\"e-9cfcaa2120c68fbb0983c0f559001a1747ecc72b2f1a4f002fd457c7e96ae225\"></a>\n\n## 02:03:57.170 - 02:04:31.370\n\nВ этой картинке даже\\. Вот, например, эта картинка\\. Сегодня мы говорим, что открылись далеко от уровня\\. Открылись далеко от уровня\\. То если здесь будет стоять в течение вечера всего, то под вечер, если пойдет в пробой, тоже неплохо\\. Но если сейчас пойдет пробивать, мы говорим, что неинтересно заходить\\. Открылись далеко, неинтересно заходить\\.\n\n[Открыть кадр](../../../blobs/0a/0aeae48e7f1f638347a810bf0b7e4bb855ccb2de2d828393543e647a2b4d09e9)\n\n<a id=\"e-31c77f9d22b7660c7ef296f040b27d3b1f5729df26bbc380f10d8f5d93741db7\"></a>\n\n## 02:04:31.760 - 02:05:00.970\n\nХорошо, а если локальная ситуация тут показала шорт на 5\\-минутном таймфрейме, на часовике, это не значит, что если сегодня рано его лонговать, а нужно подождать, лучше подождать, это не значит, что можно его шортить\\. Раз не лонг, значит шорт\\. Нет, есть ситуации, когда лучше подождать\\. То есть в целом картинка, даже вот этот ложный пробой\\. Глядя на него, тоже можно сказать, ну, надо было шортить\\. Или можно тут зайти в шорт\\.\n\n<a id=\"e-4168ba77fe8b953efd041a9f769d4586241fc99fe81f14698bace369aabb630e\"></a>\n\n## 02:05:01.230 - 02:05:16.150\n\nЯ, например, не буду это шортить\\. В целом, мне график нравится, ситуация общая\\. Не просто вот тут один бар закрылся, как он закрылся\\. Нет, в целом ситуация, мне нравится она в лонг\\. То, что, например, здесь происходит локально\\.\n\n<a id=\"e-ca6e1dc4909a4eb0bb06410cbb85a01c45932a23541de31abee8d565173e222c\"></a>\n\n## 02:05:16.870 - 02:05:42.290\n\nПока в моменте что\\-то не устраивает для ланга, я его не буду шортить, даже если он будет показывать ложный пробой\\. И почему я не буду шортить ложный пробой здесь, даже если будет ложный пробой сегодня? Ну, потому что может быть отсутствие реакции на ложный пробой, и следующий день пойти\\. Или следующий день неглубокий откат дать, и потом пойти на ближний ретест\\. Поэтому мне интересно\\.\\.\\."
+        },
+        {
+          "start": 489,
+          "end": 517,
+          "text": "## 02:06:51.080 - 02:07:19.930\n\nХорошо, вот, например, еще один бар добил, и вот образовался такой лимит, который не добивает до основного уровня\\. Хорошо, ничего страшного, но если будет, например, такое поджатие, даже с лимитом, я понимаю, что лимит может не выдержать, и как раз за счет лимита может произойти еще лучшее движение\\. Поэтому я возьму вот здесь ситуацию, опираясь на дневной таймфрейм\\.\n\n<a id=\"e-6f82a0e97e7d5041a005bbaf8407bfefd5ab414770750e9acbef55cfcbfa5de6\"></a>\n\n## 02:07:20.170 - 02:07:46.110\n\nНе буду смотреть на то, что здесь, например, лимит может от него, например, зашортить\\. Нет\\. Я буду смотреть\\. Если складывается в общем картинка здесь, которая не противоречит дневке, то она будет интересна\\. То бывают ситуации, когда локальная ситуация, она может противоречить дневному таймфрейму\\. Как, например\\.\\.\\.\n\n[Открыть кадр](../../../blobs/26/26d43c1ccffa4cc7902440ea3945a672297275c674e2aeeb6e2b1ac0fb176cf1)\n\n<a id=\"e-b853f408474828f63bc6809e339f7f22ca89f2525cb40a968cd9078e199d7f63\"></a>\n\n## 02:07:49.930 - 02:08:38.050\n\nОн подглюкивает\\. Давайте вот так вот в картинке\\. Закрою трейдинг view, а то что\\-то\\.\\.\\. Или надо переустановить компьютер\\. Другой взять\\. Просто на следующий урок, наверное, на другом будем\\. Выключу его\\. И давайте рассмотрим просто ситуацию на дневке\\. Вот у нас даже будет таймфрейм 5 минут и ситуация на дневном таймфрейме\\. И дневной таймфрейм показывает, например,\n\n[Открыть кадр](../../../blobs/f5/f5f66a14fcf70eb875cdc7b874959fed89df00e585ccbce7612b4e40cae426ec)\n\n[Открыть кадр](../../../blobs/90/90a50abc39041a6eac58eefcae23ecaf296d02a64aa04e2c950f6d377b152447)\n\n[Открыть кадр](../../../blobs/3d/3df71578af45941d8e1f22134afcd99d69418632be48c8c7763defe670e06400)\n\n<a id=\"e-0b875b28355d192ae54be7bf5b11e6d30ffb9da2ec196988762af909dc9b340d\"></a>\n\n## 02:08:47.700 - 02:09:18.570\n\nВот такую картинку, например\\. И мы решили взять это в лонг на сегодня\\. Хорошо\\. То есть в целом ситуация на дневке это отсутствие реакции на ложный пробой, ближний ретест, закрытие вблизи уровня, хороший запас хода, например, выше уровня\\. Хорошо\\. Мы ожидаем здесь лонг\\. Хорошо, но на 5 минутке в моменте может быть шортовая картинка\\. Будем ли мы шортить эту локальную ситуацию, если у нас глобально\\.\\.\\."
+        }
+      ]
+    }
+  ],
+  "results": {
+    "accepted": {
+      "boundary": {
+        "action": "wait",
+        "predicted_direction": "long",
+        "chosen_direction": null,
+        "selected_setup": "post_chop_retouch",
+        "reason": "joint_model_entry_readiness",
+        "execution_signal": false,
+        "model_readiness": {
+          "probabilities": {
+            "wait": 0.07691350447833287,
+            "short": 0.3141417947126705,
+            "long": 0.6089447008089967
+          },
+          "learned_action": "long",
+          "predicted_direction": "long",
+          "predicts_entry": true,
+          "predicts_entry_window_readiness": true,
+          "execution_signal": false,
+          "selected_setup": "post_chop_retouch",
+          "reason": "joint_model_entry_readiness",
+          "execution_trigger": null,
+          "decision_time_ms": 1745157600000,
+          "exact_fill_assumed": false,
+          "strategy_family_fully_identified": true,
+          "automatic_proximity_choice_is_research_convention": true,
+          "research_only": true,
+          "automatic_order_execution_allowed": false
+        },
+        "execution_condition": null,
+        "daily_false_breakout": {
+          "applies": false,
+          "direction": null,
+          "daily_close_time_ms": 1745107200000,
+          "decision_time_ms": 1745157600000,
+          "predicts_entry_window_readiness": false,
+          "execution_signal": false,
+          "exact_fill_assumed": false,
+          "experimental_pn_widen": false,
+          "pn_timeframe": "D1",
+          "near_close_fraction": 0.003,
+          "research_only": true,
+          "automatic_order_execution_allowed": false,
+          "daily_scale_method": "author_prior_closed_D1_ATR5",
+          "daily_ATR": {
+            "subject_bar_open_time_ms": 1745020800000,
+            "method": "author_pine_5_150_50_last_closed_bar_v1",
+            "value": 0.6463999999999999,
+            "interval_ms": 86400000,
+            "timeframe": "1D",
+            "as_of_close_time_ms": 1745020800000,
+            "evaluated_bar_open_time_ms": 1744934400000,
+            "evaluation": "last_closed_bar_not_next_unfinished_bar",
+            "period": 5,
+            "filter_lower": 0.5,
+            "filter_upper": 1.5,
+            "filter_enabled": true,
+            "branch": "previous_filter_passed_use_prior_slots_with_replacement",
+            "raw_last_five_mean": 0.5499999999999996,
+            "slots": [
+              {
+                "slot": 1,
+                "nominal_bar_open_time_ms": 1744848000000,
+                "selected_bar_open_time_ms": 1744848000000,
+                "selected_bar_close_time_ms": 1744934400000,
+                "range": 0.5030000000000001,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              },
+              {
+                "slot": 2,
+                "nominal_bar_open_time_ms": 1744761600000,
+                "selected_bar_open_time_ms": 1744761600000,
+                "selected_bar_close_time_ms": 1744848000000,
+                "range": 0.6319999999999997,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              },
+              {
+                "slot": 3,
+                "nominal_bar_open_time_ms": 1744675200000,
+                "selected_bar_open_time_ms": 1744675200000,
+                "selected_bar_close_time_ms": 1744761600000,
+                "range": 0.6180000000000003,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              },
+              {
+                "slot": 4,
+                "nominal_bar_open_time_ms": 1744588800000,
+                "selected_bar_open_time_ms": 1744588800000,
+                "selected_bar_close_time_ms": 1744675200000,
+                "range": 0.677999999999999,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              },
+              {
+                "slot": 5,
+                "nominal_bar_open_time_ms": 1744502400000,
+                "selected_bar_open_time_ms": 1744502400000,
+                "selected_bar_close_time_ms": 1744588800000,
+                "range": 0.8010000000000002,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              }
+            ],
+            "selected_bar_open_times_ms": [
+              1744848000000,
+              1744761600000,
+              1744675200000,
+              1744588800000,
+              1744502400000
+            ],
+            "selected_bar_ranges": [
+              0.5030000000000001,
+              0.6319999999999997,
+              0.6180000000000003,
+              0.677999999999999,
+              0.8010000000000002
+            ],
+            "source_history_open_times_ms": [
+              1744156800000,
+              1744243200000,
+              1744329600000,
+              1744416000000,
+              1744502400000,
+              1744588800000,
+              1744675200000,
+              1744761600000,
+              1744848000000,
+              1744934400000
+            ],
+            "filter_observations": [
+              {
+                "bar_open_time_ms": 1744502400000,
+                "range": 0.8010000000000002,
+                "own_five_range_mean": 1.1742000000000001,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744588800000,
+                "range": 0.677999999999999,
+                "own_five_range_mean": 0.8329999999999999,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744675200000,
+                "range": 0.6180000000000003,
+                "own_five_range_mean": 0.7575999999999997,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744761600000,
+                "range": 0.6319999999999997,
+                "own_five_range_mean": 0.7089999999999996,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744848000000,
+                "range": 0.5030000000000001,
+                "own_five_range_mean": 0.6463999999999999,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744934400000,
+                "range": 0.31899999999999906,
+                "own_five_range_mean": 0.5499999999999996,
+                "passed": true
+              }
+            ],
+            "source": {
+              "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+              "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+              "author": "dmdman",
+              "license": "MPL-2.0",
+              "kind": "author_supplied_Pine_v4_defaults"
+            },
+            "positive_warmup": {
+              "required_closed_bars": 10,
+              "used_closed_bars": 10,
+              "consecutive": true,
+              "all_ranges_positive": true,
+              "startup_or_zero_range_fallback_supported": false
+            },
+            "unrounded_value": true,
+            "stop_multiplier_applied": false
+          },
+          "piercing_method": "author_level_fraction_piercing_003percent_v2",
+          "uncertain_false_breakouts": [],
+          "status": "daily_false_breakout_return_side_lost",
+          "invalidated_at_ms": 1745121600000,
+          "former_direction": "short",
+          "cancellation_is_research_convention": true
+        },
+        "daily_breakout_continuation": {
+          "applies": false,
+          "direction": null,
+          "execution_signal": false,
+          "setup_ready": false,
+          "decision_time_ms": 1745157600000,
+          "daily_close_time_ms": 1745107200000,
+          "selection_is_research_convention": true,
+          "exact_fill_assumed": false,
+          "automatic_order_execution_allowed": false,
+          "status": "no_closed_D1_body_crossing"
+        },
+        "daily_direction_guard": null
+      },
+      "daily_counts": null,
+      "ledger_facts": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1745107200000,
+          "timeframe": "D1",
+          "evidence": {
+            "status": "confirmed",
+            "confirmed": true,
+            "supports_direction": true,
+            "reason": "author_compression_sequence",
+            "sequence_status": "confirmed",
+            "all_closes_on_approach_side": true,
+            "approach_context_confirmed": true,
+            "terminal_body_breakout": false,
+            "approach_side_by_bar": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "bar_indices": [
+              76,
+              77,
+              78,
+              79
+            ],
+            "known_index": 79,
+            "pairs": [
+              {
+                "bar_indices": [
+                  76,
+                  77
+                ],
+                "known_index": 77,
+                "extreme": "low",
+                "previous_extreme": 11.892,
+                "current_extreme": 12.195,
+                "previous_close": 12.349,
+                "current_close": 12.53,
+                "directional_extreme_progress": 0.3030000000000008,
+                "directional_close_progress": 0.18099999999999916,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  77,
+                  78
+                ],
+                "known_index": 78,
+                "extreme": "low",
+                "previous_extreme": 12.195,
+                "current_extreme": 12.396,
+                "previous_close": 12.53,
+                "current_close": 12.556,
+                "directional_extreme_progress": 0.2010000000000005,
+                "directional_close_progress": 0.0259999999999998,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  78,
+                  79
+                ],
+                "known_index": 79,
+                "extreme": "low",
+                "previous_extreme": 12.396,
+                "current_extreme": 12.534,
+                "previous_close": 12.556,
+                "current_close": 12.93,
+                "directional_extreme_progress": 0.1379999999999999,
+                "directional_close_progress": 0.37400000000000055,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              }
+            ],
+            "allowed_adverse_extreme_pairs": 0
+          }
+        },
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "short",
+          "confirmed": true,
+          "known_at_ms": 1745107200000,
+          "timeframe": "D1",
+          "evidence": [
+            {
+              "code": "false_breakout",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false,
+              "known_at_ms": 1745107200000,
+              "source_event": {
+                "index": 79,
+                "time": "2025-04-19T00:00:00+00:00",
+                "kind": "H",
+                "price": 13.052,
+                "role": "false_breakout",
+                "indices": [
+                  79
+                ],
+                "known_index": 79,
+                "contact_rule": null,
+                "distance_limit_atr": null,
+                "distance_limit_price_fraction": null,
+                "confirms_level": false,
+                "entry_context_only": true,
+                "known_time": "2025-04-19T00:00:00+00:00",
+                "gap_atr": 0.07612710380851855,
+                "atr": 0.6463999999999999,
+                "reaction_atr": 0.0,
+                "reaction_confirmed_index": null,
+                "reaction_confirmed_time": null,
+                "known_at_ms": 1745107200000,
+                "time_and_known_time_are_bar_open_times": true
+              },
+              "scale_method": "author_prior_closed_D1_ATR5",
+              "piercing": {
+                "method": "author_level_fraction_piercing_003percent_v2",
+                "status": "breakout",
+                "direction": "long",
+                "level": 13.002791440098173,
+                "extreme": 13.052,
+                "signed_distance": 0.049208559901826376,
+                "signed_fraction": 0.0037844612157722068,
+                "penetration_fraction": 0.0037844612157722068,
+                "penetration_percent": 0.3784461215772207,
+                "breakout_confirmed": true,
+                "luft_confirmed": false,
+                "author_breakout_fraction": 0.0003,
+                "author_breakout_percent": 0.03,
+                "threshold_source": "explicit_author_confirmation_of_0_03_percent_boundary",
+                "bounds": {
+                  "luft_max_fraction": 0.0003,
+                  "breakout_min_fraction": 0.0003,
+                  "lower_inclusive": false,
+                  "upper_inclusive": true,
+                  "intermediate_interval": null
+                },
+                "calibration": {
+                  "luft": {
+                    "level": 59081.4,
+                    "extreme": 59065.8,
+                    "piercing_direction": "short",
+                    "original_fraction": 0.00026404249052998987,
+                    "author_rounded_percent": 0.026
+                  },
+                  "breakout": {
+                    "level": 633.6455279478943,
+                    "extreme": 633.4,
+                    "piercing_direction": "short",
+                    "original_fraction": 0.0003874847009327881,
+                    "author_rounded_percent": 0.039
+                  },
+                  "source": "historical_explicit_author_contrast_of_two_reviewed_price_examples",
+                  "historical_examples_only": true,
+                  "bound_prices_used_instead_of_rounded_percentages": false
+                },
+                "machine_comparison_absolute_fraction_tolerance": 1.7763568394002505e-15,
+                "intermediate_threshold_invented": false,
+                "ATR_used": false,
+                "complete_false_breakout_or_entry_classification": false
+              }
+            }
+          ]
+        }
+      ],
+      "short_side_snapshot": {
+        "approach": {
+          "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+          "direction": "short",
+          "level": 13.002791440098173,
+          "decision_time_ms": 1745157600000,
+          "blocked": false,
+          "status": "closed_full_bar_confirmation",
+          "approach_origin": {
+            "price": 13.068,
+            "time_ms": 1745125200000,
+            "atr": 0.08419999999999987,
+            "established_by": "opposite_bar_half_atr"
+          },
+          "initial_distance_atr": 0.774448454891051,
+          "first_contact": {
+            "bar_open_time_ms": 1745128800000,
+            "known_at_ms": 1745132400000,
+            "origin": {
+              "price": 13.068,
+              "time_ms": 1745125200000,
+              "atr": 0.08419999999999987,
+              "established_by": "opposite_bar_half_atr"
+            },
+            "initial_distance_atr": 0.774448454891051,
+            "skipped": false
+          },
+          "qualifying_pullback": null,
+          "chop_active": false,
+          "chop_end_time_ms": null,
+          "full_bar_confirmation_time_ms": 1745157600000,
+          "repeat_touch_armed": false,
+          "trigger_armed": false,
+          "last_contact_known_at_ms": 1745146800000,
+          "events": [
+            {
+              "event": "first_contact_observed",
+              "bar_open_time_ms": 1745128800000,
+              "known_at_ms": 1745132400000,
+              "origin": {
+                "price": 13.068,
+                "time_ms": 1745125200000,
+                "atr": 0.08419999999999987,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 0.774448454891051,
+              "skipped": false
+            },
+            {
+              "event": "chop_ended_on_approach_side",
+              "known_at_ms": 1745143200000
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1745143200000,
+              "known_at_ms": 1745146800000,
+              "qualified_before_bar": true,
+              "exact_intrabar_time_unknown": true
+            },
+            {
+              "event": "chop_ended_with_full_bar_confirmation",
+              "known_at_ms": 1745157600000
+            }
+          ],
+          "pullback_measure": "body",
+          "pullback_threshold_atr": 0.5,
+          "extended_threshold_atr": 1.0,
+          "origin_is_exact_author_accumulation_boundary": false,
+          "exact_intrabar_execution_known": false
+        },
+        "confirmation": {
+          "entry_setup": "closed_h1_confirmation",
+          "direction": "short",
+          "decision_time_ms": 1745157600000,
+          "level": 13.002791440098173,
+          "level_bounds": [
+            12.999124470858773,
+            13.006459443765959
+          ],
+          "blocked": false,
+          "status": "closed_full_bar_confirmation_now",
+          "confirmation_event": {
+            "breakout_bar_open_time_ms": 1745143200000,
+            "breakout_known_at_ms": 1745146800000,
+            "confirmation_bar_open_time_ms": 1745154000000,
+            "known_at_ms": 1745157600000,
+            "observed_close": 12.977,
+            "confirming_bar_colour": "red"
+          },
+          "pending_breakout": null,
+          "confirmed_events": [
+            {
+              "breakout_bar_open_time_ms": 1745128800000,
+              "breakout_known_at_ms": 1745132400000,
+              "confirmation_bar_open_time_ms": 1745132400000,
+              "known_at_ms": 1745136000000,
+              "observed_close": 12.974,
+              "confirming_bar_colour": "red"
+            },
+            {
+              "breakout_bar_open_time_ms": 1745143200000,
+              "breakout_known_at_ms": 1745146800000,
+              "confirmation_bar_open_time_ms": 1745154000000,
+              "known_at_ms": 1745157600000,
+              "observed_close": 12.977,
+              "confirming_bar_colour": "red"
+            }
+          ],
+          "active_confirmation": {
+            "breakout_bar_open_time_ms": 1745143200000,
+            "breakout_known_at_ms": 1745146800000,
+            "confirmation_bar_open_time_ms": 1745154000000,
+            "known_at_ms": 1745157600000,
+            "observed_close": 12.977,
+            "confirming_bar_colour": "red"
+          },
+          "waiting_invalidation": "closed_H1_returns_to_or_behind_level_band_edge",
+          "waiting_invalidation_is_research_convention": true,
+          "raw_model_score_required": false,
+          "counterbar_half_ATR_required": false,
+          "candle_colour_required": false,
+          "chop_required": false,
+          "trigger_kind": "closed_h1_confirmation",
+          "exact_fill_assumed": false,
+          "research_only": true,
+          "automatic_order_execution_allowed": false
+        }
+      },
+      "long_side_snapshot": {
+        "approach": {
+          "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+          "direction": "long",
+          "level": 13.002791440098173,
+          "decision_time_ms": 1745157600000,
+          "blocked": false,
+          "status": "repeat_touch_armed",
+          "approach_origin": {
+            "price": 12.926,
+            "time_ms": 1745110800000,
+            "atr": 0.07920000000000016,
+            "established_by": "new_observed_approach_extreme"
+          },
+          "initial_distance_atr": 0.9695888901284458,
+          "first_contact": {
+            "bar_open_time_ms": 1745118000000,
+            "known_at_ms": 1745121600000,
+            "origin": {
+              "price": 12.926,
+              "time_ms": 1745110800000,
+              "atr": 0.07920000000000016,
+              "established_by": "new_observed_approach_extreme"
+            },
+            "initial_distance_atr": 0.9695888901284458,
+            "skipped": false
+          },
+          "qualifying_pullback": null,
+          "chop_active": false,
+          "chop_end_time_ms": 1745157600000,
+          "full_bar_confirmation_time_ms": null,
+          "repeat_touch_armed": true,
+          "trigger_armed": true,
+          "last_contact_known_at_ms": 1745154000000,
+          "events": [
+            {
+              "event": "first_contact_observed",
+              "bar_open_time_ms": 1745118000000,
+              "known_at_ms": 1745121600000,
+              "origin": {
+                "price": 12.926,
+                "time_ms": 1745110800000,
+                "atr": 0.07920000000000016,
+                "established_by": "new_observed_approach_extreme"
+              },
+              "initial_distance_atr": 0.9695888901284458,
+              "skipped": false
+            },
+            {
+              "event": "chop_ended_on_approach_side",
+              "known_at_ms": 1745136000000
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1745136000000,
+              "known_at_ms": 1745139600000,
+              "qualified_before_bar": true,
+              "exact_intrabar_time_unknown": true
+            },
+            {
+              "event": "chop_ended_with_full_bar_confirmation",
+              "known_at_ms": 1745143200000
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1745146800000,
+              "known_at_ms": 1745150400000,
+              "qualified_before_bar": false,
+              "exact_intrabar_time_unknown": true
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1745150400000,
+              "known_at_ms": 1745154000000,
+              "qualified_before_bar": false,
+              "exact_intrabar_time_unknown": true
+            },
+            {
+              "event": "chop_ended_on_approach_side",
+              "known_at_ms": 1745157600000
+            }
+          ],
+          "pullback_measure": "body",
+          "pullback_threshold_atr": 0.5,
+          "extended_threshold_atr": 1.0,
+          "origin_is_exact_author_accumulation_boundary": false,
+          "exact_intrabar_execution_known": false
+        },
+        "confirmation": {
+          "entry_setup": "closed_h1_confirmation",
+          "direction": "long",
+          "decision_time_ms": 1745157600000,
+          "level": 13.002791440098173,
+          "level_bounds": [
+            12.999124470858773,
+            13.006459443765959
+          ],
+          "blocked": true,
+          "status": "waiting_for_closed_breakout",
+          "confirmation_event": null,
+          "pending_breakout": null,
+          "confirmed_events": [
+            {
+              "breakout_bar_open_time_ms": 1745118000000,
+              "breakout_known_at_ms": 1745121600000,
+              "confirmation_bar_open_time_ms": 1745125200000,
+              "known_at_ms": 1745128800000,
+              "observed_close": 13.043,
+              "confirming_bar_colour": "red"
+            }
+          ],
+          "active_confirmation": null,
+          "waiting_invalidation": "closed_H1_returns_to_or_behind_level_band_edge",
+          "waiting_invalidation_is_research_convention": true,
+          "raw_model_score_required": false,
+          "counterbar_half_ATR_required": false,
+          "candle_colour_required": false,
+          "chop_required": false,
+          "trigger_kind": "closed_h1_confirmation",
+          "exact_fill_assumed": false,
+          "research_only": true,
+          "automatic_order_execution_allowed": false
+        }
+      },
+      "short_minus_long_logit_contributions": [
+        [
+          "long_bars_since_closed_cross",
+          -3.0648356252771554
+        ],
+        [
+          "long_closed_crossings_since_d1",
+          -2.070371791722889
+        ],
+        [
+          "long_repeat_armed",
+          -1.5158481609032857
+        ],
+        [
+          "short_bars_since_closed_cross",
+          -0.9565374263818471
+        ],
+        [
+          "short_last_cross_origin_distance_atr",
+          0.9216742151050086
+        ],
+        [
+          "d1_short_false_breakout_one_bar",
+          0.9041786714870409
+        ],
+        [
+          "short_first_contact_known",
+          0.8558610622530158
+        ],
+        [
+          "long_touch_armed",
+          0.8385213958123477
+        ],
+        [
+          "short_last_cross_origin_known",
+          0.7367986594971109
+        ],
+        [
+          "short_full_confirmation_now",
+          0.7090730914816235
+        ],
+        [
+          "long_returned_after_cross",
+          0.5563530154498769
+        ],
+        [
+          "h1_long_close_hold_fraction_3",
+          0.5538708231786683
+        ]
+      ],
+      "logit_bias_delta": -1.1519442649580067,
+      "early_0601": {
+        "action": "long",
+        "predicted_direction": "long",
+        "chosen_direction": "long",
+        "selected_setup": "full_bar_confirmation",
+        "reason": "causal_full_bar_beyond_level",
+        "execution_signal": true
+      }
+    },
+    "legacy_refit": {
+      "boundary": {
+        "action": "short",
+        "predicted_direction": "short",
+        "chosen_direction": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "execution_signal": true,
+        "model_readiness": {
+          "probabilities": {
+            "wait": 0.1767428842481231,
+            "short": 0.5938401821728061,
+            "long": 0.22941693357907073
+          },
+          "learned_action": "short",
+          "predicted_direction": "short",
+          "predicts_entry": true,
+          "predicts_entry_window_readiness": true,
+          "execution_signal": true,
+          "selected_setup": "full_bar_confirmation",
+          "reason": "causal_full_bar_beyond_level",
+          "execution_trigger": {
+            "trigger_met": true,
+            "setup_confirmed": true,
+            "status": "confirmation_close_signal",
+            "confirmation_known_at_ms": 1745157600000,
+            "observed_price": 12.977,
+            "observed_at_ms": 1745157600000,
+            "entry_zone": null,
+            "policy": "immediate_close",
+            "exact_fill_assumed": false,
+            "automatic_order_execution_allowed": false
+          },
+          "decision_time_ms": 1745157600000,
+          "exact_fill_assumed": false,
+          "strategy_family_fully_identified": true,
+          "automatic_proximity_choice_is_research_convention": true,
+          "research_only": true,
+          "automatic_order_execution_allowed": false,
+          "execution_policy": "immediate_close"
+        },
+        "execution_condition": {
+          "trigger": "full_closed_H1_ending_chop",
+          "execution_signal": true,
+          "confirmation_known_at_ms": 1745157600000,
+          "observed_price": 12.977,
+          "exact_fill_assumed": false
+        },
+        "daily_false_breakout": {
+          "applies": false,
+          "direction": null,
+          "daily_close_time_ms": 1745107200000,
+          "decision_time_ms": 1745157600000,
+          "predicts_entry_window_readiness": false,
+          "execution_signal": false,
+          "exact_fill_assumed": false,
+          "experimental_pn_widen": false,
+          "pn_timeframe": "D1",
+          "near_close_fraction": 0.003,
+          "research_only": true,
+          "automatic_order_execution_allowed": false,
+          "daily_scale_method": "author_prior_closed_D1_ATR5",
+          "daily_ATR": {
+            "subject_bar_open_time_ms": 1745020800000,
+            "method": "author_pine_5_150_50_last_closed_bar_v1",
+            "value": 0.6463999999999999,
+            "interval_ms": 86400000,
+            "timeframe": "1D",
+            "as_of_close_time_ms": 1745020800000,
+            "evaluated_bar_open_time_ms": 1744934400000,
+            "evaluation": "last_closed_bar_not_next_unfinished_bar",
+            "period": 5,
+            "filter_lower": 0.5,
+            "filter_upper": 1.5,
+            "filter_enabled": true,
+            "branch": "previous_filter_passed_use_prior_slots_with_replacement",
+            "raw_last_five_mean": 0.5499999999999996,
+            "slots": [
+              {
+                "slot": 1,
+                "nominal_bar_open_time_ms": 1744848000000,
+                "selected_bar_open_time_ms": 1744848000000,
+                "selected_bar_close_time_ms": 1744934400000,
+                "range": 0.5030000000000001,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              },
+              {
+                "slot": 2,
+                "nominal_bar_open_time_ms": 1744761600000,
+                "selected_bar_open_time_ms": 1744761600000,
+                "selected_bar_close_time_ms": 1744848000000,
+                "range": 0.6319999999999997,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              },
+              {
+                "slot": 3,
+                "nominal_bar_open_time_ms": 1744675200000,
+                "selected_bar_open_time_ms": 1744675200000,
+                "selected_bar_close_time_ms": 1744761600000,
+                "range": 0.6180000000000003,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              },
+              {
+                "slot": 4,
+                "nominal_bar_open_time_ms": 1744588800000,
+                "selected_bar_open_time_ms": 1744588800000,
+                "selected_bar_close_time_ms": 1744675200000,
+                "range": 0.677999999999999,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              },
+              {
+                "slot": 5,
+                "nominal_bar_open_time_ms": 1744502400000,
+                "selected_bar_open_time_ms": 1744502400000,
+                "selected_bar_close_time_ms": 1744588800000,
+                "range": 0.8010000000000002,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              }
+            ],
+            "selected_bar_open_times_ms": [
+              1744848000000,
+              1744761600000,
+              1744675200000,
+              1744588800000,
+              1744502400000
+            ],
+            "selected_bar_ranges": [
+              0.5030000000000001,
+              0.6319999999999997,
+              0.6180000000000003,
+              0.677999999999999,
+              0.8010000000000002
+            ],
+            "source_history_open_times_ms": [
+              1744156800000,
+              1744243200000,
+              1744329600000,
+              1744416000000,
+              1744502400000,
+              1744588800000,
+              1744675200000,
+              1744761600000,
+              1744848000000,
+              1744934400000
+            ],
+            "filter_observations": [
+              {
+                "bar_open_time_ms": 1744502400000,
+                "range": 0.8010000000000002,
+                "own_five_range_mean": 1.1742000000000001,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744588800000,
+                "range": 0.677999999999999,
+                "own_five_range_mean": 0.8329999999999999,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744675200000,
+                "range": 0.6180000000000003,
+                "own_five_range_mean": 0.7575999999999997,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744761600000,
+                "range": 0.6319999999999997,
+                "own_five_range_mean": 0.7089999999999996,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744848000000,
+                "range": 0.5030000000000001,
+                "own_five_range_mean": 0.6463999999999999,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744934400000,
+                "range": 0.31899999999999906,
+                "own_five_range_mean": 0.5499999999999996,
+                "passed": true
+              }
+            ],
+            "source": {
+              "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+              "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+              "author": "dmdman",
+              "license": "MPL-2.0",
+              "kind": "author_supplied_Pine_v4_defaults"
+            },
+            "positive_warmup": {
+              "required_closed_bars": 10,
+              "used_closed_bars": 10,
+              "consecutive": true,
+              "all_ranges_positive": true,
+              "startup_or_zero_range_fallback_supported": false
+            },
+            "unrounded_value": true,
+            "stop_multiplier_applied": false
+          },
+          "piercing_method": "author_level_fraction_piercing_003percent_v2",
+          "uncertain_false_breakouts": [],
+          "status": "daily_false_breakout_return_side_lost",
+          "invalidated_at_ms": 1745121600000,
+          "former_direction": "short",
+          "cancellation_is_research_convention": true
+        },
+        "daily_breakout_continuation": {
+          "applies": false,
+          "direction": null,
+          "execution_signal": false,
+          "setup_ready": false,
+          "decision_time_ms": 1745157600000,
+          "daily_close_time_ms": 1745107200000,
+          "selection_is_research_convention": true,
+          "exact_fill_assumed": false,
+          "automatic_order_execution_allowed": false,
+          "status": "no_closed_D1_body_crossing"
+        },
+        "daily_direction_guard": null
+      },
+      "daily_counts": null,
+      "ledger_facts": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1745107200000,
+          "timeframe": "D1",
+          "evidence": {
+            "status": "confirmed",
+            "confirmed": true,
+            "supports_direction": true,
+            "reason": "author_compression_sequence",
+            "sequence_status": "confirmed",
+            "all_closes_on_approach_side": true,
+            "approach_context_confirmed": true,
+            "terminal_body_breakout": false,
+            "approach_side_by_bar": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "bar_indices": [
+              76,
+              77,
+              78,
+              79
+            ],
+            "known_index": 79,
+            "pairs": [
+              {
+                "bar_indices": [
+                  76,
+                  77
+                ],
+                "known_index": 77,
+                "extreme": "low",
+                "previous_extreme": 11.892,
+                "current_extreme": 12.195,
+                "previous_close": 12.349,
+                "current_close": 12.53,
+                "directional_extreme_progress": 0.3030000000000008,
+                "directional_close_progress": 0.18099999999999916,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  77,
+                  78
+                ],
+                "known_index": 78,
+                "extreme": "low",
+                "previous_extreme": 12.195,
+                "current_extreme": 12.396,
+                "previous_close": 12.53,
+                "current_close": 12.556,
+                "directional_extreme_progress": 0.2010000000000005,
+                "directional_close_progress": 0.0259999999999998,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  78,
+                  79
+                ],
+                "known_index": 79,
+                "extreme": "low",
+                "previous_extreme": 12.396,
+                "current_extreme": 12.534,
+                "previous_close": 12.556,
+                "current_close": 12.93,
+                "directional_extreme_progress": 0.1379999999999999,
+                "directional_close_progress": 0.37400000000000055,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              }
+            ],
+            "allowed_adverse_extreme_pairs": 0
+          }
+        },
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "short",
+          "confirmed": true,
+          "known_at_ms": 1745107200000,
+          "timeframe": "D1",
+          "evidence": [
+            {
+              "code": "false_breakout",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false,
+              "known_at_ms": 1745107200000,
+              "source_event": {
+                "index": 79,
+                "time": "2025-04-19T00:00:00+00:00",
+                "kind": "H",
+                "price": 13.052,
+                "role": "false_breakout",
+                "indices": [
+                  79
+                ],
+                "known_index": 79,
+                "contact_rule": null,
+                "distance_limit_atr": null,
+                "distance_limit_price_fraction": null,
+                "confirms_level": false,
+                "entry_context_only": true,
+                "known_time": "2025-04-19T00:00:00+00:00",
+                "gap_atr": 0.07612710380851855,
+                "atr": 0.6463999999999999,
+                "reaction_atr": 0.0,
+                "reaction_confirmed_index": null,
+                "reaction_confirmed_time": null,
+                "known_at_ms": 1745107200000,
+                "time_and_known_time_are_bar_open_times": true
+              },
+              "scale_method": "author_prior_closed_D1_ATR5",
+              "piercing": {
+                "method": "author_level_fraction_piercing_003percent_v2",
+                "status": "breakout",
+                "direction": "long",
+                "level": 13.002791440098173,
+                "extreme": 13.052,
+                "signed_distance": 0.049208559901826376,
+                "signed_fraction": 0.0037844612157722068,
+                "penetration_fraction": 0.0037844612157722068,
+                "penetration_percent": 0.3784461215772207,
+                "breakout_confirmed": true,
+                "luft_confirmed": false,
+                "author_breakout_fraction": 0.0003,
+                "author_breakout_percent": 0.03,
+                "threshold_source": "explicit_author_confirmation_of_0_03_percent_boundary",
+                "bounds": {
+                  "luft_max_fraction": 0.0003,
+                  "breakout_min_fraction": 0.0003,
+                  "lower_inclusive": false,
+                  "upper_inclusive": true,
+                  "intermediate_interval": null
+                },
+                "calibration": {
+                  "luft": {
+                    "level": 59081.4,
+                    "extreme": 59065.8,
+                    "piercing_direction": "short",
+                    "original_fraction": 0.00026404249052998987,
+                    "author_rounded_percent": 0.026
+                  },
+                  "breakout": {
+                    "level": 633.6455279478943,
+                    "extreme": 633.4,
+                    "piercing_direction": "short",
+                    "original_fraction": 0.0003874847009327881,
+                    "author_rounded_percent": 0.039
+                  },
+                  "source": "historical_explicit_author_contrast_of_two_reviewed_price_examples",
+                  "historical_examples_only": true,
+                  "bound_prices_used_instead_of_rounded_percentages": false
+                },
+                "machine_comparison_absolute_fraction_tolerance": 1.7763568394002505e-15,
+                "intermediate_threshold_invented": false,
+                "ATR_used": false,
+                "complete_false_breakout_or_entry_classification": false
+              }
+            }
+          ]
+        }
+      ],
+      "short_side_snapshot": {
+        "approach": {
+          "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+          "direction": "short",
+          "level": 13.002791440098173,
+          "decision_time_ms": 1745157600000,
+          "blocked": false,
+          "status": "closed_full_bar_confirmation",
+          "approach_origin": {
+            "price": 13.068,
+            "time_ms": 1745125200000,
+            "atr": 0.08419999999999987,
+            "established_by": "opposite_bar_half_atr"
+          },
+          "initial_distance_atr": 0.774448454891051,
+          "first_contact": {
+            "bar_open_time_ms": 1745128800000,
+            "known_at_ms": 1745132400000,
+            "origin": {
+              "price": 13.068,
+              "time_ms": 1745125200000,
+              "atr": 0.08419999999999987,
+              "established_by": "opposite_bar_half_atr"
+            },
+            "initial_distance_atr": 0.774448454891051,
+            "skipped": false
+          },
+          "qualifying_pullback": null,
+          "chop_active": false,
+          "chop_end_time_ms": null,
+          "full_bar_confirmation_time_ms": 1745157600000,
+          "repeat_touch_armed": false,
+          "trigger_armed": false,
+          "last_contact_known_at_ms": 1745146800000,
+          "events": [
+            {
+              "event": "first_contact_observed",
+              "bar_open_time_ms": 1745128800000,
+              "known_at_ms": 1745132400000,
+              "origin": {
+                "price": 13.068,
+                "time_ms": 1745125200000,
+                "atr": 0.08419999999999987,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 0.774448454891051,
+              "skipped": false
+            },
+            {
+              "event": "chop_ended_on_approach_side",
+              "known_at_ms": 1745143200000
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1745143200000,
+              "known_at_ms": 1745146800000,
+              "qualified_before_bar": true,
+              "exact_intrabar_time_unknown": true
+            },
+            {
+              "event": "chop_ended_with_full_bar_confirmation",
+              "known_at_ms": 1745157600000
+            }
+          ],
+          "pullback_measure": "body",
+          "pullback_threshold_atr": 0.5,
+          "extended_threshold_atr": 1.0,
+          "origin_is_exact_author_accumulation_boundary": false,
+          "exact_intrabar_execution_known": false
+        },
+        "confirmation": {
+          "entry_setup": "closed_h1_confirmation",
+          "direction": "short",
+          "decision_time_ms": 1745157600000,
+          "level": 13.002791440098173,
+          "level_bounds": [
+            12.999124470858773,
+            13.006459443765959
+          ],
+          "blocked": false,
+          "status": "closed_full_bar_confirmation_now",
+          "confirmation_event": {
+            "breakout_bar_open_time_ms": 1745143200000,
+            "breakout_known_at_ms": 1745146800000,
+            "confirmation_bar_open_time_ms": 1745154000000,
+            "known_at_ms": 1745157600000,
+            "observed_close": 12.977,
+            "confirming_bar_colour": "red"
+          },
+          "pending_breakout": null,
+          "confirmed_events": [
+            {
+              "breakout_bar_open_time_ms": 1745128800000,
+              "breakout_known_at_ms": 1745132400000,
+              "confirmation_bar_open_time_ms": 1745132400000,
+              "known_at_ms": 1745136000000,
+              "observed_close": 12.974,
+              "confirming_bar_colour": "red"
+            },
+            {
+              "breakout_bar_open_time_ms": 1745143200000,
+              "breakout_known_at_ms": 1745146800000,
+              "confirmation_bar_open_time_ms": 1745154000000,
+              "known_at_ms": 1745157600000,
+              "observed_close": 12.977,
+              "confirming_bar_colour": "red"
+            }
+          ],
+          "active_confirmation": {
+            "breakout_bar_open_time_ms": 1745143200000,
+            "breakout_known_at_ms": 1745146800000,
+            "confirmation_bar_open_time_ms": 1745154000000,
+            "known_at_ms": 1745157600000,
+            "observed_close": 12.977,
+            "confirming_bar_colour": "red"
+          },
+          "waiting_invalidation": "closed_H1_returns_to_or_behind_level_band_edge",
+          "waiting_invalidation_is_research_convention": true,
+          "raw_model_score_required": false,
+          "counterbar_half_ATR_required": false,
+          "candle_colour_required": false,
+          "chop_required": false,
+          "trigger_kind": "closed_h1_confirmation",
+          "exact_fill_assumed": false,
+          "research_only": true,
+          "automatic_order_execution_allowed": false
+        }
+      },
+      "long_side_snapshot": {
+        "approach": {
+          "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+          "direction": "long",
+          "level": 13.002791440098173,
+          "decision_time_ms": 1745157600000,
+          "blocked": false,
+          "status": "repeat_touch_armed",
+          "approach_origin": {
+            "price": 12.926,
+            "time_ms": 1745110800000,
+            "atr": 0.07920000000000016,
+            "established_by": "new_observed_approach_extreme"
+          },
+          "initial_distance_atr": 0.9695888901284458,
+          "first_contact": {
+            "bar_open_time_ms": 1745118000000,
+            "known_at_ms": 1745121600000,
+            "origin": {
+              "price": 12.926,
+              "time_ms": 1745110800000,
+              "atr": 0.07920000000000016,
+              "established_by": "new_observed_approach_extreme"
+            },
+            "initial_distance_atr": 0.9695888901284458,
+            "skipped": false
+          },
+          "qualifying_pullback": null,
+          "chop_active": false,
+          "chop_end_time_ms": 1745157600000,
+          "full_bar_confirmation_time_ms": null,
+          "repeat_touch_armed": true,
+          "trigger_armed": true,
+          "last_contact_known_at_ms": 1745154000000,
+          "events": [
+            {
+              "event": "first_contact_observed",
+              "bar_open_time_ms": 1745118000000,
+              "known_at_ms": 1745121600000,
+              "origin": {
+                "price": 12.926,
+                "time_ms": 1745110800000,
+                "atr": 0.07920000000000016,
+                "established_by": "new_observed_approach_extreme"
+              },
+              "initial_distance_atr": 0.9695888901284458,
+              "skipped": false
+            },
+            {
+              "event": "chop_ended_on_approach_side",
+              "known_at_ms": 1745136000000
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1745136000000,
+              "known_at_ms": 1745139600000,
+              "qualified_before_bar": true,
+              "exact_intrabar_time_unknown": true
+            },
+            {
+              "event": "chop_ended_with_full_bar_confirmation",
+              "known_at_ms": 1745143200000
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1745146800000,
+              "known_at_ms": 1745150400000,
+              "qualified_before_bar": false,
+              "exact_intrabar_time_unknown": true
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1745150400000,
+              "known_at_ms": 1745154000000,
+              "qualified_before_bar": false,
+              "exact_intrabar_time_unknown": true
+            },
+            {
+              "event": "chop_ended_on_approach_side",
+              "known_at_ms": 1745157600000
+            }
+          ],
+          "pullback_measure": "body",
+          "pullback_threshold_atr": 0.5,
+          "extended_threshold_atr": 1.0,
+          "origin_is_exact_author_accumulation_boundary": false,
+          "exact_intrabar_execution_known": false
+        },
+        "confirmation": {
+          "entry_setup": "closed_h1_confirmation",
+          "direction": "long",
+          "decision_time_ms": 1745157600000,
+          "level": 13.002791440098173,
+          "level_bounds": [
+            12.999124470858773,
+            13.006459443765959
+          ],
+          "blocked": true,
+          "status": "waiting_for_closed_breakout",
+          "confirmation_event": null,
+          "pending_breakout": null,
+          "confirmed_events": [
+            {
+              "breakout_bar_open_time_ms": 1745118000000,
+              "breakout_known_at_ms": 1745121600000,
+              "confirmation_bar_open_time_ms": 1745125200000,
+              "known_at_ms": 1745128800000,
+              "observed_close": 13.043,
+              "confirming_bar_colour": "red"
+            }
+          ],
+          "active_confirmation": null,
+          "waiting_invalidation": "closed_H1_returns_to_or_behind_level_band_edge",
+          "waiting_invalidation_is_research_convention": true,
+          "raw_model_score_required": false,
+          "counterbar_half_ATR_required": false,
+          "candle_colour_required": false,
+          "chop_required": false,
+          "trigger_kind": "closed_h1_confirmation",
+          "exact_fill_assumed": false,
+          "research_only": true,
+          "automatic_order_execution_allowed": false
+        }
+      },
+      "short_minus_long_logit_contributions": [
+        [
+          "long_bars_since_closed_cross",
+          -0.9530357917987039
+        ],
+        [
+          "long_repeat_armed",
+          -0.8907543812374636
+        ],
+        [
+          "long_closed_crossings_since_d1",
+          -0.6996024365916927
+        ],
+        [
+          "d1_short_false_breakout_one_bar",
+          0.5316788311870796
+        ],
+        [
+          "short_full_confirmation_now",
+          0.5223245344983677
+        ],
+        [
+          "short_first_contact_known",
+          0.3821650290191096
+        ],
+        [
+          "h1_short_full_bar_beyond_level",
+          0.32708422445540336
+        ],
+        [
+          "short_full_bar_beyond",
+          0.32708422445540336
+        ],
+        [
+          "short_last_cross_origin_distance_atr",
+          0.3111233813136372
+        ],
+        [
+          "short_closed_crossings_since_d1",
+          0.31070094126338793
+        ],
+        [
+          "d1_long_false_breakout_one_bar",
+          0.27008086264970776
+        ],
+        [
+          "long_touch_armed",
+          0.25797223010468856
+        ]
+      ],
+      "logit_bias_delta": -0.5576453273495167,
+      "early_0601": {
+        "action": "long",
+        "predicted_direction": "long",
+        "chosen_direction": "long",
+        "selected_setup": "full_bar_confirmation",
+        "reason": "causal_full_bar_beyond_level",
+        "execution_signal": true
+      }
+    },
+    "author_refit": {
+      "boundary": {
+        "action": "short",
+        "predicted_direction": "short",
+        "chosen_direction": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "execution_signal": true,
+        "model_readiness": {
+          "probabilities": {
+            "wait": 0.1129218971860465,
+            "short": 0.6297762092476072,
+            "long": 0.2573018935663463
+          },
+          "learned_action": "short",
+          "predicted_direction": "short",
+          "predicts_entry": true,
+          "predicts_entry_window_readiness": true,
+          "execution_signal": true,
+          "selected_setup": "full_bar_confirmation",
+          "reason": "causal_full_bar_beyond_level",
+          "execution_trigger": {
+            "trigger_met": true,
+            "setup_confirmed": true,
+            "status": "confirmation_close_signal",
+            "confirmation_known_at_ms": 1745157600000,
+            "observed_price": 12.977,
+            "observed_at_ms": 1745157600000,
+            "entry_zone": null,
+            "policy": "immediate_close",
+            "exact_fill_assumed": false,
+            "automatic_order_execution_allowed": false
+          },
+          "decision_time_ms": 1745157600000,
+          "exact_fill_assumed": false,
+          "strategy_family_fully_identified": true,
+          "automatic_proximity_choice_is_research_convention": true,
+          "research_only": true,
+          "automatic_order_execution_allowed": false,
+          "execution_policy": "immediate_close"
+        },
+        "execution_condition": {
+          "trigger": "full_closed_H1_ending_chop",
+          "execution_signal": true,
+          "confirmation_known_at_ms": 1745157600000,
+          "observed_price": 12.977,
+          "exact_fill_assumed": false
+        },
+        "daily_false_breakout": {
+          "applies": false,
+          "direction": null,
+          "daily_close_time_ms": 1745107200000,
+          "decision_time_ms": 1745157600000,
+          "predicts_entry_window_readiness": false,
+          "execution_signal": false,
+          "exact_fill_assumed": false,
+          "experimental_pn_widen": false,
+          "pn_timeframe": "D1",
+          "near_close_fraction": 0.003,
+          "research_only": true,
+          "automatic_order_execution_allowed": false,
+          "daily_scale_method": "author_prior_closed_D1_ATR5",
+          "daily_ATR": {
+            "subject_bar_open_time_ms": 1745020800000,
+            "method": "author_pine_5_150_50_last_closed_bar_v1",
+            "value": 0.6463999999999999,
+            "interval_ms": 86400000,
+            "timeframe": "1D",
+            "as_of_close_time_ms": 1745020800000,
+            "evaluated_bar_open_time_ms": 1744934400000,
+            "evaluation": "last_closed_bar_not_next_unfinished_bar",
+            "period": 5,
+            "filter_lower": 0.5,
+            "filter_upper": 1.5,
+            "filter_enabled": true,
+            "branch": "previous_filter_passed_use_prior_slots_with_replacement",
+            "raw_last_five_mean": 0.5499999999999996,
+            "slots": [
+              {
+                "slot": 1,
+                "nominal_bar_open_time_ms": 1744848000000,
+                "selected_bar_open_time_ms": 1744848000000,
+                "selected_bar_close_time_ms": 1744934400000,
+                "range": 0.5030000000000001,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              },
+              {
+                "slot": 2,
+                "nominal_bar_open_time_ms": 1744761600000,
+                "selected_bar_open_time_ms": 1744761600000,
+                "selected_bar_close_time_ms": 1744848000000,
+                "range": 0.6319999999999997,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              },
+              {
+                "slot": 3,
+                "nominal_bar_open_time_ms": 1744675200000,
+                "selected_bar_open_time_ms": 1744675200000,
+                "selected_bar_close_time_ms": 1744761600000,
+                "range": 0.6180000000000003,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              },
+              {
+                "slot": 4,
+                "nominal_bar_open_time_ms": 1744588800000,
+                "selected_bar_open_time_ms": 1744588800000,
+                "selected_bar_close_time_ms": 1744675200000,
+                "range": 0.677999999999999,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              },
+              {
+                "slot": 5,
+                "nominal_bar_open_time_ms": 1744502400000,
+                "selected_bar_open_time_ms": 1744502400000,
+                "selected_bar_close_time_ms": 1744588800000,
+                "range": 0.8010000000000002,
+                "replacement": false,
+                "selected_bar_filter_passed": true
+              }
+            ],
+            "selected_bar_open_times_ms": [
+              1744848000000,
+              1744761600000,
+              1744675200000,
+              1744588800000,
+              1744502400000
+            ],
+            "selected_bar_ranges": [
+              0.5030000000000001,
+              0.6319999999999997,
+              0.6180000000000003,
+              0.677999999999999,
+              0.8010000000000002
+            ],
+            "source_history_open_times_ms": [
+              1744156800000,
+              1744243200000,
+              1744329600000,
+              1744416000000,
+              1744502400000,
+              1744588800000,
+              1744675200000,
+              1744761600000,
+              1744848000000,
+              1744934400000
+            ],
+            "filter_observations": [
+              {
+                "bar_open_time_ms": 1744502400000,
+                "range": 0.8010000000000002,
+                "own_five_range_mean": 1.1742000000000001,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744588800000,
+                "range": 0.677999999999999,
+                "own_five_range_mean": 0.8329999999999999,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744675200000,
+                "range": 0.6180000000000003,
+                "own_five_range_mean": 0.7575999999999997,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744761600000,
+                "range": 0.6319999999999997,
+                "own_five_range_mean": 0.7089999999999996,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744848000000,
+                "range": 0.5030000000000001,
+                "own_five_range_mean": 0.6463999999999999,
+                "passed": true
+              },
+              {
+                "bar_open_time_ms": 1744934400000,
+                "range": 0.31899999999999906,
+                "own_five_range_mean": 0.5499999999999996,
+                "passed": true
+              }
+            ],
+            "source": {
+              "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+              "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+              "author": "dmdman",
+              "license": "MPL-2.0",
+              "kind": "author_supplied_Pine_v4_defaults"
+            },
+            "positive_warmup": {
+              "required_closed_bars": 10,
+              "used_closed_bars": 10,
+              "consecutive": true,
+              "all_ranges_positive": true,
+              "startup_or_zero_range_fallback_supported": false
+            },
+            "unrounded_value": true,
+            "stop_multiplier_applied": false
+          },
+          "piercing_method": "author_level_fraction_piercing_003percent_v2",
+          "uncertain_false_breakouts": [],
+          "status": "daily_false_breakout_return_side_lost",
+          "invalidated_at_ms": 1745121600000,
+          "former_direction": "short",
+          "cancellation_is_research_convention": true
+        },
+        "daily_breakout_continuation": {
+          "applies": false,
+          "direction": null,
+          "execution_signal": false,
+          "setup_ready": false,
+          "decision_time_ms": 1745157600000,
+          "daily_close_time_ms": 1745107200000,
+          "selection_is_research_convention": true,
+          "exact_fill_assumed": false,
+          "automatic_order_execution_allowed": false,
+          "status": "no_closed_D1_body_crossing"
+        },
+        "daily_direction_guard": null
+      },
+      "daily_counts": null,
+      "ledger_facts": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1745107200000,
+          "timeframe": "D1",
+          "evidence": {
+            "status": "confirmed",
+            "confirmed": true,
+            "supports_direction": true,
+            "reason": "author_compression_sequence",
+            "sequence_status": "confirmed",
+            "all_closes_on_approach_side": true,
+            "approach_context_confirmed": true,
+            "terminal_body_breakout": false,
+            "approach_side_by_bar": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "bar_indices": [
+              76,
+              77,
+              78,
+              79
+            ],
+            "known_index": 79,
+            "pairs": [
+              {
+                "bar_indices": [
+                  76,
+                  77
+                ],
+                "known_index": 77,
+                "extreme": "low",
+                "previous_extreme": 11.892,
+                "current_extreme": 12.195,
+                "previous_close": 12.349,
+                "current_close": 12.53,
+                "directional_extreme_progress": 0.3030000000000008,
+                "directional_close_progress": 0.18099999999999916,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  77,
+                  78
+                ],
+                "known_index": 78,
+                "extreme": "low",
+                "previous_extreme": 12.195,
+                "current_extreme": 12.396,
+                "previous_close": 12.53,
+                "current_close": 12.556,
+                "directional_extreme_progress": 0.2010000000000005,
+                "directional_close_progress": 0.0259999999999998,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  78,
+                  79
+                ],
+                "known_index": 79,
+                "extreme": "low",
+                "previous_extreme": 12.396,
+                "current_extreme": 12.534,
+                "previous_close": 12.556,
+                "current_close": 12.93,
+                "directional_extreme_progress": 0.1379999999999999,
+                "directional_close_progress": 0.37400000000000055,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              }
+            ],
+            "allowed_adverse_extreme_pairs": 0
+          }
+        },
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "short",
+          "confirmed": true,
+          "known_at_ms": 1745107200000,
+          "timeframe": "D1",
+          "evidence": [
+            {
+              "code": "false_breakout",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false,
+              "known_at_ms": 1745107200000,
+              "source_event": {
+                "index": 79,
+                "time": "2025-04-19T00:00:00+00:00",
+                "kind": "H",
+                "price": 13.052,
+                "role": "false_breakout",
+                "indices": [
+                  79
+                ],
+                "known_index": 79,
+                "contact_rule": null,
+                "distance_limit_atr": null,
+                "distance_limit_price_fraction": null,
+                "confirms_level": false,
+                "entry_context_only": true,
+                "known_time": "2025-04-19T00:00:00+00:00",
+                "gap_atr": 0.07612710380851855,
+                "atr": 0.6463999999999999,
+                "reaction_atr": 0.0,
+                "reaction_confirmed_index": null,
+                "reaction_confirmed_time": null,
+                "known_at_ms": 1745107200000,
+                "time_and_known_time_are_bar_open_times": true
+              },
+              "scale_method": "author_prior_closed_D1_ATR5",
+              "piercing": {
+                "method": "author_level_fraction_piercing_003percent_v2",
+                "status": "breakout",
+                "direction": "long",
+                "level": 13.002791440098173,
+                "extreme": 13.052,
+                "signed_distance": 0.049208559901826376,
+                "signed_fraction": 0.0037844612157722068,
+                "penetration_fraction": 0.0037844612157722068,
+                "penetration_percent": 0.3784461215772207,
+                "breakout_confirmed": true,
+                "luft_confirmed": false,
+                "author_breakout_fraction": 0.0003,
+                "author_breakout_percent": 0.03,
+                "threshold_source": "explicit_author_confirmation_of_0_03_percent_boundary",
+                "bounds": {
+                  "luft_max_fraction": 0.0003,
+                  "breakout_min_fraction": 0.0003,
+                  "lower_inclusive": false,
+                  "upper_inclusive": true,
+                  "intermediate_interval": null
+                },
+                "calibration": {
+                  "luft": {
+                    "level": 59081.4,
+                    "extreme": 59065.8,
+                    "piercing_direction": "short",
+                    "original_fraction": 0.00026404249052998987,
+                    "author_rounded_percent": 0.026
+                  },
+                  "breakout": {
+                    "level": 633.6455279478943,
+                    "extreme": 633.4,
+                    "piercing_direction": "short",
+                    "original_fraction": 0.0003874847009327881,
+                    "author_rounded_percent": 0.039
+                  },
+                  "source": "historical_explicit_author_contrast_of_two_reviewed_price_examples",
+                  "historical_examples_only": true,
+                  "bound_prices_used_instead_of_rounded_percentages": false
+                },
+                "machine_comparison_absolute_fraction_tolerance": 1.7763568394002505e-15,
+                "intermediate_threshold_invented": false,
+                "ATR_used": false,
+                "complete_false_breakout_or_entry_classification": false
+              }
+            }
+          ]
+        }
+      ],
+      "short_side_snapshot": {
+        "approach": {
+          "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+          "direction": "short",
+          "level": 13.002791440098173,
+          "decision_time_ms": 1745157600000,
+          "blocked": false,
+          "status": "closed_full_bar_confirmation",
+          "approach_origin": {
+            "price": 13.068,
+            "time_ms": 1745125200000,
+            "atr": 0.08419999999999987,
+            "established_by": "opposite_bar_half_atr"
+          },
+          "initial_distance_atr": 0.774448454891051,
+          "first_contact": {
+            "bar_open_time_ms": 1745128800000,
+            "known_at_ms": 1745132400000,
+            "origin": {
+              "price": 13.068,
+              "time_ms": 1745125200000,
+              "atr": 0.08419999999999987,
+              "established_by": "opposite_bar_half_atr"
+            },
+            "initial_distance_atr": 0.774448454891051,
+            "skipped": false
+          },
+          "qualifying_pullback": null,
+          "chop_active": false,
+          "chop_end_time_ms": null,
+          "full_bar_confirmation_time_ms": 1745157600000,
+          "repeat_touch_armed": false,
+          "trigger_armed": false,
+          "last_contact_known_at_ms": 1745146800000,
+          "events": [
+            {
+              "event": "first_contact_observed",
+              "bar_open_time_ms": 1745128800000,
+              "known_at_ms": 1745132400000,
+              "origin": {
+                "price": 13.068,
+                "time_ms": 1745125200000,
+                "atr": 0.08419999999999987,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 0.774448454891051,
+              "skipped": false
+            },
+            {
+              "event": "chop_ended_on_approach_side",
+              "known_at_ms": 1745143200000
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1745143200000,
+              "known_at_ms": 1745146800000,
+              "qualified_before_bar": true,
+              "exact_intrabar_time_unknown": true
+            },
+            {
+              "event": "chop_ended_with_full_bar_confirmation",
+              "known_at_ms": 1745157600000
+            }
+          ],
+          "pullback_measure": "body",
+          "pullback_threshold_atr": 0.5,
+          "extended_threshold_atr": 1.0,
+          "origin_is_exact_author_accumulation_boundary": false,
+          "exact_intrabar_execution_known": false
+        },
+        "confirmation": {
+          "entry_setup": "closed_h1_confirmation",
+          "direction": "short",
+          "decision_time_ms": 1745157600000,
+          "level": 13.002791440098173,
+          "level_bounds": [
+            12.999124470858773,
+            13.006459443765959
+          ],
+          "blocked": false,
+          "status": "closed_full_bar_confirmation_now",
+          "confirmation_event": {
+            "breakout_bar_open_time_ms": 1745143200000,
+            "breakout_known_at_ms": 1745146800000,
+            "confirmation_bar_open_time_ms": 1745154000000,
+            "known_at_ms": 1745157600000,
+            "observed_close": 12.977,
+            "confirming_bar_colour": "red"
+          },
+          "pending_breakout": null,
+          "confirmed_events": [
+            {
+              "breakout_bar_open_time_ms": 1745128800000,
+              "breakout_known_at_ms": 1745132400000,
+              "confirmation_bar_open_time_ms": 1745132400000,
+              "known_at_ms": 1745136000000,
+              "observed_close": 12.974,
+              "confirming_bar_colour": "red"
+            },
+            {
+              "breakout_bar_open_time_ms": 1745143200000,
+              "breakout_known_at_ms": 1745146800000,
+              "confirmation_bar_open_time_ms": 1745154000000,
+              "known_at_ms": 1745157600000,
+              "observed_close": 12.977,
+              "confirming_bar_colour": "red"
+            }
+          ],
+          "active_confirmation": {
+            "breakout_bar_open_time_ms": 1745143200000,
+            "breakout_known_at_ms": 1745146800000,
+            "confirmation_bar_open_time_ms": 1745154000000,
+            "known_at_ms": 1745157600000,
+            "observed_close": 12.977,
+            "confirming_bar_colour": "red"
+          },
+          "waiting_invalidation": "closed_H1_returns_to_or_behind_level_band_edge",
+          "waiting_invalidation_is_research_convention": true,
+          "raw_model_score_required": false,
+          "counterbar_half_ATR_required": false,
+          "candle_colour_required": false,
+          "chop_required": false,
+          "trigger_kind": "closed_h1_confirmation",
+          "exact_fill_assumed": false,
+          "research_only": true,
+          "automatic_order_execution_allowed": false
+        }
+      },
+      "long_side_snapshot": {
+        "approach": {
+          "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+          "direction": "long",
+          "level": 13.002791440098173,
+          "decision_time_ms": 1745157600000,
+          "blocked": false,
+          "status": "repeat_touch_armed",
+          "approach_origin": {
+            "price": 12.926,
+            "time_ms": 1745110800000,
+            "atr": 0.07920000000000016,
+            "established_by": "new_observed_approach_extreme"
+          },
+          "initial_distance_atr": 0.9695888901284458,
+          "first_contact": {
+            "bar_open_time_ms": 1745118000000,
+            "known_at_ms": 1745121600000,
+            "origin": {
+              "price": 12.926,
+              "time_ms": 1745110800000,
+              "atr": 0.07920000000000016,
+              "established_by": "new_observed_approach_extreme"
+            },
+            "initial_distance_atr": 0.9695888901284458,
+            "skipped": false
+          },
+          "qualifying_pullback": null,
+          "chop_active": false,
+          "chop_end_time_ms": 1745157600000,
+          "full_bar_confirmation_time_ms": null,
+          "repeat_touch_armed": true,
+          "trigger_armed": true,
+          "last_contact_known_at_ms": 1745154000000,
+          "events": [
+            {
+              "event": "first_contact_observed",
+              "bar_open_time_ms": 1745118000000,
+              "known_at_ms": 1745121600000,
+              "origin": {
+                "price": 12.926,
+                "time_ms": 1745110800000,
+                "atr": 0.07920000000000016,
+                "established_by": "new_observed_approach_extreme"
+              },
+              "initial_distance_atr": 0.9695888901284458,
+              "skipped": false
+            },
+            {
+              "event": "chop_ended_on_approach_side",
+              "known_at_ms": 1745136000000
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1745136000000,
+              "known_at_ms": 1745139600000,
+              "qualified_before_bar": true,
+              "exact_intrabar_time_unknown": true
+            },
+            {
+              "event": "chop_ended_with_full_bar_confirmation",
+              "known_at_ms": 1745143200000
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1745146800000,
+              "known_at_ms": 1745150400000,
+              "qualified_before_bar": false,
+              "exact_intrabar_time_unknown": true
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1745150400000,
+              "known_at_ms": 1745154000000,
+              "qualified_before_bar": false,
+              "exact_intrabar_time_unknown": true
+            },
+            {
+              "event": "chop_ended_on_approach_side",
+              "known_at_ms": 1745157600000
+            }
+          ],
+          "pullback_measure": "body",
+          "pullback_threshold_atr": 0.5,
+          "extended_threshold_atr": 1.0,
+          "origin_is_exact_author_accumulation_boundary": false,
+          "exact_intrabar_execution_known": false
+        },
+        "confirmation": {
+          "entry_setup": "closed_h1_confirmation",
+          "direction": "long",
+          "decision_time_ms": 1745157600000,
+          "level": 13.002791440098173,
+          "level_bounds": [
+            12.999124470858773,
+            13.006459443765959
+          ],
+          "blocked": true,
+          "status": "waiting_for_closed_breakout",
+          "confirmation_event": null,
+          "pending_breakout": null,
+          "confirmed_events": [
+            {
+              "breakout_bar_open_time_ms": 1745118000000,
+              "breakout_known_at_ms": 1745121600000,
+              "confirmation_bar_open_time_ms": 1745125200000,
+              "known_at_ms": 1745128800000,
+              "observed_close": 13.043,
+              "confirming_bar_colour": "red"
+            }
+          ],
+          "active_confirmation": null,
+          "waiting_invalidation": "closed_H1_returns_to_or_behind_level_band_edge",
+          "waiting_invalidation_is_research_convention": true,
+          "raw_model_score_required": false,
+          "counterbar_half_ATR_required": false,
+          "candle_colour_required": false,
+          "chop_required": false,
+          "trigger_kind": "closed_h1_confirmation",
+          "exact_fill_assumed": false,
+          "research_only": true,
+          "automatic_order_execution_allowed": false
+        }
+      },
+      "short_minus_long_logit_contributions": [
+        [
+          "long_bars_since_closed_cross",
+          -0.9245591152265031
+        ],
+        [
+          "long_repeat_armed",
+          -0.9197934819017024
+        ],
+        [
+          "long_closed_crossings_since_d1",
+          -0.7240278255662471
+        ],
+        [
+          "short_full_confirmation_now",
+          0.5717095370535031
+        ],
+        [
+          "d1_short_false_breakout_one_bar",
+          0.5078363893130191
+        ],
+        [
+          "short_first_contact_known",
+          0.3648305638669633
+        ],
+        [
+          "h1_short_full_bar_beyond_level",
+          0.33517551709366833
+        ],
+        [
+          "short_full_bar_beyond",
+          0.33517551709366833
+        ],
+        [
+          "short_closed_crossings_since_d1",
+          0.3279407104941938
+        ],
+        [
+          "short_last_cross_origin_distance_atr",
+          0.31685399838822326
+        ],
+        [
+          "d1_long_false_breakout_one_bar",
+          0.3043601150620904
+        ],
+        [
+          "d1_long_rejection_wick_atr",
+          0.2792331599517651
+        ]
+      ],
+      "logit_bias_delta": -0.5668039840929847,
+      "early_0601": {
+        "action": "long",
+        "predicted_direction": "long",
+        "chosen_direction": "long",
+        "selected_setup": "full_bar_confirmation",
+        "reason": "causal_full_bar_beyond_level",
+        "execution_signal": true
+      }
+    }
+  },
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_confirmation_zone_20261007/training_states.jsonl": "cc82db806c05d9778f20255906aa581b7cba7a54ce59711e005e16615b67ea63",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_instruction.json": "e9d3c1835a33430d02af800b705d8bc12b11230afb100b318fa33500ce55e15e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/direction/alignment.json": "664ea6e14fa01dd52572071ee76324bf75a52590b21e10950fa69341410367fb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_accumulation_reviews_20261002/review_inputs.json": "7876325e5cfd32582dbff760420c89cf7013e2663506193120a7de6ea808517a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/direction_review_inputs.json": "30bd940d7ff473f5adeb59248001ea5fff5564e820fba62dc11c662fd2a976d4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remove_pn264_20261008/review_inputs.json": "ce1f0b4859de83a13543c1cffd749e501e32aa51d74f35500f02166b9587af3d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/review_inputs.json": "657e900866f0def940db7ea1c67881e0e4728cb8ec088960c2231c5aefd2705a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/false_breakout_retest307_20261007/review_inputs.json": "470aa0455361a36b0d81c7892c0a9876768d51d01dd84a573fa464b621b633b8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/reviewed_confirmation_zone_inputs.json": "106c877114a5c703c6faaa5022fafa2912c60506452559b9c91ec0eb9bec90c9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/reviewed_daily_direction_inputs.json": "4e7c28c5b0f06fa05227166ddc01f4a54cd9cacf77c81c251e81f1e8b83aa61c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/unified_setup_candidate/model.json": "519fe364caf607d4803540511b3f7afced20e41d925aeeb10cc3e16dc32013bd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/model_legacy_refit.json": "7a9c383b26e050311b2a2546a1240540d169327d25439237048f46da64c6909a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/model.json": "b345188da1ba319883f2c0bb59982fe859fd47b8f13ff0f0d72018f9853e3649",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/boundary_predictions.json": "30d398e928a28aad6b159f00b109027b3268070acaefddfbd525f6739ef7da29",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_LINKUSDT_1d_1704067200000_1790467200000.json": "ec710b52f6437c31c6bba760d042cc336e634eb6619271fead475a0e8e35c8b9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_LINKUSDT_1h_1743292800000_1747612800000.json": "f8a4aa80507a036378fbfa3fe03518656142d5b556b2177b0c86249cadc78f94",
+    "knowledge/catalog/lectures/68b149bb85ef14d2adb891a9a12f82cce9f08c543d98c6abc5d2586d8beec3f4/transcript_segment-0002.md": "afaca4781ecde85d8a3b0714119273fcece2438a5c1cbfdc11edf6b4216f104c",
+    "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/transcript_segment-0001.md": "c36771673b95897defde7a7c68a664b1d36f30a2539e7763114a09e9203bc2ab",
+    "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0002.md": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c",
+    "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0003.md": "1e199f9ec75942f3c5b85fac5f9e8766c080880c4d5e0384a6cee6e39a66f8a6"
+  },
+  "code_sha256": {
+    "knowledge_bot/scenario_entry_execution.py": "2b9c71ae74954a8d73dee301a61c757e164fe8d224bae616ba0d0c0a44acc102",
+    "knowledge_bot/unified_setup_pipeline.py": "1582923c05c9e025ad6e46bd8136fa1a40dab34563d9003b788a224882f34700",
+    "knowledge_bot/scenario_author_model_features.py": "79ef06f2369fa5a9de288dd3b877aa087347a6e336c05caeeff17fec875dcf33",
+    "knowledge_bot/scenario_daily_direction_guard.py": "e75b1bbdfd735d51d8baa67b0b7be137ce612c6350cb9370fcbd220661839e49"
+  },
+  "interpretation": {
+    "refit_control_also_reverses_direction": true,
+    "ATR_feature_change_is_not_sufficient_cause": "The same-label legacy-feature control already selects SHORT; the direction change is also caused by the new fitted weights/label view, not solely by ATR normalization.",
+    "geometry_path": "At 14:00 the short confirmation is a full closed H1 ending chop. execution_from_inputs promotes this existing short confirmation to post_chop_full_bar_confirmation when the refit chooses short. Partial D1 counts are tied, so the new D1 majority guard does not veto.",
+    "label_scope": "The long label at14:00 is an older annotated readiness window. The later author explicitly permits an earlier long at06:01; this does not relabel14:00 to short or authorize reversing a held trade. Isolated boundary comparison has no consumed stream memory.",
+    "next_concrete_step": "Preserve author ATR and keep candidates unpromoted. Reconcile supervision to the accepted first-entry event and evaluate direction and entry readiness as separate targets; audit a direction latch after a consumed first signal for the same original D1/level episode, without treating research signal as filled position. Do not flip the14:00 teacher label solely because the candidate predicts SHORT.",
+    "no_new_labels_or_rules_in_this_diagnostic": true
+  }
+}

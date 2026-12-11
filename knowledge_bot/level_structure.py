@@ -4,13 +4,19 @@ The numerical defaults are explicit heuristics for review, not learned rules.
 Evidence timestamps identify the candle AFTER WHOSE CLOSE it became known.
 The caller must supply closed candles; a full-chart result is retrospective.
 """
+try:
+    from .false_breakout_context import separated_prebar, continues_crossing, qualifying_two_bar_return
+except ImportError:
+    from false_breakout_context import separated_prebar, continues_crossing, qualifying_two_bar_return
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from math import isclose, floor, log10
 try:
-    from .detector_prototype import is_paranormal_body
+    from .detector_prototype import is_paranormal_range
+    from .paranormal_scale import prior_author_atr_for_bar
 except ImportError:
-    from detector_prototype import is_paranormal_body
+    from detector_prototype import is_paranormal_range
+    from paranormal_scale import prior_author_atr_for_bar
 
 
 @dataclass(frozen=True)
@@ -86,7 +92,7 @@ def penetration_limit(bars, index, price, kind, atr, p, atrs):
         prior_wick=previous.low if opposite=='L' else previous.high
         if not prior_atr or not exact_price(prior_wick,price):continue
         if sign*(previous.open-price) < 0 or sign*(previous.close-price) < 0:continue
-        if j and sign*(bars[j-1].open-price)>0>sign*(bars[j-1].close-price):continue
+        if j and qualifying_two_bar_return(bars, j-1, price, opposite == 'H', j+1):continue
         if contact_is_excluded(previous,price,opposite,prior_atr,p):continue
         if abs(wick-price) <= p.mirror_pair_precision_atr*min(atr,prior_atr):
             return p.mirror_pair_precision_atr*min(atr,prior_atr)
@@ -114,8 +120,7 @@ def reaction_after(bars, index, price, kind, atr, p, atrs=None):
         distance = direction*(bars[j].close-price)
         opening_distance = direction*(bars[j].open-price)
         if distance < 0:
-            if (opening_distance <= 0 or j+1 >= stop
-                    or direction*(bars[j+1].close-price) <= 0):
+            if not qualifying_two_bar_return(bars, j, price, kind == 'H', stop):
                 break
             j += 2
             continue
@@ -123,7 +128,7 @@ def reaction_after(bars, index, price, kind, atr, p, atrs=None):
         penetration = -direction*(value-price)
         local_atr = atrs[j] or atr
         if (opening_distance > 0 and distance > 0
-                and penetration > penetration_limit(bars,j,price,kind,local_atr,p,atrs)):
+                and wick_is_piercing(bars,j,price,kind,local_atr,p,atrs)):
             j += 1
             continue
         maximum = max(maximum, distance/atr)
@@ -143,6 +148,16 @@ def contact_is_excluded(bar, price, kind, atr, p):
                abs(price-reviewed_price) <= p.merge_atr*atr
                for timestamp,side,reviewed_price in
                (*p.excluded_contacts, *p.automatic_origin_exclusions))
+
+
+def wick_is_piercing(bars, index, price, kind, atr, p, atrs):
+    """Allow a versioned price-depth policy without changing legacy callers."""
+    value = bars[index].high if kind == 'H' else bars[index].low
+    classifier = getattr(p, 'wick_piercing_classifier', None)
+    if classifier is not None:
+        return classifier(price, value, 'long' if kind == 'H' else 'short')
+    sign = 1 if kind == 'H' else -1
+    return sign*(value-price) > penetration_limit(bars,index,price,kind,atr,p,atrs)
 
 
 def contextual_entry_events(bars, price, p, atrs):
@@ -195,9 +210,9 @@ def confirming_contact(bars, index, price, kind, p=None, atrs=None):
     value = bar.high if kind == 'H' else bar.low
     if sign*(bar.open-price) > 0 or sign*(bar.close-price) > 0:
         return None
-    if index and sign*(bars[index-1].open-price) < 0 < sign*(bars[index-1].close-price) and sign*(bar.close-price) < 0:
+    if index and qualifying_two_bar_return(bars, index-1, price, kind == 'H', index+1):
         return None  # returning bar of a two-bar false breakout, including gaps
-    if sign*(value-price) > penetration_limit(bars,index,price,kind,atr,p,atrs):
+    if wick_is_piercing(bars,index,price,kind,atr,p,atrs):
         return None
     gap = abs(value-price)/atr
     distance = abs(value-price)
@@ -226,7 +241,7 @@ def repeated_wick_sweeps(bars, price, kind, p, atrs):
         atr = atrs[i]
         value = bar.high if kind == 'H' else bar.low
         swept = (atr and sign*(bar.open-price) < 0 and sign*(bar.close-price) < 0
-                 and sign*(value-price) > penetration_limit(bars,i,price,kind,atr,p,atrs))
+                 and wick_is_piercing(bars,i,price,kind,atr,p,atrs))
         if swept:
             current.append(i)
         else:
@@ -270,15 +285,22 @@ def level_events(bars, price, p=None, atrs=None):
             related = [i]
             # A close beyond the level followed by the next close back defines
             # the two-bar pattern. Wick luft only applies while closes hold.
-            if end_side > 0:
-                if start_side >= 0 or i+1 >= len(bars) or sign*(bars[i+1].close-price) >= 0:
+            if continues_crossing(bars, i, price) and start_side < 0 and wick_is_piercing(bars,i,price,kind,atr,p,atrs):
+                role = 'chop'
+            elif end_side > 0:
+                if (not separated_prebar(bars, i, price) or start_side >= 0
+                        or i+1 >= len(bars) or sign*(bars[i+1].close-price) >= 0):
                     continue
                 role = 'false_breakout_two_bar'
                 known = i+1
                 related.append(known)
-                consumed.add((known, kind))
-            elif penetration > penetration_limit(bars,i,price,kind,atr,p,atrs):
+                # The return belongs to this LP2 at this level, including its
+                # opposite orientation; it is not a new chop/LP by itself.
+                consumed.update((known, side) for side in ('H', 'L'))
+            elif wick_is_piercing(bars,i,price,kind,atr,p,atrs):
                 if start_side >= 0 or end_side >= 0:
+                    continue
+                if not separated_prebar(bars, i, price):
                     continue
                 role = 'chop' if (i, kind) in repeated else 'false_breakout'
                 if role == 'chop' and (i-1, kind) not in repeated:
@@ -369,9 +391,10 @@ def clean_limit_group(contacts, price, p):
 
 
 def paranormal_bar(bars, index, atr, lookback=20):
-    # Keep lookback in the signature for old callers; range averages no longer
-    # qualify a candle. ATR is supplied from history before this bar.
-    return is_paranormal_body(bars[index].open, bars[index].close, atr)
+    # atr/lookback remain structural-caller compatibility arguments; PN must
+    # never normalize by their potentially historical TR14 structural scale.
+    scale = prior_author_atr_for_bar(bars,index)
+    return is_paranormal_range(bars[index].high,bars[index].low,scale)
 
 
 def reinforced_round_origin(bars, price, seed_index, kind, contacts, p, atrs):

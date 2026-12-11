@@ -1,0 +1,47 @@
+{
+  "schema": "PN_fixed_classification_CLI_followup_v1",
+  "created_at_utc": "2026-10-08T11:53:21.190173+00:00",
+  "author_source": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/author_instruction.json",
+    "sha256": "a9d3212f0ca176e4a8e9ec18d65ec9c2f2e3bbc3cbdde3f675d947db150ebb48"
+  },
+  "source_prior_reports": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/levels_detector_implementation.json",
+      "sha256": "45a392ba527ef1a117fefdc3a44c4528229cc5cf54d829909eb158e168802043"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/levels_detector_timeframe_fix.json",
+      "sha256": "1d3b3ca128bb0be0a4bbf46087f2b42c65938f2d225fd960342e1974bb15099c"
+    }
+  ],
+  "change": "Parent review correctly identified that the prior custom >=1.8 multiplier implementation could overwrite the common PN flag. strict/spec now reject any multiplier other than exactly1.8; no extra PN/research classification is applied. This supersedes the earlier report description of a stricter research filter. No additional entry filter introduced.",
+  "files": [
+    "knowledge_bot/scn002_strict_kb_backtest.py",
+    "knowledge_bot/scn002_spec_driven_backtest.py",
+    "tests/test_paranormal_scale.py"
+  ],
+  "verification": {
+    "test_count": 78,
+    "all_passed": true,
+    "summary": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/level_PN_fixed_classifier_tests_summary.json",
+    "summary_sha256": "2243b255e9b9038a9dd65d0ca204a70e66acf6a5bef9a067e50672f2b000b822",
+    "source_changed_during_tests": false
+  },
+  "final_source_sha256": {
+    "knowledge_bot/detector_prototype.py": "faffd3008b6e085dbba76e1f47fbd69a7de8ca567d74f4c569fb19bd0cf7efc3",
+    "knowledge_bot/paranormal_scale.py": "0780c47a1c7ac74af7ff766504ec67194bf33874080f854a88528e293196abdd",
+    "knowledge_bot/level_structure.py": "f869ec8762f1d82af81a27da6549ac5d7cb8b4dccf41b68cd9ab9c039bc7a9c6",
+    "knowledge_bot/level_discovery.py": "8b1749d380d7230e509de7d41a5e70a3cecab2c76661de4e874a0b41cc595aa7",
+    "knowledge_bot/level_selection.py": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+    "knowledge_bot/approach_context.py": "6a0986125c7f2e06f905b846c8b1259fcb2cea02fc9673eca034a0a6087f4757",
+    "knowledge_bot/scn002_strict_kb_backtest.py": "a8b7b136d5b7058bf2e314723907d4412cae57b9207d5178c9c2cc4958a961c6",
+    "knowledge_bot/scn002_spec_driven_backtest.py": "2351d0514e50756c747975e97c8cd389cd32cb2b193bf008001c03371d1ca315",
+    "tests/test_paranormal_body.py": "788ef2ae4322208b70f37fcd5491e2bf1f9206cd52ac0fa13eaf794cad71886a",
+    "tests/test_paranormal_scale.py": "c075f38233d14a9985b48fd99a30897e65c409d4d308a412d7283cec33c56f11",
+    "tests/test_body_strength_scale.py": "f33df4788b33f1a3765634b5ef073b2fe240ac2b51a3c89421064baec2fc0951",
+    "tests/test_level_structure.py": "80a51aa4cbb0e259c1724357e17b21ede361c18c6d5b6cad9ec0655f19c593bd",
+    "tests/test_level_selection.py": "a18facbcb801ec5d123cf6b479fb066ba7de03df3fd3691e794e21abb93130eb"
+  },
+  "no_model_state_or_historical_artifact_changes": true
+}

@@ -1,0 +1,260 @@
+{
+  "schema": "author_explicit_BSU_working_identity_regression_v1",
+  "contract_id": "J106_KEEP_MAY5_BSU_J135_MARKER_ONLY",
+  "all_input_checks_passed": true,
+  "snapshot_producer_binds_same_market": true,
+  "passes_current_review_gate": true,
+  "source_contract": {
+    "source_checks": {
+      "journal_hash_matches_frozen_author_source": true,
+      "strong_levels_original_review_hash_matches": true,
+      "market_hash_matches_preserved_OHLC_identity": true,
+      "J106_is_accepted_manual_update": true,
+      "J106_source_fields_match_preserved_record": true,
+      "J106_L09_BSU_and_touches_agree": true,
+      "explicit_original_BSU_preserved_through_LP2": true,
+      "observed_native_identity_exact": true,
+      "J135_is_only_other_bar_marker_rejection": true,
+      "source_market_identity_agrees": true
+    },
+    "source_checks_passed": true,
+    "required_identity": {
+      "price": 81787.0,
+      "bsu_index": 560,
+      "bsu_open_time_ms": 1777939200000,
+      "bsu_date": "2026-05-05",
+      "wick": "high",
+      "exchange": "bybit",
+      "symbol": "BTCUSDT",
+      "interval": "1d"
+    },
+    "J106_primary_record": {
+      "recorded_at": "2026-09-23T05:26:53.897633+00:00",
+      "action": "update_manual_level",
+      "exchange": "bybit",
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "price": 81787.83988184528,
+      "reason_codes": [
+        "сильная_реакция",
+        "лимитный",
+        "несколько_касаний",
+        "граница_канала",
+        "излом_тренда"
+      ],
+      "reason_labels": [
+        "Есть сильная реакция от уровня",
+        "Лимитный уровень",
+        "Есть несколько касаний",
+        "Граница канала или диапазона",
+        "Излом тренда"
+      ],
+      "reason_code": "сильная_реакция",
+      "reason_label": "Есть сильная реакция от уровня; Лимитный уровень; Есть несколько касаний; Граница канала или диапазона; Излом тренда",
+      "note": "Лимитный уровень и излом с БСУ 5 мая. Более высокие бары 10–11 мая — ложный пробой двумя барами, а не основание переносить БСУ.",
+      "label": "human_accepted",
+      "training_signal": "positive",
+      "review_id": "strong_levels_review_20260923",
+      "review_case_id": "L09",
+      "human_price_approx": 81787,
+      "human_confirmation_bars": [
+        {
+          "date": "2026-05-05",
+          "role": "inflection_bsu"
+        },
+        {
+          "date": "2026-05-07",
+          "role": "confirmation"
+        },
+        {
+          "date": "2026-05-12",
+          "role": "confirmation"
+        }
+      ],
+      "human_false_breakouts": [
+        {
+          "dates": [
+            "2026-05-10",
+            "2026-05-11"
+          ],
+          "type": "two_bar_false_breakout",
+          "user_keeps_original_bsu": true
+        }
+      ],
+      "human_explanation": "Лимитный уровень и излом с БСУ 5 мая. Более высокие бары 10–11 мая — ложный пробой двумя барами, а не основание переносить БСУ.",
+      "review_reference": "botArtjahan\\_knowledge_base\\manual_reviews\\strong_levels_review_20260923\\review.json",
+      "human_bsu_date": {
+        "year": 2026,
+        "month": 5,
+        "day": 5
+      }
+    },
+    "J135_primary_record": {
+      "recorded_at": "2026-09-23T11:14:58.191096+00:00",
+      "action": "reject_robot_bsu",
+      "exchange": "bybit",
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "price": 81787.0,
+      "bar_open_time_ms": 1778803200000,
+      "bar": {
+        "close": 79069.5,
+        "close_time_ms": 1778803200000,
+        "evidence_source": "botArtjahan\\_knowledge_base\\live_market_cache\\bybit_linear_BTCUSDT_1d.json",
+        "high": 81639.1,
+        "low": 78610.0,
+        "open": 81052.6,
+        "open_time": "2026-05-15T00:00:00Z",
+        "open_time_ms": 1778803200000,
+        "volume": 71934.59
+      },
+      "marker": {
+        "evidence": [
+          {
+            "atr": 2028.4285714285713,
+            "confirms_level": true,
+            "entry_context_only": false,
+            "gap_atr": 0.07291358546376218,
+            "index": 570,
+            "indices": [
+              570
+            ],
+            "kind": "H",
+            "known_index": 570,
+            "known_time": "2026-05-15T00:00:00+00:00",
+            "price": 81639.1,
+            "reaction_atr": 4.116339178815409,
+            "reaction_confirmed_index": 571,
+            "reaction_confirmed_time": "2026-05-16T00:00:00+00:00",
+            "role": "near_touch",
+            "time": "2026-05-15T00:00:00+00:00"
+          }
+        ],
+        "index": 570,
+        "kind": "H",
+        "price": 81639.1,
+        "roles": [
+          "Подход с допустимым недоходом"
+        ],
+        "symbol": "o",
+        "time": "2026-05-15T00:00:00+00:00"
+      },
+      "review_mode": "matched_review",
+      "comment": "Это не лимитный уровень, здесь цена просто не дошла до уровня",
+      "reason_codes": [
+        "incorrect_bsu"
+      ],
+      "basis_tags": [
+        "inflection",
+        "limit_level",
+        "mirror_level",
+        "paranormal_bar"
+      ],
+      "bsu": {
+        "index": 560,
+        "time": "2026-05-05T00:00:00+00:00"
+      },
+      "scope": "bar_marker_only"
+    },
+    "L09_primary_record": {
+      "id": "L09",
+      "user_item": 9,
+      "price_approx": 81787,
+      "explicit_types": [
+        "limit_level",
+        "inflection"
+      ],
+      "bsu_date": "2026-05-05",
+      "touches": [
+        {
+          "date": "2026-05-05",
+          "role": "inflection_bsu"
+        },
+        {
+          "date": "2026-05-07",
+          "role": "confirmation"
+        },
+        {
+          "date": "2026-05-12",
+          "role": "confirmation"
+        }
+      ],
+      "false_breakouts": [
+        {
+          "dates": [
+            "2026-05-10",
+            "2026-05-11"
+          ],
+          "type": "two_bar_false_breakout",
+          "user_keeps_original_bsu": true
+        }
+      ],
+      "statement": "Лимитный уровень и излом с БСУ 5 мая. Более высокие бары 10–11 мая — ложный пробой двумя барами, а не основание переносить БСУ."
+    },
+    "price_semantics": "The manually drawn quote is approximate. This gate binds its explicitly named May5 BSU to the observed native wick; it does not demand the decimal drawn line81787.83988184528.",
+    "source_hashes": {
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90597_rejection_20261120/source_preferences_v42.json": "443e8b7fe9df44047c514bffe3298af9629fbdfdbd7e5ce6511683aedeaf03a7",
+      "_knowledge_base/user_level_feedback.jsonl": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "_knowledge_base/manual_reviews/strong_levels_review_20260923/review.json": "7e4116085adecc408881ae3adac8baea31b22e22ade06b6c499557193543096e",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/episode_transition_quality_20261120/native_stop_review/evaluate_81787.py": "73e093aec8f6fd53d96ae8757e00e36ea50d02debd17c30b7aba507d821a6d1f"
+    }
+  },
+  "selection_checks": {
+    "full_selection_audit_available": true,
+    "accepted_BSU_closed_by_snapshot": true,
+    "accepted_identity_unique": true,
+    "accepted_identity_kept": true
+  },
+  "passes_identity_selection_contract": true,
+  "exact_identity_rows": [
+    {
+      "price": 81787.0,
+      "bsu_index": 560,
+      "bsu_time": "2026-05-05T00:00:00+00:00",
+      "decision": "kept",
+      "reasons": []
+    }
+  ],
+  "same_price_other_identity_rows": [],
+  "kept_prices_for_review_only": [
+    58042.6,
+    62216.4,
+    74900.0,
+    81787.0,
+    88560.1,
+    90422.0,
+    97963.2,
+    100688.0,
+    111968.0,
+    123742.2,
+    125849.7,
+    94000.0,
+    85211.1,
+    104203.9,
+    65769.3,
+    107432.6,
+    117896.7,
+    71805.2,
+    67300.1
+  ],
+  "price_tolerance_substitution_allowed": false,
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90597_rejection_20261120/source_preferences_v42.json": "443e8b7fe9df44047c514bffe3298af9629fbdfdbd7e5ce6511683aedeaf03a7",
+    "_knowledge_base/user_level_feedback.jsonl": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+    "_knowledge_base/manual_reviews/strong_levels_review_20260923/review.json": "7e4116085adecc408881ae3adac8baea31b22e22ade06b6c499557193543096e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/episode_transition_quality_20261120/native_stop_review/evaluate_81787.py": "73e093aec8f6fd53d96ae8757e00e36ea50d02debd17c30b7aba507d821a6d1f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_91227_rejection_20261123/public_result/snapshot.json": "5d00dead5dc5fc6aab9f89ad41a89d02296177b56416c738c264aee3feab7c66",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_91227_rejection_20261123/public_result/verification.json": "0f434a67c33e01d1c091c20c9ade8b694fdbcc308551eecc4559fc0b20a65ade"
+  },
+  "evaluation_only": true,
+  "runtime_filter_applied": false,
+  "production_price_blacklist": false,
+  "selector_runs": 0,
+  "PN_runs": 0,
+  "candidate_or_preferences_changed": false,
+  "scope": "This one explicit accepted BSU must remain in the working set. The contract does not impose exact origin/price identity on other author levels, and it does not validate the whole algorithm.",
+  "future_author_revision": "A later explicit author revision needs a versioned source-contract update; no nearby substitute or inferred supersession clears this gate.",
+  "source_provenance": "J106/J135 are exact preserved structured journal records, not claimed to be verified verbatim chat transcripts."
+}

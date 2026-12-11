@@ -1,0 +1,458 @@
+{
+  "schema": "active_author_ATR_model_loading_audit_v1",
+  "created_utc": "2026-10-08T06:43:53.007763+00:00",
+  "scope": "Current loading/feature dispatch inventory and minimal activation plan; historical experiments remain reproducible",
+  "requested_active_model": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/model.json",
+    "sha256": "f25776cc4013b8bda642b6c601bf712f889c175c7a4725654c1fea1ee4662bd5",
+    "feature_schema": "joint_closed_context_author_ATR_003percent_v2",
+    "feature_count": 185,
+    "fitting_states": 427,
+    "case260_in_fit": false,
+    "artifact_candidate_flag_is_historical": false,
+    "model_bytes_must_not_be_rewritten": true
+  },
+  "current_published_metadata_at_audit": {
+    "candidate_model": "unified_setup_candidate/model.json",
+    "runtime_entry_function": "knowledge_bot.scenario_author_daily_atr.predict_with_author_daily_atr",
+    "manifest_publisher_is_root": true
+  },
+  "inventory": [
+    {
+      "path": "knowledge_bot/active_scenario_model.py",
+      "sha256": "58af0976ad072e4507758f2758cc17d50b3baa72cdc8dc2b38e7ea3d073df6d8",
+      "role": "implemented strict active loader and research entry point",
+      "excerpts": [
+        {
+          "line": 17,
+          "text": "    AUTHOR_ATR_SCHEMA, action_probabilities, schema_feature_names,"
+        },
+        {
+          "line": 22,
+          "text": "DEFAULT_MANIFEST_PATH = ROOT / ("
+        },
+        {
+          "line": 56,
+          "text": "    path = _contained(DEFAULT_MANIFEST_PATH if manifest_path is None else manifest_path,"
+        },
+        {
+          "line": 61,
+          "text": "            or manifest.get(\"feature_schema\") != AUTHOR_ATR_SCHEMA"
+        },
+        {
+          "line": 78,
+          "text": "        raise ValueError(\"active_model_SHA256_mismatch\")"
+        },
+        {
+          "line": 80,
+          "text": "    if model.get(\"feature_schema\") != AUTHOR_ATR_SCHEMA:"
+        },
+        {
+          "line": 84,
+          "text": "    action_probabilities({name: 0.0 for name in schema_feature_names(AUTHOR_ATR_SCHEMA)}, model)"
+        },
+        {
+          "line": 90,
+          "text": "        feature_schema=AUTHOR_ATR_SCHEMA,"
+        },
+        {
+          "line": 98,
+          "text": "def load_active_model(manifest_path=None):"
+        },
+        {
+          "line": 104,
+          "text": "def predict_active_scenario(daily, hourly, level, cutoff, signal_daily_open, *,"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_author_daily_atr.py",
+      "sha256": "ff15395bed919851b30880a2f56f6bebfd2767d2a493e523dab537700ea3cf25",
+      "role": "explicit lower-level executor; accepts caller model, therefore not by itself a model-loading policy",
+      "excerpts": [
+        {
+          "line": 11,
+          "text": "from .scenario_daily_direction_guard import apply_daily_direction_guard"
+        },
+        {
+          "line": 14,
+          "text": "def predict_with_author_daily_atr(daily, hourly, level, cutoff, signal_daily_open,"
+        },
+        {
+          "line": 27,
+          "text": "        market_category=market_category, daily_scale_method=AUTHOR_DAILY_SCALE)"
+        },
+        {
+          "line": 32,
+          "text": "    return apply_daily_direction_guard(result, daily, level, cutoff, signal_daily_open,"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_entry_execution.py",
+      "sha256": "2b9c71ae74954a8d73dee301a61c757e164fe8d224bae616ba0d0c0a44acc102",
+      "role": "lower-level schema dispatch already uses model.feature_schema; direct prebuilt feature calls remain explicit research callers",
+      "excerpts": [
+        {
+          "line": 98,
+          "text": "def execution_from_inputs(daily, hourly, level, cutoff, signal_daily_open, model,"
+        },
+        {
+          "line": 147,
+          "text": "def predict_observed_entry(daily,hourly,level,cutoff,signal_daily_open,model,*,"
+        },
+        {
+          "line": 150,
+          "text": "        level_bounds=level_bounds,feature_schema=model.get('feature_schema'))"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/unified_setup_pipeline.py",
+      "sha256": "1582923c05c9e025ad6e46bd8136fa1a40dab34563d9003b788a224882f34700",
+      "role": "dual historical/current schema library; build_inputs default is historical, active chain dispatches explicit model schema",
+      "excerpts": [
+        {
+          "line": 20,
+          "text": "SCHEMA = 'joint_closed_context_two_sided_approach_v1'"
+        },
+        {
+          "line": 21,
+          "text": "AUTHOR_ATR_SCHEMA = 'joint_closed_context_author_ATR_003percent_v2'"
+        },
+        {
+          "line": 30,
+          "text": "def schema_feature_names(schema):"
+        },
+        {
+          "line": 43,
+          "text": "                    feature_schema=SCHEMA):"
+        },
+        {
+          "line": 74,
+          "text": "def build_inputs(daily, hourly, level, cutoff, signal_daily_open, *, level_bounds=None,"
+        },
+        {
+          "line": 75,
+          "text": "                 feature_schema=SCHEMA):"
+        },
+        {
+          "line": 91,
+          "text": "def action_probabilities(features, model):"
+        },
+        {
+          "line": 209,
+          "text": "def predict_unified(daily, hourly, level, cutoff, signal_daily_open, model, *,"
+        },
+        {
+          "line": 212,
+          "text": "                                      level_bounds=level_bounds, feature_schema=model.get('feature_schema'))"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_author_model_features.py",
+      "sha256": "79ef06f2369fa5a9de288dd3b877aa087347a6e336c05caeeff17fec875dcf33",
+      "role": "author ATR feature implementation selected by author schema; detailed legacy-fallback inspection delegated separately",
+      "excerpts": [
+        {
+          "line": 22,
+          "text": "from .scenario_author_atr import closed_author_atr"
+        },
+        {
+          "line": 89,
+          "text": "    scales = [None] * 10 + [closed_author_atr(bars[i-10:i], bars[i]['open_time_ms'],"
+        },
+        {
+          "line": 128,
+          "text": "def context_features(daily, hourly, level, cutoff, signal):"
+        },
+        {
+          "line": 144,
+          "text": "    source = closed_author_atr(bars[:-1], bars[-1]['open_time_ms'], interval_ms=HOUR)"
+        },
+        {
+          "line": 186,
+          "text": "def entry_features(hourly, level, cutoff, daily_close, direction):"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/entry_context.py",
+      "sha256": "e0cbbd2e607b437efb18f7e8ac3b6eb601e11a5364fa7c1f2e86d0ff03789ba0",
+      "role": "reachable older CLI diagnostic auto-loads incompatible ranker/direction models; not active research executor",
+      "excerpts": [
+        {
+          "line": 39,
+          "text": "from scenario_model import MODEL_PATH as SCENARIO_MODEL_PATH, daily_gate_for_context, entry_timing_advice"
+        },
+        {
+          "line": 40,
+          "text": "from scenario_direction_model import MODEL_PATH as SCENARIO_DIRECTION_MODEL_PATH"
+        },
+        {
+          "line": 561,
+          "text": "    model_advice = ({\"scenario_model\": entry_timing_advice("
+        },
+        {
+          "line": 565,
+          "text": "        model_path=SCENARIO_MODEL_PATH,"
+        },
+        {
+          "line": 570,
+          "text": "        model_advice['learned_entry_advice'] = build_learned_entry_advice("
+        },
+        {
+          "line": 572,
+          "text": "            direction_model_path=SCENARIO_DIRECTION_MODEL_PATH, entry_model_path=SCENARIO_MODEL_PATH,"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_model.py",
+      "sha256": "9b3c553e8ee0c88d718fc4921227b1af6a883d15974a795fb0254536c2840877",
+      "role": "legacy ranker/readiness artifact loader; cannot load the185-feature joint model by changing a path",
+      "excerpts": [
+        {
+          "line": 18,
+          "text": "MODEL_PATH = (Path(__file__).resolve().parents[1] / \"_knowledge_base\" /"
+        },
+        {
+          "line": 19,
+          "text": "              \"manual_reviews/scenarios_dzhahan_20260925/training/scenario_model.json\")"
+        },
+        {
+          "line": 20,
+          "text": "MODEL_KIND = \"entry_pairwise_ranker\""
+        },
+        {
+          "line": 21,
+          "text": "READINESS_MODEL_KIND = \"entry_demonstration_readiness\""
+        },
+        {
+          "line": 40,
+          "text": "def validate_model(artifact: Mapping[str, Any]) -> dict[str, Any]:"
+        },
+        {
+          "line": 64,
+          "text": "def load_model(path: Path | str = MODEL_PATH) -> dict[str, Any]:"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_direction_model.py",
+      "sha256": "65f1d38bcca4e05c853f017a268c4088330737650242cf1f7cf00e9b7b0ba666",
+      "role": "legacy separate D1 model loader",
+      "excerpts": [
+        {
+          "line": 35,
+          "text": "MODEL_PATH = DEFAULT_COLLECTION / \"training/direction_model.json\""
+        },
+        {
+          "line": 85,
+          "text": "def load_direction_model(path: str | Path = MODEL_PATH) -> dict:"
+        },
+        {
+          "line": 376,
+          "text": "        fitted = validate_direction_model(model) if model is not None else load_direction_model(model_path or MODEL_PATH)"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_entry_policy.py",
+      "sha256": "757e9d6336f0a794e55325704d8914a132423d85dcba15ec7ba400871b291946",
+      "role": "legacy paired-model diagnostic entry policy; incompatible artifact contracts",
+      "excerpts": [
+        {
+          "line": 53,
+          "text": "def build_learned_entry_advice("
+        },
+        {
+          "line": 55,
+          "text": "    as_of: Any = None, direction_model_path: Path | str | None = None,"
+        },
+        {
+          "line": 56,
+          "text": "    entry_model_path: Path | str | None = None, structural_stop: float | None = None,"
+        },
+        {
+          "line": 112,
+          "text": "            daily, level_price, model_path=direction_model_path, daily_close_confirmed=True,"
+        },
+        {
+          "line": 127,
+          "text": "        model_path=scenario_model.MODEL_PATH if entry_model_path is None else entry_model_path,"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/permission_context.py",
+      "sha256": "50a6773f67edefde38567d5b92ce7c18ba89ae7018125e6ce92b1bc83df0dc46",
+      "role": "CLI calls older entry_context report",
+      "excerpts": [
+        {
+          "line": 35,
+          "text": "from entry_context import EntryParams, build_entry_context"
+        },
+        {
+          "line": 503,
+          "text": "def main() -> None:"
+        },
+        {
+          "line": 539,
+          "text": "    entry_report = build_entry_context("
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/chart_review_packet.py",
+      "sha256": "59e7b2bfa2129ea8d1155c1647ff2121e1a517b00d58a7cae354922ab6542f54",
+      "role": "chart report calls older entry_context report",
+      "excerpts": [
+        {
+          "line": 26,
+          "text": "from entry_context import EntryParams, build_entry_context"
+        },
+        {
+          "line": 1024,
+          "text": "    entry_report = build_entry_context("
+        },
+        {
+          "line": 1685,
+          "text": "def main() -> None:"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/research_monthly_entries.py",
+      "sha256": "2a2492de5ebcb271bde7dae691431e0488cca527493cc774d1ebb130139ff888",
+      "role": "fixed historical Aug-Sep experiment; old model and default feature schema; do not rerun as current author-ATR assessment",
+      "excerpts": [
+        {
+          "line": 18,
+          "text": "OUT = ROOT / '_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/portfolio_aug_sep_2026'"
+        },
+        {
+          "line": 120,
+          "text": "def scan_symbol(symbol):"
+        },
+        {
+          "line": 125,
+          "text": "    model=json.loads((OUT.parent/'unified_setup_candidate/model.json').read_text(encoding='utf-8'))"
+        },
+        {
+          "line": 140,
+          "text": "                features,snapshot=build_inputs(d,h,level,cutoff,permission-DAY)"
+        },
+        {
+          "line": 173,
+          "text": "def main():"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/research_portfolio_report.py",
+      "sha256": "4bb0ce8347c0636acaa0491a575472648e27efe49509ab1fd9f38d716035eeb8",
+      "role": "fixed historical portfolio report cites old model; preserve historical output, new reports require new source manifest",
+      "excerpts": [
+        {
+          "line": 58,
+          "text": "def main():"
+        },
+        {
+          "line": 101,
+          "text": "    sources[str(OUT.parent.joinpath('unified_setup_candidate/model.json').relative_to(ROOT))]=digest(OUT.parent/'unified_setup_candidate/model.json')"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/evaluate_scenario_pipeline.py",
+      "sha256": "d00e5547e74ba0c2826d99f8c6491c8d065dc95fb60257137bdbf550940bbb5c",
+      "role": "explicit historical paired-model evaluator",
+      "excerpts": [
+        {
+          "line": 66,
+          "text": "def evaluate_pipeline(collection: str | Path = DEFAULT_COLLECTION) -> dict:"
+        },
+        {
+          "line": 71,
+          "text": "        \"direction_model\": training / \"direction_model.json\","
+        },
+        {
+          "line": 72,
+          "text": "        \"entry_model\": training / \"scenario_model.json\","
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/evaluate_market_scenario_pipeline.py",
+      "sha256": "564c3c06409974c5d6b31536d82398e1dec07ea212952cb377d3b88761e22b6c",
+      "role": "explicit historical market-v2 evaluator and reusable history loader; reusable loader has no active model-selection responsibility",
+      "excerpts": [
+        {
+          "line": 24,
+          "text": "MODEL_FILES = {'direction': 'direction_model.json', 'entry': 'scenario_model.json'}"
+        },
+        {
+          "line": 46,
+          "text": "def load_case_history(collection: Path, case: dict, timeframe: str) -> list[dict]:"
+        },
+        {
+          "line": 140,
+          "text": "def evaluate_pipeline(cases: list[dict], preparation: dict, provenance: dict,"
+        }
+      ]
+    }
+  ],
+  "implemented_minimal_change": {
+    "new_module": "knowledge_bot/active_scenario_model.py",
+    "new_tests": "tests/test_active_scenario_model.py",
+    "existing_production_modules_modified": false,
+    "API": "load_active_model(manifest_path=None); predict_active_scenario(daily,hourly,level,cutoff,signal_daily_open,*,manifest_path=None,explicit_existing_review_kwargs)",
+    "default_manifest": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/ACTIVE_SCENARIO_MODEL.json",
+    "manifest_schema": "active_author_ATR_scenario_model_v1",
+    "required_manifest_fields": [
+      "schema",
+      "model_path",
+      "model_sha256",
+      "feature_schema",
+      "automatic_order_execution_allowed"
+    ],
+    "model_path_repository_relative": true,
+    "model_and_manifest_resolved_inside_repository": true,
+    "manifest_and_model_JSON_duplicates_and_nonfinite_constants_rejected": true,
+    "source_bytes_hashed_before_parsing_same_bytes": true,
+    "feature_schema_must_be_author": true,
+    "parameters_and_research_flags_validated": true,
+    "no_model_or_scale_or_schema_runtime_override": true,
+    "no_legacy_fallback": true,
+    "original30h_and_source_reviews_forwarded": true,
+    "output_provenance_field": "active_model"
+  },
+  "remaining_activation_actions": [
+    "Root publishes ACTIVE_SCENARIO_MODEL.json with Qauthor path/SHA and AUTHOR_ATR_SCHEMA; this loader does not create or rewrite that manifest.",
+    "Point current state candidate/model/runtime fields, NEXT and handoff at predict_active_scenario and the Qauthor model. Keep old flags/source reports visibly historical.",
+    "New research/scans should invoke active_scenario_model rather than directly loading unified_setup_candidate or calling build_inputs with its historical default.",
+    "Use explicit model-schema arguments in new optimized replay builders and verify parity with the active public entry point. Historical low-level APIs remain available only for explicit comparison.",
+    "Mark older entry_context/permission/chart CLI model advice and fixed-month portfolio scripts as noncurrent. Their paired model contracts are not compatible with simply substituting the Qjoint model path. A future current CLI adapter needs closed D1/H1, original scenario time, level identity and current reviews.",
+    "Do not interpret successful activation as exchange automation or improved profitability; report Qevaluation regressions and limitations separately."
+  ],
+  "meaningful_tests_completed": [
+    "Manifest SHA mismatch/missing model fails before executor and has no fallback",
+    "Legacy feature schema rejected despite a matching SHA",
+    "Absolute/outside/traversal model paths and outside manifest rejected",
+    "Duplicate keys/malformed JSON/nonfinite model and invalid parameter dimensions rejected",
+    "No caller model/schema/daily-scale override and no order enablement",
+    "Exact review kwargs/lifetime/decision forwarded unchanged with added model provenance",
+    "Actual Qauthor215 output equals direct author executor; future D1/H1 poisoning changes no decision",
+    "Exact original30h deadline remains expired under actualQauthor model"
+  ],
+  "further_test_targets": [
+    "Default published manifest loads exactQSHA and author schema after publication",
+    "Current-state metadata and default entrypoint manifest agree on model/schema",
+    "Active model replay agrees with direct Qauthor replay across checked corpus after final activation",
+    "Historic scripts/model artifacts remain unchanged; no default adapter silently falls back to pairwise/readiness models"
+  ],
+  "no_historical_script_rewrite": true,
+  "automatic_order_execution_allowed": false
+}

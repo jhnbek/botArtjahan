@@ -1,0 +1,598 @@
+{
+  "schema": "five_exact_author_origin_pair_diagnostic_v1",
+  "date": "2026-10-14",
+  "purpose": "Read-only lookup and saved-score validation for exactly five source-defined eligible origin pairs. No fitting, new labels, nearest matching, independent-test claim or promotion.",
+  "identity_rule": "Exact Decimal(str(price)) + exact UTC bar-open date + H/L wick kind. All requested prices checked against stored source OHLC.",
+  "input_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/source_preferences.json": "1c64891b01241e1c9377365847596a814632510cbe744a9016dd981182f010d6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/feature_corpus_v2.json": "77d2f0f58c139a6babf424f027b477e1814eaec0abd6107062e62830f32b21ae",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/ranked_candidates.json": "21777da11dd233360aaa8c11d5d9579c8bad957dadc51be8e6a3ad0144bb5121",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/origin_ranker.json": "cb5684c3557b76164145e96f790097e40ddf2ab2e07fe44436af9f9adc022b2c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/training_rows.json": "8ca002376cc19ece95427fea914dab841c5be8bd6b73a1b6ede483effbbcc618",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/fit_origin_ranker.py": "445526e62f9090626ce511d9ff58fc5fd81806d24bed77ba6187f54d2a22e07a"
+  },
+  "ranker": {
+    "schema": "reviewed_origin_preference_scorer_v1",
+    "training_examples": 71,
+    "score_semantics": "ordinal_author_origin_preference_not_trade_probability",
+    "known_at": "frozen_current_closed_snapshot",
+    "early_causal_ranker": false,
+    "deployment_status": "research_only_not_connected"
+  },
+  "summary": {
+    "requested_exact_pairs": 5,
+    "unique_requested_endpoints": 10,
+    "matched_endpoints": 8,
+    "missing_endpoints": 2,
+    "complete_comparisons": 3,
+    "agree": 3,
+    "disagree": 0,
+    "unevaluable": 2,
+    "complete_pairs_with_both_endpoints_in_fit": 3
+  },
+  "rows": [
+    {
+      "preference_id": "P940_APR27",
+      "source_status": "explicit",
+      "relation_scope": "full_earlier_origin_over_weaker_neighbor",
+      "author_source_ids": [
+        "J146",
+        "J236",
+        "anchor_size_review_20260925_examples_5",
+        "user_corrections_20260924_levels_11"
+      ],
+      "constraints": [
+        "The original note omits neighbour price; exact94000 binding comes from the structured author-review summary."
+      ],
+      "strict_identity_match": true,
+      "preferred": {
+        "origin": {
+          "price": 94000.0,
+          "date": "2025-04-22",
+          "kind": "H"
+        },
+        "observed_OHLC_identity": {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/182",
+          "open_time_ms": 1745280000000,
+          "bar_open_UTC": "2025-04-22T00:00:00Z",
+          "actual_close_time_ms": 1745366400000,
+          "OHLC": {
+            "open": 87471.1,
+            "high": 94000.0,
+            "low": 87013.6,
+            "close": 93400.0
+          },
+          "wick": "high",
+          "observed_wick_price": 94000.0,
+          "price_identity_exact": true
+        },
+        "present_in_853_candidates": true,
+        "present_in_ranked_scores": true,
+        "global_rank": 19,
+        "score": 0.1247225443326337,
+        "baseline": {
+          "decision": "kept",
+          "reasons": [],
+          "score": 9.39800070191078
+        },
+        "training_membership": {
+          "in_fit": true,
+          "label": 1,
+          "fact_id": "POS-14b9e570f20ff3658853",
+          "source_record_ids": [
+            "M12"
+          ]
+        },
+        "missing_reason": null,
+        "score_recomputed_from_saved_model": 0.1247225443326337,
+        "absolute_score_recompute_error": 0.0,
+        "as_of_ms": 1790143200000,
+        "as_of_UTC": "2026-09-23T06:00:00+00:00"
+      },
+      "disfavored": {
+        "origin": {
+          "price": 93538.4,
+          "date": "2025-04-27",
+          "kind": "L"
+        },
+        "observed_OHLC_identity": {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/187",
+          "open_time_ms": 1745712000000,
+          "bar_open_UTC": "2025-04-27T00:00:00Z",
+          "actual_close_time_ms": 1745798400000,
+          "OHLC": {
+            "open": 94578.3,
+            "high": 95279.4,
+            "low": 93538.4,
+            "close": 93700.0
+          },
+          "wick": "low",
+          "observed_wick_price": 93538.4,
+          "price_identity_exact": true
+        },
+        "present_in_853_candidates": true,
+        "present_in_ranked_scores": true,
+        "global_rank": 649,
+        "score": -0.197004752750206,
+        "baseline": {
+          "decision": "rejected",
+          "reasons": [
+            "no_fast_strong_reaction",
+            "weak_price_origin"
+          ],
+          "score": 1.2166666666666666
+        },
+        "training_membership": {
+          "in_fit": true,
+          "label": 0,
+          "fact_id": "NEG-0b92c85d08d184521c4e",
+          "source_record_ids": [
+            "LEVEL-J0236",
+            "LEVEL-S0094"
+          ]
+        },
+        "missing_reason": null,
+        "score_recomputed_from_saved_model": -0.197004752750206,
+        "absolute_score_recompute_error": 0.0,
+        "as_of_ms": 1790143200000,
+        "as_of_UTC": "2026-09-23T06:00:00+00:00"
+      },
+      "comparison_available": true,
+      "preferred_minus_disfavored_score": 0.3217272970828397,
+      "agrees_with_author_preference": true,
+      "both_endpoints_were_fit_rows": true,
+      "interpretation": "Diagnostic agreement on a familiar source-defined pair; does not establish model quality or overturn the failed shadow run."
+    },
+    {
+      "preference_id": "P749_76200",
+      "source_status": "explicit",
+      "relation_scope": "stronger_level_selection",
+      "author_source_ids": [
+        "J230",
+        "J211"
+      ],
+      "constraints": [],
+      "strict_identity_match": true,
+      "preferred": {
+        "origin": {
+          "price": 74900.0,
+          "date": "2026-03-16",
+          "kind": "H"
+        },
+        "observed_OHLC_identity": {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/510",
+          "open_time_ms": 1773619200000,
+          "bar_open_UTC": "2026-03-16T00:00:00Z",
+          "actual_close_time_ms": 1773705600000,
+          "OHLC": {
+            "open": 72777.5,
+            "high": 74900.0,
+            "low": 72226.3,
+            "close": 74854.7
+          },
+          "wick": "high",
+          "observed_wick_price": 74900.0,
+          "price_identity_exact": true
+        },
+        "present_in_853_candidates": true,
+        "present_in_ranked_scores": true,
+        "global_rank": 74,
+        "score": 0.007177194915984703,
+        "baseline": {
+          "decision": "kept",
+          "reasons": [],
+          "score": 18.851550284717234
+        },
+        "training_membership": {
+          "in_fit": true,
+          "label": 1,
+          "fact_id": "POS-d3110fbef7b5622eb21d",
+          "source_record_ids": [
+            "M07"
+          ]
+        },
+        "missing_reason": null,
+        "score_recomputed_from_saved_model": 0.007177194915984703,
+        "absolute_score_recompute_error": 0.0,
+        "as_of_ms": 1790143200000,
+        "as_of_UTC": "2026-09-23T06:00:00+00:00"
+      },
+      "disfavored": {
+        "origin": {
+          "price": 76200.9,
+          "date": "2025-04-08",
+          "kind": "L"
+        },
+        "observed_OHLC_identity": {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/168",
+          "open_time_ms": 1744070400000,
+          "bar_open_UTC": "2025-04-08T00:00:00Z",
+          "actual_close_time_ms": 1744156800000,
+          "OHLC": {
+            "open": 79144.1,
+            "high": 80833.6,
+            "low": 76200.9,
+            "close": 76286.9
+          },
+          "wick": "low",
+          "observed_wick_price": 76200.9,
+          "price_identity_exact": true
+        },
+        "present_in_853_candidates": true,
+        "present_in_ranked_scores": true,
+        "global_rank": 450,
+        "score": -0.14557739301437794,
+        "baseline": {
+          "decision": "rejected",
+          "reasons": [
+            "weak_price_origin"
+          ],
+          "score": 9.718419466805935
+        },
+        "training_membership": {
+          "in_fit": true,
+          "label": 0,
+          "fact_id": "NEG-60bcfe882b6f077fe048",
+          "source_record_ids": [
+            "LEVEL-J0230"
+          ]
+        },
+        "missing_reason": null,
+        "score_recomputed_from_saved_model": -0.14557739301437791,
+        "absolute_score_recompute_error": 2.7755575615628914e-17,
+        "as_of_ms": 1790143200000,
+        "as_of_UTC": "2026-09-23T06:00:00+00:00"
+      },
+      "comparison_available": true,
+      "preferred_minus_disfavored_score": 0.15275458793036265,
+      "agrees_with_author_preference": true,
+      "both_endpoints_were_fit_rows": true,
+      "interpretation": "Diagnostic agreement on a familiar source-defined pair; does not establish model quality or overturn the failed shadow run."
+    },
+    {
+      "preference_id": "P580_59081",
+      "source_status": "explicit",
+      "relation_scope": "comparative_strength_and_final_inflection",
+      "author_source_ids": [
+        "channel_review_20260922_cases_1",
+        "channel_review_20260922_cases_2"
+      ],
+      "constraints": [
+        "Use ranking, not a binary invalid-level label for59081.",
+        "Comparison applies after the June30 context, not retroactively to June5."
+      ],
+      "strict_identity_match": true,
+      "preferred": {
+        "origin": {
+          "price": 58042.6,
+          "date": "2026-06-25",
+          "kind": "L"
+        },
+        "observed_OHLC_identity": {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/611",
+          "open_time_ms": 1782345600000,
+          "bar_open_UTC": "2026-06-25T00:00:00Z",
+          "actual_close_time_ms": 1782432000000,
+          "OHLC": {
+            "open": 61054.7,
+            "high": 61942.3,
+            "low": 58042.6,
+            "close": 59767.3
+          },
+          "wick": "low",
+          "observed_wick_price": 58042.6,
+          "price_identity_exact": true
+        },
+        "present_in_853_candidates": true,
+        "present_in_ranked_scores": true,
+        "global_rank": 2,
+        "score": 0.24566390969011342,
+        "baseline": {
+          "decision": "kept",
+          "reasons": [],
+          "score": 6.179510309278348
+        },
+        "training_membership": {
+          "in_fit": true,
+          "label": 1,
+          "fact_id": "POS-13738ab1f9e92be3c6a5",
+          "source_record_ids": [
+            "LEVEL-S0002",
+            "M01"
+          ]
+        },
+        "missing_reason": null,
+        "score_recomputed_from_saved_model": 0.24566390969011348,
+        "absolute_score_recompute_error": 5.551115123125783e-17,
+        "as_of_ms": 1790143200000,
+        "as_of_UTC": "2026-09-23T06:00:00+00:00"
+      },
+      "disfavored": {
+        "origin": {
+          "price": 59081.4,
+          "date": "2026-06-05",
+          "kind": "L"
+        },
+        "observed_OHLC_identity": {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/591",
+          "open_time_ms": 1780617600000,
+          "bar_open_UTC": "2026-06-05T00:00:00Z",
+          "actual_close_time_ms": 1780704000000,
+          "OHLC": {
+            "open": 63849.1,
+            "high": 63954.5,
+            "low": 59081.4,
+            "close": 61026.6
+          },
+          "wick": "low",
+          "observed_wick_price": 59081.4,
+          "price_identity_exact": true
+        },
+        "present_in_853_candidates": true,
+        "present_in_ranked_scores": true,
+        "global_rank": 5,
+        "score": 0.169321816765784,
+        "baseline": {
+          "decision": "kept",
+          "reasons": [],
+          "score": 5.07918973318559
+        },
+        "training_membership": {
+          "in_fit": true,
+          "label": 1,
+          "fact_id": "POS-2e0f9489b30ffa927e8f",
+          "source_record_ids": [
+            "LEVEL-S0003",
+            "M02"
+          ]
+        },
+        "missing_reason": null,
+        "score_recomputed_from_saved_model": 0.169321816765784,
+        "absolute_score_recompute_error": 0.0,
+        "as_of_ms": 1790143200000,
+        "as_of_UTC": "2026-09-23T06:00:00+00:00"
+      },
+      "comparison_available": true,
+      "preferred_minus_disfavored_score": 0.07634209292432942,
+      "agrees_with_author_preference": true,
+      "both_endpoints_were_fit_rows": true,
+      "interpretation": "Diagnostic agreement on a familiar source-defined pair; does not establish model quality or overturn the failed shadow run."
+    },
+    {
+      "preference_id": "P817_LP_REANCHOR",
+      "source_status": "explicit",
+      "relation_scope": "retain_original_BSU_not_false_breakout_extreme",
+      "author_source_ids": [
+        "J106",
+        "user_corrections_20260924_levels_8"
+      ],
+      "constraints": [
+        "One correlated two-bar episode, not two independent preference votes.",
+        "The two-bar-LP interpretation becomes available only afterMay11 closes."
+      ],
+      "strict_identity_match": true,
+      "preferred": {
+        "origin": {
+          "price": 81787.0,
+          "date": "2026-05-05",
+          "kind": "H"
+        },
+        "observed_OHLC_identity": {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/560",
+          "open_time_ms": 1777939200000,
+          "bar_open_UTC": "2026-05-05T00:00:00Z",
+          "actual_close_time_ms": 1778025600000,
+          "OHLC": {
+            "open": 79818.9,
+            "high": 81787.0,
+            "low": 79752.5,
+            "close": 80851.6
+          },
+          "wick": "high",
+          "observed_wick_price": 81787.0,
+          "price_identity_exact": true
+        },
+        "present_in_853_candidates": true,
+        "present_in_ranked_scores": true,
+        "global_rank": 16,
+        "score": 0.13701666307262694,
+        "baseline": {
+          "decision": "rejected",
+          "reasons": [
+            "too_close_to_stronger_level"
+          ],
+          "score": 8.586126670918942
+        },
+        "training_membership": {
+          "in_fit": true,
+          "label": 1,
+          "fact_id": "POS-7128c582eb8505f1dcf0",
+          "source_record_ids": [
+            "M09"
+          ]
+        },
+        "missing_reason": null,
+        "score_recomputed_from_saved_model": 0.13701666307262694,
+        "absolute_score_recompute_error": 0.0,
+        "as_of_ms": 1790143200000,
+        "as_of_UTC": "2026-09-23T06:00:00+00:00"
+      },
+      "disfavored": {
+        "origin": {
+          "price": 82450.0,
+          "date": "2026-05-10",
+          "kind": "H"
+        },
+        "observed_OHLC_identity": {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/565",
+          "open_time_ms": 1778371200000,
+          "bar_open_UTC": "2026-05-10T00:00:00Z",
+          "actual_close_time_ms": 1778457600000,
+          "OHLC": {
+            "open": 80628.0,
+            "high": 82450.0,
+            "low": 80206.3,
+            "close": 82181.9
+          },
+          "wick": "high",
+          "observed_wick_price": 82450.0,
+          "price_identity_exact": true
+        },
+        "present_in_853_candidates": false,
+        "present_in_ranked_scores": false,
+        "global_rank": null,
+        "score": null,
+        "baseline": null,
+        "training_membership": {
+          "in_fit": false,
+          "label": null,
+          "fact_id": null,
+          "source_record_ids": null
+        },
+        "missing_reason": "Exact price/date/wick origin absent from both candidate corpus and ranked output. No nearest-price/date substitute or synthetic score created."
+      },
+      "comparison_available": false,
+      "preferred_minus_disfavored_score": null,
+      "agrees_with_author_preference": null,
+      "both_endpoints_were_fit_rows": null,
+      "interpretation": "Pair cannot be evaluated because the disfavored exact origin is missing; absence is neither correct ranking nor a scored failure."
+    },
+    {
+      "preference_id": "P123_LP_REANCHOR",
+      "source_status": "explicit",
+      "relation_scope": "retain_original_BSU_not_false_breakout_extreme",
+      "author_source_ids": [
+        "anchor_size_review_20260925_examples_8"
+      ],
+      "constraints": [
+        "Use the observedAug14extreme with the preserved next-dayLP statement, not as a global blacklist of this price."
+      ],
+      "strict_identity_match": true,
+      "preferred": {
+        "origin": {
+          "price": 123742.2,
+          "date": "2025-08-13",
+          "kind": "H"
+        },
+        "observed_OHLC_identity": {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/295",
+          "open_time_ms": 1755043200000,
+          "bar_open_UTC": "2025-08-13T00:00:00Z",
+          "actual_close_time_ms": 1755129600000,
+          "OHLC": {
+            "open": 120090.5,
+            "high": 123742.2,
+            "low": 118900.5,
+            "close": 123348.0
+          },
+          "wick": "high",
+          "observed_wick_price": 123742.2,
+          "price_identity_exact": true
+        },
+        "present_in_853_candidates": true,
+        "present_in_ranked_scores": true,
+        "global_rank": 3,
+        "score": 0.18419311019659557,
+        "baseline": {
+          "decision": "kept",
+          "reasons": [],
+          "score": 8.721130732121804
+        },
+        "training_membership": {
+          "in_fit": true,
+          "label": 1,
+          "fact_id": "POS-d5593e0417f18cefbe85",
+          "source_record_ids": [
+            "LEVEL-S0009",
+            "LEVEL-S0097",
+            "M18"
+          ]
+        },
+        "missing_reason": null,
+        "score_recomputed_from_saved_model": 0.18419311019659557,
+        "absolute_score_recompute_error": 0.0,
+        "as_of_ms": 1790143200000,
+        "as_of_UTC": "2026-09-23T06:00:00+00:00"
+      },
+      "disfavored": {
+        "origin": {
+          "price": 124571.2,
+          "date": "2025-08-14",
+          "kind": "H"
+        },
+        "observed_OHLC_identity": {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/296",
+          "open_time_ms": 1755129600000,
+          "bar_open_UTC": "2025-08-14T00:00:00Z",
+          "actual_close_time_ms": 1755216000000,
+          "OHLC": {
+            "open": 123348.0,
+            "high": 124571.2,
+            "low": 117117.0,
+            "close": 118250.1
+          },
+          "wick": "high",
+          "observed_wick_price": 124571.2,
+          "price_identity_exact": true
+        },
+        "present_in_853_candidates": false,
+        "present_in_ranked_scores": false,
+        "global_rank": null,
+        "score": null,
+        "baseline": null,
+        "training_membership": {
+          "in_fit": false,
+          "label": null,
+          "fact_id": null,
+          "source_record_ids": null
+        },
+        "missing_reason": "Exact price/date/wick origin absent from both candidate corpus and ranked output. No nearest-price/date substitute or synthetic score created."
+      },
+      "comparison_available": false,
+      "preferred_minus_disfavored_score": null,
+      "agrees_with_author_preference": null,
+      "both_endpoints_were_fit_rows": null,
+      "interpretation": "Pair cannot be evaluated because the disfavored exact origin is missing; absence is neither correct ranking nor a scored failure."
+    }
+  ],
+  "limitations": [
+    "This is not an independent test; training membership is reported for every endpoint.",
+    "All scores use the frozen full closed snapshot; no early historical availability or replay is established.",
+    "The two absent false-breakout origins are not assigned scores or replaced by the second LP bar or a nearby price. Their omission does not count as ranking agreement.",
+    "P580_59081 is a preference between useful levels; the lower-ranked59081 must not be relabelled as invalid.",
+    "The failed shadow experiment remains rejected; these local comparisons do not authorize promotion."
+  ],
+  "verification": {
+    "feature_ranked_key_sets_equal": true,
+    "all_853_keys_unique": true,
+    "source_OHLC_identities_exact": true,
+    "feature_order_matches_model": true,
+    "recomputed_scores_match": true,
+    "max_score_recompute_error": 5.551115123125783e-17,
+    "inputs_unchanged": true
+  },
+  "production_promoted": false,
+  "model_changed": false,
+  "labels_changed": false,
+  "state_changed": false
+}

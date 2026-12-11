@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-09-29T10:47:23.189261+00:00",
+  "experiment": "validation_only_incoming_legacy_readiness_specialist",
+  "hypothesis": "Keep legacy entry score threshold zero only on incoming/pullback/post-chop ready branches",
+  "train_only_joint_fit": true,
+  "train_only_specialist_fit": true,
+  "specialist_regularization": 1.0,
+  "specialist_regularization_source": "previously_selected_legacy_regularization",
+  "test_rows_decoded": false,
+  "test_features_used": false,
+  "test_labels_used": false,
+  "test_metrics_computed": false,
+  "selection_order": [
+    "validation_macro_action_recall_max",
+    "validation_joint_raw_log_loss_min",
+    "joint_regularization_max",
+    "plain_router_on_exact_tie"
+  ],
+  "raw_log_loss_scope": "joint_model_before_routing; identical within each paired gate comparison",
+  "incoming_setups": [
+    "breakout_after_half_ATR_body",
+    "learned_incoming_breakout",
+    "post_chop_retouch",
+    "short_approach_first_breakout"
+  ],
+  "gate_threshold": 0.0,
+  "explicit_confirmation_and_other_contexts_affected": false,
+  "author_direction_used_only_for_legacy_training_transform": true,
+  "runtime_specialist_features_use_predicted_direction": true,
+  "train_labelled_states": 354,
+  "validation_labelled_states": 74,
+  "train_scenarios": 267,
+  "specialist_fitting_state_count": 354,
+  "excluded_unlabelled_train_validation_states": 1567,
+  "experiments": [
+    {
+      "regularization": 0.01,
+      "incoming_specialist_gate": false,
+      "validation": {
+        "class_totals": {
+          "short": 31,
+          "wait": 12,
+          "long": 31
+        },
+        "class_correct": {
+          "short": 20,
+          "wait": 9,
+          "long": 24
+        },
+        "macro_action_recall": 0.7231182795698924,
+        "raw_log_loss": 1.022212573444829,
+        "counts": {
+          "entries": 62,
+          "entry_positive": 50,
+          "direction_correct": 52,
+          "joint_correct": 44,
+          "verified_waits": 12,
+          "premature": 3
+        },
+        "gate_changes": []
+      }
+    },
+    {
+      "regularization": 0.01,
+      "incoming_specialist_gate": true,
+      "validation": {
+        "class_totals": {
+          "short": 31,
+          "wait": 12,
+          "long": 31
+        },
+        "class_correct": {
+          "short": 20,
+          "wait": 9,
+          "long": 24
+        },
+        "macro_action_recall": 0.7231182795698924,
+        "raw_log_loss": 1.022212573444829,
+        "counts": {
+          "entries": 62,
+          "entry_positive": 46,
+          "direction_correct": 52,
+          "joint_correct": 44,
+          "verified_waits": 12,
+          "premature": 3
+        },
+        "gate_changes": [
+          {
+            "scenario_id": 240,
+            "cutoff_ms": 1775563200000,
+            "label": "long",
+            "previous_action": "short",
+            "gated_action": "wait",
+            "selected_setup": "breakout_after_half_ATR_body",
+            "legacy_score": -0.34808194145411997,
+            "improved": false,
+            "regressed": false
+          },
+          {
+            "scenario_id": 367,
+            "cutoff_ms": 1760860800000,
+            "label": "long",
+            "previous_action": "short",
+            "gated_action": "wait",
+            "selected_setup": "breakout_after_half_ATR_body",
+            "legacy_score": -0.7092568905967723,
+            "improved": false,
+            "regressed": false
+          },
+          {
+            "scenario_id": 371,
+            "cutoff_ms": 1748307600000,
+            "label": "long",
+            "previous_action": "short",
+            "gated_action": "wait",
+            "selected_setup": "breakout_after_half_ATR_body",
+            "legacy_score": -0.2862281841758797,
+            "improved": false,
+            "regressed": false
+          },
+          {
+            "scenario_id": 388,
+            "cutoff_ms": 1745301600000,
+            "label": "long",
+            "previous_action": "short",
+            "gated_action": "wait",
+            "selected_setup": "breakout_after_half_ATR_body",
+            "legacy_score": -0.36716031320634135,
+            "improved": false,
+            "regressed": false
+          }
+        ]
+      }
+    },
+    {
+      "regularization": 0.1,
+      "incoming_specialist_gate": false,
+      "validation": {
+        "class_totals": {
+          "short": 31,
+          "wait": 12,
+          "long": 31
+        },
+        "class_correct": {
+          "short": 21,
+          "wait": 8,
+          "long": 24
+        },
+        "macro_action_recall": 0.7060931899641577,
+        "raw_log_loss": 0.7673881936210927,
+        "counts": {
+          "entries": 62,
+          "entry_positive": 50,
+          "direction_correct": 55,
+          "joint_correct": 45,
+          "verified_waits": 12,
+          "premature": 4
+        },
+        "gate_changes": []
+      }
+    },
+    {
+      "regularization": 0.1,
+      "incoming_specialist_gate": true,
+      "validation": {
+        "class_totals": {
+          "short": 31,
+          "wait": 12,
+          "long": 31
+        },
+        "class_correct": {
+          "short": 21,
+          "wait": 8,
+          "long": 24
+        },
+        "macro_action_recall": 0.7060931899641577,
+        "raw_log_loss": 0.7673881936210927,
+        "counts": {
+          "entries": 62,
+          "entry_positive": 47,
+          "direction_correct": 55,
+          "joint_correct": 45,
+          "verified_waits": 12,
+          "premature": 4
+        },
+        "gate_changes": [
+          {
+            "scenario_id": 240,
+            "cutoff_ms": 1775563200000,
+            "label": "long",
+            "previous_action": "short",
+            "gated_action": "wait",
+            "selected_setup": "breakout_after_half_ATR_body",
+            "legacy_score": -0.34808194145411997,
+            "improved": false,
+            "regressed": false
+          },
+          {
+            "scenario_id": 371,
+            "cutoff_ms": 1748307600000,
+            "label": "long",
+            "previous_action": "short",
+            "gated_action": "wait",
+            "selected_setup": "breakout_after_half_ATR_body",
+            "legacy_score": -0.2862281841758797,
+            "improved": false,
+            "regressed": false
+          },
+          {
+            "scenario_id": 388,
+            "cutoff_ms": 1745301600000,
+            "label": "long",
+            "previous_action": "short",
+            "gated_action": "wait",
+            "selected_setup": "breakout_after_half_ATR_body",
+            "legacy_score": -0.36716031320634135,
+            "improved": false,
+            "regressed": false
+          }
+        ]
+      }
+    },
+    {
+      "regularization": 1.0,
+      "incoming_specialist_gate": false,
+      "validation": {
+        "class_totals": {
+          "short": 31,
+          "wait": 12,
+          "long": 31
+        },
+        "class_correct": {
+          "short": 22,
+          "wait": 7,
+          "long": 24
+        },
+        "macro_action_recall": 0.689068100358423,
+        "raw_log_loss": 0.8152148114938373,
+        "counts": {
+          "entries": 62,
+          "entry_positive": 50,
+          "direction_correct": 53,
+          "joint_correct": 46,
+          "verified_waits": 12,
+          "premature": 5
+        },
+        "gate_changes": []
+      }
+    },
+    {
+      "regularization": 1.0,
+      "incoming_specialist_gate": true,
+      "validation": {
+        "class_totals": {
+          "short": 31,
+          "wait": 12,
+          "long": 31
+        },
+        "class_correct": {
+          "short": 22,
+          "wait": 7,
+          "long": 24
+        },
+        "macro_action_recall": 0.689068100358423,
+        "raw_log_loss": 0.8152148114938373,
+        "counts": {
+          "entries": 62,
+          "entry_positive": 49,
+          "direction_correct": 53,
+          "joint_correct": 46,
+          "verified_waits": 12,
+          "premature": 5
+        },
+        "gate_changes": [
+          {
+            "scenario_id": 388,
+            "cutoff_ms": 1745301600000,
+            "label": "long",
+            "previous_action": "short",
+            "gated_action": "wait",
+            "selected_setup": "breakout_after_half_ATR_body",
+            "legacy_score": -0.36716031320634135,
+            "improved": false,
+            "regressed": false
+          }
+        ]
+      }
+    },
+    {
+      "regularization": 10.0,
+      "incoming_specialist_gate": false,
+      "validation": {
+        "class_totals": {
+          "short": 31,
+          "wait": 12,
+          "long": 31
+        },
+        "class_correct": {
+          "short": 21,
+          "wait": 4,
+          "long": 28
+        },
+        "macro_action_recall": 0.6379928315412187,
+        "raw_log_loss": 0.9670801122345178,
+        "counts": {
+          "entries": 62,
+          "entry_positive": 53,
+          "direction_correct": 52,
+          "joint_correct": 49,
+          "verified_waits": 12,
+          "premature": 8
+        },
+        "gate_changes": []
+      }
+    },
+    {
+      "regularization": 10.0,
+      "incoming_specialist_gate": true,
+      "validation": {
+        "class_totals": {
+          "short": 31,
+          "wait": 12,
+          "long": 31
+        },
+        "class_correct": {
+          "short": 21,
+          "wait": 4,
+          "long": 28
+        },
+        "macro_action_recall": 0.6379928315412187,
+        "raw_log_loss": 0.9670801122345178,
+        "counts": {
+          "entries": 62,
+          "entry_positive": 53,
+          "direction_correct": 52,
+          "joint_correct": 49,
+          "verified_waits": 12,
+          "premature": 8
+        },
+        "gate_changes": []
+      }
+    }
+  ],
+  "best_plain": {
+    "regularization": 0.01,
+    "incoming_specialist_gate": false,
+    "validation": {
+      "class_totals": {
+        "short": 31,
+        "wait": 12,
+        "long": 31
+      },
+      "class_correct": {
+        "short": 20,
+        "wait": 9,
+        "long": 24
+      },
+      "macro_action_recall": 0.7231182795698924,
+      "raw_log_loss": 1.022212573444829,
+      "counts": {
+        "entries": 62,
+        "entry_positive": 50,
+        "direction_correct": 52,
+        "joint_correct": 44,
+        "verified_waits": 12,
+        "premature": 3
+      },
+      "gate_changes": []
+    }
+  },
+  "best_gate": {
+    "regularization": 0.01,
+    "incoming_specialist_gate": true,
+    "validation": {
+      "class_totals": {
+        "short": 31,
+        "wait": 12,
+        "long": 31
+      },
+      "class_correct": {
+        "short": 20,
+        "wait": 9,
+        "long": 24
+      },
+      "macro_action_recall": 0.7231182795698924,
+      "raw_log_loss": 1.022212573444829,
+      "counts": {
+        "entries": 62,
+        "entry_positive": 46,
+        "direction_correct": 52,
+        "joint_correct": 44,
+        "verified_waits": 12,
+        "premature": 3
+      },
+      "gate_changes": [
+        {
+          "scenario_id": 240,
+          "cutoff_ms": 1775563200000,
+          "label": "long",
+          "previous_action": "short",
+          "gated_action": "wait",
+          "selected_setup": "breakout_after_half_ATR_body",
+          "legacy_score": -0.34808194145411997,
+          "improved": false,
+          "regressed": false
+        },
+        {
+          "scenario_id": 367,
+          "cutoff_ms": 1760860800000,
+          "label": "long",
+          "previous_action": "short",
+          "gated_action": "wait",
+          "selected_setup": "breakout_after_half_ATR_body",
+          "legacy_score": -0.7092568905967723,
+          "improved": false,
+          "regressed": false
+        },
+        {
+          "scenario_id": 371,
+          "cutoff_ms": 1748307600000,
+          "label": "long",
+          "previous_action": "short",
+          "gated_action": "wait",
+          "selected_setup": "breakout_after_half_ATR_body",
+          "legacy_score": -0.2862281841758797,
+          "improved": false,
+          "regressed": false
+        },
+        {
+          "scenario_id": 388,
+          "cutoff_ms": 1745301600000,
+          "label": "long",
+          "previous_action": "short",
+          "gated_action": "wait",
+          "selected_setup": "breakout_after_half_ATR_body",
+          "legacy_score": -0.36716031320634135,
+          "improved": false,
+          "regressed": false
+        }
+      ]
+    }
+  },
+  "selected": {
+    "regularization": 0.01,
+    "incoming_specialist_gate": false,
+    "validation": {
+      "class_totals": {
+        "short": 31,
+        "wait": 12,
+        "long": 31
+      },
+      "class_correct": {
+        "short": 20,
+        "wait": 9,
+        "long": 24
+      },
+      "macro_action_recall": 0.7231182795698924,
+      "raw_log_loss": 1.022212573444829,
+      "counts": {
+        "entries": 62,
+        "entry_positive": 50,
+        "direction_correct": 52,
+        "joint_correct": 44,
+        "verified_waits": 12,
+        "premature": 3
+      },
+      "gate_changes": []
+    }
+  },
+  "supports_gate": false,
+  "source_sha256": {
+    "feature_states.jsonl": "f17abf2fd9c5416870a1ce13be38b1dffb68623037d4bf2706b14c3247919ca2",
+    "market_v2/cases.jsonl": "e644575264c74bb021461b50119ef0304f88847de6dac0870968de3da40e8ccf"
+  },
+  "code_sha256": {
+    "train_unified_setup_candidate.py": "ac182edfba72ab0fd194e4c810ea0a69caa5d0e48c0fd2ceafd2fe5346194677",
+    "unified_setup_pipeline.py": "7b126306a47df0d4de183aa5be992fdaa5ae307261af729f3277c3858fcb7313",
+    "train_whole_approach_candidate.py": "bbb0e8d2678710553523a288e8d4e0fccaf02303714309ef3c363dbf9ae610c1",
+    "whole_approach_pipeline.py": "e8a90d0c3b9b22930b69f014c1f0b16d72f82d6e1c8e159204209007316021c9"
+  },
+  "production_code_modified": false,
+  "research_only": true,
+  "automatic_order_execution_allowed": false,
+  "selection_frozen_before_any_test_evaluation_of_gate": true,
+  "existing_test_corpus_previously_observed": true,
+  "conclusion": "No gain on predeclared validation objective. At best r=0.01, specialist only converts four wrong-direction entries to waits; verified waits and correct entries do not improve. Keep plain router on exact objective tie.",
+  "experiment_script_sha256": "3063b20bbf13fac00f8d42732a0d49e43bc8ac364ae5192cfe2a9745a4d693a0"
+}

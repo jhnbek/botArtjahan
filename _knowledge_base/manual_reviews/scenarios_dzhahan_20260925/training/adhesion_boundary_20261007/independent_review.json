@@ -1,0 +1,423 @@
+{
+  "schema": "adhesion_boundary_independent_review_v1",
+  "reviewer": "/root/boundary_independent_review",
+  "created_utc": "2026-10-07T04:41:47.133006+00:00",
+  "blocking_findings": [],
+  "code_sha256": {
+    "knowledge_bot/scenario_adhesion_boundary.py": "4e06ef52bc36a1fd4cf23c8f5629b4161755c98fbc928c3b5d4c09095b51516b",
+    "tests/test_adhesion_boundary.py": "dc981d6094bafb24b6643b42eb6308124da68831d1585f471909e6a8d2dc40fe",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_boundary_20261007/run_experiment.py": "fa1c5c5b61b969718564d1333e6affc8c652c10caf2fecd7e02bda56d875b492"
+  },
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_boundary_20261007/boundary_training_samples.json": "109e198339df42ca1ea1d4bca48a290272cdd695e3e39346f4100517c0013975",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_boundary_20261007/model.json": "3d179a4a160236834467d802cc0fd9d73e0da48a43ccc3f96aa9a7f3264de8b7"
+  },
+  "checks": {
+    "real_labelled_samples": 13,
+    "refit_matches_saved_model": true,
+    "original_sample_decisions_match_labels": 13,
+    "transformed_decisions_verified": 52,
+    "feature_invariance_comparisons": 312,
+    "transformations": [
+      "scale_0.001",
+      "scale_0.01",
+      "scale_1000",
+      "mirror_about_level"
+    ],
+    "future_poison_invariance_verified": 13,
+    "pre_close_rejections_verified": 13,
+    "frozen_prior24_reference_end_equals_group_start": true,
+    "real_model_midpoint_unknown": true,
+    "near_equal_class_bounds_unknown_in_fit_and_score": true,
+    "overlapping_numerical_support_midpoint_unknown": true,
+    "overlap_case_exact_endpoints_remain_continue_and_stop": true,
+    "nontrain_fit_splits_rejected": [
+      "validation",
+      "test",
+      "unknown"
+    ]
+  },
+  "resolved_findings": [
+    {
+      "issue": "Endpoint float drift changed actual #264 and ETH decisions under price scaling.",
+      "resolution": "Fit and score apply documented relative/absolute numerical equality tolerance 1e-12; all52 transformed real decisions verified."
+    },
+    {
+      "issue": "Numerical endpoint regions can overlap while the bounds themselves are not isclose.",
+      "resolution": "Score returns unknown/overlapping_numerical_support when a value is close to both bounds; synthetic 1.0 and1.0000000000015 midpoint verified."
+    }
+  ],
+  "transformation_checks": [
+    {
+      "sample_id": "BTC_20260703_append_2",
+      "transformation": "scale",
+      "scale": 0.001,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "BTC_20260703_append_2",
+      "transformation": "scale",
+      "scale": 0.01,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "BTC_20260703_append_2",
+      "transformation": "scale",
+      "scale": 1000.0,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "BTC_20260703_append_2",
+      "transformation": "mirror_about_level",
+      "scale": null,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "ETH_20260725_append_2",
+      "transformation": "scale",
+      "scale": 0.001,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "ETH_20260725_append_2",
+      "transformation": "scale",
+      "scale": 0.01,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "ETH_20260725_append_2",
+      "transformation": "scale",
+      "scale": 1000.0,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "ETH_20260725_append_2",
+      "transformation": "mirror_about_level",
+      "scale": null,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "ZEC_20260819_append_2",
+      "transformation": "scale",
+      "scale": 0.001,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "ZEC_20260819_append_2",
+      "transformation": "scale",
+      "scale": 0.01,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "ZEC_20260819_append_2",
+      "transformation": "scale",
+      "scale": 1000.0,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "ZEC_20260819_append_2",
+      "transformation": "mirror_about_level",
+      "scale": null,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "ZEC_20260819_append_3",
+      "transformation": "scale",
+      "scale": 0.001,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "ZEC_20260819_append_3",
+      "transformation": "scale",
+      "scale": 0.01,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "ZEC_20260819_append_3",
+      "transformation": "scale",
+      "scale": 1000.0,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "ZEC_20260819_append_3",
+      "transformation": "mirror_about_level",
+      "scale": null,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_2",
+      "transformation": "scale",
+      "scale": 0.001,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_2",
+      "transformation": "scale",
+      "scale": 0.01,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_2",
+      "transformation": "scale",
+      "scale": 1000.0,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_2",
+      "transformation": "mirror_about_level",
+      "scale": null,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_3",
+      "transformation": "scale",
+      "scale": 0.001,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_3",
+      "transformation": "scale",
+      "scale": 0.01,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_3",
+      "transformation": "scale",
+      "scale": 1000.0,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_3",
+      "transformation": "mirror_about_level",
+      "scale": null,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_4",
+      "transformation": "scale",
+      "scale": 0.001,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_4",
+      "transformation": "scale",
+      "scale": 0.01,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_4",
+      "transformation": "scale",
+      "scale": 1000.0,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_4",
+      "transformation": "mirror_about_level",
+      "scale": null,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_5",
+      "transformation": "scale",
+      "scale": 0.001,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_5",
+      "transformation": "scale",
+      "scale": 0.01,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_5",
+      "transformation": "scale",
+      "scale": 1000.0,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "XRP_20260721_append_5",
+      "transformation": "mirror_about_level",
+      "scale": null,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario264_append_2",
+      "transformation": "scale",
+      "scale": 0.001,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario264_append_2",
+      "transformation": "scale",
+      "scale": 0.01,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario264_append_2",
+      "transformation": "scale",
+      "scale": 1000.0,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario264_append_2",
+      "transformation": "mirror_about_level",
+      "scale": null,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario37_append_2",
+      "transformation": "scale",
+      "scale": 0.001,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario37_append_2",
+      "transformation": "scale",
+      "scale": 0.01,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario37_append_2",
+      "transformation": "scale",
+      "scale": 1000.0,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario37_append_2",
+      "transformation": "mirror_about_level",
+      "scale": null,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario37_append_3",
+      "transformation": "scale",
+      "scale": 0.001,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario37_append_3",
+      "transformation": "scale",
+      "scale": 0.01,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario37_append_3",
+      "transformation": "scale",
+      "scale": 1000.0,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario37_append_3",
+      "transformation": "mirror_about_level",
+      "scale": null,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario37_append_4",
+      "transformation": "scale",
+      "scale": 0.001,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario37_append_4",
+      "transformation": "scale",
+      "scale": 0.01,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario37_append_4",
+      "transformation": "scale",
+      "scale": 1000.0,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "scenario37_append_4",
+      "transformation": "mirror_about_level",
+      "scale": null,
+      "expected": "continue",
+      "actual": "continue"
+    },
+    {
+      "sample_id": "ETH_20260725_excluded_third_bar",
+      "transformation": "scale",
+      "scale": 0.001,
+      "expected": "stop",
+      "actual": "stop"
+    },
+    {
+      "sample_id": "ETH_20260725_excluded_third_bar",
+      "transformation": "scale",
+      "scale": 0.01,
+      "expected": "stop",
+      "actual": "stop"
+    },
+    {
+      "sample_id": "ETH_20260725_excluded_third_bar",
+      "transformation": "scale",
+      "scale": 1000.0,
+      "expected": "stop",
+      "actual": "stop"
+    },
+    {
+      "sample_id": "ETH_20260725_excluded_third_bar",
+      "transformation": "mirror_about_level",
+      "scale": null,
+      "expected": "stop",
+      "actual": "stop"
+    }
+  ],
+  "scope": {
+    "runtime_entry_or_trade_accuracy_verified": false,
+    "general_adhesion_detector_validated": false,
+    "market_window_diagnostics_rerun_in_this_review": false,
+    "full_test_suite_run_by_this_reviewer": false,
+    "review_is_not_independent_market_validation": true
+  }
+}

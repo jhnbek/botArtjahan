@@ -1,0 +1,33 @@
+{
+  "schema": "independent_bounded_PN_range_provider_review_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "provider_matches_direct_author_Pine_formula": true,
+    "only_ten_prior_closed_bars_used": true,
+    "subject_and_future_OHLC_ignored": true,
+    "caller_legacy_structural_ATR_cannot_change_PN": true,
+    "exact_range18_boundary_and_below": true,
+    "zero_and_subthreshold_width_at_large_price_fail": true,
+    "missing_gap_zero_invalid_history_unknown_no_fallback": true,
+    "retired_body_API_cannot_silently_reinterpret_arguments": true,
+    "case38_range_is_PN_independent_of_pullback_vote": true
+  },
+  "source_sha256": {
+    "knowledge_bot/detector_prototype.py": "47d6e9dbb6c69a0c1e328dd16046539519ba7bedc6525e771e60ef6d79508227",
+    "knowledge_bot/paranormal_scale.py": "0780c47a1c7ac74af7ff766504ec67194bf33874080f854a88528e293196abdd",
+    "knowledge_bot/level_structure.py": "f869ec8762f1d82af81a27da6549ac5d7cb8b4dccf41b68cd9ab9c039bc7a9c6",
+    "knowledge_bot/scenario_author_atr.py": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/review_paranormal_scale.py": "b4dc1b5ea8949526b5989b766ad91df44c2558d00151572c8f184cf7572d79e4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/author_instruction.json": "a9d3212f0ca176e4a8e9ec18d65ec9c2f2e3bbc3cbdde3f675d947db150ebb48"
+  },
+  "findings": [
+    "Author ATR is calculated before the assessed bar, independently of a potentially old structural ATR argument.",
+    "Missing or malformed prior history yields explicit unknown provider metadata; callers never fall back to a supplied legacy denominator.",
+    "The provider infers a regular observed cadence and supports UTC calendar months by formula-only index normalization; actual source timestamps stay in evidence.",
+    "Pure is_paranormal_range returns a boolean; it does not itself claim unknown provenance or grant a directional vote. Provider status must remain available for auditing missing history.",
+    "Zero-width and subthreshold/huge-price edges found during review must fail. Decimal-string price geometry matches the existing piercing convention and does not add a tolerance based on the absolute price.",
+    "This bounded provider review does not replace all-caller inventory, full public replay or model feature parity."
+  ],
+  "runtime_changed": false,
+  "automatic_order_execution_allowed": false
+}

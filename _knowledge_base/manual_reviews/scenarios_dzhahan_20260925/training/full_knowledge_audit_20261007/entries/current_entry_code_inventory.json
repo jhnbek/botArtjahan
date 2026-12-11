@@ -1,0 +1,881 @@
+[
+  {
+    "path": "knowledge_bot/detector_prototype.py",
+    "sha256": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+    "docstring": null,
+    "numeric_assignments": [
+      {
+        "line": 12,
+        "source": "NEAR_RETEST_BARS = 10"
+      },
+      {
+        "line": 13,
+        "source": "STRONG_NEAR_RETEST_BARS = 5"
+      },
+      {
+        "line": 14,
+        "source": "IDEAL_NEAR_RETEST_BARS = 3"
+      },
+      {
+        "line": 15,
+        "source": "FAR_RETEST_BARS = 30"
+      },
+      {
+        "line": 16,
+        "source": "VERY_FAR_RETEST_BARS = 60"
+      },
+      {
+        "line": 17,
+        "source": "MIN_DEPARTURE_BARS = 2"
+      },
+      {
+        "line": 18,
+        "source": "CONTACT_TOLERANCE_ATR = 0.02"
+      },
+      {
+        "line": 19,
+        "source": "DEPARTURE_DISTANCE_ATR = 0.20"
+      },
+      {
+        "line": 20,
+        "source": "CALCULATED_STOP_ATR = 0.10"
+      },
+      {
+        "line": 21,
+        "source": "WARNING_STOP_ATR = 0.10"
+      },
+      {
+        "line": 22,
+        "source": "MAX_STOP_ATR = 0.13"
+      },
+      {
+        "line": 23,
+        "source": "MIN_TARGET_R = 3.0"
+      },
+      {
+        "line": 24,
+        "source": "PREFERRED_TARGET_R = 4.0"
+      },
+      {
+        "line": 25,
+        "source": "FIXATION_LUFT_ATR = 0.01"
+      },
+      {
+        "line": 26,
+        "source": "FIXATION_RETURN_TOLERANCE_ATR = 0.03"
+      },
+      {
+        "line": 27,
+        "source": "VOLATILITY_FADE_RANGE_MULTIPLIER = 0.70"
+      },
+      {
+        "line": 28,
+        "source": "VOLATILITY_FADE_TWO_BAR_MULTIPLIER = 0.80"
+      },
+      {
+        "line": 29,
+        "source": "BSU_BPU_LUFT_STOP_MULTIPLIER = 0.20"
+      },
+      {
+        "line": 30,
+        "source": "BSU_BPU_LUFT_ATR_FALLBACK = 0.02"
+      },
+      {
+        "line": 31,
+        "source": "BSU_BPU_MAX_DRIFT_ATR = 0.20"
+      },
+      {
+        "line": 32,
+        "source": "BREAKOUT_CLOSE_NEAR_LEVEL_ATR = 0.50"
+      },
+      {
+        "line": 33,
+        "source": "BREAKOUT_CLOSE_VERY_NEAR_LEVEL_ATR = 0.10"
+      },
+      {
+        "line": 34,
+        "source": "CLOSE_AT_EXTREME_FRACTION = 0.20"
+      },
+      {
+        "line": 35,
+        "source": "CONSOLIDATION_LOOKBACK = 5"
+      },
+      {
+        "line": 36,
+        "source": "FALSE_BREAKOUT_LUFT_ATR = 0.02"
+      },
+      {
+        "line": 37,
+        "source": "PARANORMAL_BODY_ATR = 1.6"
+      },
+      {
+        "line": 161,
+        "source": "index = 0"
+      },
+      {
+        "line": 544,
+        "source": "score = 0.0"
+      },
+      {
+        "line": 1056,
+        "source": "score = 0.0"
+      },
+      {
+        "line": 1215,
+        "source": "score = 0.0"
+      },
+      {
+        "line": 1392,
+        "source": "volatility_fade = False"
+      },
+      {
+        "line": 1514,
+        "source": "opposite_planes = False"
+      },
+      {
+        "line": 2157,
+        "source": "stop_behind_reaction = False"
+      },
+      {
+        "line": 325,
+        "source": "required_passed = False"
+      },
+      {
+        "line": 330,
+        "source": "required_passed = True"
+      },
+      {
+        "line": 1530,
+        "source": "opposite_planes = True"
+      },
+      {
+        "line": 1645,
+        "source": "stop_on_correct_side = True"
+      }
+    ],
+    "rule_ids": [
+      "E34_legacy_detectors"
+    ]
+  },
+  {
+    "path": "knowledge_bot/entry_context.py",
+    "sha256": "e0cbbd2e607b437efb18f7e8ac3b6eb601e11a5364fa7c1f2e86d0ff03789ba0",
+    "docstring": "Layer 4: entry / TVH context engine.\n\nLayer 3 decides whether the current chart context prefers breakout or\nfalse-breakout/reversal. This module does not re-decide that scenario. It turns\nrecent execution-timeframe candles into candidate entry models and sends them to\nthe KB validators:\n\n  * fixation / return entry\n  * BSU / BPU limit entry\n  * TBX model validation\n  * risk / stop / take validation\n\nSource specs:\n  _knowledge_base/detector_specs/fixation_return_entry_spec.md\n  _knowledge_base/detector_specs/bsu_bpu_entry_spec.md\n  _knowledge_base/detector_specs/tbx_entry_models_spec.md\n  _knowledge_base/detector_specs/risk_stop_take_spec.md",
+    "numeric_assignments": [
+      {
+        "line": 62,
+        "source": "execution_lookback_bars: int = 96"
+      },
+      {
+        "line": 63,
+        "source": "setup_recent_bars: int = 6"
+      },
+      {
+        "line": 64,
+        "source": "stop_buffer_atr: float = 0.01"
+      },
+      {
+        "line": 65,
+        "source": "entry_luft_atr: float = 0.01"
+      }
+    ],
+    "rule_ids": [
+      "E34_legacy_detectors"
+    ]
+  },
+  {
+    "path": "knowledge_bot/evaluate_entry_timing_reviews.py",
+    "sha256": "1e3792ebba154b1f02c861bdddc4a88a8acc7a3b105b47d45c9456a0ae39303a",
+    "docstring": "Re-score frozen predictions against new author timing corrections only.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E20_95_boundary"
+    ]
+  },
+  {
+    "path": "knowledge_bot/research_portfolio.py",
+    "sha256": "3b59f00b6d13d0946c67375f2b9c87ead59445c999972d35afa6efb32a24c8f4",
+    "docstring": "Chronological, offline portfolio accounting for externally supplied entries.\n\nThis module does not discover levels, choose stops, or place orders. Signals\nmust be source-linked quotes at a minute open. Completed minute ranges resolve\noutcomes only at the next boundary, before subsequent entries are considered.",
+    "numeric_assignments": [
+      {
+        "line": 15,
+        "source": "MINUTE = 60_000"
+      },
+      {
+        "line": 185,
+        "source": "max_drawdown_money = max_drawdown_fraction = 0."
+      },
+      {
+        "line": 186,
+        "source": "ambiguous_minutes = 0"
+      },
+      {
+        "line": 187,
+        "source": "fees_paid = funding_cashflow = 0."
+      },
+      {
+        "line": 256,
+        "source": "changed = False"
+      },
+      {
+        "line": 301,
+        "source": "changed = True"
+      },
+      {
+        "line": 389,
+        "source": "changed = True"
+      },
+      {
+        "line": 313,
+        "source": "changed = True"
+      },
+      {
+        "line": 270,
+        "source": "changed = True"
+      }
+    ],
+    "rule_ids": [
+      "E31_risk_targets",
+      "E32_backtest_costs",
+      "E33_portfolio_version"
+    ]
+  },
+  {
+    "path": "knowledge_bot/research_portfolio_report.py",
+    "sha256": "4bb0ce8347c0636acaa0491a575472648e27efe49509ab1fd9f38d716035eeb8",
+    "docstring": "Attach auditable structural stops and run the four requested experiments.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E30_structural_stops"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_author_entry.py",
+    "sha256": "8239a022f58accd0a52a86d6b8c4909a884ba26d47dfa1959df85199e2081f76",
+    "docstring": "Resolve explicit author entry corrections without using execution OHLC as input.",
+    "numeric_assignments": [
+      {
+        "line": 6,
+        "source": "HOUR = 3_600_000"
+      }
+    ],
+    "rule_ids": [
+      "E02_early_immediate_D1_labels",
+      "E03_early_distance_labels",
+      "E04_retrospective_closest_labels",
+      "E06_closed_breakout_timing",
+      "E36_original_scope_alignment"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_breakout_approach.py",
+    "sha256": "68cea5018c281719e234e91c3826d27d02a79bb522edd89fdf02ce197320ee3d",
+    "docstring": "Author's partial LONG first-breakout filter; no model or trading integration.\n\nThe caller must supply the causally available approach-start anchor and its\ndistance to the level in H1 ATR, not the current remaining gap. Selection of\naccumulation boundaries and the ATR observation time is outside this helper.\nThe uninterrupted-approach flag must be independently established: H1 OHLC\ndoes not prove absence of an intrabar pullback. No detector is inferred here.",
+    "numeric_assignments": [
+      {
+        "line": 45,
+        "source": "permission = True"
+      },
+      {
+        "line": 51,
+        "source": "permission = False"
+      }
+    ],
+    "rule_ids": [
+      "E09_whole_approach",
+      "E10_extended_threshold"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_breakout_state.py",
+    "sha256": "5dabd90b3a84b66b2e63a6cd2e8d066300a3a9ac4396adff7517c8057e7dca38",
+    "docstring": "Symmetric, causal approach / pullback / post-chop retouch observations.\n\nThe 2026-09-29 author clarification permits an opposite-colour H1 >= .5 ATR\nafter an extended approach, or a new contact after chop ended on the approach\nside. An armed trigger is not an execution. H1 ranges never locate an intrabar\nfill or order a touch and pullback inside the same hour.",
+    "numeric_assignments": [
+      {
+        "line": 31,
+        "source": "extended = False"
+      },
+      {
+        "line": 33,
+        "source": "chop = False"
+      },
+      {
+        "line": 36,
+        "source": "repeat_armed = False"
+      },
+      {
+        "line": 77,
+        "source": "repeat_armed = False"
+      },
+      {
+        "line": 81,
+        "source": "chop = True"
+      },
+      {
+        "line": 82,
+        "source": "repeat_armed = False"
+      },
+      {
+        "line": 87,
+        "source": "chop = False"
+      },
+      {
+        "line": 88,
+        "source": "repeat_armed = True"
+      },
+      {
+        "line": 99,
+        "source": "chop = False"
+      }
+    ],
+    "rule_ids": [
+      "E09_whole_approach",
+      "E10_extended_threshold",
+      "E11_halfATR_body",
+      "E12_end_chop_and_retouch"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_confirmation_zone_policy.py",
+    "sha256": "2677dbc72e12de95839b7af8943e33672f181707acf53eb2aebf584a3ae0b032",
+    "docstring": "Explicit execution choice after H1 confirmation; no inferred policy selector.\n\nThe author may choose immediate confirmation or an observed 0.2--0.3% return.\nThat choice is an input policy, not a scenario ID or a model prediction. The\nexisting candidate and its default decisions remain reproducible. The new\npolicy never treats readiness, a future candle low, or an ATR quote as a fill.",
+    "numeric_assignments": [
+      {
+        "line": 19,
+        "source": "ZONE_MIN = 0.002"
+      },
+      {
+        "line": 20,
+        "source": "ZONE_MAX = 0.003"
+      }
+    ],
+    "rule_ids": [
+      "E14_zone_after_confirmation"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_corpus_scope.py",
+    "sha256": "1451decd625d1164efea12945a247b2f11aa73c5a2d255b717ba0d37296b197a",
+    "docstring": "Explicit author exclusions, shared by corpus preparation and training.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E05_exclusions",
+      "E36_original_scope_alignment"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_daily_body_breakout.py",
+    "sha256": "ff7de4250e6f7ade95a8e9e8de615e7c12bb180ec86681f6fca22085235ebb6f",
+    "docstring": "A completed D1 body crosses the supplied level and closes beyond it.\n\nThis is one direction premise, not an entry. It does not count mere continued\nlocation beyond the level, gaps whose whole body is beyond, or a returned LP\nas another independent close vote. No scenario IDs or labels are inspected.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E18_D1_body_continuation"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_entry_execution.py",
+    "sha256": "9fab996aeeaa13a1f20d34b307fec9ba767183c029c2d84e19b7c8bd9ebadaf8",
+    "docstring": "Research execution interface: observed triggers, pre-D1 context and deduplication.\n\nThis consumes frozen model readiness but never presents readiness as an entry.\nNo scenario IDs or teacher labels are accepted. It does not place orders.",
+    "numeric_assignments": [
+      {
+        "line": 124,
+        "source": "signal=True"
+      }
+    ],
+    "rule_ids": [
+      "E01_daily_permission",
+      "E07_H1_ATR_entry",
+      "E12_end_chop_and_retouch",
+      "E15_dailyLP_near_far",
+      "E16_PN_widening",
+      "E17_readiness_execution",
+      "E18_D1_body_continuation",
+      "E24_323_acceptance"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_entry_policy.py",
+    "sha256": "757e9d6336f0a794e55325704d8914a132423d85dcba15ec7ba400871b291946",
+    "docstring": "Combine learned direction and entry timing as closed-bar research advice.\n\nThis module never places orders, changes existing entry rules or infers a stop.\nThe last closed H1 price is only a planning reference, not an execution price.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E01_daily_permission"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_entry_revision.py",
+    "sha256": "4e80938b29dd030507974139baa1665a18ceb587f996c7b9cd0f5fb10470ad35",
+    "docstring": "Combined research entry revision; no baseline replacement or live orders.\n\nRestore a selected full confirmation ending pre-D1 chop, and distinguish a\ndistant first preconfirmed impulse from its later closed H1 false return.\nThe underlying prior-ATR family still has an unresolved author disagreement;\nthe composite is an experiment, not a globally validated strategy selector.",
+    "numeric_assignments": [],
+    "rule_ids": []
+  },
+  {
+    "path": "knowledge_bot/scenario_extended_confirmation_retest.py",
+    "sha256": "19346730ea2a324c8f3828b3f7870b13b6e7c3b49c54e90d2dd8eb18d2b3df38",
+    "docstring": "Research route for a distant first confirmation after an extended approach.\n\nObserve the D1 boundary once: a first uninterrupted breakout already has a\nwhole H1 beyond the level, but its close is distant. The old full/ATR arms do\nnot authorize chasing it. A fresh, closed H1 false return may reconfirm the\ndirection. This bounded route does not make every hourly false breakout an\nentry. Family selection remains a research convention, never a case ID.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E21_145_retest"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_full_bar_confirmation.py",
+    "sha256": "a57d8124b86357727776b1f76a5afdea5d3ed1e2d9ec2a711f08761725b795b1",
+    "docstring": "Separate entry setup: closed breakout, then a full H1 beyond the level.\n\nNo .5 ATR counterbar, candle colour, or previous chop is required. The setup\nmust be selected independently; this module does not choose which strategy to\nuse. A close-time research signal is not an assumed fill or an order.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E13_separate_full_H1",
+      "E14_zone_after_confirmation"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_full_h1_zone_tie.py",
+    "sha256": "a7663bc26fbfb0d92d135cfb6a614619f35f12982ebeff2b2ac3685c0b781f51",
+    "docstring": "Resolve a positive D1 tie for an already executable fresh full-H1 zone entry.\n\nThe existing full-bar family records a typed confirmation and proximity policy,\nnot the string trigger used by the older D1 tie resolver. This adapter bridges\nthat representation only. It never creates a missing family, changes votes,\nchooses an opposite side, or revives a previous full-H1 confirmation.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E28_260_early"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_hourly_atr.py",
+    "sha256": "bcdfa41daca51c4eb968ef13f2fe6a1f1b4a36ccb5bb1916228c1b31079fdb47",
+    "docstring": "Closed-H1 port of the locally documented Pine 5/150%/50% excerpt.\n\nThis is an explicitly chosen project convention, not the distinct manual\nselection of five similar candles. The full Pine program is unavailable.",
+    "numeric_assignments": [
+      {
+        "line": 10,
+        "source": "HOUR = 3_600_000"
+      }
+    ],
+    "rule_ids": [
+      "E07_H1_ATR_entry",
+      "E08_H1_ATR_formula"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_pre_daily_chop_confirmation.py",
+    "sha256": "74b664458cca43d4b2f152a8161e489ebc5144e6449b2f6bf5ce8afa3dde3a6b",
+    "docstring": "Restore a selected full-H1 confirmation ending chop begun before D1.\n\nThis candidate only changes execution of an already model-selected full-bar\nfamily. It does not choose a new direction or override D1 false-breakout and\nprior-ATR policies. The preserved baseline modules remain unchanged.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E22_preD1_chop"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_pre_daily_reclaim.py",
+    "sha256": "ee0110e7bcbda40c881036f198b16f90c552ac5b1557a0033069161003074501",
+    "docstring": "Bounded research candidate for a completed reclaim at the D1 permission.\n\nThe author permits an immediate D1 alternative in the fitting example. The\ncombination of an earlier full H1, a prior half-ATR counterbody and a closed\ntwo-bar reclaim is a conservative family-selection convention, not a newly\nasserted universal author rule. No scenario IDs or caption labels enter here.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E23_preD1_reclaim"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_prior_atr_chop.py",
+    "sha256": "41977ddec3edd2d38e03c416c16452cb1d35540b3e0359a3f848b124f4efedc0",
+    "docstring": "Bounded prior-ATR/chop restriction around a closed D1 permission.\n\nThe author's 195/173 clarification distinguishes an ATR already traversed in\nan unresolved extended-breakout episode from its first later achievement.\nThis candidate wraps the preserved execution interface. It does not enable\nthe separately rejected hourly-false-breakout candidate or place orders.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E19_priorATR_chop"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_retained_chop_breakout.py",
+    "sha256": "48ff53a080dbfe309c6c28ae0c741ce95f06ad36024d6499bf761c0c01edf422",
+    "docstring": "Retain an original D1 body-breakout during subsequent H1 chop.\n\nThe author keeps the original scenario after opposite H1 closes and allows\nits observed one-H1-ATR trigger. This version adds that missing route only\nwhen confirmed D1 prerequisites still have a strict matching majority. It\ndoes not infer a reverse-LP family, replace other explicit entry obligations,\nfit weights, reset the scenario clock, or place orders.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E26_181_retained_chop"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_reviewed_h1_lp_veto.py",
+    "sha256": "c8387de35c4935132109dfd63023d3bdbdffcdd4f000d8b8cea5ecd717943bcd",
+    "docstring": "Source-reviewed veto of one H1 LP used to resolve a positive D1 tie.\n\nThis consumes an explicit author's rejection of an exact closed H1 pattern.\nIt does not detect a universal dangerous-wick ratio, create an opposite entry,\nchange daily votes, or prohibit later independent direction confirmations.\nSource bytes must be verified by the caller before supplying the review.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E29_307_veto"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+    "sha256": "faf780f2af56ca499932a9aa5edbecb0749a48e417d70711658c0cb51d1e0689",
+    "docstring": "Observed ATR entry after a source-reviewed failure of the opposite D1 LP.\n\nThe author-reviewed train example supplies no reaction and a long ATR entry.\nThis module consumes that explicit supervision; it does not invent a general\nno-reaction/accumulation detector, infer reviews from scenario IDs, or fit data.\nSource bytes must be verified by the caller before supplying a review.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E07_H1_ATR_entry",
+      "E27_reverseLP_ATR"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_setup_expiry.py",
+    "sha256": "8d18b9233b777161828ac7fd84279255b492cf37d13a91d4e740fc6803947e4f",
+    "docstring": "Causal 30-hour lifetime for an unexecuted scenario's entry opportunity.\n\nThe formation time belongs to the scenario, never to its latest H1 confirmation\nor quote. This controls entry signals only; it does not close existing trades.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E25_expiry"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_training_rules.py",
+    "sha256": "ef5641296ed4bb0365a72acc4230505db45817997e8bc7db3cb95b8a967a1ee1",
+    "docstring": "Versioned knowledge contract for the manually reviewed Dzhahan examples.\n\nThe contract records what can be learned from the existing annotations.  It\ndoes not turn annotated, hindsight charts into price/outcome ground truth and\ndoes not override the robot's causal OHLC detectors.  Source hashes pin the\nspecific local knowledge and algorithm versions used by an offline run.",
+    "numeric_assignments": [
+      {
+        "line": 19,
+        "source": "PARANORMAL_MIN_BODY_ATR = 1.6"
+      },
+      {
+        "line": 20,
+        "source": "ATR_PERIOD = 14"
+      },
+      {
+        "line": 21,
+        "source": "DAILY_HISTORY_MONTHS = 18"
+      },
+      {
+        "line": 22,
+        "source": "MINIMUM_LEVEL_SPACING_PERCENT = 1.5"
+      }
+    ],
+    "rule_ids": [
+      "E01_daily_permission"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scn002_spec_driven_backtest.py",
+    "sha256": "5640346cc66bb4717eae1215de98255ee408286fdc7441f1e761cdcd6ad26a41",
+    "docstring": "SCN-002 spec-driven false-breakout backtest.\n\nThis v2 uses `_knowledge_base/detector_specs/` as the controlling source instead\nof the earlier proxy thresholds. It intentionally surfaces manual-only parts of\nthe lecture/spec logic in `manual_review_needed` instead of pretending D1 candles\ncan fully replace visual H1/M5 execution review.",
+    "numeric_assignments": [
+      {
+        "line": 43,
+        "source": "pivot_k: int = 3"
+      },
+      {
+        "line": 44,
+        "source": "atr_period: int = 14"
+      },
+      {
+        "line": 45,
+        "source": "contact_tol_atr: float = 0.02"
+      },
+      {
+        "line": 46,
+        "source": "level_merge_tol_atr: float = 0.08"
+      },
+      {
+        "line": 47,
+        "source": "departure_atr: float = 0.20"
+      },
+      {
+        "line": 48,
+        "source": "min_departure_bars: int = 2"
+      },
+      {
+        "line": 49,
+        "source": "near_retest_bars: int = 10"
+      },
+      {
+        "line": 50,
+        "source": "far_retest_bars: int = 30"
+      },
+      {
+        "line": 51,
+        "source": "very_far_retest_bars: int = 60"
+      },
+      {
+        "line": 52,
+        "source": "close_near_level_atr: float = 0.50"
+      },
+      {
+        "line": 53,
+        "source": "no_consolidation_lookback: int = 10"
+      },
+      {
+        "line": 54,
+        "source": "no_consolidation_min_near_closes: int = 3"
+      },
+      {
+        "line": 55,
+        "source": "compression_lookback: int = 5"
+      },
+      {
+        "line": 56,
+        "source": "range_compression_ratio: float = 0.70"
+      },
+      {
+        "line": 58,
+        "source": "atr_consumed_strong: float = 1.0"
+      },
+      {
+        "line": 59,
+        "source": "atr_consumed_warning: float = 0.5"
+      },
+      {
+        "line": 60,
+        "source": "luft_atr: float = 0.02"
+      },
+      {
+        "line": 61,
+        "source": "stop_luft_atr: float = 0.02"
+      },
+      {
+        "line": 62,
+        "source": "max_stop_atr: float = 0.13"
+      },
+      {
+        "line": 63,
+        "source": "warn_stop_atr: float = 0.10"
+      },
+      {
+        "line": 64,
+        "source": "min_room_r: float = 3.0"
+      },
+      {
+        "line": 65,
+        "source": "target_r: float = 3.0"
+      },
+      {
+        "line": 66,
+        "source": "fee_rate: float = 0.001"
+      },
+      {
+        "line": 67,
+        "source": "min_score: float = 5.0"
+      },
+      {
+        "line": 68,
+        "source": "reject_manual_review: bool = False"
+      },
+      {
+        "line": 69,
+        "source": "require_far_retest_for_auto: bool = True"
+      },
+      {
+        "line": 78,
+        "source": "touch_count: int = 0"
+      },
+      {
+        "line": 97,
+        "source": "r_multiple: float = 0.0"
+      },
+      {
+        "line": 381,
+        "source": "score = 0.0"
+      },
+      {
+        "line": 344,
+        "source": "room_r = 0.0"
+      }
+    ],
+    "rule_ids": [
+      "E34_legacy_detectors"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scn002_strict_kb_backtest.py",
+    "sha256": "964469e6c42e6a5bdaeb19c326349e3926e8a82a3bb58f7c3c2daebed1d26f9b",
+    "docstring": "SCN-002 false-breakout reversal backtest — STRICT to the knowledge base.\n\nWhy this file exists\n--------------------\nThe user asked to backtest SCN-002 (\"ложный пробой / отбой / разворот\") strictly\naccording to their own knowledge base, and to produce honest winrate / PnL / R.\n\nThe rulebook cards in `_knowledge_base/rulebook/` are still draft skeletons\n(Entry/Stop/Take sections are TODO), so the *operational thresholds* are taken\ndirectly from the lecture evidence quoted inside those cards and from the formal\nSCN-002 decision gates / data requirements:\n\n  * Far retest  : price returns to a level untouched for >= 30 bars (урок 26).      -> FAR_RETEST_DAYS\n  * False break : bar sweeps the level, then price closes back behind it /          -> 2-bar false breakout\n                  next bar returns (урок 19/20: \"ложный пробой 2 бара\").\n  * Sharp approach / paranormal bar leads to reversal (урок 27/31).                 -> PARANORMAL_ATR_MULT\n  * Close > 50% ATR beyond the level => continuation, NOT reversal (урок 27).       -> reject filter\n  * Stop sits behind the false-breakout extreme (урок 33, gate SCN002-GATE-004).    -> stop anchor\n  * Minimum 3R room to target, else no trade (gate SCN002-GATE-004).                -> TP_R\n\nAnti-lookahead\n--------------\nEvery decision at bar i uses only closed bars <= i. ATR and pivots are computed\nfrom past bars only. Pivot levels are confirmed only after PIVOT_K bars. Outcome\nis simulated strictly on bars after the entry bar.\n\nData\n----\nReal public Binance spot monthly klines (https://data.binance.vision). No API key.",
+    "numeric_assignments": [
+      {
+        "line": 78,
+        "source": "r_multiple: float = 0.0"
+      },
+      {
+        "line": 200,
+        "source": "pivot_k: int = 3"
+      },
+      {
+        "line": 201,
+        "source": "atr_period: int = 14"
+      },
+      {
+        "line": 202,
+        "source": "far_retest_days: int = 30"
+      },
+      {
+        "line": 204,
+        "source": "require_paranormal: bool = True"
+      },
+      {
+        "line": 205,
+        "source": "close_atr_reject: float = 0.5"
+      },
+      {
+        "line": 206,
+        "source": "level_tol_atr: float = 0.25"
+      },
+      {
+        "line": 207,
+        "source": "tp_r: float = 3.0"
+      },
+      {
+        "line": 208,
+        "source": "stop_buffer_atr: float = 0.10"
+      },
+      {
+        "line": 209,
+        "source": "fee_rate: float = 0.001"
+      },
+      {
+        "line": 93,
+        "source": "m = 1"
+      }
+    ],
+    "rule_ids": [
+      "E34_legacy_detectors"
+    ]
+  },
+  {
+    "path": "knowledge_bot/scn003_bsu_bpu_m5_backtest.py",
+    "sha256": "846e703f9b093ea8069c83a3afa5210172c81da13025c407ef21e9291aef6ecb",
+    "docstring": "SCN-003 BSU/BPU limit-entry backtest (faithful core model).\n\nThis implements the CORE Gerchik entry the earlier scripts skipped:\n\n  D1 daily scenario  -> direction gate  (trend_context_spec.md)\n  D1/H... level (BSU) -> level to defend (level_selection_strength_spec.md)\n  M5 BPU1 + BPU2      -> two consecutive same-zone confirmations\n                         (bsu_bpu_entry_spec.md)\n  limit + luft        -> entry near level, short stop, room >= 3R\n                         (risk_stop_take_spec.md)\n\nKey fidelity points vs the proxy/v2 scripts:\n  * Direction is NOT chosen from local price structure. It is set by the D1\n    global trend (the \"daily scenario\"). Counter-trend and range are skipped,\n    matching the spec hard reject \"breakout/entry against global trend\".\n  * Execution is on M5 (5m), the spec-preferred timeframe, not H1.\n  * Trigger requires BPU1 then BPU2 in the same zone, consecutive, with reset\n    if a bar closes through the level against the model.\n  * Risk uses the previous completed Daily ATR (risk_stop_take_spec.md), no\n    look-ahead.\n\nThe D1 swing structure + nearest-level selection that the KB leaves as\n`Manual Remains` is mechanized here with confirmed fractal pivots. That is an\napproximation of a human-drawn level, surfaced honestly rather than hidden.\n\nSource specs:\n  _knowledge_base/detector_specs/bsu_bpu_entry_spec.md\n  _knowledge_base/detector_specs/tbx_entry_models_spec.md\n  _knowledge_base/detector_specs/trend_context_spec.md\n  _knowledge_base/detector_specs/risk_stop_take_spec.md",
+    "numeric_assignments": [
+      {
+        "line": 58,
+        "source": "pivot_wing: int = 3"
+      },
+      {
+        "line": 59,
+        "source": "trend_pivots: int = 4"
+      },
+      {
+        "line": 60,
+        "source": "daily_atr_period: int = 14"
+      },
+      {
+        "line": 63,
+        "source": "approach_atr_frac: float = 0.35"
+      },
+      {
+        "line": 64,
+        "source": "touch_atr_frac: float = 0.06"
+      },
+      {
+        "line": 65,
+        "source": "break_atr_frac: float = 0.04"
+      },
+      {
+        "line": 68,
+        "source": "bpu_max_gap: int = 0"
+      },
+      {
+        "line": 71,
+        "source": "min_touches: int = 2"
+      },
+      {
+        "line": 72,
+        "source": "touch_lookback_bars: int = 576"
+      },
+      {
+        "line": 73,
+        "source": "near_retest_max_bars: int = 60"
+      },
+      {
+        "line": 74,
+        "source": "far_retest_reject_bars: int = 360"
+      },
+      {
+        "line": 75,
+        "source": "parabolic_run_bars: int = 12"
+      },
+      {
+        "line": 76,
+        "source": "parabolic_run_atr: float = 1.0"
+      },
+      {
+        "line": 77,
+        "source": "vol_fade_ratio: float = 0.70"
+      },
+      {
+        "line": 78,
+        "source": "min_score: float = 5.0"
+      },
+      {
+        "line": 81,
+        "source": "luft_frac_of_stop: float = 0.20"
+      },
+      {
+        "line": 82,
+        "source": "max_stop_atr_frac: float = 0.13"
+      },
+      {
+        "line": 83,
+        "source": "warn_stop_atr_frac: float = 0.10"
+      },
+      {
+        "line": 84,
+        "source": "min_room_r: float = 3.0"
+      },
+      {
+        "line": 85,
+        "source": "rr_target: float = 3.0"
+      },
+      {
+        "line": 86,
+        "source": "fill_window_bars: int = 12"
+      },
+      {
+        "line": 87,
+        "source": "trade_timeout_bars: int = 288"
+      },
+      {
+        "line": 88,
+        "source": "fee_rate: float = 0.0004"
+      },
+      {
+        "line": 198,
+        "source": "r_net: float = 0.0"
+      },
+      {
+        "line": 231,
+        "source": "touches = 0"
+      },
+      {
+        "line": 233,
+        "source": "in_contact = False"
+      },
+      {
+        "line": 265,
+        "source": "vol_fade = False"
+      },
+      {
+        "line": 273,
+        "source": "comp = False"
+      },
+      {
+        "line": 288,
+        "source": "score = 0.0"
+      },
+      {
+        "line": 310,
+        "source": "i = 0"
+      },
+      {
+        "line": 363,
+        "source": "gap = 0"
+      },
+      {
+        "line": 240,
+        "source": "in_contact = True"
+      },
+      {
+        "line": 242,
+        "source": "in_contact = False"
+      }
+    ],
+    "rule_ids": [
+      "E34_legacy_detectors"
+    ]
+  },
+  {
+    "path": "knowledge_bot/unified_setup_pipeline.py",
+    "sha256": "7b126306a47df0d4de183aa5be992fdaa5ae307261af729f3277c3858fcb7313",
+    "docstring": "Joint WAIT/SHORT/LONG research model with causal, branch-local rules.\n\nNo scenario identity, captions, author direction or future entry hour is an\ninference input. Other learned patterns remain readiness only: selecting the\ncomplete author's strategy family is a separate, partially labelled problem.",
+    "numeric_assignments": [],
+    "rule_ids": [
+      "E15_dailyLP_near_far",
+      "E35_frozen_models"
+    ]
+  }
+]

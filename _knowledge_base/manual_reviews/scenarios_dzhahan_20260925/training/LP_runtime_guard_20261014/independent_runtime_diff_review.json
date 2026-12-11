@@ -1,0 +1,137 @@
+{
+  "schema": "independent_LP_prebar_diff_review_v1",
+  "all_checks_passed": true,
+  "scope": "Bounded isolated candidate review; no claim of full-corpus or runtime publication success.",
+  "compiled_files": 208,
+  "changed_files": [
+    "detector_prototype.py",
+    "false_breakout_context.py",
+    "level_discovery.py",
+    "level_origin_context.py",
+    "level_structure.py",
+    "scenario_author_model_features.py",
+    "scenario_training_rules.py",
+    "unified_setup_pipeline.py"
+  ],
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/LP_runtime_guard_20261014/candidate_runtime/detector_prototype.py": "bf4a3ff2f68f3900d3b8827a7efcb1509005399596589449d329740ea80be2cd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/LP_runtime_guard_20261014/candidate_runtime/false_breakout_context.py": "1607b77c7b7279b38962e758c574404b745c4341ba46afa35bed0561f1ccf8bd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/LP_runtime_guard_20261014/candidate_runtime/level_discovery.py": "692ca388a43589a8ac8e30ddd3b7ba1ba835cc64f0c4656f0f2f5f28c26355ad",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/LP_runtime_guard_20261014/candidate_runtime/level_origin_context.py": "e7bc67b448925b12d7a5c8d2c8ec0cb211fa2e4599929387f8ac8ef7d55708e9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/LP_runtime_guard_20261014/candidate_runtime/level_structure.py": "7d5c33367b5e722b969ff4d15559f7cdca16c657947087d385741fd79c6ed900",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/LP_runtime_guard_20261014/candidate_runtime/scenario_author_model_features.py": "ea3fee9d97effcd56f0af85fa036ba4c57a1dae87f8884109efe43793f68d1cd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/LP_runtime_guard_20261014/candidate_runtime/scenario_training_rules.py": "746bc6ed3b39614e70034b7ac0f1bafc170d70650cabf5f36a8cc5970e917ed1",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/LP_runtime_guard_20261014/candidate_runtime/unified_setup_pipeline.py": "1f21951b6c700d7eb9970f81a1680d8531623eec194dca9b8cf0c4a1e11450c6"
+  },
+  "test_artifacts": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/LP_runtime_guard_20261014/test_runtime_prebar.py": "898bb52083fbceba61522f811c56f57c08c8056b152cfafafc12ede79faad982",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/LP_runtime_guard_20261014/runtime_prebar_tests_attempt4.json": "c1457310585037426418fe08eced271f93a86c6fdcdfc5a067e2627ec8559f22",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/LP_runtime_guard_20261014/runtime_prebar_tests_attempt4.log": "519a60a1663b1afdf1dd33576829e0ba687ba629d04873dfc98794a24796f9c0",
+    "tests/test_false_breakout_prebar.py": "0c3cdb9e7cf88d1b946e7d87445fe450d50628723714a7431573cc772a06eaf2"
+  },
+  "independent_candidate_tests": 18,
+  "permanent_root_tests_added": 18,
+  "permanent_root_tests_executed": false,
+  "findings": [
+    {
+      "id": "missing_wick_import",
+      "severity": "blocking_at_detection",
+      "status": "fixed_by_parent_then_independently_verified",
+      "path": "candidate_runtime/level_origin_context.py",
+      "description": "New consecutive-crossing branch called wick_is_piercing without an import. Parent added relative/CLI imports; direct prior_origin regression passes both directions."
+    },
+    {
+      "id": "implicit_LP2_consumers",
+      "status": "reviewed",
+      "description": "reaction_after now cannot bridge an ordinary failed crossing merely because next close returns; confirming_contact and penetration_limit exclude a returning LP2 bar only if its first bar had a noncrossing predecessor. Existing kind/sign mapping is preserved."
+    },
+    {
+      "id": "luft_and_threshold",
+      "status": "verified",
+      "description": "Exact touch and 0.026 percent penetration do not block the next clean LP or turn adjacent contacts into chop; inclusive 0.03 percent does. No new ATR or percent threshold introduced."
+    },
+    {
+      "id": "BTC_author_example",
+      "status": "verified",
+      "description": "59081.4 is crossed on June28 and June29. June30 is chop known at its close; June30-July1 does not become LP2. June25 low remains58042.6 and June30 low is higher. This verifies event classification, not automatic anchor selection."
+    },
+    {
+      "id": "producer_inventory",
+      "status": "reviewed_no_additional_active_classifier_bypass_found",
+      "description": "level_events, prior_origin_false_breakouts, _two_bar_rejection, false_breakout_events and detector_prototype.detect_false_breakout_reversal now inspect prebar. Current scenario pipelines consume level_events via the versioned author geometry. Breakout-failure/retest hints are not confirmed LP1/LP2 producers; raw continuous feature measurements retain their meaning."
+    },
+    {
+      "id": "new_schema",
+      "status": "reviewed",
+      "description": "Changed context/model schemas explicitly require new feature/refit artifacts; this review does not approve candidate model activation."
+    },
+    {
+      "id": "legacy_depth_policy",
+      "status": "preexisting_scope_limit",
+      "description": "Some legacy level/advisor APIs still classify their subject wick with legacy ATR luft while their new prebar crossing test uses author0.03. The current author scenario geometry passes the explicit0.03 hook. This patch does not silently migrate all legacy subject-depth policies."
+    }
+  ],
+  "fixture_source": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+    "sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "bars": [
+      {
+        "open_time": "2026-06-25T00:00:00Z",
+        "open_time_ms": 1782345600000,
+        "open": 61054.7,
+        "high": 61942.3,
+        "low": 58042.6,
+        "close": 59767.3,
+        "volume": 141268.103,
+        "close_time_ms": 1782345600000,
+        "evidence_source": "botArtjahan\\_knowledge_base\\live_market_cache\\bybit_linear_BTCUSDT_1d.json"
+      },
+      {
+        "open_time": "2026-06-28T00:00:00Z",
+        "open_time_ms": 1782604800000,
+        "open": 59995.3,
+        "high": 60522.5,
+        "low": 58860.0,
+        "close": 59550.4,
+        "volume": 45106.813,
+        "close_time_ms": 1782604800000,
+        "evidence_source": "botArtjahan\\_knowledge_base\\live_market_cache\\bybit_linear_BTCUSDT_1d.json"
+      },
+      {
+        "open_time": "2026-06-29T00:00:00Z",
+        "open_time_ms": 1782691200000,
+        "open": 59550.4,
+        "high": 60775.0,
+        "low": 58850.6,
+        "close": 60224.0,
+        "volume": 106823.016,
+        "close_time_ms": 1782691200000,
+        "evidence_source": "botArtjahan\\_knowledge_base\\live_market_cache\\bybit_linear_BTCUSDT_1d.json"
+      },
+      {
+        "open_time": "2026-06-30T00:00:00Z",
+        "open_time_ms": 1782777600000,
+        "open": 60224.0,
+        "high": 60249.0,
+        "low": 58156.7,
+        "close": 58603.5,
+        "volume": 82689.682,
+        "close_time_ms": 1782777600000,
+        "evidence_source": "botArtjahan\\_knowledge_base\\live_market_cache\\bybit_linear_BTCUSDT_1d.json"
+      },
+      {
+        "open_time": "2026-07-01T00:00:00Z",
+        "open_time_ms": 1782864000000,
+        "open": 58603.5,
+        "high": 61325.3,
+        "low": 57755.8,
+        "close": 60000.0,
+        "volume": 110530.621,
+        "close_time_ms": 1782864000000,
+        "evidence_source": "botArtjahan\\_knowledge_base\\live_market_cache\\bybit_linear_BTCUSDT_1d.json"
+      }
+    ]
+  },
+  "production_files_edited": false,
+  "candidate_files_edited_by_reviewer": false
+}

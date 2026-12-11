@@ -1,0 +1,116 @@
+{
+  "schema": "held_contact_experiment_result_v1",
+  "recommendation": "Do not promote this standalone candidate. The legitimate June30 contact and 58042 selection are restored, but representative choice loses the 65782.7 working level, and 85211 still loses spacing competition.",
+  "scope": "Same frozen closed BTC D1 snapshot; author ATR, PN range1.8 and price piercing0.03% unchanged. No runtime, model, state or old report changes.",
+  "source_scope_sha256": "7ad114928961c3f72d4dc62abb5a201fb01eeab7ca200aea47824328d46f9c17",
+  "tests": {
+    "count": 13,
+    "passed": true,
+    "verification_sha256": "6f8936e125993767ef8031f752ed2b6699a2f1eacf20d39100a3438611bb5a7f"
+  },
+  "full_replay": {
+    "before_candidates": 169,
+    "after_candidates": 169,
+    "before_kept": 20,
+    "after_kept": 20,
+    "changed_records": 10,
+    "seconds": 14.45492159994319,
+    "verification_sha256": "e90e1b63ea3ec37501277156a4d789dd83ec8d006fde6d0106c6afb4cad0e7a7",
+    "closed_D1_count": 701,
+    "last_closed_D1_open": 1790035200000
+  },
+  "focus": {
+    "58042.6": {
+      "decision": "kept",
+      "origin_unchanged": "2026-06-25T00:00:00+00:00",
+      "clean_contacts": 2,
+      "readiness": {
+        "basis": "held_retest_with_ordinary_departure",
+        "indices": [
+          611,
+          616
+        ],
+        "known_index": 621,
+        "ordinary_departure": {
+          "indices": [
+            611,
+            616
+          ],
+          "known_index": 621,
+          "ordinary_reaction_atr": 1.5388612876118586,
+          "LP_positive_gain_excluded": 1396.5
+        },
+        "fabricated_fast_reaction": false
+      },
+      "known_at": "2026-07-06T00:00:00Z",
+      "June26_rejected": true,
+      "July1_LP_excluded": true,
+      "no_fabricated_fast_episode": true
+    },
+    "85211.1": {
+      "decision": "rejected",
+      "reasons": [
+        "too_close_to_stronger_level"
+      ],
+      "stronger_price": 84244.0,
+      "strength_score": 5.07991141782153,
+      "stronger_score": 12.067496765463057,
+      "readiness": {
+        "basis": "independently_confirmed_held_limit_group",
+        "indices": [
+          398,
+          420,
+          421
+        ],
+        "limit_pair": {
+          "indices": [
+            420,
+            421
+          ]
+        },
+        "ordinary_departure": {
+          "known_index": 407,
+          "ordinary_reaction_atr": 1.7100217855813744,
+          "LP_positive_gain_excluded": 0.0
+        },
+        "known_index": 421,
+        "fabricated_fast_reaction": false
+      },
+      "known_at": "2025-12-18T00:00:00Z"
+    },
+    "collateral_65770": {
+      "before_working": 65782.7,
+      "after_candidate": 65770.0,
+      "after_decision": "rejected",
+      "after_reasons": [
+        "weak_price_origin"
+      ],
+      "interpretation": "A changed admissible contact changes the upstream representative. The selected new origin is invalid, and the old valid representative is not retried. Do not solve this by a hardcoded 65770 exception or a weaker origin gate. Root is separately investigating representative selection."
+    }
+  },
+  "independent_branches": [
+    "Held wider near contact with later ordinary departure; source-known at actual confirmation.",
+    "Independent already confirmed limit foundation, without fabricating a fast impulse."
+  ],
+  "remaining_work": [
+    "Combine only after root reviews candidate representative selection and the separate dense-group lifetime changes.",
+    "Recheck the whole frozen candidate set and author-negative contrasts after combination.",
+    "85211 versus 84244 requires evidence-aware strength/representative review; do not raise its score to force spacing."
+  ],
+  "production_promoted": false,
+  "code_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/contact_candidate/author_scale.py": "d7b18cf5c2adb8da2820421d2ed143da380c9e6c5df5fd8aeaf077d3f33b64e7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/contact_candidate/pn.py": "52e66552496b6828e111b6cd7fa8440d034ac348b1b7ee83bfe44c1e2284e827",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/contact_candidate/snapshot.py": "97f1a817a35780ad446d65f27d9057c3317ec4e12a596ba6928b62597970e2d8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/contact_candidate/__init__.py": "76af2cc49c8bf854010174baa627bc0c2a343d410aee368110a01dae09545cfc",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/contact_candidate/engine/detector_prototype.py": "188429ee109559fc4f1fde13bfcdac2e94190317875f39d190b69da24eb56c1a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/contact_candidate/engine/level_discovery.py": "8be6658ab6debe903b5482a7ad2bef018630b61e95a6f407e370115b93c83fef",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/contact_candidate/engine/level_evidence_strength.py": "6ae4ae362494bf577a5c9c0db3ec5d58ff90af669e9839ea20c0f7a05769f969",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/contact_candidate/engine/level_history.py": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/contact_candidate/engine/level_origin_context.py": "96b587d99f047392376d067f760c130d049211c02830126cb514c749aff9d878",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/contact_candidate/engine/level_selection.py": "0bd5b63ddb4cc7d5431c7f3095c979e586250435295d69626b6ea8ff299c0316",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/contact_candidate/engine/level_structure.py": "f0d8f0d7913220c10fba28e35cb65a91f030495f3cb0b1cfc089d005d76a97a0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/contact_candidate/engine/scn002_strict_kb_backtest.py": "baa6736b1d37d3bb94751e22c2f8bb9895f72f9449dddde9d9a5851b88d9a3c6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/contact_candidate/engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

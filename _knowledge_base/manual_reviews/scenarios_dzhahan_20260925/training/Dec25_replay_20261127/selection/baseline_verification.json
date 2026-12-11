@@ -1,0 +1,39 @@
+{
+  "schema": "Dec25_baseline_exact_except_measured_PN_runtime_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "sole_initial_failed_check_is_literal_full_snapshot_equality": true,
+    "all_other_initial_checks_passed": true,
+    "all_fields_other_than_exact_diagnostic_timer_equal": true,
+    "timer_really_differs": true,
+    "baseline_manifest_unchanged": true,
+    "bound_sources_still_unchanged": true,
+    "negative_audit_decision_not_ignored": true,
+    "negative_selected_price_not_ignored": true,
+    "negative_asof_not_ignored": true,
+    "negative_unrecognized_timer_not_ignored": true
+  },
+  "ignored_comparison_leaf_only": [
+    "breakout_attribution",
+    "late_ordinary_contacts",
+    "stats",
+    "PN_seconds"
+  ],
+  "frozen_measured_PN_seconds": 150.742489,
+  "fresh_measured_PN_seconds": 172.217981,
+  "raw_params_context_audit_and_public_levels_exact": true,
+  "full_snapshot_literal_equality": false,
+  "full_snapshot_engine_evidence_equality_excluding_exact_runtime_diagnostic": true,
+  "initial_strict_report_preserved": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/Dec25_replay_20261127/selection/baseline/report.json",
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/Dec25_replay_20261127/selection/verify_baseline_timing.py": "98f504b5fbc9254c6f879370b716339c4f56e4b206e8cc2085267cd70dd61e76",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_group_coverage_20261123/historical_availability/2025-12-25/snapshot.json": "d28b3d645591a76dedeabf2f411e90d3a829ea59fee9039a3db81f240d875150",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/Dec25_replay_20261127/selection/baseline/snapshot.json": "d6b3a2f2ea9f6df333a04d7f61d426f22e62e2870a21cc13291f8a602f9e1fbe",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/Dec25_replay_20261127/selection/baseline/report.json": "85f6126baaadb5259c439e7d8ac383e357da8270444c9309629f8eb43b3b2b11",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/Dec25_replay_20261127/selection/baseline/manifest.json": "7b08d555bacf82d7bca465c571dafb99c1f3861508f2016403b9e33cb47badbb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/Dec25_replay_20261127/selection/baseline/comparison_to_frozen.json": "022c3a74ae64a3f5cafcbb7096b4d617edad36e216074feeadd75d3a21bc93b4"
+  },
+  "engine_or_candidate_changed": false,
+  "fresh_full_replay_performed": false,
+  "explanation": "PN_seconds is the measured computation duration, not an OHLC, event or admission clock. The exact single timer path is documented. No other fields or clock paths are excluded."
+}

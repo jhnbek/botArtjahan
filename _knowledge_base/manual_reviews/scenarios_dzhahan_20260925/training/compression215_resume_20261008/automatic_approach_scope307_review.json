@@ -1,0 +1,87 @@
+{
+  "schema": "automatic_D1_approach_307_scope_conflict_review_v1",
+  "scope": "Read-only source/semantic check of newly computed D1 vote expansion, before promotion.",
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_307_rejection.json": "0a89e4337b6936c812f7997be363d51c5a4844ff032f38c984501332f268878c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/source_review_307.json": "a84859c9c01bd68e115a58103f9434b3fdc7474a1e9d0ec5a6527a1c942a3a2f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/false_breakout_retest307_20261007/review_inputs.json": "470aa0455361a36b0d81c7892c0a9876768d51d01dd84a573fa464b621b633b8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/review_inputs.json": "657e900866f0def940db7ea1c67881e0e4728cb8ec088960c2231c5aefd2705a",
+    "knowledge_bot/scenario_reviewed_h1_lp_veto.py": "89569639082b758353c48362f7a6a0fe73c7a8faabd734659958fd1c54f76bf1",
+    "knowledge_bot/scenario_reviewed_reverse_lp_atr.py": "1ad6a1294113f3a25ac35b5cce7bd9f004abbbbf280eb5935e93b3f717e4c116",
+    "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0003.md": "1e199f9ec75942f3c5b85fac5f9e8766c080880c4d5e0384a6cee6e39a66f8a6"
+  },
+  "experimental_source_sha256": {
+    "knowledge_bot/scenario_daily_uninterrupted_approach.py": "4414817c88a0c9e762b11237c3382e4045b675cbf2fa82b90d677c4f9e21ce87",
+    "knowledge_bot/scenario_daily_prerequisite_ledger.py": "790d239b39de57e892e396818618f5f3d2ddb49f1cdfed12363feabcc5ed1efd",
+    "tests/test_daily_uninterrupted_approach.py": "b7585d675250c1341a140dc6950fc0cdd469e5ed62a6a761741f1af52e26e428",
+    "tests/test_compression_review.py": "ec9f7cebe046bd633ca18ee7ee083f118c95049e1a399b43abe011323c4ea27c"
+  },
+  "author_quotes": {
+    "rejection": "нет, его за шорт не берем т.к. там на картинке написано, что работают другие правила - там ближний ретест через лп (читай информацию в базе данных и у нас очень большой хвост для лп, такой ложный пробой опасно торговать в шорт",
+    "followup": "это про 307 я напиал только что",
+    "retained_LONG": "твх после того как будет пройден 1атр(часовика) после пробития уровня в лонг"
+  },
+  "interpretation": {
+    "rejects": "Shown SHORT2025-04-20T03:30@297.87 based on closedH102-03.",
+    "does_not_authorize": "Removing observed daily LP fact, prohibiting all futureSHORT, or retroactively treating next-dayH1 context as available atD1close.",
+    "preserves": "Reviewed no-reaction/nearby-retest LONG route, previously observed06:01@305.42."
+  },
+  "primary_context": {
+    "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0003.md",
+    "lines": [
+      413,
+      469
+    ],
+    "points": [
+      "D1 accumulated/nearby-retest context remains primary.",
+      "Local H1 SHORT does not automatically authorizeSHORT whenLONG requireswaiting.",
+      "LP without ensuing reaction can develop towardcontinuation."
+    ]
+  },
+  "concrete_code_risk": [
+    {
+      "module": "knowledge_bot/scenario_reviewed_h1_lp_veto.py",
+      "lines": [
+        138,
+        173
+      ],
+      "finding": "Reviewed veto explicitly requires positiveD1tie and exactH1confirmation family. New strictSHORTmajority does not satisfy it; cannot claim unchanged veto necessarily protects03:30."
+    },
+    {
+      "module": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+      "lines": [
+        205,
+        211
+      ],
+      "finding": "Reviewed LONG route requires countedLONG>=countedSHORT. New1:2 blocks existing route despite later reviewedH1no-reaction evidence. This is concrete logical conflict withacceptedLONG, requiringpublicreplay."
+    }
+  ],
+  "new_computed_observation": {
+    "origin": 230.25,
+    "ATR_at_origin": 18.904000000000007,
+    "origin_to_level_ATR": 3.611485698059117,
+    "run_bars": 3,
+    "previous_D1_counts": {
+      "long": 1,
+      "short": 1
+    },
+    "experimental_counts": {
+      "long": 1,
+      "short": 2
+    }
+  },
+  "recommendation": {
+    "keep_formula_and_observation": true,
+    "preserve_existing_author_context_guards": true,
+    "gating": "Compute all candidates as diagnostics; apply automatic D1 approach vote only when it exactly corroborates a validated source-bound reviewed_approach_fact, with market/category/D1/level and direction matched. Retain legacymanualfact if candidate unavailable or disagrees; no case-ID branch.",
+    "reason": "Latest262 author answers a denominator question. Treating every computed same-colour candidate as a new independent registry vote has45unreviewedvotechanges,35D1selectionchanges and an explicit307context conflict.",
+    "do_not_do": [
+      "Invent a ratio to suppress307",
+      "RemoveD1LP just toreturn1:1",
+      "Use futureH1 toalter originalD1facts",
+      "Change author veto to blanketSHORTban",
+      "Promote generic newvotes solelybecause262 matches"
+    ]
+  },
+  "runtime_changed_by_this_report": false
+}

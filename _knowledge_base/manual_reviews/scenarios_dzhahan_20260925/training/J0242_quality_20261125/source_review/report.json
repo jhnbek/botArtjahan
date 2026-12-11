@@ -1,0 +1,127 @@
+{
+  "schema": "J0242_qualitative_source_review_v1",
+  "status": "bounded_engineering_trial_not_opposed_by_sources_exact_quality_rule_not_author_derived",
+  "active_baseline": "chop_contact_reinforcement_20261124/candidate",
+  "scope": "Independent read-only primary-source review. No candidate, evaluator, root, frozen stage or trading code edits; no engine or PN runs.",
+  "summary": "Источники различают геометрическое существование, подтверждение, собственную остановку движения и пригодность для основного рабочего набора. У115749/High12Oct активный аудит не находит собственной остановки/реакции; допускает его зеркало сJul15 и оценивает поздние реакции группы, включая26Oct. У115583/High26Oct собственная реакция до4Nov есть и признана автором, но разрешение ограничено локальным применением. Ни большая реакция, ни точное зеркало сами по себе не доказывают основной рабочий статус. Это поддерживает проверку качества в контексте более сильной границы, но не устанавливает готовое универсальное правило same-side veto.",
+  "artifacts": {
+    "primary_excerpts": "primary_excerpts.json",
+    "primary_and_saved_source_hashes": "source_hashes.json",
+    "active_geometry_and_profile_facts": "active_quality_facts.json",
+    "bounded_direct_quote_search": "direct_quote_search.json"
+  },
+  "primary_source_findings": [
+    {
+      "id": "Q1",
+      "finding": "Не максимальное число совпадающих касаний, а место начала/остановки/разворота/удержания движения характеризует значимость уровня.",
+      "sources": ["primary_excerpts.json#/lectures/1", "primary_excerpts.json#/author_corrections/2", "primary_excerpts.json#/author_corrections/6"],
+      "exact_primary_anchor": "knowledge/catalog/lectures/5acffb0221301ca34485e8864a41661db8fda1964de2e242c9d72e5f691b0515/source_unit-0001.md:489-521",
+      "application": "У115749 наличиеJul15/Jul30/Aug4 и точногоOct12 контакта не заменяет оценку того, что именно эти бары сделали. При этом отказ не разрешает удалить сами контакты или нулить их собственную силу."
+    },
+    {
+      "id": "Q2",
+      "finding": "Локальность определяется ролью в окружении более сильных уровней; локальная реакция и существование уровня могут сохраняться при отсутствии основного рабочего статуса.",
+      "sources": ["primary_excerpts.json#/lectures/3", "primary_excerpts.json#/author_corrections/7", "primary_excerpts.json#/author_corrections/14", "primary_excerpts.json#/author_corrections/15"],
+      "exact_primary_anchor": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0002.md:337-405",
+      "primary_words": ["Локальный уровень — это тот уровень, который зажат между двумя сильными уровнями", "Сильный уровень – это тот уровень, после которого мы говорим, что расположение сил поменялись"],
+      "application": "Прямой ответ по115583 показывает, что даже движение26Oct→4Nov совместимо с local-only. Общая формула KB про две сильные границы не доказывает самостоятельно отказ по одной более сильной same-side границе."
+    },
+    {
+      "id": "Q3",
+      "finding": "Заметная опора может состоять из группы баров, а не одного исключительного БСУ; сильное движение может начинаться между уровнями.",
+      "sources": ["primary_excerpts.json#/author_corrections/5", "primary_excerpts.json#/author_corrections/10", "primary_excerpts.json#/author_corrections/11"],
+      "exact_correction_anchor": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_channel_accumulation_20261022/author_reply.json#/verbatim",
+      "exact_correction": "6 августа 2026: не каждый уровень это начало силього движения. Сильное движение может начать и между уровнями. Здесь шло накопление энергии между уровнями 65 770 и 62 240.",
+      "application": "Отсутствие origin reaction12Oct является характеристикой данного маршрута, не универсальным достаточным основанием отбрасывать все зеркала/лимитные группы. И наоборот, наличие позднего многобарного departure не доказывает новый самостоятельный рабочий уровень."
+    },
+    {
+      "id": "Q4",
+      "finding": "Поздние касания и ЛП могут усиливать ранее образованную линию; раздельные дни с промежутками и отскоками разрешены.",
+      "sources": ["primary_excerpts.json#/lectures/2", "primary_excerpts.json#/lectures/4", "primary_excerpts.json#/author_corrections/8", "primary_excerpts.json#/author_corrections/9", "primary_excerpts.json#/author_corrections/11"],
+      "application": "Нельзя объявить все поздние реакции чужими только потому, что они позже координатного бара, запретить два касания универсально либо требовать непрерывного удержания. Длительность/плотность подтверждений — качественное сравнение, без нового численного порога."
+    },
+    {
+      "id": "Q5",
+      "finding": "Принадлежность движения требует контекста: совпадение хвоста и последующий ход не всегда означает собственную силу этого хвоста.",
+      "sources": ["primary_excerpts.json#/author_corrections/12", "primary_excerpts.json#/author_corrections/13"],
+      "application": "Авторские примеры83774/95700/80092 различают rebound и пробой другого уровня. Они разрешают исследовать атрибуцию, но не доказывают конкретно, что весьOct26→Nov4 принадлежит123742 или108988. Такой перенос нельзя подставить вместо отдельного доказательства."
+    }
+  ],
+  "exact_case_distinctions": {
+    "historical_group": {
+      "original_source": "_knowledge_base/user_level_feedback.jsonl:242",
+      "reviewed_identity": "115738.1/Low30Jul2025, working_31_review",
+      "author_reason_labels_saved": ["Уровень запилен ценой", "Внутри канала или рыночного шума", "Нет сильной реакции от уровня"],
+      "verbatim_chat_not_verified": true,
+      "source_core": ["Jul15L115750/full266", "Jul30L115738.1/full281", "Aug4H115682.8/full286"],
+      "source_profile_mirror_pair": [266, 286],
+      "scope": "Whole reviewed working group; type-only reinterpretation and numeric price-radius ban are unsupported."
+    },
+    "representative_115749_High12Oct2025": {
+      "active_decision_Jan14": "kept",
+      "own_stopping_context_at_355": {"basis": null, "tail_atr": 0.11308564370689492, "arrival_atr": -1.4804195672472766},
+      "own_origin_reactions": [],
+      "original_foundation_valid": false,
+      "ordinary_mirror_admission_pair": [266, 355],
+      "ordinary_mirror_known_index": 355,
+      "ordinary_mirror_available_after_UTC": "2025-10-13T00:00:00Z",
+      "strong_October_episode_used_by_own_and_native": {"index": 369, "end_index": 378, "start": "2025-10-26", "end": "2025-11-04"},
+      "interpretation": "Technical price endpoint12Oct differs from the dated source-group mirror and from the later reaction origin26Oct. These are three distinct notions; no author assignment of12Oct as a strong reversal BSU was found."
+    },
+    "local_115583_High26Oct2025": {
+      "author_reaction_source": "primary_excerpts.json#/author_corrections/0",
+      "author_local_usage_source": "primary_excerpts.json#/author_corrections/1",
+      "reaction": "High115583 on26Oct to Low98888.1 on4Nov2025",
+      "usage_exact": "Только локальный, при очень хорошей ТВХ",
+      "own_origin_reaction": [369, 378],
+      "own_stop_basis": "rejection_tail",
+      "own_profile_mirror_pair": [266, 324],
+      "ordinary_Aug4_source_wick_present": false,
+      "native_best_adjusted_quality_endpoint": 373,
+      "native_endpoint_date": "2025-10-30",
+      "native_endpoint_explanation_source": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_oct26_reaction_20261123/object_review/report.json#/conclusions",
+      "native_endpoint_limitation": "The saved foreign108988 attribution explains best adjusted native quality, not the physical end of the own reaction or author approval of that allocation. It is not a cut caused by own27-28Oct chop.",
+      "entry_quality_numeric_definition": null,
+      "major_working_admission_authorized": false
+    },
+    "next_bar_comparison": {
+      "Oct12": "Bullish bar: O110599.9 H115749 L109503.2 C114908.5. Oct13 H115950.6 and C115116.7 both exceed Oct12 H/C respectively; Oct13 close remains BELOW the Oct12 high.",
+      "Oct26": "Bullish bar: O111587.5 H115583 L111187.8 C114498.3. Oct27 H116373.3 exceeds Oct26 high, while C114061.3 is below Oct26 close. Oct28 also trades above the line.",
+      "inference_boundary": "Both sequences extend the first high with a later wick. Therefore a blanket next-day-higher-high invalidation would contradict the explicitOct26 reaction. Author May19/Aug29 follow-through comparisons suggest context matters, but do not supply an automatic rule forOct12. No thresholds are fitted here."
+    }
+  },
+  "late_reaction_scope": {
+    "machine_fact": "Oct26 is already an ordinary near-contact in115749's own profile and an exact touch in115583's own profile. Both profiles independently calculate a reaction from369 to378. This is not evidence that representative merging copied the other row's score.",
+    "source_fact": "The direct author answer identifies the datedOct26 high and its local-only usage. It does not assign major working strength to the oldJuly group, and does not state that all physical confirmation credit at that group must be removed.",
+    "unresolved_detail": "The sources do not define the exact conversion of this later shared contact/reaction into major working qualification of the older group.",
+    "not_a_blocker_for_bounded_context_quality_trial": true,
+    "new_late_confirmation_question_now": false
+  },
+  "assessment_of_proposed_same_side_channel_quality_trial": {
+    "proposal_under_review": "Parent proposes extending an existing one-bar channel-quality route to a single multi-bar native departure, using the already established comparison and correct known-clock, without cutting physical/own reaction or changing own strength.",
+    "direct_primary_source_contradiction_found": false,
+    "support": ["Q1: quality reflects meaningful role, not contact alignment alone.", "Q2: local reaction can remain weaker than a stronger boundary.", "Q3: a departure inside a channel need not establish a new independent level."],
+    "not_established_by_author": ["A universal one-sided-boundary veto when the opposite boundary is weaker.", "A universal rule that one versus multiple native departures determines working status.", "Ownership of the entireOct26-Nov4 move by the proposed upper boundary.", "Any new numerical score, distance, duration, body or ATR threshold."],
+    "necessary_limits": ["Keep independent PN/mirror/limit/group evidence as a separately assessed foundation; do not require one strong origin for every level.", "Keep115583 local permission, physical reaction, ordinary/LP roles and own strength intact.", "The stronger comparison boundary and the whole departure must be available at the evaluated cutoff; use the latest relevant known-clock without backdating.", "Test exact selected identity effects and source guards; passing J0242 alone does not validate all historical or current groups.", "Describe the result as a bounded engineering hypothesis. Source feedback is validation evidence, not runtime price/date routing."],
+    "conclusion": "The sources permit testing this bounded context-quality hypothesis. They neither require this exact implementation nor prove its general validity. The weaker opposite boundary is a real gap between the two-strong-boundaries teaching example and the proposed one-sided rule; expose and test it."
+  },
+  "author_question_status": {
+    "new_question_required_for_this_bounded_trial": false,
+    "closed_answers_not_repeated": ["Oct26 reaction continues toNov4.", "ExactOct26 level is local-only with very good entry.", "The historical displayedJuly group was rejected for working selection."],
+    "bounded_search": "55 saved direct-quote files plus journal notes; exactly one quote hit identifiesOct26. No explicit qualitative author explanation of theOct12 origin role was found in this bounded set. This is not an exhaustive all-chat claim.",
+    "future_reassessment": "A later concrete question may be justified if the trial exposes an unresolved role comparison or materially new support. This report does not impose a permanent ban on asking for a new explanation or revising a verdict. No question is sent by this review."
+  },
+  "validation": {
+    "primary_lecture_ranges_reopened": 5,
+    "primary_lecture_hash_matches": 5,
+    "direct_correction_records_preserved": 17,
+    "active_fact_checks": 6,
+    "active_fact_checks_passed": 6,
+    "historical_J0242_fixed": false,
+    "candidate_changed": false,
+    "root_changed": false,
+    "frozen_artifacts_changed": false,
+    "engine_runs": 0,
+    "PN_runs": 0
+  }
+}

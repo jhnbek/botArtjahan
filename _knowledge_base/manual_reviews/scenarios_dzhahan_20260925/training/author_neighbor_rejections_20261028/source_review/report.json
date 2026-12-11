@@ -1,0 +1,385 @@
+{
+  "schema": "J46_J53_neighbor_rejection_source_scope_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "new_direct_quote_matches_received_answer": true,
+    "both_exact_working_rejections_confirmed": true,
+    "new_answer_does_not_name_competitor": true,
+    "new_answer_does_not_name_ATR_reference": true,
+    "new_answer_does_not_change_threshold": true,
+    "new_answer_does_not_reject_geometry_or_roles": true,
+    "prior_general_one_ATR_explicitly_confirmed": true,
+    "existing_rule_one_daily_ATR_strict_weaker": true,
+    "existing_ATR_math_unchanged": true,
+    "saved_current_ATR_matches": true,
+    "baseline_count_and_clock_match": true,
+    "no_other_current_working_line_below_one_ATR_for_either_target": true,
+    "old_reviews_were_inflection_and_without_notes": true,
+    "old_J53_specific_missing_explanation_preserved_as_history": true
+  },
+  "conclusion": "Both current working exclusions are now explicit. Proximity is the clarified reason; it does not reject existence, level type, ordinary contacts or all LP-tail reactions. The already confirmed one-D1-ATR rule remains authoritative, but its saved current-cutoff implementation does not numerically explain these two decisions without an unnamed competitor or a different, unspecified evaluation context.",
+  "direct_answer": {
+    "id": "A20261028_J46_J53_EXCLUDE_CLOSE_TO_OTHER_LEVEL",
+    "date": "2026-10-28",
+    "recorded_utc": "2026-10-28T11:26:14.766520+00:00",
+    "source": "direct_user_message_in_current_conversation",
+    "verified_verbatim_chat": true,
+    "verbatim": "25 июля 2025 исключаем т.к. уровень находится близко к другому уровню, 2 апреля 2025 - исключаем по той же причине",
+    "question_source": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bar_quality_review_20261027/questions.json",
+    "question_source_sha256": "2439d96eb7f087563e09c0032a7353cd8a86ab7b16afd3a97bc790aa11c9050a",
+    "resolved_question_ids": [
+      "BTC_J53_APR02_88560_CHANNEL_QUALITY_DETAIL",
+      "BTC_J46_JUL25_114710_CURRENT_LIMIT_MIRROR_SCOPE"
+    ],
+    "decisions": [
+      {
+        "price": 114710.0,
+        "bsu_date": "2025-07-25",
+        "wick": "L",
+        "working_selection": false,
+        "prior_typed_scope_resolved_for_current_working_group": true
+      },
+      {
+        "price": 88560.1,
+        "bsu_date": "2025-04-02",
+        "wick": "H",
+        "working_selection": false,
+        "prior_rejection_reason_clarified": true
+      }
+    ],
+    "reason": "close_to_another_level",
+    "stronger_neighbor_named": false,
+    "numeric_threshold_changed": false,
+    "ATR_reference_date_specified": false,
+    "geometric_existence_rejected": false,
+    "contact_roles_relabelled": false,
+    "universal_all_context_price_blacklist_authorized": false,
+    "canceled_3_5_percent_rule_revived": false
+  },
+  "previous_one_ATR_confirmation": {
+    "id": "A20261026_CONFIRM_ONE_D1_ATR_REMOVE59081",
+    "date": "2026-10-26",
+    "recorded_utc": "2026-10-26T04:43:42.662347+00:00",
+    "verbatim": "да, всё верно, если два уровня находится ближе чем 1 АТР, то убираем более слабый, надо убрать 59 081",
+    "source": "direct_user_message_in_current_conversation",
+    "clarification_context": "Assistant explained existing daily ATR filter and 59081/58042; user explicitly confirmed both general rule and removal.",
+    "status": "explicit_author_confirmation",
+    "rule": {
+      "scope": "daily_working_level_selection",
+      "distance_measure": "absolute_price_gap_divided_by_existing_author_daily_ATR",
+      "threshold_ATR": 1.0,
+      "comparison": "strictly_less_than",
+      "action": "exclude_strictly_weaker_neighbor",
+      "strength_formula_changed": false,
+      "ATR_calculation_changed": false,
+      "exactly_one_ATR_not_removed_by_this_rule": true,
+      "equal_strength_not_weaker": true,
+      "currently_verified_instrument": "BTCUSDT",
+      "currently_verified_interval": "1d"
+    },
+    "selection_decision": {
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "user_rounded_price": 59081,
+      "exact_native_price": 59081.4,
+      "working_selection": false,
+      "stronger_neighbor": 58042.6,
+      "raw_foundation_existence_rejected": false,
+      "origin_BSU_relabelled": false
+    },
+    "supersedes": {
+      "pending_question": "scope_of_prior_minimum_ATR_revocation",
+      "old59081_keep_visible_for_current_working_set": true,
+      "previous_one_ATR_unconfirmed_authority": true,
+      "historical_foundation_and_confirmations": false,
+      "canceled_3_5_percent_rule_revived": false
+    },
+    "existing_candidate": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/limit_group_quality_20261023/candidate",
+    "existing_snapshot": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/limit_group_quality_20261023/result/snapshot.json",
+    "existing_snapshot_sha256": "2259acad1b21df255650a631926f922d71170fd69a8b9481d76cd942d7c604b0"
+  },
+  "current_reference_scale": {
+    "value": 1370.5799999999958,
+    "metadata": {
+      "rule": "research_monotone_stronger_neighbor_under_one_author_D1_ATR",
+      "proximity_ATR": 1.0,
+      "author_ATR": 1370.5799999999958,
+      "scale": "author_prior_closed_D1_ATR5",
+      "subject_index": 700,
+      "ATR_known_at_ms": 1790035200000,
+      "ATR_known_at_UTC": "2026-09-22T00:00:00+00:00",
+      "ATR_latest_input_index": 699,
+      "ATR_latest_input_close_ms": 1790035200000,
+      "evidence_available_after_last_bar_close_ms": 1790121600000,
+      "evidence_available_after_last_bar_close_UTC": "2026-09-23T00:00:00+00:00",
+      "snapshot_as_of_may_be_later_than_last_closed_D1": true,
+      "bar_index_scope": "input_bar_sequence_rebased_by_snapshot_finalizer",
+      "scope": "current_closed_history_subset_only_not_historical_backdating",
+      "source_scope_transfer": "KB_trade_room_to_working_selection_engineering_hypothesis",
+      "universal_author_numeric_rule": false,
+      "foundation_unchanged": true,
+      "previous_spacing_and_local_chop_filters_preserved": true,
+      "decision": "kept"
+    },
+    "inherited_metadata_authority_note": "The saved metadata universal_author_numeric_rule=false is historical implementation wording. It does not override the later explicit Oct26 confirmation."
+  },
+  "target_comparisons": [
+    {
+      "price": 114710.0,
+      "technical_origin_time": "2025-07-25T00:00:00+00:00",
+      "kind": "L",
+      "old_journal_line": 46,
+      "old_journal_record": {
+        "recorded_at": "2026-09-21T10:09:52.539355+00:00",
+        "action": "hide_robot_level",
+        "label": "human_rejected",
+        "training_signal": "negative",
+        "exchange": "bybit",
+        "symbol": "BTCUSDT",
+        "interval": "1d",
+        "price": 114710.0,
+        "side": "support",
+        "kb_status": "reject",
+        "kb_score": 9.75,
+        "basis_tags": [
+          "inflection",
+          "paranormal_bar",
+          "long_false_breakout_tail",
+          "two_bar_limit",
+          "post_chop_acceptance"
+        ],
+        "bsu": {
+          "index": 276,
+          "time": "2025-07-25T00:00:00+00:00"
+        },
+        "review_mode": "inflection",
+        "reason_codes": [
+          "внутри_канала"
+        ],
+        "reason_labels": [
+          "Внутри канала или рыночного шума"
+        ],
+        "reason_code": "внутри_канала",
+        "reason_label": "Внутри канала или рыночного шума",
+        "note": ""
+      },
+      "registry_author_text": {
+        "source_kind": "journal_event",
+        "saved_fields": {
+          "note": "",
+          "reason_labels": [
+            "Внутри канала или рыночного шума"
+          ]
+        },
+        "saved_wording": {
+          "note": "",
+          "reason_labels": [
+            "Внутри канала или рыночного шума"
+          ],
+          "reason_label": "Внутри канала или рыночного шума"
+        },
+        "verified_verbatim_chat": false,
+        "provenance_note": "Точно сохранён текст поля журнала. Часть update/restore записана ассистентом по объяснению; без исходного сообщения не выдаётся за дословную речь автора."
+      },
+      "registry_superseded_by": [],
+      "current_native_decision": "kept",
+      "current_native_reasons": [],
+      "current_native_score": 8.060176479761479,
+      "nearest_current_working_lines": [
+        {
+          "price": 111968.0,
+          "technical_origin_time": "2025-05-22T00:00:00+00:00",
+          "absolute_gap": 2742.0,
+          "current_author_D1_ATR_gap": 2.0006128792190228,
+          "below_existing_one_ATR": false,
+          "native_working_score": 17.280262768760334,
+          "author_named_as_competitor": false
+        },
+        {
+          "price": 117896.7,
+          "technical_origin_time": "2025-07-10T00:00:00+00:00",
+          "absolute_gap": 3186.699999999997,
+          "current_author_D1_ATR_gap": 2.3250740562389693,
+          "below_existing_one_ATR": false,
+          "native_working_score": 5.2468305784109734,
+          "author_named_as_competitor": false
+        },
+        {
+          "price": 107432.6,
+          "technical_origin_time": "2025-08-29T00:00:00+00:00",
+          "absolute_gap": 7277.399999999994,
+          "current_author_D1_ATR_gap": 5.3097228910388425,
+          "below_existing_one_ATR": false,
+          "native_working_score": 12.550772701467261,
+          "author_named_as_competitor": false
+        }
+      ],
+      "origin_ATR_for_contrast_only": 3048.699999999997,
+      "using_origin_ATR_as_selection_cutoff_authorized": false,
+      "exact_new_author_working_selection": false,
+      "geometric_existence_rejection_inferred": false,
+      "type_or_contact_role_rejection_inferred": false,
+      "named_competitor_found_in_reviewed_exact_sources": false
+    },
+    {
+      "price": 88560.1,
+      "technical_origin_time": "2025-04-02T00:00:00+00:00",
+      "kind": "H",
+      "old_journal_line": 53,
+      "old_journal_record": {
+        "recorded_at": "2026-09-21T10:47:23.349163+00:00",
+        "action": "hide_robot_level",
+        "label": "human_rejected",
+        "training_signal": "negative",
+        "exchange": "bybit",
+        "symbol": "BTCUSDT",
+        "interval": "1d",
+        "price": 88560.1,
+        "side": "resistance",
+        "kb_status": "reject",
+        "kb_score": 8.25,
+        "basis_tags": [
+          "inflection",
+          "paranormal_bar",
+          "long_false_breakout_tail",
+          "two_bar_limit"
+        ],
+        "bsu": {
+          "index": 162,
+          "time": "2025-04-02T00:00:00+00:00"
+        },
+        "review_mode": "inflection",
+        "reason_codes": [
+          "внутри_канала"
+        ],
+        "reason_labels": [
+          "Внутри канала или рыночного шума"
+        ],
+        "reason_code": "внутри_канала",
+        "reason_label": "Внутри канала или рыночного шума",
+        "note": ""
+      },
+      "registry_author_text": {
+        "source_kind": "journal_event",
+        "saved_fields": {
+          "note": "",
+          "reason_labels": [
+            "Внутри канала или рыночного шума"
+          ]
+        },
+        "saved_wording": {
+          "note": "",
+          "reason_labels": [
+            "Внутри канала или рыночного шума"
+          ],
+          "reason_label": "Внутри канала или рыночного шума"
+        },
+        "verified_verbatim_chat": false,
+        "provenance_note": "Точно сохранён текст поля журнала. Часть update/restore записана ассистентом по объяснению; без исходного сообщения не выдаётся за дословную речь автора."
+      },
+      "registry_superseded_by": [],
+      "current_native_decision": "rejected",
+      "current_native_reasons": [
+        "same_area_qualified_origin"
+      ],
+      "current_native_score": 7.433810767614417,
+      "nearest_current_working_lines": [
+        {
+          "price": 90025.0,
+          "technical_origin_time": "2025-11-27T00:00:00+00:00",
+          "absolute_gap": 1464.8999999999942,
+          "current_author_D1_ATR_gap": 1.0688175808781675,
+          "below_existing_one_ATR": false,
+          "native_working_score": 6.720839215246288,
+          "author_named_as_competitor": false
+        },
+        {
+          "price": 85211.1,
+          "technical_origin_time": "2025-11-24T00:00:00+00:00",
+          "absolute_gap": 3349.0,
+          "current_author_D1_ATR_gap": 2.443491076770426,
+          "below_existing_one_ATR": false,
+          "native_working_score": 4.624151857274948,
+          "author_named_as_competitor": false
+        },
+        {
+          "price": 94000.0,
+          "technical_origin_time": "2025-04-22T00:00:00+00:00",
+          "absolute_gap": 5439.899999999994,
+          "current_author_D1_ATR_gap": 3.969049599439661,
+          "below_existing_one_ATR": false,
+          "native_working_score": 9.39800070191078,
+          "author_named_as_competitor": false
+        }
+      ],
+      "origin_ATR_for_contrast_only": 2721.6,
+      "using_origin_ATR_as_selection_cutoff_authorized": false,
+      "exact_new_author_working_selection": false,
+      "geometric_existence_rejection_inferred": false,
+      "type_or_contact_role_rejection_inferred": false,
+      "named_competitor_found_in_reviewed_exact_sources": false
+    }
+  ],
+  "primary_KB": [
+    {
+      "path": "knowledge/catalog/lectures/012cef9f72cc8aa7b7279d8feafdee46645fda1f0b752fbde79a742651fc0920/source_unit-0001.md",
+      "line_start": 377,
+      "line_end": 469,
+      "text": "Если мы зайдем от этого уровня, который тоже есть, они просто находятся рядом с друг другом, то зайдя здесь в сделку, что произойдет?\n\n<a id=\"e-970b6674a455af5b1ce186efb027a9e3808df941ecb69e719f82747c7020980a\"></a>\n\n## 00:09:16.950 - 00:09:25.570\n\nЦена упрется в уровень, который пониже\\. Поэтому есть смысл уже рассматривать сделку от нижнего уровня, от него запаса хода больше\\.\n\n<a id=\"e-6a35def906563603809e558ee57a6b03da81d29af3ff91891fd103b9fa21edb1\"></a>\n\n## 00:09:26.230 - 00:09:36.370\n\nПоэтому когда есть два уровня, которые близки друг другу, и расстояние между ними, между двумя уровнями меньше одного ATR\\.\n\n<a id=\"e-441e7ebd6b414af190f6181b15167313c7d951798fa11f257ae48d80f1dde0a9\"></a>\n\n## 00:09:36.370 - 00:09:46.740\n\nвот например ATR, а расстояние между уровнями меньше одного ATR, то если мы\n\n<a id=\"e-5b2ff570e143acd8d624c928f7367784e96f56faef1abf00617add7bb5362ea9\"></a>\n\n## 00:09:47.440 - 00:09:52.740\n\nрассматриваем вообще ситуацию на long, то есть два уровня, которые рядом с друг\n\n<a id=\"e-59a79dd70475f0efe1a638d6cae99b2dfe0a5effa1bee7988298171ab0a9f2be\"></a>\n\n## 00:09:52.740 - 00:09:58.420\n\nдругом, то есть смысл взять тот, который сверху и пока от этого не торговать,\n\n[Открыть кадр](../../../blobs/48/48046d5726c9de17a7191d76f579e2bc106921824ca58c6c2f3e0998af537e6d)\n\n<a id=\"e-41ace5a52a63e42b21ef0d8b58f00ade9c1372e162a2aefd44a18aaeecf3b12e\"></a>\n\n## 00:09:58.480 - 00:10:03.940\n\nа рассматривать сделку от верхнего уровня, от него больше запаса хода, если\n\n<a id=\"e-f1f917ebe61f9a293b7aed5df493c23a3c1b5d6ba69d33492cb821705e9ab31d\"></a>\n\n## 00:10:03.940 - 00:10:14.160\n\nмы видим что есть два уровня и расстояние между ними то есть расстояние между\n\n<a id=\"e-9de52d2f984d4cb635b1f1f11ae4716cd383b410d2cfb78da041c882463330f0\"></a>\n\n## 00:10:14.160 - 00:10:22.760\n\nуровнями это технический а тар а расстояние или размер самого бара средний размер\n\n<a id=\"e-60432eb167a69370804c5fff127c266ab701f4225a55a37e3c4faaf3fdfa9355\"></a>\n\n## 00:10:22.760 - 00:10:27.900\n\nбара на дневном тайн фрейме это расчетный а тар то есть ли расстояние между двумя\n\n<a id=\"e-1f2ce5201293e5f4e60fd7be4aa00bb3d1738fa64d9987ad7067f52f5fe9f95f\"></a>\n\n## 00:10:27.900 - 00:10:38.000\n\nуровнями меньше расчетного тара и рассматривается сделка в шорт 2 уровня и\n\n<a id=\"e-4ff02989d227277d2578f7def8c11adad89fb2ae0cf0dc07246020b089cf0782\"></a>\n\n## 00:10:38.000 - 00:10:41.940\n\nрасстояние между ними меньше одного атеара и\n\n<a id=\"e-d603486f5b2179f60aa478e20e5a38ba4cc6b4f1cc574bde43e68446f1dd714b\"></a>\n\n## 00:10:41.940 - 00:10:44.980\n\nрассматривается сделка в шорт то есть смысл\n\n<a id=\"e-7c544b597cc1cdd1f072263dde4139a8c359251751ca39d85f6c4e0193e7deb8\"></a>\n\n## 00:10:44.980 - 00:10:48.760\n\nрассматривать нижний уровень почему потому что если мы здесь зайдем\n\n<a id=\"e-96665b29601360ef83b2666ff87043bae08468513e0f555b894e5afdb4284b5a\"></a>\n\n## 00:10:49.980 - 00:10:56.400\n\nвот здесь то он упрется в нижний уровень поэтому есть смысл уже ждать у\n\n<a id=\"e-0071acb3792ef1198ab7fb0f8bd76c493d368675716907027a6316cf527edcf4\"></a>\n\n## 00:10:56.400 - 00:11:01.840\n\nнижнего уровня его от не от него будут больше запаса хода почему запас хода важен",
+      "scope": "Both nearby levels exist. Under one calculated daily ATR, directional trade room can favour the upper line for long or lower for short. No BTC J46/J53 competitor or historical ATR reference is named."
+    },
+    {
+      "path": "knowledge/catalog/lectures/0b41c9393e8bcccdc1a5964229472cab3c40de2c835ed8b41dda402de9d48f7b/source_unit-0001.md",
+      "line_start": 473,
+      "line_end": 503,
+      "text": "Нижний зеркальный, ну средний уровень зеркальный\\. Плюс еще круглая цифра 5 долларов\\. Нижний тоже имеет подтверждение\\. Вот это красивый уровень наверху\\. Вот здесь я бы вот этот убрал уровень\\. Вот этот\\. Вот этот я бы убрал\\. Он запиленный\\. И ниже него есть еще один уровень посильнее\\.\n\n[Открыть кадр](../../../blobs/75/75e92d6f7f19034ffbed238ce7ec24d200d93f7234adbfb41e221ce2660ef02f)\n\n<a id=\"e-5166305072c178ed683c36bbb304c4a7548da911a48d58d2ab3d98ce1c11814e\"></a>\n\n## 00:38:57.100 - 00:39:19.930\n\nВот паранормальный бар\\. Он тоже запиленный, но он получил подтверждение здесь\\. Поэтому если вдруг будет какой\\-то возврат в эту точку\\.\\.\\. Я понимаю, что сейчас текущая цена намного выше\\. Я понимаю, что это биткоин\\. Но вообще в целом любой график, неважно, это биткоин или что\\-то другое, то\\.\\.\\.\n\n[Открыть кадр](../../../blobs/dd/ddb947ca82b3a1a5783fa90ae791653f3cab88c9601f7efa9ff4eeed7bac4f72)\n\n<a id=\"e-6ee8b7e58a6b96bc59323d53c81fb90c2eda43d641c62f99823903ba1d5bb282\"></a>\n\n## 00:39:20.230 - 00:39:47.830\n\nВ данном случае тут два уровня, которые близки друг к другу\\. И вот этот уровень, он будет посильнее\\. Почему? Потому что его основа это паранормальный бар, и у него есть подтверждение\\. А этот уровень, он тоже есть, но он более такой локальный, и поэтому при возврате сюда, например, если шортить отсюда, то упрется в этот уровень\\. Поэтому интересно, уже ниже этой точки уже может пойти движение лучше\\.\n\n<a id=\"e-1351ee52cbe59036e7bfc1543b0acbc73c759f917815b894d4852d49c907fd65\"></a>\n\n## 00:39:53.130 - 00:40:15.440\n\nВерхний супер уровень, нижний тоже\\. Это тоже есть тут уровень, но он локальный, но тоже красивый\\. Все три уровня хорошие, но вот как определить, например, сильный или локальный, или сильный уровень, то вот это вот\\.\n\n[Открыть кадр](../../../blobs/87/8728f236bd997e3ad7b22415adf0f5bac6d175cc9ed7041a8bdacb9153ab7fce)\n\n<a id=\"e-417d239abb0285244db6d7630eff00372d25840e66b3302777fb6869af4c617a\"></a>\n\n## 00:40:16.430 - 00:40:57.450\n\nнижний уровень, это верхний уровень\\. И вот все, что мы проведем тут в середине, там где\\-то здесь найдем зеркальный, там еще что\\-то, это будут локальные уровни\\. Поэтому сильный уровень это вот здесь и вот здесь\\. Это хороший уровень, но он локальный\\. Его можно торговать тоже\\. Но интереснее торговать верхний и нижний\\. Да, хорошие уровни\\. Вот так красиво, когда вот ничего лишнего\\. Вот там чисто вот так вот два уровня\\.",
+      "scope": "A stronger confirmed PN boundary may be preferable to a nearby local line, while the local line still exists and can be traded. Context-specific selection is distinct from geometric existence."
+    }
+  ],
+  "semantic_scope": {
+    "working_exclusion_confirmed": true,
+    "geometric_existence_rejection_inferred": false,
+    "old_inflection_scope_resolved_for_current_working_selection": true,
+    "universal_all_types_existence_ban": false,
+    "eternal_price_blacklist": false,
+    "close_neighbor_cause_is_not_LP_or_reaction_attribution_cause": true,
+    "changing_ATR_date_to_fit_answer_allowed": false,
+    "reviving_3_5_percent_allowed": false,
+    "numerical_equality_or_tie_rules_changed": false
+  },
+  "applicability": {
+    "formal_one_ATR_rule_can_remain_in_engine": true,
+    "these_two_rejections_reproduced_by_current_one_ATR_alone": false,
+    "author_named_pairwise_target_available": false,
+    "origin_ATR_not_substituted": true,
+    "nearest_native_neighbor_not_assigned_to_author": true
+  },
+  "clarification": {
+    "needed_to_generalize_the_cause": true,
+    "already_answered": "Exclude both reviewed lines from the current working set.",
+    "remaining": "Which competing line is intended for each case, and is proximity judged at the present closed-history cutoff or another named historical market context?",
+    "proposed_question": "Какие именно соседние уровни вы имеете в виду для 114710 от 25 июля и 88560,1 от 2 апреля? Для сравнения брать дневной ATR на последнем закрытом баре показанного графика или ATR какого-то конкретного участка?",
+    "question_sent_by_this_agent": false
+  },
+  "scope": {
+    "read_only": true,
+    "PN_or_selector_replay": false,
+    "engine_state_old_stages_unchanged": true,
+    "source_search": "Exact new reply; Oct26 confirmed spacing instruction; exactJ46/J53 journal and registry; prior boundedJ53 source history; two original lecture contexts; saved active687/20 audit.",
+    "not_exhaustive_all_corpus": true
+  },
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/author_reply.json": "7fefd744f5f6dab5969c28492f5f8d5bbc46bceca16029cb760c24875786aaa1",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_one_ATR_spacing_20261026/author_confirmation.json": "b54846b1f854f28a33f785c0577c6baf1f61d8b565cf3bdcc33c3d93ba6cba4e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_one_ATR_spacing_20261026/source_preferences_v33.json": "f1502eaaf952581329db9b777bea7c0ff65d3664675eebbb0c7f2ffd81fe9791",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_quality_20261027/result/snapshot.json": "3f2c9dc46f59a7707789bea77cfb78e2232948c2801019837a8f8805115693af",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_quality_20261027/result/preselection.json": "f96805cbc34764ec04afff0aae111da458676891169a2d8056e91b089ad589d7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_quality_20261027/result/working_selection.json": "028b2451c1343fb0eed5997bb6b44c7c1400ba01ad503cff0fb0c0b99b556475",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/correction_registry.json": "c52af122f9d81dfa7d79f1c4ed215ae968f58ee1c5ec5fceb683059b0b1e7476",
+    "_knowledge_base/user_level_feedback.jsonl": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bar_quality_review_20261027/source_review/report.json": "d20b7cb094f61f5def09bee91fb94b3095a6fccd8c19996b049bad056532a47a",
+    "knowledge/catalog/lectures/012cef9f72cc8aa7b7279d8feafdee46645fda1f0b752fbde79a742651fc0920/source_unit-0001.md": "e0fb655221a759df2fc25c08f9b7fd926161900b4077bd011d4adb6200fc420c",
+    "knowledge/catalog/lectures/0b41c9393e8bcccdc1a5964229472cab3c40de2c835ed8b41dda402de9d48f7b/source_unit-0001.md": "124a30df767a746833b10562f0ec0ddc5982adcffe15ddc5eed74a01cb1db964",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/source_review/review.py": "3c7bc139aa304943b33626b8275a9d4e3c6e0400950ebe6fc2352dada69ead9f"
+  }
+}

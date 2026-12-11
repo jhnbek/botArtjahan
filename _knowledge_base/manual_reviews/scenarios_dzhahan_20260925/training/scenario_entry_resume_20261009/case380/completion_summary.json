@@ -1,0 +1,92 @@
+{
+  "schema": "case380_frozen_caption_route_gap_v1",
+  "all_checks_passed": true,
+  "scenario_id": 380,
+  "symbol": "XLMUSDT",
+  "category": "linear",
+  "window": {
+    "start_ms": 1764547200000,
+    "start_utc": "2025-12-01T00:00:00+00:00",
+    "end_exclusive_ms": 1764655200000,
+    "end_exclusive_utc": "2025-12-02T06:00:00+00:00"
+  },
+  "model_sha256": "00f70deddf7b287e7993919d8bed2732e9972f0c9597f230f47d74fc8db4597c",
+  "status": "captioned_observed_one_H1_ATR_entry_not_emitted_by_current_public_route",
+  "first_observed_threshold_quote": {
+    "utc": "2025-12-01T00:19:00+00:00",
+    "price": 0.24118,
+    "H1_ATR": 0.00160200000000002,
+    "level": 0.24299120967674065,
+    "SHORT_threshold": 0.24138920967674063,
+    "public_action": "wait",
+    "execution_signal": false,
+    "learned_readiness": {
+      "learned_action": "wait",
+      "probabilities": {
+        "wait": 0.42817690852520596,
+        "short": 0.4147329678220807,
+        "long": 0.1570901236527135
+      },
+      "predicts_entry": false,
+      "predicts_entry_window_readiness": false,
+      "selected_setup": "wait",
+      "execution_signal": false
+    }
+  },
+  "previous_observed_quote": {
+    "utc": "2025-12-01T00:18:00+00:00",
+    "price": 0.24147,
+    "action": "wait"
+  },
+  "retrospective_first_threshold_minute": {
+    "open_utc": "2025-12-01T00:17:00+00:00",
+    "close_utc": "2025-12-01T00:18:00+00:00",
+    "low": 0.24135,
+    "threshold": 0.24138920967674063,
+    "used_as_live_quote": false,
+    "exact_tick_or_fill_established": false
+  },
+  "counts": {
+    "public_calls": 1804,
+    "raw_signals": 0,
+    "duplicate_suppressed": 0,
+    "M1_opens": 1800,
+    "raw_action_counts": {
+      "wait": 1800
+    },
+    "raw_reason_counts": {
+      "learned_wait": 60,
+      "extended_first_breakout_just_closed": 60,
+      "causal_full_bar_beyond_level": 1680
+    },
+    "emitted_signals": 0,
+    "H1_aggregation_matches": 30
+  },
+  "runtime_explanation": {
+    "D1_counts": {
+      "long": 0,
+      "short": 3
+    },
+    "learned_action": "wait",
+    "daily_continuation_status": "no_closed_D1_body_crossing",
+    "automatic_chop_status": "requires_positive_equal_D1_prerequisite_counts",
+    "interpretation": "The observed quote meets the explicit caption's1H1ATR distance. At the closed00:00 snapshot, learned WAIT has priority; the separate rule continuation requires a D1body crossing that has not happened. The general positive-D1-tie supplement correctly does not apply to0:3. Later fullH1 confirmation waits for proximity. This is not a wrong-direction trade or an incorrect00:00 proxy WAIT."
+  },
+  "original30h_expiry_verified": true,
+  "full_future_OHLC_poison_and_prefix_equality": true,
+  "all_review_inputs_absent": true,
+  "next_bounded_step": "Implement and separately evaluate a source-bound explicit observed1H1ATR-after-breakout family for the captioned context, or first establish a general selector from author evidence. Preserve approach/zone/retouch/expiry/daily-direction guards; do not remove the separate tie requirement or force model probabilities.",
+  "no_new_author_rule_inferred": true,
+  "runtime_state_labels_model_changed": false,
+  "false_positive_quality_or_profitability_established": false,
+  "scope": "Previously inspected validation case; source-bound diagnostic, not a fresh blind result.",
+  "artifacts_sha256": {
+    "source_review.json": "a594f985e4e1fff3c2c25e820b5f62c0bbff0cc52b7f1029a56c7e7ea437f26f",
+    "report.json": "35912cfd5f5d7a835bdb696ef0b83262d103d85d72d062b4e33590b84d1c7c23",
+    "verification.json": "a5798f1a92d730f836d9b5865689c4ec4be2fb00e9f5c1fd4e3d3de5c663a307",
+    "replay.py": "af45f0acff9c827ac11b0abd3c1187c20cb80e9d9e4f7ce41263232331bd20e8",
+    "minute_history.json": "f086b70bd8c2644d5d4f4c3c24ed1d6b7ebfbd4d04193299ebcf3173a0050afe",
+    "first_threshold_full_output.json": "84b87a45811dfb78d738e007557d318f66a1885607a42a696ea8726e2ec97110",
+    "quotes.jsonl.gz": "d82cce79bab44464021845f4771cbf3fb5eb0157b14ca9e73a181a3056813582"
+  }
+}

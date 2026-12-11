@@ -1,0 +1,144 @@
+{
+  "schema": "bounded_neighbor_one_ATR_revocation_source_audit_v1",
+  "scope": "Read-only source and code inspection; no selector/discovery replay, no candidate/state/label changes. Partial historical coverage limited to the listed sources.",
+  "conclusion": {
+    "one_ATR_introduced_after_revocation": false,
+    "one_ATR_origin": "October15 engineering transfer of direction-dependent trade room into monotone final working selection; predates October19 3.5% rule and October20 revocation.",
+    "universal_one_ATR_author_requirement_established": false,
+    "explicit_post_revocation_author_reapproval_of_one_ATR_found": false,
+    "exact_revocation_unambiguously_names_legacy_one_ATR_filter": false,
+    "scope_uncertainty": "Exact author wording mentions a minimum ATR and 3.5%, etc. The saved restriction to the 3.5% experiment/its ATR conversions is assistant-authored interpretation, not a later author approval of the older one-ATR filter.",
+    "qualitative_stronger_neighbor_instruction": "Explicitly supported; no universal numerical separation follows from that instruction alone.",
+    "decision_pending_author_clarification": true,
+    "filter_changed": false
+  },
+  "exact_author_sources": {
+    "qualitative": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/author_neighbor_reaffirmation.json",
+      "json_pointer": "/exact_user_text",
+      "quote": "насчёт того что робот вернул линию 76200.  же тебе говорил, что уровни не должны быть слишком близко друг к другу (выбираем сильнейших в таких случаях)"
+    },
+    "revocation": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/revoke_btc_spacing_20261020/revocation.json",
+      "json_pointer": "/verbatim",
+      "quote": "убери правило с минимальным атр где было движение 3.5% и т.д."
+    },
+    "assistant_narrowing": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/revoke_btc_spacing_20261020/apply_revocation.py",
+      "first_line": 43,
+      "last_line": 53,
+      "interpretation": "Withdraw the newly introduced BTC3.5% floor and any use of its ATR conversions as a minimum; do not replace it with4% or a fixedATR threshold.",
+      "is_author_quote": false
+    }
+  },
+  "primary_contexts": [
+    {
+      "path": "knowledge/catalog/lectures/012cef9f72cc8aa7b7279d8feafdee46645fda1f0b752fbde79a742651fc0920/source_unit-0001.md",
+      "first_line": 377,
+      "last_line": 469,
+      "text": "Если мы зайдем от этого уровня, который тоже есть, они просто находятся рядом с друг другом, то зайдя здесь в сделку, что произойдет?\n\n<a id=\"e-970b6674a455af5b1ce186efb027a9e3808df941ecb69e719f82747c7020980a\"></a>\n\n## 00:09:16.950 - 00:09:25.570\n\nЦена упрется в уровень, который пониже\\. Поэтому есть смысл уже рассматривать сделку от нижнего уровня, от него запаса хода больше\\.\n\n<a id=\"e-6a35def906563603809e558ee57a6b03da81d29af3ff91891fd103b9fa21edb1\"></a>\n\n## 00:09:26.230 - 00:09:36.370\n\nПоэтому когда есть два уровня, которые близки друг другу, и расстояние между ними, между двумя уровнями меньше одного ATR\\.\n\n<a id=\"e-441e7ebd6b414af190f6181b15167313c7d951798fa11f257ae48d80f1dde0a9\"></a>\n\n## 00:09:36.370 - 00:09:46.740\n\nвот например ATR, а расстояние между уровнями меньше одного ATR, то если мы\n\n<a id=\"e-5b2ff570e143acd8d624c928f7367784e96f56faef1abf00617add7bb5362ea9\"></a>\n\n## 00:09:47.440 - 00:09:52.740\n\nрассматриваем вообще ситуацию на long, то есть два уровня, которые рядом с друг\n\n<a id=\"e-59a79dd70475f0efe1a638d6cae99b2dfe0a5effa1bee7988298171ab0a9f2be\"></a>\n\n## 00:09:52.740 - 00:09:58.420\n\nдругом, то есть смысл взять тот, который сверху и пока от этого не торговать,\n\n[Открыть кадр](../../../blobs/48/48046d5726c9de17a7191d76f579e2bc106921824ca58c6c2f3e0998af537e6d)\n\n<a id=\"e-41ace5a52a63e42b21ef0d8b58f00ade9c1372e162a2aefd44a18aaeecf3b12e\"></a>\n\n## 00:09:58.480 - 00:10:03.940\n\nа рассматривать сделку от верхнего уровня, от него больше запаса хода, если\n\n<a id=\"e-f1f917ebe61f9a293b7aed5df493c23a3c1b5d6ba69d33492cb821705e9ab31d\"></a>\n\n## 00:10:03.940 - 00:10:14.160\n\nмы видим что есть два уровня и расстояние между ними то есть расстояние между\n\n<a id=\"e-9de52d2f984d4cb635b1f1f11ae4716cd383b410d2cfb78da041c882463330f0\"></a>\n\n## 00:10:14.160 - 00:10:22.760\n\nуровнями это технический а тар а расстояние или размер самого бара средний размер\n\n<a id=\"e-60432eb167a69370804c5fff127c266ab701f4225a55a37e3c4faaf3fdfa9355\"></a>\n\n## 00:10:22.760 - 00:10:27.900\n\nбара на дневном тайн фрейме это расчетный а тар то есть ли расстояние между двумя\n\n<a id=\"e-1f2ce5201293e5f4e60fd7be4aa00bb3d1738fa64d9987ad7067f52f5fe9f95f\"></a>\n\n## 00:10:27.900 - 00:10:38.000\n\nуровнями меньше расчетного тара и рассматривается сделка в шорт 2 уровня и\n\n<a id=\"e-4ff02989d227277d2578f7def8c11adad89fb2ae0cf0dc07246020b089cf0782\"></a>\n\n## 00:10:38.000 - 00:10:41.940\n\nрасстояние между ними меньше одного атеара и\n\n<a id=\"e-d603486f5b2179f60aa478e20e5a38ba4cc6b4f1cc574bde43e68446f1dd714b\"></a>\n\n## 00:10:41.940 - 00:10:44.980\n\nрассматривается сделка в шорт то есть смысл\n\n<a id=\"e-7c544b597cc1cdd1f072263dde4139a8c359251751ca39d85f6c4e0193e7deb8\"></a>\n\n## 00:10:44.980 - 00:10:48.760\n\nрассматривать нижний уровень почему потому что если мы здесь зайдем\n\n<a id=\"e-96665b29601360ef83b2666ff87043bae08468513e0f555b894e5afdb4284b5a\"></a>\n\n## 00:10:49.980 - 00:10:56.400\n\nвот здесь то он упрется в нижний уровень поэтому есть смысл уже ждать у\n\n<a id=\"e-0071acb3792ef1198ab7fb0f8bd76c493d368675716907027a6316cf527edcf4\"></a>\n\n## 00:10:56.400 - 00:11:01.840\n\nнижнего уровня его от не от него будут больше запаса хода почему запас хода важен"
+    },
+    {
+      "path": "knowledge/catalog/lectures/0b41c9393e8bcccdc1a5964229472cab3c40de2c835ed8b41dda402de9d48f7b/source_unit-0001.md",
+      "first_line": 473,
+      "last_line": 503,
+      "text": "Нижний зеркальный, ну средний уровень зеркальный\\. Плюс еще круглая цифра 5 долларов\\. Нижний тоже имеет подтверждение\\. Вот это красивый уровень наверху\\. Вот здесь я бы вот этот убрал уровень\\. Вот этот\\. Вот этот я бы убрал\\. Он запиленный\\. И ниже него есть еще один уровень посильнее\\.\n\n[Открыть кадр](../../../blobs/75/75e92d6f7f19034ffbed238ce7ec24d200d93f7234adbfb41e221ce2660ef02f)\n\n<a id=\"e-5166305072c178ed683c36bbb304c4a7548da911a48d58d2ab3d98ce1c11814e\"></a>\n\n## 00:38:57.100 - 00:39:19.930\n\nВот паранормальный бар\\. Он тоже запиленный, но он получил подтверждение здесь\\. Поэтому если вдруг будет какой\\-то возврат в эту точку\\.\\.\\. Я понимаю, что сейчас текущая цена намного выше\\. Я понимаю, что это биткоин\\. Но вообще в целом любой график, неважно, это биткоин или что\\-то другое, то\\.\\.\\.\n\n[Открыть кадр](../../../blobs/dd/ddb947ca82b3a1a5783fa90ae791653f3cab88c9601f7efa9ff4eeed7bac4f72)\n\n<a id=\"e-6ee8b7e58a6b96bc59323d53c81fb90c2eda43d641c62f99823903ba1d5bb282\"></a>\n\n## 00:39:20.230 - 00:39:47.830\n\nВ данном случае тут два уровня, которые близки друг к другу\\. И вот этот уровень, он будет посильнее\\. Почему? Потому что его основа это паранормальный бар, и у него есть подтверждение\\. А этот уровень, он тоже есть, но он более такой локальный, и поэтому при возврате сюда, например, если шортить отсюда, то упрется в этот уровень\\. Поэтому интересно, уже ниже этой точки уже может пойти движение лучше\\.\n\n<a id=\"e-1351ee52cbe59036e7bfc1543b0acbc73c759f917815b894d4852d49c907fd65\"></a>\n\n## 00:39:53.130 - 00:40:15.440\n\nВерхний супер уровень, нижний тоже\\. Это тоже есть тут уровень, но он локальный, но тоже красивый\\. Все три уровня хорошие, но вот как определить, например, сильный или локальный, или сильный уровень, то вот это вот\\.\n\n[Открыть кадр](../../../blobs/87/8728f236bd997e3ad7b22415adf0f5bac6d175cc9ed7041a8bdacb9153ab7fce)\n\n<a id=\"e-417d239abb0285244db6d7630eff00372d25840e66b3302777fb6869af4c617a\"></a>\n\n## 00:40:16.430 - 00:40:57.450\n\nнижний уровень, это верхний уровень\\. И вот все, что мы проведем тут в середине, там где\\-то здесь найдем зеркальный, там еще что\\-то, это будут локальные уровни\\. Поэтому сильный уровень это вот здесь и вот здесь\\. Это хороший уровень, но он локальный\\. Его можно торговать тоже\\. Но интереснее торговать верхний и нижний\\. Да, хорошие уровни\\. Вот так красиво, когда вот ничего лишнего\\. Вот там чисто вот так вот два уровня\\."
+    }
+  ],
+  "primary_scope": "012cef lines377–469 treats both nearby levels as existing and chooses the directionally outer level for trading room: upper for long, lower for short. 0b41 lines473–503 compares stronger confirmed PN versus local level but also says the local level exists and can be traded. Neither passage dictates automatic removal of the lower-scored member of every pair under one current ATR.",
+  "current_code": {
+    "filter": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_roles_resume_20261023/candidate_clock/engine/neighbor_spacing.py",
+      "lines": [
+        3,
+        15,
+        42,
+        43,
+        54,
+        55,
+        61,
+        63,
+        70
+      ]
+    },
+    "call": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_roles_resume_20261023/candidate_clock/engine/level_selection.py",
+      "line": 597
+    },
+    "semantics": "Final monotone subset; only strictly lower score can lose under one prior closed D1 ATR. Equality/ties retained; does not remove raw existence. It is a selection policy, not just a trade-room annotation."
+  },
+  "59081_context": {
+    "source": "_knowledge_base/manual_reviews/channel_review_20260922/review.json",
+    "source_case": "case_03",
+    "saved_case": {
+      "id": "case_03",
+      "user_item": 3,
+      "user_price_approx": 59081,
+      "robot_price": 59081.4,
+      "bsu_date": "2026-06-05",
+      "decision": "keep_as_weaker_confirmed_level",
+      "expected_inflection": false,
+      "expected_inflection_applies_after": "2026-06-30",
+      "earlier_inflection_status": "not_rejected_by_this_review",
+      "expected_types": [
+        "limit_level"
+      ],
+      "confirmation_dates": [
+        "2026-06-24"
+      ],
+      "close_beyond_bsu_date": "2026-06-30",
+      "weaker_than_case": "case_02",
+      "reason": "Уровень полезен и оставлен пользователем. 24 июня подтверждает его как лимитный; 30 июня закрывается ниже хвоста БСУ 5 июня. Окончательный разворот связан с более низкой областью 58 042.",
+      "keep_visible": true,
+      "do_not_use_as_positive_final_inflection": true
+    },
+    "gap_to_58042_price": 1038.8,
+    "implication": "Keeping a useful weaker visible line versus removing it under a numerical neighbor filter is a policy-scope conflict. Relative58042>59081 ranking does not itself assert deletion. Do not ask again whether59081 exists/is useful.",
+    "current_baseline_vs_new_quality_trial": "Baseline channel refusal and possible subsequent neighbor refusal are separate. This audit does not rerun either selector or claim the filter already is the baseline rejection reason."
+  },
+  "clarification": {
+    "status": "sent_by_parent_this_turn_pending",
+    "scope": "Does the author cancellation also cover the older automatic one-ATR selection filter, or should that older filter remain?",
+    "repeat_bar_acceptance_question": false,
+    "no_answer_in_this_report": true
+  },
+  "limitations": [
+    "No exhaustive later-conversation search; current v32 plus explicitly listed exact instructions inspected.",
+    "No runtime/selection result changed; no claim that removing the filter is already authorized by an unambiguous legacy-filter-specific answer.",
+    "All checks below validate provenance and inspected implementation, not full author alignment."
+  ],
+  "checks": {
+    "exact_revocation_quote_preserved": true,
+    "v32_preserves_same_revocation_object": true,
+    "qualitative_instruction_has_no_numeric_cutoff": true,
+    "qualitative_instruction_predates_revocation": true,
+    "original_one_ATR_filter_preexists_3_5_stage": true,
+    "current_filter_bytes_equal_original_one_ATR_filter": true,
+    "current_filter_explicit_engineering_not_universal_author_rule": true,
+    "current_filter_is_strictly_weaker_only": true,
+    "current_filter_uses_absolute_one_current_ATR": true,
+    "current_selector_calls_filter": true,
+    "narrow_revocation_scope_written_by_assistant_script": true,
+    "revocation_preserves_qualitative_not_numeric_instruction": true,
+    "primary_context_hashes_still_match": true,
+    "59081_saved_case_explicitly_keeps_visible_weaker_limit": true
+  },
+  "all_checks_passed": true,
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/author_neighbor_reaffirmation.json": "1003116357887b395d18decf26a081ff1da9ec4b3fc1af0301fd8bb2c6567e5c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/README.md": "157dc1393e135391d89c153715d4c63d614f3da04548873954d6befee7c7cd3e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/neighbor_analysis/primary_contexts.json": "847daf2a29a2bcbc5971cec96b84d887ac54103e94af74e2ea825b5a5508311d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/btc_min_spacing_20261019/author_instruction.json": "7e401cc0a25a3dfbac805fe4a0e8b985e3d6df200a969687ef9eca872b163fca",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/revoke_btc_spacing_20261020/revocation.json": "f1056d4f398a80a9d965a052d8ddb9a9cc74b4cc69c96248463af602e049c1c2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/revoke_btc_spacing_20261020/apply_revocation.py": "1a58a8941b059b9accdef9ebce0c8c72d96a1a04e853d585abb73a8b3a309fe8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_mar2_noise_20261023/source_preferences_v32.json": "7111ffe744b443728bfd9f7b2ca2b790083a5df59591055c9a70ada4c0263834",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_roles_resume_20261023/candidate_clock/engine/neighbor_spacing.py": "0f92fbe3cf005a3c920ba4eff21b585f22453ff6131338a1829fff278341a42f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_roles_resume_20261023/candidate_clock/engine/level_selection.py": "5c26c01895db34445dadb41c76e8422d1eecfdbc5af7157e58882fd6e40f41af",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/candidate/engine/neighbor_spacing.py": "0f92fbe3cf005a3c920ba4eff21b585f22453ff6131338a1829fff278341a42f",
+    "knowledge/catalog/lectures/012cef9f72cc8aa7b7279d8feafdee46645fda1f0b752fbde79a742651fc0920/source_unit-0001.md": "e0fb655221a759df2fc25c08f9b7fd926161900b4077bd011d4adb6200fc420c",
+    "knowledge/catalog/lectures/0b41c9393e8bcccdc1a5964229472cab3c40de2c835ed8b41dda402de9d48f7b/source_unit-0001.md": "124a30df767a746833b10562f0ec0ddc5982adcffe15ddc5eed74a01cb1db964",
+    "_knowledge_base/manual_reviews/channel_review_20260922/review.json": "579af1158a76bd040d372157d1039a8f1c437b704872e595c19ff72b53362346",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_roles_resume_20261023/limit_source_review/59081.json": "cdc2e2567f250628a7802c5d1195222fa79dd4020aff326d1a5d83d05813ad3d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/limit_group_quality_20261023/neighbor_rule_review/review.py": "4e2ce8074aa8cceab01e8acb4cbb56f41e7690eddd7d69545b38956df11f84b6"
+  }
+}

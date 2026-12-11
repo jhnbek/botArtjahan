@@ -1,0 +1,130 @@
+{
+  "schema": "independent_fresh_PN_graph_serialization_review_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "saved_graphs_byte_identical": true,
+    "saved_graphs_recursive_values_types_and_list_order_exact": true,
+    "runtime_constraint_outer_type_tuple": true,
+    "runtime_constraint_all_members_tuple": true,
+    "saved_constraint_outer_and_members_lists": true,
+    "native_runtime_constraints_direct_comparison_reproduces_false": true,
+    "deepcopy_preserves_native_tuple_mismatch": true,
+    "same_actual_constraints_after_json_roundtrip_exact": true,
+    "same_actual_event_records_exact": true,
+    "original_failure_only_PN_comparison": true,
+    "original_verification_source_hashes_still_valid": true,
+    "fresh_selector_matches_archived_selector_exact": true,
+    "native687_preselection_exact": true,
+    "catalog_proved_exact": true,
+    "catalog_pending_exact": true,
+    "current_pipeline_records_all701_closed": true,
+    "no_automatic_orders_or_active_model": true
+  },
+  "scope": "Read-only diagnosis of the original full_PN_graph_exact failure; no graph discovery, selector rerun, threshold change, source artifact rewrite or activation.",
+  "conclusion": "The fresh and baseline persisted PN graphs are byte-identical. The failed check is a deterministic harness container-type mismatch: in-memory tuple constraints versus JSON-loaded lists. It is not evidence of a changed PN graph or nondeterministic PN discovery.",
+  "recursive_comparison": {
+    "compared_nodes": 153214,
+    "difference_count": 0,
+    "differences": [],
+    "file_bytes": 6824284,
+    "shared_sha256": "1f0cc4ec33950ba41dd0f0ba3d423c584ed79d7bed50e184b0775c8f854a10fa",
+    "all_top_level_fields": [
+      "retained_origins",
+      "constraints",
+      "events",
+      "full_history_resolution",
+      "external_origin_events",
+      "diagnostics"
+    ]
+  },
+  "direct_runtime_type_proof": {
+    "path": "$.constraints",
+    "producer": "historical_protection.historical_false_breakouts",
+    "producer_return_line": 155,
+    "native_outer_type": "tuple",
+    "native_member_type": "tuple",
+    "saved_outer_type": "list",
+    "saved_member_type": "list",
+    "constraint_count": 222,
+    "first_constraint_values": [
+      1744156800000,
+      "H",
+      83560.0
+    ],
+    "direct_equality": false,
+    "JSON_roundtrip_equality": true,
+    "event_count": 283,
+    "actual_event_values_exact": true,
+    "closed_count": 701,
+    "window_offset": 152,
+    "closed_cutoff_ms": 1790121600000,
+    "lightweight_scanner_seconds": 0.04430289939045906,
+    "PN_discovery_repeated": false
+  },
+  "causal_chain": [
+    {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_context_20261014/historical_protection.py",
+      "line": 155,
+      "finding": "The authoritative scanner returns tuple(sorted(constraints)), records; each constraint is a tuple (timestamp, kind, wick)."
+    },
+    {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/candidate/engine/historical_PN_context.py",
+      "line": 69,
+      "finding": "build_historical_PN_context receives the tuple and returns it unchanged in constraints at line 74."
+    },
+    {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/run_public.py",
+      "line": 35,
+      "finding": "capture_pn deep-copies the native result. deepcopy preserves tuple types; no mutation or rebasing explains this failure."
+    },
+    {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/common.py",
+      "line": 26,
+      "finding": "save serializes both tuple containers and their tuple elements to JSON arrays."
+    },
+    {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/run_public.py",
+      "line": 58,
+      "finding": "full_PN_graph_exact compares captured native objects directly with read(BASE graph), whose arrays are Python lists. Tuple versus list equality is false even with identical values."
+    },
+    {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/reconcile_public_reports.py",
+      "line": 1,
+      "finding": "The frozen baseline previously documented and reconciled the same harness tuple/list mismatch."
+    }
+  ],
+  "preservation": {
+    "original_verification_preserved": true,
+    "original_all_checks_passed": false,
+    "original_failed_checks": [
+      "full_PN_graph_exact"
+    ],
+    "original_source_binding_count": 52,
+    "invalid_original_source_bindings": [],
+    "candidate_or_old_files_modified": false,
+    "new_full_pipeline_run_required_for_this_diagnosis": false
+  },
+  "recommendation": "Preserve the original FAIL and append a separately bound reconciliation using both persisted graphs, or compare a JSON roundtrip of the captured graph with the JSON baseline. Do not modify PN/scoring thresholds or rerun the full pipeline solely to correct this harness comparison.",
+  "limitations": [
+    "The original process in-memory graph was not retained, so this review does not enumerate every tuple path from that process. The exact native top-level constraints path is independently reproduced and alone explains the false predicate; all persisted graph fields are nevertheless byte-identical.",
+    "This verifies graph preservation and public/archive consistency, not approval of all changed working aliases or author-quality coverage; those remain the separate root evaluation scope."
+  ],
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/public_result/historical_PN_context.json": "1f0cc4ec33950ba41dd0f0ba3d423c584ed79d7bed50e184b0775c8f854a10fa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/result/historical_PN_context.json": "1f0cc4ec33950ba41dd0f0ba3d423c584ed79d7bed50e184b0775c8f854a10fa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/public_result/verification.json": "6041cc473fde30639da18eba394ba1119fc2a0a7b12339b8de4901af1c626882",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/public_result/snapshot.json": "903941ef261af9793b26d87a928b69d7df7e4f493767f1a0885db89b938b1ebb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/result/snapshot.json": "44319c18d79f7536ad01f844f8777b08ec95999910085cdee005cfaf82d4b4a6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/public_result/preselection.json": "f96805cbc34764ec04afff0aae111da458676891169a2d8056e91b089ad589d7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/result/preselection.json": "f96805cbc34764ec04afff0aae111da458676891169a2d8056e91b089ad589d7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/result/snapshot.json": "3da27866c16dd4d497649160f12720df4388d7133a9db205b7598b5a67c29d18",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/run_public.py": "f75cdc911b473081d3721124473706fb02ddcd016224446c0fa98d1b012fbdc1",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/common.py": "6ca1b71e48c587bb781779c473f6a22f1c19163d3d74c45492be5d0c114669b7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/reconcile_public_reports.py": "bce46c09c8c118381b0d68b987fab06a6adcd5c4466a606cebfea56442c8a4c7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/candidate/engine/historical_PN_context.py": "4d903f7d2bba88b88cb707aaef3cf4ddbc0cfa96ad7b0e0a3d84d5cfaf8e9aa9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/candidate/engine/historical_PN_lineage.py": "fc208337dd4a897ecfe8b9fc237232b45b9906104ba3fa669a92d429c7af7fc7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_context_20261014/automatic_PN_origins.py": "3ff4f91ec0f67c5d1a01e32b74e10e2d5d68766d6d2d54abadf09774d27b6ee9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_context_20261014/historical_protection.py": "42e1c59a4e7e635e33fb3884c02c11b24b310c4654d90ee383a856f65c431c57",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45"
+  }
+}

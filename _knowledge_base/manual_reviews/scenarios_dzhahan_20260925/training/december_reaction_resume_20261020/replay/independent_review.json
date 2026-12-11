@@ -1,0 +1,85 @@
+{
+  "schema": "independent_saved_boundary_path_replay_review_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "source_hashes": true,
+    "metadata_asof": true,
+    "working_exact_audit_rows": true,
+    "all598": true,
+    "all_diagnostics_schedule": true,
+    "nearest_valid": true,
+    "strict_prior_proof": true,
+    "path_known": true,
+    "no_double_positive": true,
+    "negative_steps_preserved": true,
+    "initial_contact_segment_preserved": true,
+    "partition_arithmetic": true,
+    "all_partitions_reproduce": true
+  },
+  "counts": {
+    "checks": 13,
+    "reproduced_path_diagnostics": 1437,
+    "saved_audit_rows": 598,
+    "ledger_dates": 121,
+    "selected_rows": 21
+  },
+  "scope": {
+    "native598_selector_rerun": false,
+    "PN_graph_or_discovery_rerun": false,
+    "saved1437_path_partitions_reproduced": true,
+    "core_candidate_runtime_or_old_artifacts_modified": false,
+    "review_uses_closed_prefix_through_each_evaluated_step": true,
+    "scope_of_schedule": "121 saved best-contact dates. Hook can affect other ordinary contacts on the same dates; all possible alternative dates were not scanned.",
+    "empty_ledger_exact_BASE": "Verified by the bound replay report; not independently rerun here.",
+    "original_contact_role_invariance": "Verified by the bound replay report; this independent check focuses on path partition, metadata and source integrity."
+  },
+  "findings": [
+    "Replay passes bars only through the evaluated path step and chooses the nearest eligible boundary after temporal validation.",
+    "All saved partitions reproduce exactly with independently recomputed prior author ATR. Existing LP positive deductions are not subtracted twice.",
+    "Initial contact displacement and negative continuation steps are preserved; later positive continuation is removed only according to the bound helper contract.",
+    "Working-selection as_of_ms and its exact sorted rows agree with the exported snapshot.",
+    "Technical integrity does not validate the general strength hypothesis: the saved replay changes25 working lines to21 and fails old10 author constraints."
+  ],
+  "outcome": {
+    "technical_implementation_verified": true,
+    "approved_for_research_candidate": false,
+    "selection_promotion_allowed": false,
+    "production_promotion_allowed": false,
+    "old10_pass": false,
+    "selected_removed": [
+      62216.4,
+      67307.3,
+      80092.3,
+      83774.3,
+      90025.0,
+      95700.1,
+      97963.2,
+      100688.0,
+      104203.9,
+      107432.6,
+      117896.7
+    ],
+    "selected_added": [
+      90599.9,
+      96777.0,
+      101333.0,
+      105952.9,
+      108279.2,
+      117374.5,
+      119844.9
+    ],
+    "reason": "Known author-positive lines are removed and old exact preferences regress; historical full PN role coverage is also not established."
+  },
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/december_reaction_resume_20261020/replay/independent_review.py": "efc4839f5e13c43b184d02faab0c245afda40e9369aacf28be721db537a6e049",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/december_reaction_resume_20261020/replay/run_replay.py": "6ea09e171b43f5d6b87e3683b82628d93aceffdc82a27dd4b4fdf05c2272e92c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/december_reaction_resume_20261020/replay/report.json": "c38faac96dc4820390eddeb72c54043a58e088559ae82672720a665b3454d9b8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/december_reaction_resume_20261020/replay/result/snapshot.json": "bc0b5684538c743a7e40738888e5771a4097bc07082647ad1674496c62352f55",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/december_reaction_resume_20261020/replay/result/working_selection.json": "4cc7fd77d7ab8eb9ea6145a6db721567d8552d05051d82b270352d612bbdb19d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/december_reaction_resume_20261020/boundary_scan/ledger.json": "ce578991ac82969f7e1f977b4be35ac2c816ec8f0f518d968baa7575b14472a5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/breakout_strength_attribution_20261020/proposal/causal_breakout_observer.py": "abd5d5c3185f324152f47664a4d77b9251bc891d19261112b6ee8a73643c9a5d",
+    "knowledge_bot/paranormal_scale.py": "0780c47a1c7ac74af7ff766504ec67194bf33874080f854a88528e293196abdd",
+    "knowledge_bot/scenario_author_atr.py": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f"
+  }
+}

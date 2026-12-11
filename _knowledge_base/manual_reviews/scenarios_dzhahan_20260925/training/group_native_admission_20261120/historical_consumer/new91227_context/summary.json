@@ -1,0 +1,160 @@
+{
+  "schema": "new91227_context_frozen_interpretation_v1",
+  "checks": {
+    "actual_late_contact_eligible": true,
+    "old_late_returns_none": true,
+    "target_not_next_close_cross": true,
+    "same_target_screened_at_first_and_second": true,
+    "exact_sequence": true,
+    "no_PN_replay": true,
+    "all_required_prefixes_cached": true,
+    "input_profile_unchanged": true,
+    "historical_v3_does_not_claim_this_late_contact": true,
+    "source_bindings_current": true,
+    "stronger_boundary_at_both_prior_frames": true,
+    "strict_subject_pair_proof_unavailable_at_both_frames": true,
+    "physical_contact_not_a_historical_ordinary_mirror": true
+  },
+  "all_checks_passed": true,
+  "subject": {
+    "price": 91227.7,
+    "origin_index": 391,
+    "origin_date": "2025-11-17",
+    "kind": "L"
+  },
+  "native_basis": {
+    "contact_date": "2026-01-23",
+    "contact_index": 458,
+    "contact_wick_high": 91180.0,
+    "contact_atr": 2475.1600000000008,
+    "end_index": 467,
+    "end_date": "2026-02-01",
+    "distance_atr": 5.773040934727449,
+    "efficiency": 0.7304794135389089,
+    "quality": 2.9219176541556355
+  },
+  "confirmed_current_route_limitation": {
+    "contact_close": 89551.7,
+    "next_close": 89177.1,
+    "boundary": 88565.5,
+    "reason": "Next close459 does not cross boundary. Existing late route screens only contact458 to459.",
+    "historical_v3_refusal": "Contact458 is later than existing origin391, outside pre-origin delayed-contact route."
+  },
+  "later_sequence": [
+    {
+      "index": 460,
+      "date": "2026-01-25",
+      "close": 86625.6,
+      "role": "first_cross"
+    },
+    {
+      "index": 462,
+      "date": "2026-01-27",
+      "close": 89202.3,
+      "role": "closed_reclaim"
+    },
+    {
+      "index": 464,
+      "date": "2026-01-29",
+      "close": 84599.8,
+      "role": "second_cross"
+    }
+  ],
+  "computed_priority": {
+    "460": {
+      "existing_level_identity": {
+        "status": "supported",
+        "supported": true,
+        "reason": "strictly_stronger_closed_boundary",
+        "subject_score": 2.12,
+        "boundary_score": 11.144311081425078
+      },
+      "contact_wick_identity_diagnostic_only": {
+        "status": "supported",
+        "supported": true,
+        "reason": "strictly_stronger_closed_boundary",
+        "subject_score": 7.749593458328338,
+        "boundary_score": 11.144311081425078
+      }
+    },
+    "464": {
+      "existing_level_identity": {
+        "status": "supported",
+        "supported": true,
+        "reason": "strictly_stronger_closed_boundary",
+        "subject_score": 2.12,
+        "boundary_score": 11.22764441475841
+      },
+      "contact_wick_identity_diagnostic_only": {
+        "status": "supported",
+        "supported": true,
+        "reason": "strictly_stronger_closed_boundary",
+        "subject_score": 7.749593458328338,
+        "boundary_score": 11.22764441475841
+      }
+    }
+  },
+  "strict_historical_contract_gaps": [
+    {
+      "scope": "Existing subject mirror391/403",
+      "reason": "Fresh closed-prefix group certificate rejects an additional LP2 owner.",
+      "endpoint_date": "2025-11-17",
+      "endpoint_index": 391,
+      "pattern_indices": [
+        391,
+        392
+      ],
+      "pattern_dates": [
+        "2025-11-17",
+        "2025-11-18"
+      ],
+      "owner_index": 34,
+      "owner_date": "2024-11-25",
+      "owner_price": 92620.0,
+      "owner_known_index": 126,
+      "refusal": "unsupported_or_invalid_foreign_provenance",
+      "specific_checks": [
+        "singleton_indices",
+        "singleton_participation",
+        "known_at_endpoint"
+      ]
+    },
+    {
+      "scope": "Actual ordinary contact458 / physical91180",
+      "reason": "Fresh unscoped native profile marks contact458 as LP1 of two other boundaries; no ordinary physical mirror is returned.",
+      "foreign_owners": [
+        {
+          "origin_index": 44,
+          "date": "2024-12-05",
+          "price": 90530.0
+        },
+        {
+          "origin_index": 405,
+          "date": "2025-12-01",
+          "price": 90374.4
+        }
+      ]
+    }
+  ],
+  "semantics": {
+    "current701_mirror_formation_not_disproved": true,
+    "earliest_historical_availability_not_claimed": true,
+    "current_local_history_projection_differs_from_460_464_full_prefix": true,
+    "explanation": "A historical score and a native formation certificate are separate. Both own scores are calculable, but this does not waive old foreign guards or prove earliest admission."
+  },
+  "hypothetical_arithmetic": {
+    "positive_partition_starts_index": 464,
+    "distance_atr": 1.0755668320431795,
+    "efficiency": 0.33552631578947417,
+    "only_path_arithmetic": true,
+    "all_native_candidate_best_episodes_not_recomputed": true,
+    "consumer_authorized": false
+  },
+  "next_step": "A retrospective late-contact route would require an explicit contract for the already admitted current group and individually proved historical contact. Existing v3 guards cannot simply be reused or bypassed; strict historical ordinary-mirror proof fails here. No exclusion or author label inferred.",
+  "no_candidate_runtime_or_active_changes": true,
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/group_native_admission_20261120/historical_consumer/new91227_context/freeze.py": "09c1b9874c06006d982ca336b794f4350ec0a3e2589dc58765865f90cc185ea7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/group_native_admission_20261120/historical_consumer/new91227_context/diagnose.py": "ba3782d335a33f6ac3910970d22036bfaa0a305641254c88396662645e606a84",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/group_native_admission_20261120/historical_consumer/new91227_context/report.json": "9b248d8747d3786a38152d534f54126680a8510cc0f22b5aac71905280a7f2d2"
+  }
+}

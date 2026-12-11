@@ -1,0 +1,376 @@
+{
+  "schema": "independent_final_author_ATR_price_piercing_review_v2",
+  "reviewer": "audit_all_entry_rules",
+  "reviewed_at_utc": "2026-10-08",
+  "scope": "Read-only bounded review of supplied Pine ATR, exact author-confirmed price piercing boundary, isolated daily/hourly structural evidence and opt-in legacy hook. Runtime and historical artifacts not edited by reviewer.",
+  "all_checks_passed": true,
+  "source_sha256": {
+    "knowledge_bot/scenario_author_atr.py": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f",
+    "knowledge_bot/scenario_author_piercing.py": "0780608ef870fb23fef570736260249a47c61fb9a7455acd517fc88c63c91999",
+    "knowledge_bot/scenario_author_daily_geometry.py": "be2eb27af94c1bda00f14d1a7f8d42fce2e1f3b54a26968cae7b341d02abb782",
+    "knowledge_bot/scenario_author_daily_atr.py": "c0735013b560c70a4041f04a67c7747567c547ac81001b7b6163764c06b26429",
+    "knowledge_bot/level_structure.py": "de8a8b41e17c9d7e800a5b7849e60949d979070b401ad44c7970840207e60d3d",
+    "knowledge_bot/scenario_prerequisites.py": "86cce76b3a6cf93ec1fb8de497d1d2b22e2b9b90039ba340ea0f7a8d4e4f9ae5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/author_instruction.json": "bef746f40e47f07820faff984dae0cc8482a1fb58aa3c538c40f97e6fba1e921",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/source_checkpoint/level_structure.py": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/unified_setup_candidate/model.json": "519fe364caf607d4803540511b3f7afced20e41d925aeeb10cc3e16dc32013bd",
+    "knowledge_bot/scenario_hourly_atr.py": "bcdfa41daca51c4eb968ef13f2fe6a1f1b4a36ccb5bb1916228c1b31079fdb47"
+  },
+  "author_scope": {
+    "source": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/author_instruction.json",
+    "atr_author_quote": "тот скрипт, где написан был АТР. Там указан правильный код для его вычисления. Этот код должен применяться для расчёта АТР",
+    "exact_boundary_author_reply": "Да, граница 0,03%",
+    "applied_interpretation": "Positive penetration less than 0.03% of original level price is luft; at least 0.03% is piercing, mirrored above/below. Nonpositive penetration is no_piercing. This only classifies depth; return across level, repeated adjacent sweeps/chop and entry permission are separate.",
+    "superseded": "The earlier 0.026%-0.039% uncertain interval and monotone-partition evaluation are archived only. No unresolved interval remains in reviewed production bytes."
+  },
+  "findings": [],
+  "observations": [
+    {
+      "topic": "Pine fidelity",
+      "result": "The bounded positive-range warm-up implementation follows supplied 5-bar High-Low averages, individual 50-150% filter history, previous-bar branch and duplicate replacement slots. Independently evaluated 4 D1 observations at prior open and own close, plus 8 H1 observations, equal a separate chronological literal interpreter.",
+      "source_lines": "Original supplied author_ATR_Tradingview.txt: 6-10 defaults; 38-53 range/raw average/filter; 60-80 replacement branch. scenario_author_atr.py: 41-118."
+    },
+    {
+      "topic": "ATR time convention",
+      "result": "For subject geometry, ATR is fixed at preceding closed H1/D1. Every exported LP event is available only at its known bar close. This is explicit project convention, not a statement that a live next-bar indicator cannot change.",
+      "source_lines": "scenario_author_daily_geometry.py: 20-37, 51-57, 70-71."
+    },
+    {
+      "topic": "No arbitrary old 1% ATR gate",
+      "result": "Opt-in wick classifier routes depth directly to exact price-fraction classifier. Large-ATR synthetic bars with exact 0.03% sweeps produce new LP evidence while legacy rejects them; checked H1/D1 and both sides. LP2 body return and repeated qualifying wick chop remain independent."
+    },
+    {
+      "topic": "Unrounded exact boundary",
+      "result": "Three original-scale levels, both sides, exact 0.03% and immediate separated neighbors pass 18 observations. Small float equality tolerance is only machine precision handling; there is no displayed-price rounding or percentage-rounding threshold."
+    },
+    {
+      "topic": "Frozen legacy preservation",
+      "result": "Default hook fallback preserves original penetration_limit; same legacy event lists and body-chop runs on 80 closed bars of 185/262/264/307 match archived original module. New evidence API does not mutate input or numerical frozen feature schema. Frozen model SHA recorded."
+    },
+    {
+      "topic": "Superseded uncertainty guard",
+      "result": "Current daily wrapper has no uncertain-interval guard; geometry returns compatibility empty uncertainty list. Two subthreshold neighboring wicks do not produce LP, mixed luft/true piercing remains genuine LP, two qualifying sweeps remain chop. No fallback to prior uncertain labels."
+    },
+    {
+      "topic": "PN264",
+      "result": "Changed ATR does not restore explicitly rejected PN264. Its body/prior ATR is independently 0.704449... on April 20; author false designation remains authoritative."
+    }
+  ],
+  "independent_checks": {
+    "exact_geometry": {
+      "all_checks_passed": true,
+      "checks": [
+        {
+          "name": "exact_threshold_and_version",
+          "passed": true
+        },
+        {
+          "name": "unrounded_exact_edge_and_neighbors_18_observations",
+          "passed": true
+        },
+        {
+          "name": "original_calibration_luft_and_breakout",
+          "passed": true
+        },
+        {
+          "name": "no_old_onepercent_ATR_noise_3600000_long",
+          "passed": true
+        },
+        {
+          "name": "unmutated_input_and_legacy_3600000_long",
+          "passed": true
+        },
+        {
+          "name": "future_poison_cutoff_3600000_long",
+          "passed": true
+        },
+        {
+          "name": "closed_event_and_prior_scale_3600000_long",
+          "passed": true
+        },
+        {
+          "name": "two_true_wicks_remain_chop_3600000_long",
+          "passed": true
+        },
+        {
+          "name": "luft_then_true_wick_remains_LP_3600000_long",
+          "passed": true
+        },
+        {
+          "name": "two_luft_wicks_no_LP_or_uncertainty_3600000_long",
+          "passed": true
+        },
+        {
+          "name": "no_old_onepercent_ATR_noise_3600000_short",
+          "passed": true
+        },
+        {
+          "name": "unmutated_input_and_legacy_3600000_short",
+          "passed": true
+        },
+        {
+          "name": "future_poison_cutoff_3600000_short",
+          "passed": true
+        },
+        {
+          "name": "closed_event_and_prior_scale_3600000_short",
+          "passed": true
+        },
+        {
+          "name": "two_true_wicks_remain_chop_3600000_short",
+          "passed": true
+        },
+        {
+          "name": "luft_then_true_wick_remains_LP_3600000_short",
+          "passed": true
+        },
+        {
+          "name": "two_luft_wicks_no_LP_or_uncertainty_3600000_short",
+          "passed": true
+        },
+        {
+          "name": "no_old_onepercent_ATR_noise_86400000_long",
+          "passed": true
+        },
+        {
+          "name": "unmutated_input_and_legacy_86400000_long",
+          "passed": true
+        },
+        {
+          "name": "future_poison_cutoff_86400000_long",
+          "passed": true
+        },
+        {
+          "name": "closed_event_and_prior_scale_86400000_long",
+          "passed": true
+        },
+        {
+          "name": "two_true_wicks_remain_chop_86400000_long",
+          "passed": true
+        },
+        {
+          "name": "luft_then_true_wick_remains_LP_86400000_long",
+          "passed": true
+        },
+        {
+          "name": "two_luft_wicks_no_LP_or_uncertainty_86400000_long",
+          "passed": true
+        },
+        {
+          "name": "no_old_onepercent_ATR_noise_86400000_short",
+          "passed": true
+        },
+        {
+          "name": "unmutated_input_and_legacy_86400000_short",
+          "passed": true
+        },
+        {
+          "name": "future_poison_cutoff_86400000_short",
+          "passed": true
+        },
+        {
+          "name": "closed_event_and_prior_scale_86400000_short",
+          "passed": true
+        },
+        {
+          "name": "two_true_wicks_remain_chop_86400000_short",
+          "passed": true
+        },
+        {
+          "name": "luft_then_true_wick_remains_LP_86400000_short",
+          "passed": true
+        },
+        {
+          "name": "two_luft_wicks_no_LP_or_uncertainty_86400000_short",
+          "passed": true
+        },
+        {
+          "name": "LP2_body_close_and_return_preserved",
+          "passed": true
+        }
+      ],
+      "edge_observation_count": 18,
+      "source_sha256": {
+        "knowledge_bot/scenario_author_atr.py": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f",
+        "knowledge_bot/scenario_author_piercing.py": "0780608ef870fb23fef570736260249a47c61fb9a7455acd517fc88c63c91999",
+        "knowledge_bot/scenario_author_daily_geometry.py": "be2eb27af94c1bda00f14d1a7f8d42fce2e1f3b54a26968cae7b341d02abb782",
+        "knowledge_bot/scenario_author_daily_atr.py": "c0735013b560c70a4041f04a67c7747567c547ac81001b7b6163764c06b26429",
+        "knowledge_bot/level_structure.py": "de8a8b41e17c9d7e800a5b7849e60949d979070b401ad44c7970840207e60d3d",
+        "knowledge_bot/scenario_prerequisites.py": "86cce76b3a6cf93ec1fb8de497d1d2b22e2b9b90039ba340ea0f7a8d4e4f9ae5"
+      }
+    },
+    "literal_Pine_and_H1_parity": {
+      "positive_warmup_literal_Pine_reference_passed": true,
+      "actual_TradingView_Pine_engine_executed": false,
+      "daily_observations": [
+        {
+          "bar": {
+            "open_time": "2026-04-20T00:00:00Z",
+            "open": 615.7,
+            "high": 631.8,
+            "low": 615.6,
+            "close": 629
+          },
+          "ATR_at_open_prior_closed_D1": 18.879999999999974,
+          "ATR_at_own_close": 19.179999999999996,
+          "literal_reference_prior": 18.879999999999974,
+          "literal_reference_close": 19.179999999999996,
+          "body_over_prior_ATR": 0.7044491525423714,
+          "Pine_ch_before_display_rounding": 69.34306569343043
+        },
+        {
+          "bar": {
+            "open_time": "2026-05-26T00:00:00Z",
+            "open": 662.8,
+            "high": 667.9,
+            "low": 652.9,
+            "close": 655.8
+          },
+          "ATR_at_open_prior_closed_D1": 14.059999999999992,
+          "ATR_at_own_close": 14.819999999999983,
+          "literal_reference_prior": 14.059999999999992,
+          "literal_reference_close": 14.819999999999983,
+          "body_over_prior_ATR": 0.49786628733997185,
+          "Pine_ch_before_display_rounding": 47.23346828609992
+        },
+        {
+          "bar": {
+            "open_time": "2026-05-27T00:00:00Z",
+            "open": 655.8,
+            "high": 659.6,
+            "low": 646,
+            "close": 648.3
+          },
+          "ATR_at_open_prior_closed_D1": 14.819999999999983,
+          "ATR_at_own_close": 15.099999999999977,
+          "literal_reference_prior": 14.819999999999983,
+          "literal_reference_close": 15.099999999999977,
+          "body_over_prior_ATR": 0.5060728744939277,
+          "Pine_ch_before_display_rounding": 49.668874172185504
+        },
+        {
+          "bar": {
+            "open_time": "2026-05-28T00:00:00Z",
+            "open": 648.3,
+            "high": 648.9,
+            "low": 627.7,
+            "close": 638.1
+          },
+          "ATR_at_open_prior_closed_D1": 15.099999999999977,
+          "ATR_at_own_close": 14.639999999999986,
+          "literal_reference_prior": 15.099999999999977,
+          "literal_reference_close": 14.639999999999986,
+          "body_over_prior_ATR": 0.6754966887417184,
+          "Pine_ch_before_display_rounding": 69.67213114754058
+        }
+      ],
+      "eight_closed_H1_parity_checks": [
+        {
+          "cutoff_ms": 1779987600000,
+          "author_ATR": 3.840000000000009,
+          "existing_H1_ATR": 3.840000000000009,
+          "literal_reference": 3.840000000000009
+        },
+        {
+          "cutoff_ms": 1779991200000,
+          "author_ATR": 4.8799999999999955,
+          "existing_H1_ATR": 4.8799999999999955,
+          "literal_reference": 4.8799999999999955
+        },
+        {
+          "cutoff_ms": 1779994800000,
+          "author_ATR": 4.820000000000005,
+          "existing_H1_ATR": 4.820000000000005,
+          "literal_reference": 4.820000000000005
+        },
+        {
+          "cutoff_ms": 1779998400000,
+          "author_ATR": 3.9600000000000137,
+          "existing_H1_ATR": 3.9600000000000137,
+          "literal_reference": 3.9600000000000137
+        },
+        {
+          "cutoff_ms": 1780002000000,
+          "author_ATR": 3.940000000000032,
+          "existing_H1_ATR": 3.940000000000032,
+          "literal_reference": 3.940000000000032
+        },
+        {
+          "cutoff_ms": 1780005600000,
+          "author_ATR": 3.700000000000023,
+          "existing_H1_ATR": 3.700000000000023,
+          "literal_reference": 3.700000000000023
+        },
+        {
+          "cutoff_ms": 1780009200000,
+          "author_ATR": 2.72000000000005,
+          "existing_H1_ATR": 2.72000000000005,
+          "literal_reference": 2.72000000000005
+        },
+        {
+          "cutoff_ms": 1780012800000,
+          "author_ATR": 2.92000000000005,
+          "existing_H1_ATR": 2.92000000000005,
+          "literal_reference": 2.92000000000005
+        }
+      ],
+      "PN264_false_not_reclassified": true,
+      "sources": {
+        "author_source_script": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+        "author_ATR_module": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f",
+        "existing_H1_ATR_module": "bcdfa41daca51c4eb968ef13f2fe6a1f1b4a36ccb5bb1916228c1b31079fdb47",
+        "BNB_D1_cache": "335696d9a127561ee294b3ae26b81fb5cd633db2bd3914fc2864b59eb1cc73d0",
+        "BNB_H1_cache": "ea3a03585fc6108a74a88afdc2b8b56914e735d2ce2ea3b1f5a65d52f3015daf"
+      }
+    },
+    "legacy_archived_module_parity": {
+      "all_checks_passed": true,
+      "rows": [
+        {
+          "scenario_id": 185,
+          "closed_bars": 80,
+          "all_legacy_level_events_equal": true,
+          "event_count": 13,
+          "legacy_body_chop_runs_equal": true
+        },
+        {
+          "scenario_id": 262,
+          "closed_bars": 80,
+          "all_legacy_level_events_equal": true,
+          "event_count": 13,
+          "legacy_body_chop_runs_equal": true
+        },
+        {
+          "scenario_id": 264,
+          "closed_bars": 80,
+          "all_legacy_level_events_equal": true,
+          "event_count": 13,
+          "legacy_body_chop_runs_equal": true
+        },
+        {
+          "scenario_id": 307,
+          "closed_bars": 80,
+          "all_legacy_level_events_equal": true,
+          "event_count": 4,
+          "legacy_body_chop_runs_equal": true
+        }
+      ],
+      "module_SHA": "de8a8b41e17c9d7e800a5b7849e60949d979070b401ad44c7970840207e60d3d",
+      "archived_module_SHA": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+      "model_SHA": "519fe364caf607d4803540511b3f7afced20e41d925aeeb10cc3e16dc32013bd"
+    }
+  },
+  "reproducibility": {
+    "exact_geometry_check_powershell": "@'\nimport json, hashlib\nfrom pathlib import Path\nfrom copy import deepcopy\nfrom knowledge_bot.scenario_author_piercing import classify_level_piercing,AUTHOR_BREAKOUT_FRACTION,METHOD\nfrom knowledge_bot.scenario_author_daily_geometry import analyze_prerequisites_with_author_atr as geometry\nfrom knowledge_bot.scenario_prerequisites import analyze_prerequisites as legacy\nchecks=[]\ndef check(name,value):\n    assert value,name\n    checks.append({'name':name,'passed':True})\ncheck('exact_threshold_and_version',AUTHOR_BREAKOUT_FRACTION==.0003 and METHOD=='author_level_fraction_piercing_003percent_v2')\ncount=0\nfor level in (100.,633.6455279478943,59081.4):\n    for side,sign in [('long',1),('short',-1)]:\n        for f,wanted in [(.00029999,'luft'),(.0003,'breakout'),(.00030001,'breakout')]:\n            assert classify_level_piercing(level,level*(1+sign*f),side)['status']==wanted,(level,side,f)\n            count+=1\ncheck('unrounded_exact_edge_and_neighbors_18_observations',count==18)\ncheck('original_calibration_luft_and_breakout',classify_level_piercing(59081.4,59065.8,'short')['status']=='luft' and classify_level_piercing(633.6455279478943,633.4,'short')['status']=='breakout')\ndef make(interval,side):\n    vals=(102.,141.,101.,102.) if side=='long' else (98.,99.,59.,98.)\n    return [dict(zip(['open','high','low','close'],vals),open_time_ms=i*interval,close_time_ms=(i+1)*interval) for i in range(18)]\ndef returning(data,index,f,side):\n    vals=(100.2,100.3,100*(1-f),100.1) if side=='long' else (99.8,100*(1+f),99.7,99.9)\n    data[index].update(dict(zip(['open','high','low','close'],vals)))\ndef events(result):\n    return [(side,e['code'],e['bar_indices']) for side,items in result['evidence'].items() for e in items if e['code'].startswith('false_breakout')]\nfor interval in (3600000,86400000):\n    for side in ('long','short'):\n        tag=f'{interval}_{side}'\n        bars=make(interval,side); returning(bars,-1,.0003,side)\n        before=deepcopy(bars); old=legacy(bars,100.,decision_index=17)\n        new=geometry(bars,100.,decision_index=17,interval_ms=interval)\n        check('no_old_onepercent_ATR_noise_'+tag,events(new)==[(side,'false_breakout',[17])] and events(old)==[])\n        check('unmutated_input_and_legacy_'+tag,bars==before and legacy(bars,100.,decision_index=17)==old)\n        check('future_poison_cutoff_'+tag,geometry(bars+[{'unexpected_future_row':True}],100.,decision_index=17,interval_ms=interval)==new)\n        e=new['evidence'][side][0]\n        check('closed_event_and_prior_scale_'+tag,e['known_at_ms']==bars[-1]['close_time_ms'] and new['scale_evidence']['as_of_close_time_ms']==bars[-1]['open_time_ms'])\n        bars=make(interval,side); returning(bars,-2,.0004,side); returning(bars,-1,.0003,side)\n        check('two_true_wicks_remain_chop_'+tag,events(geometry(bars,100.,decision_index=17,interval_ms=interval))==[])\n        bars=make(interval,side); returning(bars,-2,.00028,side); returning(bars,-1,.0003,side)\n        check('luft_then_true_wick_remains_LP_'+tag,events(geometry(bars,100.,decision_index=17,interval_ms=interval))==[(side,'false_breakout',[17])])\n        bars=make(interval,side); returning(bars,-2,.00027,side); returning(bars,-1,.00028,side)\n        got=geometry(bars,100.,decision_index=17,interval_ms=interval)\n        check('two_luft_wicks_no_LP_or_uncertainty_'+tag,events(got)==[] and got['uncertain_false_breakouts']==[])\nbars=make(86400000,'short')\nbars[-2].update(open=99.99,high=100.006,low=99.8,close=100.005)\nbars[-1].update(open=100.005,high=100.01,low=99.8,close=99.99)\ncheck('LP2_body_close_and_return_preserved',events(geometry(bars,100.,decision_index=17,interval_ms=86400000))==[('short','false_breakout_two_bar',[16,17])])\nnames=['scenario_author_atr','scenario_author_piercing','scenario_author_daily_geometry','scenario_author_daily_atr','level_structure','scenario_prerequisites']\nsha={f'knowledge_bot/{name}.py':hashlib.sha256(Path(f'knowledge_bot/{name}.py').read_bytes()).hexdigest() for name in names}\nprint(json.dumps({'all_checks_passed':True,'checks':checks,'edge_observation_count':count,'source_sha256':sha},ensure_ascii=True))\n'@ | .venv/Scripts/python.exe -",
+    "legacy_check_description": "Import source_checkpoint/level_structure.py into separate package-qualified module; compare level_events and bodychopping_runs under default params for last80 closedD1 of each 185/262/264/307 against current module.",
+    "Pine_check_description": "Chronological reference interpreter evaluates raw last5 High-Low, historical cdn per bar and original nested i1/i2 replacement order, including repeated selected ranges; compare open/prior and own-close cutoffs on April20 and May26-28 BNB2026 and last8 H1 ending May29 00:00."
+  },
+  "limitations": [
+    "Actual TradingView Pine engine was not executed; parity is independent literal interpretation of supplied source on supported positive-range historical warm-up.",
+    "Ten closed consecutive positive-range bars are required; unsupported early Pine startup/zero ranges abstain rather than silently invent values.",
+    "This bounded review does not independently rerun whole 404-case corpus or all public executor paths; parent and dedicated H1 agent own those separate current-SHA verifications.",
+    "Reviewed rule evidence is not retraining of frozen models and does not establish blind profitability.",
+    "The supplied indicator's displayed stop multiplier 0.2 and per-bar ch display do not add or replace trading stop/whole-movement rules."
+  ]
+}

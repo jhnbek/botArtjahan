@@ -1,0 +1,155 @@
+{
+  "panel": "additional_201",
+  "scope": "Targeted historical mechanism search. Origin identities come from actual native supplemental turns. Screen their observable-price history for prior same-side contacts, earlier LP, and a later independent contact while those prior events are still within the 365-bar native window. Re-run full native selection at the earliest and latest complete new contact clocks for each origin. This is a targeted mechanism search, not an exhaustive calendar or an unbiased trading sample. Results are decided only from historical bars closed at each replay cutoff.",
+  "origins": [
+    {
+      "market": "AAVEUSDT",
+      "origin": "2025-08-13",
+      "price": 335.69,
+      "kind": "H",
+      "native_turn_known_bar": "2025-08-19",
+      "prior_same_side_contacts": 2,
+      "prior_LPs": 7,
+      "all_new_contact_clocks": [],
+      "tested": []
+    },
+    {
+      "market": "ADAUSDT",
+      "origin": "2024-09-27",
+      "price": 0.4158,
+      "kind": "H",
+      "native_turn_known_bar": "2024-09-30",
+      "prior_same_side_contacts": 1,
+      "prior_LPs": 4,
+      "all_new_contact_clocks": [],
+      "tested": []
+    },
+    {
+      "market": "ADAUSDT",
+      "origin": "2025-11-04",
+      "price": 0.4888,
+      "kind": "L",
+      "native_turn_known_bar": "2025-11-07",
+      "prior_same_side_contacts": 0,
+      "prior_LPs": 1,
+      "all_new_contact_clocks": [],
+      "tested": []
+    },
+    {
+      "market": "ETHUSDT",
+      "origin": "2024-09-27",
+      "price": 2727.96,
+      "kind": "H",
+      "native_turn_known_bar": "2024-10-01",
+      "prior_same_side_contacts": 1,
+      "prior_LPs": 1,
+      "all_new_contact_clocks": [
+        {
+          "key": "ETHUSDT_2024-11-01",
+          "at": 1730419200000,
+          "contact_day": "2024-10-30",
+          "known_bar": "2024-10-31"
+        }
+      ],
+      "tested": [
+        "ETHUSDT_2024-11-01"
+      ]
+    },
+    {
+      "market": "LINKUSDT",
+      "origin": "2025-06-05",
+      "price": 12.633,
+      "kind": "L",
+      "native_turn_known_bar": "2025-06-09",
+      "prior_same_side_contacts": 1,
+      "prior_LPs": 9,
+      "all_new_contact_clocks": [],
+      "tested": []
+    },
+    {
+      "market": "NEARUSDT",
+      "origin": "2025-08-02",
+      "price": 2.3,
+      "kind": "L",
+      "native_turn_known_bar": "2025-08-08",
+      "prior_same_side_contacts": 2,
+      "prior_LPs": 5,
+      "all_new_contact_clocks": [
+        {
+          "key": "NEARUSDT_2025-11-15",
+          "at": 1763164800000,
+          "contact_day": "2025-11-14",
+          "known_bar": "2025-11-14"
+        }
+      ],
+      "tested": [
+        "NEARUSDT_2025-11-15"
+      ]
+    },
+    {
+      "market": "XRPUSDT",
+      "origin": "2025-04-23",
+      "price": 2.3009,
+      "kind": "H",
+      "native_turn_known_bar": "2025-04-26",
+      "prior_same_side_contacts": 0,
+      "prior_LPs": 11,
+      "all_new_contact_clocks": [],
+      "tested": []
+    }
+  ],
+  "jobs": [
+    {
+      "key": "ETHUSDT_2024-11-01",
+      "symbol": "ETHUSDT",
+      "at": 1730419200000,
+      "source": "training/bybit_history/bybit_linear_ETHUSDT_1d_1704067200000_1790467200000.json",
+      "source_sha256": "41ef483701fe357c03d74bb32d14598043baa65d940f3bd1fcff7216b1fc0ee9",
+      "witnesses": [
+        {
+          "origin": {
+            "market": "ETHUSDT",
+            "origin": "2024-09-27",
+            "price": 2727.96,
+            "kind": "H",
+            "native_turn_known_bar": "2024-10-01",
+            "prior_same_side_contacts": 1,
+            "prior_LPs": 1
+          },
+          "contact": {
+            "key": "ETHUSDT_2024-11-01",
+            "at": 1730419200000,
+            "contact_day": "2024-10-30",
+            "known_bar": "2024-10-31"
+          }
+        }
+      ]
+    },
+    {
+      "key": "NEARUSDT_2025-11-15",
+      "symbol": "NEARUSDT",
+      "at": 1763164800000,
+      "source": "training/bybit_history/bybit_linear_NEARUSDT_1d_1704067200000_1790467200000.json",
+      "source_sha256": "5e7b92e7d63ecad887c9e7044ec3c7e9d7505d8902e8f1036e3b6708b509e02d",
+      "witnesses": [
+        {
+          "origin": {
+            "market": "NEARUSDT",
+            "origin": "2025-08-02",
+            "price": 2.3,
+            "kind": "L",
+            "native_turn_known_bar": "2025-08-08",
+            "prior_same_side_contacts": 2,
+            "prior_LPs": 5
+          },
+          "contact": {
+            "key": "NEARUSDT_2025-11-15",
+            "at": 1763164800000,
+            "contact_day": "2025-11-14",
+            "known_bar": "2025-11-14"
+          }
+        }
+      ]
+    }
+  ]
+}

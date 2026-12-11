@@ -121,18 +121,25 @@ def validate_cases(cases: list[dict], preparation: dict) -> None:
             raise ValueError("waits_must_not_be_losing_trade_labels")
 
 
-def load_prepared_cases(collection: Path = COLLECTION) -> tuple[list[dict], dict, dict]:
-    """Reject stale vectors, annotations, reviews, images, markets, or code."""
+def load_prepared_cases(collection: Path = COLLECTION, *, feature_code_root: Path | None = None) -> tuple[list[dict], dict, dict]:
+    """Verify prepared vectors against their exact, explicitly selected producer.
+
+    The default still requires current producer hashes. A historical corpus
+    can instead name an archived producer directory; all code/data hashes
+    remain mandatory. Its stored vectors are historical, not silently rebuilt
+    current features. Current-model callers must build their versioned inputs.
+    """
     collection = Path(collection)
+    producer = MODULE if feature_code_root is None else Path(feature_code_root).resolve()
     folder = collection / "training/market_v2"
     report_path, cases_path = folder / "preparation_report.json", folder / "cases.jsonl"
     preparation = json.loads(report_path.read_text(encoding="utf-8"))
     if preparation.get("cases_sha256") != digest(cases_path):
         raise ValueError("prepared_cases_changed")
-    if preparation.get("preparation_sha256") != digest(MODULE / "prepare_market_training.py"):
+    if preparation.get("preparation_sha256") != digest(producer / "prepare_market_training.py"):
         raise ValueError("preparation_code_changed_rebuild_required")
     _check_hashes(collection, preparation.get("source_sha256"), REQUIRED_SOURCES)
-    _check_hashes(MODULE, preparation.get("feature_code_sha256"), FEATURE_CODE)
+    _check_hashes(producer, preparation.get("feature_code_sha256"), FEATURE_CODE)
     _, actual_reviews = load_reviews(collection)
     if preparation.get("review_sources_sha256") != actual_reviews:
         raise ValueError("prepared_anchor_reviews_changed")
@@ -159,6 +166,9 @@ def load_prepared_cases(collection: Path = COLLECTION) -> tuple[list[dict], dict
                       training_code_sha256=digest(Path(__file__)),
                       fitting_helper_sha256={name: digest(MODULE / name) for name in
                                              ("scenario_direction_model.py", "train_scenario_entry_model.py")})
+    if feature_code_root is not None:
+        provenance.update(explicit_historical_feature_code_root=str(producer),
+            stored_features_are_historical=True, current_features_rebuilt_by_loader=False)
     return cases, preparation, provenance
 
 

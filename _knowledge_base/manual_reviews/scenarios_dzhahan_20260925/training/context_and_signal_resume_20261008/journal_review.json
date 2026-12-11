@@ -1,0 +1,24 @@
+{
+  "review_kind": "root_code_review_plus_fresh_public_executor_replay",
+  "module_sha256": "763b06e0c5fe0a39af6d872ac995974ee23c00b146d5b85102cb6eedd359b58e",
+  "original_finding": "corruption of an older event after opening must block a new cycle",
+  "finding_resolved": "process transaction validates version, schema and full current stream before mutation",
+  "regression_test": "tests/test_scenario_signal_journal.py",
+  "test_result": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/tests.log",
+    "sha256": "787bea0b19144f997be55342acd5ed007287a4273ed69076ac8cd7e422dce90e"
+  },
+  "fresh_replay": "verification.json",
+  "signal_observations": 1080,
+  "repeat_observations": 1080,
+  "old_runtime_code_files_verified_unchanged": 270,
+  "old_artifacts_verified_unchanged": 928,
+  "historical_source_resolution": {
+    "AGENTS.md": "source_checkpoint/AGENTS.md"
+  },
+  "limitations": [
+    "At-most-once research emission, not guaranteed caller delivery or broker fill.",
+    "Linear validation of complete stream history; high-throughput live ingestion not tested.",
+    "Hashes detect accidental corruption, not malicious authenticated modification."
+  ]
+}

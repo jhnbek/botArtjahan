@@ -1,0 +1,220 @@
+{
+  "schema": "independent_origin_scorer_followup_review_v1",
+  "reviewed_date": "2026-10-14",
+  "all_checks_passed": true,
+  "status": "failed_candidate_unpromoted_supported_by_independent_artifact_review",
+  "decision": "Do not replace current level-selection ordering with this learned scorer. Preserve the research model and its negative evaluation results.",
+  "qualification": "all_checks_passed refers to integrity and reproduction of the unfavorable evaluation, not acceptance of learned trading or level-selection quality.",
+  "scope": "Read-only code and output review. Only this new report is written. No full detector replay, new model fit, active code/state edit or relabeling.",
+  "source_code_artifact_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/scorer_independent_review.json": "c40f320e825814d97366371c1109f633de6f623d8c1db53baa3a3443bd3bcc3f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/validate_full_area_holdout.py": "3d89076d926db978eda96e55d2d571727275a50b14c648132a7464be25cfa4b1",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/full_area_holdout.json": "ee36af26568f39aef1de5a13e1f3aedfe18ba3693f87d86381a3b0c860369b5b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/run_spacing_shadow.py": "9acabf76dc3a8fe3ea4ba9aebb71fcce013f72e3559f1f3cfa847b58ec3ee83b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/spacing_shadow/comparison.json": "0d2f2eb4abda358e70cd24cd1c641d26b5c3c710cf75af0d260d9dce72c1a7d8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/spacing_shadow/snapshot.json": "88a58380e44fba40d6dade6318aa630eefe21f66482ac9b4ecbfc75e4764f2cb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/spacing_shadow/history_evaluation.json": "3c2962e393daa35a847e16475492329c007a2b1d2975cf1e548f6286f27c34d0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/origin_ranker.json": "cb5684c3557b76164145e96f790097e40ddf2ab2e07fe44436af9f9adc022b2c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/feature_corpus_v2.json": "77d2f0f58c139a6babf424f027b477e1814eaec0abd6107062e62830f32b21ae",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/training_rows.json": "8ca002376cc19ece95427fea914dab841c5be8bd6b73a1b6ede483effbbcc618",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/label_eligibility.json": "f96c00db3bb23f86c395ff28c8714a63149b8400dce28c94b76b52e75c8f23b9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_experiment/snapshot.json": "081b5e71190043f2c91c42aa709a7e06b956a95d923d2d4965eb9b1b8daffbd2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/level_selection.py": "28594227bde7b6813c4b7e93beace96f17bacbac40f62568d50085c104876d0c"
+  },
+  "checks": {
+    "four_components_recomputed_from_all_853_candidates_including_unlabelled_bridges": true,
+    "all_four_fold_training_and_test_IDs_disjoint": true,
+    "all_four_fold_centers_use_training_only": true,
+    "all_71_predictions_and_fold_metrics_recomputed": true,
+    "all_71_origins_heldout_exactly_once": true,
+    "all_204_within_fold_orderings_and_legacy_comparisons_recomputed": true,
+    "pooled_metrics_recomputed": true,
+    "all_853_candidate_identities_and_current_closed_cutoff_unchanged_in_shadow": true,
+    "non_spacing_geometry_and_audit_fields_unchanged_in_shadow": true,
+    "all_29_changed_decisions_match_report": true,
+    "selected_count_32_to_31_recomputed": true,
+    "six_focal_origin_decisions_and_displacers_recomputed": true,
+    "exact_negative_labels_selected_1_to_3_independently_recomputed": true,
+    "nine_followup_source_hash_references_match": true,
+    "model_SHA_matches_first_review_and_shadow_report": true,
+    "all_first_review_bound_code_and_data_remain_unchanged": true,
+    "shadow_price_date_lookup_unique_for_this_corpus": true,
+    "failed_unpromoted_flags_consistent": true
+  },
+  "stricter_holdout": {
+    "components": 4,
+    "all_generated_candidates": 853,
+    "fold_generated_counts": [
+      5,
+      527,
+      320,
+      1
+    ],
+    "fold_test_label_counts": [
+      2,
+      44,
+      24,
+      1
+    ],
+    "labels": 71,
+    "positive": 9,
+    "negative": 62,
+    "correct_positive_at_zero": 6,
+    "correct_negative_at_zero": 53,
+    "metrics": {
+      "n": 71,
+      "positive_count": 9,
+      "negative_count": 62,
+      "pairwise_auc": 0.8655913978494624,
+      "balanced_accuracy_at_zero": 0.760752688172043,
+      "positive_above_zero": 6,
+      "negative_below_zero": 53
+    },
+    "within_fold_pairs": 204,
+    "within_fold_ordering": {
+      "learned": 0.7990196078431373,
+      "legacy_score": 0.8921568627450981
+    },
+    "interpretation": "The learned scorer underperforms the existing score on retained-vs-rejected comparisons inside the same held-out component. These are binary-label comparisons, not direct author pairwise supervision."
+  },
+  "spacing_shadow": {
+    "source_fit_replay": true,
+    "heldout_or_independent_market_replay": false,
+    "kept_before": 32,
+    "kept_after": 31,
+    "changed_decisions": 29,
+    "all_other_origin_evidence_and_candidate_identities_unchanged": true,
+    "focus": [
+      {
+        "price": 81787.0,
+        "origin_date": "2026-05-05",
+        "before": "rejected",
+        "after": "kept",
+        "after_reasons": [],
+        "after_stronger_price": null
+      },
+      {
+        "price": 120321.0,
+        "origin_date": "2025-07-22",
+        "before": "rejected",
+        "after": "kept",
+        "after_reasons": [],
+        "after_stronger_price": null
+      },
+      {
+        "price": 74900.0,
+        "origin_date": "2026-03-16",
+        "before": "kept",
+        "after": "rejected",
+        "after_reasons": [
+          "too_close_to_stronger_level"
+        ],
+        "after_stronger_price": 74565.9
+      },
+      {
+        "price": 65782.7,
+        "origin_date": "2026-03-09",
+        "before": "kept",
+        "after": "rejected",
+        "after_reasons": [
+          "too_close_to_stronger_level"
+        ],
+        "after_stronger_price": 64935.7
+      },
+      {
+        "price": 103437.4,
+        "origin_date": "2025-10-17",
+        "before": "rejected",
+        "after": "kept",
+        "after_reasons": [],
+        "after_stronger_price": null
+      },
+      {
+        "price": 108988.0,
+        "origin_date": "2025-09-27",
+        "before": "rejected",
+        "after": "kept",
+        "after_reasons": [],
+        "after_stronger_price": null
+      }
+    ],
+    "selected_exact_negative_facts": {
+      "before": [
+        {
+          "fact_id": "NEG-de5369734a27602cf4cd",
+          "price": 62505.1,
+          "date": "2026-08-14",
+          "source_record_ids": [
+            "LEVEL-J0216"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "fact_id": "NEG-052e2b21fdb0eed36f9d",
+          "price": 108988.0,
+          "date": "2025-09-27",
+          "source_record_ids": [
+            "LEVEL-J0200"
+          ]
+        },
+        {
+          "fact_id": "NEG-52eec004d93d5a14a00c",
+          "price": 103437.4,
+          "date": "2025-10-17",
+          "source_record_ids": [
+            "LEVEL-J0196"
+          ]
+        },
+        {
+          "fact_id": "NEG-de5369734a27602cf4cd",
+          "price": 62505.1,
+          "date": "2026-08-14",
+          "source_record_ids": [
+            "LEVEL-J0216"
+          ]
+        }
+      ]
+    },
+    "interpretation": "Restoring two wanted levels does not compensate for lost wanted levels and two newly selected explicit negative origins. The score changes actual final spacing outcomes unfavorably even on the chart used for fitting."
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "promotion_blocker",
+      "finding": "Learned within-fold ordering 0.7990196078431373 is below legacy 0.8921568627450981 on 204 same-fold positive-negative comparisons.",
+      "evidence": "full_area_holdout.json /within_fold_ordering and /pairs"
+    },
+    {
+      "id": "F02",
+      "severity": "promotion_blocker",
+      "finding": "Final spacing restores 81787 and120321, but loses74900 and65782.7; it newly selects both explicitly rejected103437.4/J196 and108988/J200.",
+      "evidence": "spacing_shadow/snapshot.json /selection_audit and comparison.json /critical_review_findings"
+    },
+    {
+      "id": "F03",
+      "severity": "scope_limit",
+      "finding": "Four area folds fix the previous labelled-only grouping weakness, but still share one frozen BTC chart and retrospective author annotations. There is no independent market validation.",
+      "evidence": "validate_full_area_holdout.py:16-26; full_area_holdout.json /limits"
+    },
+    {
+      "id": "F04",
+      "severity": "scope_limit",
+      "finding": "The shadow run replaces only the final spacing score. Candidate generation, channel and quality gates, and same-area representative preference retain their frozen rules. It does not evaluate a new discovery algorithm or raw-origin detector.",
+      "evidence": "run_spacing_shadow.py:32-46; qualified_candidate/engine/level_selection.py:397-415"
+    },
+    {
+      "id": "F05",
+      "severity": "verified",
+      "finding": "The original fitted scorer, feature corpus, source labels and qualified code remain byte-identical to the first independent review. Neither holdout evaluation nor shadow results were used to mutate them.",
+      "evidence": "scorer_independent_review.json /code_source_artifact_sha256 compared with current bytes"
+    },
+    {
+      "id": "F06",
+      "severity": "scope_limit",
+      "finding": "The spacing shadow reads the pretrained model and all-candidate feature table, not raw author labels, during inference. Nevertheless its fitted weights originate from the same reviewed chart; no-author-labels-read-by-inference is not a blind-evaluation claim.",
+      "evidence": "run_spacing_shadow.py:6,31-39; spacing_shadow/comparison.json /source_fit_replay"
+    }
+  ],
+  "recommendation": "Archive the failed experimental scorer and these evaluations. Keep active scenario model, level algorithm and historical labels unchanged; future work needs separate source-backed preference tasks or feature improvements, not hand-adjusted prices or hiding these regressions."
+}

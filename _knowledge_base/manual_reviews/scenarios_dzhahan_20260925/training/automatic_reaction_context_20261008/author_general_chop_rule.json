@@ -1,0 +1,66 @@
+{
+  "schema": "author_general_D1_tie_chop_H1_ATR_rule_v1",
+  "status": "confirmed_by_author",
+  "source_kind": "direct_author_answer_this_session",
+  "question_uid": "call_2dc03d28e47b49079591ea6675ab53db",
+  "author_question": "Для новых примеров уточню общее правило. Если на дневке равенство предпосылок лонг/шорт, затем на часовике начался распил и цена прошла 1 H1 ATR от уровня — этого достаточно для входа в сторону движения? Или дополнительно обязательно подтвердить отсутствие реакции на ложный пробой либо ближний ретест? №185/307 уже исправлены; сейчас речь о переносе правила на другие ситуации. Правило №195 с ожиданием закрепления и зоны сохраняется.",
+  "offered_choices": [
+    "Распила и прохождения 1 ATR достаточно",
+    "Обязательно также отсутствие реакции или ближний ретест"
+  ],
+  "author_answer_verbatim": "первый ответ, но при распиле часто первая ТВХ может закрвыаться стопом. Поэтому рассмотри вторую или третью попытку входа, чтобы было меньше стопов (стоп лоссов",
+  "confirmed_choice_index": 0,
+  "confirmed_rule": {
+    "authority": "author_acceptance_of_the_explicit_general_question",
+    "meaning": "При равенстве предпосылок LONG/SHORT на D1 наблюдаемый распил H1 и прохождение 1 H1 ATR от уровня достаточны для входа в сторону движения. Дополнительный классификатор отсутствия реакции или ближнего ретеста не обязателен.",
+    "scope": "Общее правило для новых подходящих ситуаций, а не список номеров185/307.",
+    "preserved_from_question": "Правило №195 с обязательным закреплением и применимым ожиданием зоны сохраняется.",
+    "not_a_new_D1_vote": true,
+    "not_a_claim_all_LPs_show_no_reaction": true
+  },
+  "implementation_scope_separate_from_verbatim": {
+    "classification": "conservative_current_project_application",
+    "positive_D1_tie": "Одинаковое ненулевое количество подтверждённых LONG/SHORT-предпосылок. Ноль голосов с каждой стороны не объявляется авторским равенством предпосылок.",
+    "selected_route": "Для текущей автоматизации применяется к подтверждённому исходному D1 ЛП, утраченному возврату в прежнюю сторону и причинно наблюдавшемуся после D1 распилу, с фактической ценой за1H1ATR.",
+    "supplement_only": "Дополняет baseWAIT. Уже допустимые входы по полномуH1, зоне или ретесту не задерживаются доATR и не переименовываются.",
+    "D1_guard": "После выбора входа сохраняется итоговое выбранное направлениеD1, в том числе отдельный LONG307. Равенство счётчиков не отменяет отдельное подтверждённое направление.",
+    "causality": "Только закрытые бары для подтверждения распила/контекста, ATR из присланного скрипта по закрытой истории и текущая наблюдаемая цена; не использовать будущий high/low.",
+    "expiry": "Срок30часов от исходного закрытияD1 сохраняется; наблюдение распила илиATR не перезапускает часы.",
+    "old_review_interface": "Старые185/307 family reviews остаются исторически поддерживаемым API. Новый активный набор не должен требовать их для этого общего правила.",
+    "no_case_id_runtime_condition": true,
+    "models_and_existing_labels_not_changed_by_this_source": true
+  },
+  "second_third_attempt_request": {
+    "status": "research_requested_not_yet_selected_production_policy",
+    "meaning": "Сравнить вторую и третью попытки входа при распиле, чтобы проверить уменьшение числа стопов.",
+    "not_authorized_as_automatic_conclusion": [
+      "Всегда пропускать первую попытку независимо от результата сравнения.",
+      "Считать каждый повторный сигнал на соседней минуте новой попыткой.",
+      "Требовать сначала реальный денежный убыток, если исследуется пропуск первой попытки.",
+      "Объявить конкретное правило повторного взведения после стопа уже установленным только этим ответом.",
+      "Выбирать вторую/третью попытку по будущему результату или считать её меньший риск доказанным заранее."
+    ],
+    "requires_separate_causal_attempt_and_exit_definition": true,
+    "previous_fixed_risk_and_stop_comparisons_preserved": true
+  },
+  "supersedes": {
+    "source_scope_report": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/source_scope.json",
+    "source_scope_sha256": "05226172591f978348567beb12a67fd4c3638e88f1e573302932ce0ad10b182a",
+    "overridden_conclusion": "До этого ответа не было общего разрешения выбиратьATR-семейство без отдельной оценки отсутствия реакции/ближнего ретеста. Теперь автор такое разрешение дал.",
+    "preserved_historical_findings": "Прежний отчёт и цитаты не переписываются. Неопределённые якоря реакции остаются неопределёнными для исследовательских измерений, но более не блокируют подтверждённое общее правило входа.",
+    "other_preserved_rules": [
+      "195 priority",
+      "307 confirmedD1LONG",
+      "30h originalD1 lifetime",
+      "author ATR",
+      "260 exclusion without a runtime case filter"
+    ]
+  },
+  "question_source": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/pending_rule_question.json",
+    "role": "Exact question and offered choices read before any status update; copied here verbatim. Its old awaiting status is superseded by this answer.",
+    "sha256_at_answer_recording": "17942da6768ba5fae66928ff8eb47e6cb953b297d539b90ed1a62ec7c370e0f1"
+  },
+  "automatic_order_execution_allowed": false,
+  "created_at_utc": "2026-10-08T09:58:22.098989+00:00"
+}

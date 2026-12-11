@@ -1,0 +1,76 @@
+{
+  "schema": "independent_second_third_attempt_research_review_v1",
+  "created_utc": "2026-10-08T10:22:38.750613+00:00",
+  "reviewer": "audit_all_levels",
+  "all_checks_passed": true,
+  "blocking_findings": [],
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/retry_study.py": "c6de169d9f090e7a754dc05163c1fe5de9fdf4501018dc38b7e60530fade618a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/retry_study_tests.py": "21fec3ed0c88faea1246d261a2d68da90694db1f5b9cf3c4fb788aa343b95ba1",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/retry_data_verification.json": "a3c7f31f4f292cdcc9d47162f90a00fa65d7a4f84f9366e5814e4fde9f2b35f9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/retry_events.json": "d31cfa4be1f4543ca69db9be7774f23a6c9f9f486fff7f39d591dbb4a0ca19d8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/retry_results.json": "10cbf2bb3925c9a56c22cfb06ba5c686e9f4a254f310748c087cfa2e355dc7c9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/retry_study_verification.json": "b4cd63d13638161508413a37213c1bc1cf1eca31102afa8322b6fac85a9ab089",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/repeat_attempt_source_scope.json": "74cc54327fe88a46e940aa5072f3076f6a603579c8dd810598a4a437c6bab3d6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/author_general_chop_rule.json": "2fef717ff6bd3a4cf2962bdeb56e8829f847f15de9ec6d413360c53730480331",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/general_scope_application.json": "7e795cecffc8c9b6eaae389597756ba0337212ffd34829f372cb02bb125d81ad",
+    "knowledge_bot/research_portfolio.py": "3b59f00b6d13d0946c67375f2b9c87ead59445c999972d35afa6efb32a24c8f4",
+    "knowledge_bot/research_portfolio_report.py": "4bb0ce8347c0636acaa0491a575472648e27efe49509ab1fd9f38d716035eeb8",
+    "knowledge_bot/scenario_automatic_chop_atr.py": "679440f79de1afe3fc4b704c40f49ce7136497343020216ff3b096568ffcb4db",
+    "knowledge/catalog/lectures/96180da1ae560589d922c160c6bd048495cbec1fd19913ec44e499d688896d90/transcript_segment-0001.md": "e05f3c1fda547662e30244eccd0609e1c19210bed39fc3d861a735078f5503de",
+    "knowledge/catalog/lectures/c2ab8e97291758368cab69caf2cb8ebd0f933a39383a30373078b8a28855d591/transcript_segment-0003.md": "16dda2d9aa5437ac18ee48b0247aa30f6a930f1318ae53bd89b5cf3c4306750a"
+  },
+  "script_sha256": "8d53441bf775a6c04631c6f2b317ed726ed6718306c38b9fd7744f97b4008fa3",
+  "source_changes_during_review": [],
+  "focused_tests_rerun": 16,
+  "log_sha256": "fad6ac0b827e0fbafc9fdd03fcbec1b59dde27c7a078aa74e00b048fd49666a9",
+  "artifact_checks": {
+    "source_hash_counts": {
+      "raw_data": 52,
+      "events": 270,
+      "outcomes": 241,
+      "verification": 241
+    },
+    "episodes": 13,
+    "event_observations_checked": 149,
+    "outcome_records": 520,
+    "trade_or_open_position_records_checked": 468,
+    "stop_variant_paired_records": 234,
+    "genuinely_distinct_stop_or_anchor_pairs": 80,
+    "sparse_curve_understates_full_DD_records": 384,
+    "drawdown_checked_against_independent_complete_minute_mark_and_cash_reconstruction": true,
+    "aggregate_variants": 40
+  },
+  "resolved_findings": [
+    {
+      "id": "RR01",
+      "issue": "Raw M1/funding/instrument bytes were not reverified in simulate.",
+      "resolution": "Raw-data source hashes now copied into event provenance and independently rechecked by simulate; final review rechecked all four source registries."
+    },
+    {
+      "id": "RR02",
+      "issue": "Per-trade wrapper discarded fees/funding/equity curve and whole-episode drawdown.",
+      "resolution": "Causally selected waves replayed together through the existing engine; ending-equity/trade-count parity asserted; independent review recomputed fees/funding/drawdown from actual records. No summed per-trade drawdown."
+    }
+  ],
+  "causal_conclusions": [
+    "Fixed previous ATR-trigger or original-level reset; a stationary quote and shrinking ATR cannot create a repeat wave.",
+    "New crossing uses actual consecutive M1 opens. H1 context and ATR are already closed. Adjacent still-held quotes are not distinct attempts.",
+    "B/C skip early waves without requiring their future losses. D/E book actual earlier losses/fees before later waves after known stop; same-time reentry excluded.",
+    "ATR-specific stop adapter correctly maps variant2 to last closed H1; variant1 remains last level interaction. Open/future H1 cannot anchor either stop.",
+    "Risk100 before costs, instrument rounding and3x gross admission checked by the existing engine. Independent episodes are not a combined account.",
+    "Entries stop at original30h; open positions at78h remain censored and are not closed wins. Intraminute ambiguous stop/target stays stop-first.",
+    "D/E retain explicit research assumption that the picture survives a structural stop; primary KB says this is conditional and not universally true."
+  ],
+  "remaining_limits": [
+    "13 preselected retrospective LP-context episodes and their fixed opposite-LP study directions; not full general-rule coverage or a blind profitability test.",
+    "Second/third-wave reset definitions are research assumptions, not an author-selected production policy.",
+    "M1-open triggers miss intraminute quotes; historical tick/lot filters assumed current; funding mark-H1-open is a settlement proxy.",
+    "Worst individual episode drawdown and sum of independent PnL must not be reported as shared-portfolio results.",
+    "Saved equity_curve is sparse: it can omit the peak/drawdown extrema. Full DD was independently verified from M1 closes/opens plus the recorded cash/trade lifecycle.",
+    "This review does not establish improved future profitability or authorize active retry/reset behavior."
+  ],
+  "runtime_model_labels_and_journal_changed_by_reviewer": false,
+  "active_policy_changed": false,
+  "automatic_order_execution_allowed": false
+}

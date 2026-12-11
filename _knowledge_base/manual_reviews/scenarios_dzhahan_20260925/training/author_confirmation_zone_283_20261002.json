@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "source": "Explicit author correction in the current conversation, 2026-10-02",
+  "scenario_id": 283,
+  "author_messages": [
+    "в 283 твх нужно сменить , когда предлагаешь заходить ?",
+    "верно, сделай так. Я ошибся изначально"
+  ],
+  "accepted_proposal": "В №283 входить внутри второй часовой свечи после закрытия дневки, при возвращении в зону 0,2–0,3% над уровнем. Сначала дождаться закрытия первой полной H1 над уровнем в 01:00 UTC 28 июля 2025. Цена её закрытия 25,988 находится на 0,46% выше уровня, поэтому ждать наблюдаемую цену в зоне 25,921–25,947. Закрытия второй свечи и отката телом 0,5 ATR не требуется.",
+  "correction": {
+    "direction": "long",
+    "old_immediate_D1_entry_withdrawn": true,
+    "entry_policy": "after_full_H1_zone",
+    "required_confirmation": "closed_H1_fully_above_level_band",
+    "confirmation_known_at_ms": 1753664400000,
+    "confirmation_utc": "2025-07-28T01:00:00Z",
+    "zone_fraction": [0.002, 0.003],
+    "entry_requires_observed_price": true,
+    "second_H1_close_required": false,
+    "opposite_half_ATR_body_required": false,
+    "wait_states": [
+      {"at_ms": 1753660800000, "reason": "D1 close alone does not finish the unresolved chop"},
+      {"at_ms": 1753664400000, "price": 25.988, "reason": "H1 confirmed, but the observed price is outside the entry zone"}
+    ]
+  },
+  "minute_derived_execution": {
+    "source": "author_283_zone_20261002/audit.json",
+    "first_range_witness_interval_utc": ["2025-07-28T01:01:00Z", "2025-07-28T01:02:00Z"],
+    "first_observed_open_close_utc": "2025-07-28T01:03:00Z",
+    "first_observed_open_close_ms": 1753664580000,
+    "first_observed_price": 25.930,
+    "exact_tick_time_or_fill_known": false,
+    "minute_time_is_derived_not_an_additional_author_quote": true
+  },
+  "scope": {
+    "scenario_specific_author_supervision_not_runtime_ID": true,
+    "runtime_policy_is_explicit_input": true,
+    "automatic_policy_selector_trained": false,
+    "universal_zone_after_every_confirmation_authorized": false,
+    "existing_129_195_execution_policies_preserved": true,
+    "original_raw_labels_preserved_as_history": true,
+    "test_split_preserved_and_not_used_to_fit_weights": true,
+    "colour_discriminator_not_inferred": true
+  },
+  "resolves": "entry_revision_20261002/pending_author_questions.json",
+  "weights_retrained": false,
+  "automatic_order_execution_allowed": false
+}

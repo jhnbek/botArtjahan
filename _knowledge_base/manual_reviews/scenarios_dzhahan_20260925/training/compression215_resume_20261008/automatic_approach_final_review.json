@@ -1,0 +1,93 @@
+{
+  "schema": "origin_frozen_D1_approach_source_bound_promotion_checks_v1",
+  "all_checks_passed": true,
+  "source_sha256": {
+    "knowledge_bot/scenario_daily_uninterrupted_approach.py": "4414817c88a0c9e762b11237c3382e4045b675cbf2fa82b90d677c4f9e21ce87",
+    "knowledge_bot/scenario_daily_prerequisite_ledger.py": "620d937d7923fe3f7c026dddee4c1a98821ff3d5c7422523679fdf28b3ef318a",
+    "tests/test_daily_uninterrupted_approach.py": "46762d7653fa3f3defcffd970947194574950cafde83621ea007c7e9cebd49f9",
+    "tests/test_compression_review.py": "ec9f7cebe046bd633ca18ee7ee083f118c95049e1a399b43abe011323c4ea27c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/author_approach262_ATR.json": "94647100a0eee6830030c02fd2ec5b2a883a76b2f02a56bc6cdc7ed5459c36bb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/automatic_approach_corpus_impact.json": "748db780c4d02cde92d5367507a69b3729845129688db4362dc3134bd6718122",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/author_307_D1_long_context.json": "ad3c515a6838d140f1552e1cf87a4a835d7cbb578ec1d451c204e9ed16ac2e67"
+  },
+  "implementation": {
+    "module": "knowledge_bot/scenario_daily_uninterrupted_approach.py",
+    "rule": "closed_D1_same_colour_origin_frozen_author_ATR2_into_LP_v1",
+    "formula": "Directional net distance from first same-colour D1 open to level / supplied Pine ATR evaluated on last closed D1 before that open.",
+    "threshold": 2,
+    "comparison": "strict >= without display rounding",
+    "bar_count_threshold": null,
+    "run_boundary": "First preceding opposite-colour or doji; lack of available preceding context/warmup abstains.",
+    "requires_current_opposite_LP": true,
+    "closure": "All run bars must be closed by original signal D1 close; future OHLC filtered before validation.",
+    "intrabar_continuity_claimed": false,
+    "changes_frozen_model_features": false
+  },
+  "registry_scope": {
+    "policy": "validated_author_review_agreement_only",
+    "computed_candidates": 46,
+    "emitted_automatic_votes": 1,
+    "emitted_automatic_scenario_ids_in_this_corpus": [
+      262
+    ],
+    "withheld_candidates": 45,
+    "withheld_status": "withheld_pending_full_context_audit",
+    "case_identifier_used_in_runtime": false,
+    "exact_binding": "Existing reviewed_approach_fact first validates market/category, exact D1 OHLC/times, level, source hash/reference and opposite LP. Automatic geometry must corroborate its direction; one automatic fact includes the original author review as provenance.",
+    "unmatched_manual_fact_preserved": true,
+    "unknown_schema_strict_path_preserved": true,
+    "compression215_review_retained": true
+  },
+  "case262": {
+    "first_run_open_UTC": "2026-05-26T00:00:00Z",
+    "source_last_closed_D1": "2026-05-25",
+    "known_ATR": 14.059999999999992,
+    "origin_price": 662.8,
+    "level": 633.5731554090391,
+    "distance_ATR": 2.078722943880571,
+    "known_fact_UTC": "2026-05-29T00:00:00Z",
+    "counts_before": {
+      "long": 2,
+      "short": 1
+    },
+    "counts_after": {
+      "long": 2,
+      "short": 1
+    },
+    "duplicate_votes": 0
+  },
+  "verification": {
+    "command": ".venv/Scripts/python.exe -m unittest tests.test_daily_uninterrupted_approach tests.test_compression_review tests.test_reviewed_approach tests.test_daily_prerequisite_ledger tests.test_author_compression",
+    "tests": 59,
+    "exit_code": 0,
+    "elapsed_seconds": 4.166,
+    "corpus_cases": 404,
+    "changed_fact_summaries": 0,
+    "changed_majority_counts": 0,
+    "changed_selected_directions": 0,
+    "corpus_report": "automatic_approach_corpus_impact.json",
+    "public_entry_replay_owned_by_parent": true,
+    "profitability_evaluated": false
+  },
+  "superseded_general_vote_experiment": {
+    "archive": "before_source_bound_approach_promotion/",
+    "original_proposed_new_votes": 45,
+    "original_proposed_changed_D1_selected_directions": 35,
+    "reason_for_not_promoting": "General new votes interact with incomplete contextual registry; 307 becomes strictSHORT and blocks its reviewedLONG route. Latest author explicitly confirms307 finalD1LONG and general mirrored D1/H1 hierarchy. Formula retained; unsupported registry expansion withheld.",
+    "unchanged_formula_during_scope_resolution": true
+  },
+  "latest_hierarchy_author_source": {
+    "path": "author_307_D1_long_context.json",
+    "sha256": "ad3c515a6838d140f1552e1cf87a4a835d7cbb578ec1d451c204e9ed16ac2e67",
+    "supersedes_previous_scope307_report": "automatic_approach_scope307_review.json predates latest user broad307ban; its earlier no-blanket-ban interpretation is now historical.",
+    "actual_guard_owned_by": "audit_all_levels",
+    "ledger_does_not_implement_direction_guard": true
+  },
+  "limitations": [
+    "D1 colour sequence is an explicit observable representation, not proof of intrabar uninterrupted motion.",
+    "Two-ATR measurement and origin timing are now source-backed; broad contextual registry applicability of all45 other candidates is withheld.",
+    "Missing identity/unknown origin/insufficient closedATR history cannot create a vote.",
+    "The final D1 direction guard must use explicit validated context or final untied majority; one isolated LONG premise is not a universal SHORT veto.",
+    "No stage state/handoff/tasks updated by this implementation subtask."
+  ]
+}

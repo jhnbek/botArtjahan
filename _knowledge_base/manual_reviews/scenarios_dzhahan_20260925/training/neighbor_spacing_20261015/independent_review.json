@@ -1,0 +1,168 @@
+{
+  "schema": "neighbor_spacing_independent_review_v1",
+  "reviewer": "own_stop_selection_check",
+  "method": "Independent 49-row spacing replay from saved inputs, not full regeneration or evaluator import; source context audit written separately. Existing 546 decisions provide membership and score binding.",
+  "bindings": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/countertrend_origin_20261014/snapshot.json",
+      "sha256": "977ed16fd53b1fd71cd5ef0fe96b42bbd0faebc28a751328657b7a3e190a3fee"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/countertrend_origin_20261014/preselection.json",
+      "sha256": "03dd23a697cb28e7a0be3e35443f57133ed7f4b02adaa2abe4e2b305af13671e"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/neighbor_spacing_20261015/spacing_inputs.json",
+      "sha256": "af73a044a566499594ce86294253e34e3c9098c18956188112149e2575a5e945"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/neighbor_spacing_20261015/result.json",
+      "sha256": "354ac67035047ec5cb44df085c1507357751d16aa56e9984aa335e47f1e2400a"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/countertrend_origin_20261014/candidate/engine/level_selection.py",
+      "sha256": "54e8be1f1ee571a65e816db951a48fdbba511684fa6da9a66601b3f628127e78"
+    }
+  ],
+  "checks": [
+    {
+      "name": "49_spacing_inputs",
+      "pass": true
+    },
+    {
+      "name": "546_original_decisions",
+      "pass": true
+    },
+    {
+      "name": "all_input_scores_match_snapshot",
+      "pass": true
+    },
+    {
+      "name": "eligible_exactly_existing_kept_or_spacing_rejected",
+      "pass": true
+    },
+    {
+      "name": "49_baseline_decisions_exact_independent_replay",
+      "pass": true
+    },
+    {
+      "name": "49_diagnostic_decisions_exact_independent_replay",
+      "pass": true
+    },
+    {
+      "name": "baseline_selected_exact_snapshot",
+      "pass": true
+    },
+    {
+      "name": "added_exact_result",
+      "pass": true
+    },
+    {
+      "name": "removed_exact_result",
+      "pass": true
+    },
+    {
+      "name": "no_other_score_bonuses_119844.9",
+      "pass": true
+    },
+    {
+      "name": "reconstructed_score_119844.9",
+      "pass": true
+    },
+    {
+      "name": "no_other_score_bonuses_117896.7",
+      "pass": true
+    },
+    {
+      "name": "reconstructed_score_117896.7",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "candidate_count": 546,
+  "spacing_count": 49,
+  "before_selected": 26,
+  "diagnostic_selected": 24,
+  "added": [
+    96832.1,
+    117374.5
+  ],
+  "removed": [
+    95700.1,
+    108850.0,
+    117896.7,
+    125849.7
+  ],
+  "focus_scores": [
+    {
+      "price": 119844.9,
+      "origin": "2025-07-28T00:00:00+00:00",
+      "components": {
+        "reaction_quality": 2.9960499198534496,
+        "episode_count_bonus": 0.4,
+        "precise_contact_count": 2,
+        "precise_contact_bonus": 0.7,
+        "evidence_strength_bonus": 1.418139160646843,
+        "type_confluence_bonus": 0.0,
+        "interaction_chop_penalty": 1.1111111111111112
+      },
+      "score_before_channel": 4.403077969389182,
+      "channel_multiplier": 1,
+      "channel_context": null,
+      "score": 4.403077969389182,
+      "own_reaction_count": 1,
+      "own_PN_route": false
+    },
+    {
+      "price": 117896.7,
+      "origin": "2025-07-10T00:00:00+00:00",
+      "components": {
+        "reaction_quality": 3.284259488137362,
+        "episode_count_bonus": 0.4,
+        "precise_contact_count": 4,
+        "precise_contact_bonus": 1.4,
+        "evidence_strength_bonus": 1.0819259289832885,
+        "type_confluence_bonus": 0.5,
+        "interaction_chop_penalty": 1.4193548387096775
+      },
+      "score_before_channel": 5.2468305784109734,
+      "channel_multiplier": 0.75,
+      "channel_context": [
+        {
+          "lower": 111945.2,
+          "upper": 123742.2,
+          "start_index": 282,
+          "end_index": 371
+        }
+      ],
+      "score": 3.93512293380823,
+      "own_reaction_count": 0,
+      "own_PN_route": true
+    }
+  ],
+  "focus_conclusion": "119844.9 outranks 117896.7 after a 0.75 channel multiplier on the latter. Before the multiplier 117896.7 is stronger. This identifies a ranking dependency, not authorization to exempt every PN level or change channel penalties. At 2% the current ranking removes 117896.7 and revives 117374.5.",
+  "metric_interpretation": {
+    "legacy_exact_positive_selected_before_after": [
+      5,
+      4
+    ],
+    "legacy_exact_negative_selected_before_after": [
+      2,
+      1
+    ],
+    "denominators": [
+      9,
+      66
+    ],
+    "candidate_matched_facts": [
+      6,
+      39
+    ],
+    "does_not_measure_general_level_precision": true,
+    "does_not_measure_trade_success_or_profit": true,
+    "unknowns_are_not_negatives": true,
+    "new_price_scope_120321_deletion_is_not_retroactive_exact_origin_negative": true
+  },
+  "recommendation": "No activation of diagnostic 2% threshold. Keep pending exact author comparison of119844.9 vs117896.7; source audit supports comparative strength and trading-space context, not a universal percentage cutoff.",
+  "runtime_or_model_changed": false
+}

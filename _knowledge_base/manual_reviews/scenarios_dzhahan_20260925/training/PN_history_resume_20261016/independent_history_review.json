@@ -1,0 +1,279 @@
+{
+  "schema": "independent_historical_PN_candidate_review_v1",
+  "recorded_UTC": "2026-10-16T03:46:25.304173+00:00",
+  "all_checks_passed": true,
+  "review_checks": [
+    {
+      "name": "independent23_tests",
+      "passed": true
+    },
+    {
+      "name": "independent45_actual_projection_checks",
+      "passed": true
+    },
+    {
+      "name": "real_prefix20_source_bound_checks",
+      "passed": true
+    },
+    {
+      "name": "history_test_verification_hashes_still_match",
+      "passed": true
+    },
+    {
+      "name": "history_projection_actual_check_hashes_still_match",
+      "passed": true
+    },
+    {
+      "name": "PN_context_all_fields_identical_across_ablation",
+      "passed": true
+    },
+    {
+      "name": "mirror_branch_only_discovery_file_changed",
+      "passed": true
+    },
+    {
+      "name": "only_historical_mirror_function_changed",
+      "passed": true
+    },
+    {
+      "name": "actual_branches_have_same597_prices_and_same26_selection",
+      "passed": true
+    },
+    {
+      "name": "result_pairs_SHA_bindings",
+      "passed": true
+    },
+    {
+      "name": "result_roles_SHA_bindings",
+      "passed": true
+    },
+    {
+      "name": "result_all9_pairs_evaluated",
+      "passed": true
+    },
+    {
+      "name": "result_P107_regression_reported_not_hidden",
+      "passed": true
+    },
+    {
+      "name": "result_not_promoted",
+      "passed": true
+    },
+    {
+      "name": "result_Nov13_still_unresolved",
+      "passed": true
+    },
+    {
+      "name": "mirror_result_pairs_SHA_bindings",
+      "passed": true
+    },
+    {
+      "name": "mirror_result_roles_SHA_bindings",
+      "passed": true
+    },
+    {
+      "name": "mirror_result_all9_pairs_evaluated",
+      "passed": true
+    },
+    {
+      "name": "mirror_result_P107_regression_reported_not_hidden",
+      "passed": true
+    },
+    {
+      "name": "mirror_result_not_promoted",
+      "passed": true
+    },
+    {
+      "name": "mirror_result_Nov13_still_unresolved",
+      "passed": true
+    },
+    {
+      "name": "Jan14_own_inflection_and_mirror_types_resolved_only_in_mirror_branch",
+      "passed": true
+    }
+  ],
+  "scope": "Bounded independent review of temporal PN subset resolver, full-history provenance projection, current701/549 market data and separate mirror ablation. Passing this review does not accept the candidate working selection.",
+  "independently_executed": {
+    "synthetic_tests": 23,
+    "real_projection_and_binding_checks": 45,
+    "full_discovery_executed_by_this_reviewer": false,
+    "agent_real_prefix_checks_validated": 20
+  },
+  "implementation_findings": [
+    {
+      "finding": "Temporal withdrawal and re-admission are causal within the supplied PN subset.",
+      "evidence": "External known_index gates precede active PN edges; withdraw_parent ends an interval at the observed close, removes current parent events, preserves admission_history. Reconsidered admissions use current index, not original option time."
+    },
+    {
+      "finding": "A released parent cannot retroactively classify an old or same-close wick.",
+      "evidence": "matches requires parent.known_index < wick.index and parent.known_index < event.index; released-node tests verify suppressed child resumes at current close and mirror reflection."
+    },
+    {
+      "finding": "All33 actual projected parents round-trip full->local->full exactly after removing projection metadata.",
+      "evidence": "45 independent checks reproduce projection, preserve nested confirmation and known coordinates, original timestamps and opaque lineage ID;18 outside-window parents are not introduced as local vetoes."
+    },
+    {
+      "finding": "Full-history graph is actually used by discovery and both branches.",
+      "evidence": "discover_levels calls build_historical_PN_context before local enumeration, passes context into _discover_levels_in_window; current graph asserts supported endpoints and no proposed graph substitution."
+    },
+    {
+      "finding": "No author price/date whitelist in new detector modules.",
+      "evidence": "Historical lineage and context consume OHLC, ordinary geometry and explicit observed role events. Prices listed in run_research belong only to post-run evaluation. Mirror branch changes only the historical contact helper."
+    },
+    {
+      "finding": "Mirror change restores own Jan14 role using existing shared-contact geometry.",
+      "evidence": "Only helper changed; causal PN context is identical between full runs. Exact Jan14 own inflection and mirror types pass, while Nov13 author contact target remains false. The general0.03 boundary was not changed."
+    }
+  ],
+  "results": {
+    "result": {
+      "candidate_count": 597,
+      "selected_count": 26,
+      "protected_passed": 6,
+      "protected_total": 7,
+      "pairs": [
+        {
+          "id": "P107_MAY19",
+          "status": "unresolved_preferred_not_selected"
+        },
+        {
+          "id": "P940_APR27",
+          "status": "preferred_selected_other_origin_absent_not_a_complete_pair_test"
+        },
+        {
+          "id": "P749_76200",
+          "status": "represented_pair_matches_selection"
+        },
+        {
+          "id": "P580_59081",
+          "status": "preferred_selected_other_origin_absent_not_a_complete_pair_test"
+        },
+        {
+          "id": "P817_LP_REANCHOR",
+          "status": "preferred_selected_other_origin_absent_not_a_complete_pair_test"
+        },
+        {
+          "id": "P123_LP_REANCHOR",
+          "status": "preferred_selected_other_origin_absent_not_a_complete_pair_test"
+        },
+        {
+          "id": "P117_AUG23",
+          "status": "represented_pair_matches_selection"
+        },
+        {
+          "id": "P117_AUG22",
+          "status": "represented_pair_matches_selection"
+        },
+        {
+          "id": "P117_JUL28",
+          "status": "represented_pair_matches_selection"
+        }
+      ],
+      "selection_violations": [],
+      "unresolved_preferred": [
+        "P107_MAY19"
+      ],
+      "Jan14_own_inflection": false,
+      "Jan14_all_types": false,
+      "Nov13_confirmation": false,
+      "all_author_roles_complete": false,
+      "March16_own_inflection": false,
+      "candidate_acceptable_for_promotion": false
+    },
+    "mirror_result": {
+      "candidate_count": 597,
+      "selected_count": 26,
+      "protected_passed": 6,
+      "protected_total": 7,
+      "pairs": [
+        {
+          "id": "P107_MAY19",
+          "status": "unresolved_preferred_not_selected"
+        },
+        {
+          "id": "P940_APR27",
+          "status": "preferred_selected_other_origin_absent_not_a_complete_pair_test"
+        },
+        {
+          "id": "P749_76200",
+          "status": "represented_pair_matches_selection"
+        },
+        {
+          "id": "P580_59081",
+          "status": "preferred_selected_other_origin_absent_not_a_complete_pair_test"
+        },
+        {
+          "id": "P817_LP_REANCHOR",
+          "status": "preferred_selected_other_origin_absent_not_a_complete_pair_test"
+        },
+        {
+          "id": "P123_LP_REANCHOR",
+          "status": "preferred_selected_other_origin_absent_not_a_complete_pair_test"
+        },
+        {
+          "id": "P117_AUG23",
+          "status": "represented_pair_matches_selection"
+        },
+        {
+          "id": "P117_AUG22",
+          "status": "represented_pair_matches_selection"
+        },
+        {
+          "id": "P117_JUL28",
+          "status": "represented_pair_matches_selection"
+        }
+      ],
+      "selection_violations": [],
+      "unresolved_preferred": [
+        "P107_MAY19"
+      ],
+      "Jan14_own_inflection": true,
+      "Jan14_all_types": true,
+      "Nov13_confirmation": false,
+      "all_author_roles_complete": false,
+      "March16_own_inflection": false,
+      "candidate_acceptable_for_promotion": false
+    }
+  },
+  "acceptance": {
+    "code_causality_blocker_found": false,
+    "candidate_selection_acceptable": false,
+    "production_promotion_allowed": false,
+    "reason": "Both branches lose protected Aug29Low107432.6 and leave P107 unresolved. Nov13 confirmation and March16 own inflection remain open. Therefore current selection cannot replace previous accepted research selection."
+  },
+  "limitations": [
+    "The PN graph is an explicitly incomplete foundation subset; ordinary non-PN, limit and mirror origins are not a global causal proof.",
+    "External market-role producer validity remains a separately scoped dependency; sampled real-prefix tests do not establish every future market case.",
+    "Old chronological decisions are preserved in a ledger; final event output describes currently justified parents rather than reproducing every historical graph state.",
+    "Projection tests cover the actual same-history pipeline, not arbitrary mismatched OHLC with reused timestamps.",
+    "No broad performance, backtest accuracy, profitability, model retraining or production claim."
+  ],
+  "checked_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/candidate/engine/historical_PN_context.py": "4d903f7d2bba88b88cb707aaef3cf4ddbc0cfa96ad7b0e0a3d84d5cfaf8e9aa9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/candidate/engine/historical_PN_lineage.py": "fc208337dd4a897ecfe8b9fc237232b45b9906104ba3fa669a92d429c7af7fc7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/candidate/engine/level_discovery.py": "c8ef35fdea21e42f782f9d140f1e08491f415680f97220215706859292fff8bd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/mirror_candidate/engine/level_discovery.py": "915408a6eb8e2b92a9bdf0fa926413e6fe1d99f97eb33bc896b357912dc7cf80",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/run_research.py": "965f6e0464af0ce965476bd70369dcc1e040536e509111f37884e64463d5c5f5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/test_projection.py": "c13152591d634b27c1d9d660a83c07415a20899812cf0059b4758fd3b975b64f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/late_conflict_review/test_temporal_resolver.py": "eae66c75410be00f835639077c840881b3218f454ab4f047652fba3a229bf854",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/late_conflict_review/real_prefix_verification.json": "44894eb97c68504cc1728c71ee9b0af369ba4025d2643310bace5709cf388d57",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/origin_role_review/history_test_verification.json": "acceb2be287080194fee2c5bc92f3ccc351b9584087a089a59322768ccd721f2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/origin_role_review/history_projection_actual_check.json": "83453e0311d7af52d21452a1c8e26745daa639b4e4c1144aec681254319ae883",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/result/snapshot.json": "3aef2fb9a102eb8f373923f3e27ddcaa9c1996fd283ff2c3d20b6caa443c1b48",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/result/preselection.json": "b645263e1df315c1fcfdfc8bff110b67eaeebeb9099889e1def6186438075015",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/result/historical_PN_context.json": "1f0cc4ec33950ba41dd0f0ba3d423c584ed79d7bed50e184b0775c8f854a10fa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/result/summary.json": "cb4866c767c2361364633024a55b4eaa0cfd054eeb710babb3099cf4fbb7f2de",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/result/author_pairs.json": "f3efb33f0aa1f4e810ecbcd86a26acc071a16b74bd73a7b39f7b62e4e5e1b3d2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/result/author_roles.json": "52e90d4c60b119701eb2fe0b2ff6ddf4ca61fcd74fe18d04aa33a950b398bdc5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/mirror_result/snapshot.json": "1dc03b5e732952bcf120012b3abbe101aad3f7af6acf381f2463b8eecd8d7cfe",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/mirror_result/preselection.json": "c69fd6fb6dd801c77b9b4547ce8266848cada61ccf0319a46ee3ce5f496d3dd6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/mirror_result/historical_PN_context.json": "1f0cc4ec33950ba41dd0f0ba3d423c584ed79d7bed50e184b0775c8f854a10fa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/mirror_result/summary.json": "17c4fa7c63459d1006fa76a109e708ce3a05dc807ba77930609e99c3ffafb814",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/mirror_result/author_pairs.json": "e0d5bbc5cf89836fc8d7b8d18e885ddf19d2500bd36aba271a2575adf715e3eb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/PN_history_resume_20261016/mirror_result/author_roles.json": "5c9e1a14cff7b15fd3c196224cfc0d10b9a3dbff9149c10ba08cf4d72c3ca82e"
+  },
+  "files_edited_by_reviewer": [
+    "PN_history_resume_20261016/origin_role_review/*",
+    "PN_history_resume_20261016/independent_history_review.json"
+  ]
+}

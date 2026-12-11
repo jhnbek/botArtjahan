@@ -1,0 +1,330 @@
+{
+  "rules": [
+    {
+      "id": "DIR01",
+      "rule": "Направление по большинству различных подтверждённых предпосылок; пример 7:3 не задаёт обязательные 10 условий.",
+      "status": "confirmed_author_rule",
+      "code": [["scenario_prerequisite_majority.py", "def count_prerequisites"], ["scenario_daily_prerequisite_ledger.py", "complete_author_checklist=False"]],
+      "sources": [["author_prerequisite_majority_compression_20261002.json", "example_7_vs_3_is_not_a_fixed_threshold"]],
+      "primary_evidence_ids": ["majority_context", "context_with_many_prerequisites"],
+      "limitation": "Реестр остаётся частичным: большинство распознанного поднабора не доказывает большинство полного авторского списка. Unknown не превращается в голос против."
+    },
+    {
+      "id": "DIR02",
+      "rule": "Модельная вероятность, обычное направление тела, несколько закрытий и одно и то же поджатие по парам не отдельные голоса.",
+      "status": "confirmed_author_rule",
+      "code": [["scenario_daily_prerequisite_ledger.py", "excluded_derived_votes"], ["scenario_prerequisites.py", "observations_are_not_votes_or_probabilities"]],
+      "sources": [["author_prerequisite_majority_compression_20261002.json", "one_prerequisite_not_duplicated"]],
+      "primary_evidence_ids": ["majority_context"],
+      "limitation": "В старом analyze_prerequisites evidence ещё помечает часть геометрических наблюдений supports_direction=True; это интерфейс описательных признаков, а не текущий счётчик предпосылок."
+    },
+    {
+      "id": "DIR03",
+      "rule": "Поджатие LONG: повышающийся минимум либо более низкий минимум при более высоком закрытии; SHORT зеркально.",
+      "status": "confirmed_author_rule",
+      "code": [["scenario_author_compression.py", "def analyze_author_compression"]],
+      "sources": [["author_prerequisite_majority_compression_20261002.json", "long_lower_wick_exception"], ["author_prerequisite_majority_compression_20261002.json", "short_higher_wick_exception"]],
+      "primary_evidence_ids": ["compression_historical"],
+      "limitation": "Последняя авторская поправка приоритетнее старого строгого варианта лекции. Равные экстремумы и универсальное число допустимых исключений не определены."
+    },
+    {
+      "id": "DIR04",
+      "rule": "Четыре D1 до входа в №260 включают бар ЛП и исключают день входа; число четыре не универсальный минимум.",
+      "status": "confirmed_author_rule",
+      "code": [["scenario_author_compression.py", "observation_window"], ["scenario_daily_prerequisite_ledger.py", "known = signal_daily_open + DAY"]],
+      "sources": [["author_prerequisite_majority_compression_20261002.json", "four_is_not_declared_a_universal_minimum"]],
+      "primary_evidence_ids": ["compression_historical"],
+      "limitation": "Использование окна 4 во всех случаях — явно сохранённая исследовательская конвенция."
+    },
+    {
+      "id": "DIR05",
+      "rule": "Старое описание поджатия в замороженных 24 признаках требует и роста экстремумов, и роста закрытий.",
+      "status": "historical_superseded_rule",
+      "code": [["scenario_prerequisites.py", "if all(approach) and all(value > 0 for value in progress)"]],
+      "sources": [["knowledge_rules.md", "Поджатие:"], ["author_prerequisite_majority_compression_20261002.json", "long_normal_pair"]],
+      "primary_evidence_ids": ["compression_historical"],
+      "limitation": "Для текущих голосов действует новый модуль. Старые признаки и веса сохранены для воспроизводимости; при новом обучении нельзя выдавать их за полную реализацию поправки."
+    },
+    {
+      "id": "DIR06",
+      "rule": "Закрытие на хаях/лоях: направленный хвост не более 10% тела, включая отсутствие хвоста; для ПН требуется накопление внутри D1.",
+      "status": "confirmed_author_rule",
+      "code": [["scenario_close_at_extreme.py", "threshold = .1 * body"], ["scenario_close_at_extreme.py", "confirmed = None if qualifies and pn"]],
+      "sources": [["direction_wick_body_20261002/author_instruction.json", "10%"]],
+      "primary_evidence_ids": ["extreme_full_range_historical"],
+      "limitation": "Лекция исторически использует 10% всего High-Low; пользователь заменил знаменатель на тело. Старую формулу восстанавливать нельзя."
+    },
+    {
+      "id": "DIR07",
+      "rule": "Удаление и восстановление предпосылки закрытия у экстремума — два архивных эксперимента, затем отменённых правилом 10% тела.",
+      "status": "historical_superseded_rule",
+      "code": [["scenario_close_at_extreme.py", "maximum_wick_body_fraction=.1"]],
+      "sources": [["direction_extreme_restored_20261002/author_instruction.json", "12_to_16"], ["direction_wick_body_20261002/author_instruction.json", "10%"]],
+      "primary_evidence_ids": ["extreme_full_range_historical"],
+      "limitation": "Сокращение числа блокировок с 16 до 12 не проверка доходности и не основание отменять последующую авторскую формулу."
+    },
+    {
+      "id": "DIR08",
+      "rule": "№273 накопление подтверждено; №145 накопления нет. Эти оценки строго привязаны к рынку, D1 и OHLC.",
+      "status": "source_bound_supervision",
+      "code": [["scenario_close_at_extreme.py", "def _validate_accumulation_review"], ["scenario_close_at_extreme.py", "intraday_accumulation_detector_implemented=False"]],
+      "sources": [["author_273_accumulation_20261002.json", "273"], ["author_145_accumulation_20261002.json", "145"]],
+      "primary_evidence_ids": ["adhesion_original"],
+      "limitation": "Два размеченных примера не дают автоматического универсального детектора накопления внутри ПН."
+    },
+    {
+      "id": "DIR09",
+      "rule": "Близкое дневное закрытие как предпосылка — менее 0.5 prior D1 ATR; это не зона исполнения 0.2–0.3%.",
+      "status": "research_proxy",
+      "code": [["scenario_daily_prerequisite_ledger.py", "geometry_qualifies=incoming is not None and distance < .5"], ["scenario_daily_prerequisite_ledger.py", "approach_side_assignment_is_research_convention=True"]],
+      "sources": [["direction_majority_20261002/source_inventory.json", "near"]],
+      "primary_evidence_ids": ["near_level_prior_day"],
+      "limitation": "Само понятие и граница из лекции; определение входящей стороны по четырём закрытиям и конкретная prior-TR шкала — исследовательская реализация."
+    },
+    {
+      "id": "DIR10",
+      "rule": "Близкое закрытие текущего ложного пробоя не добавляет независимый голос; в №262 LONG ЛП+длинный подход, SHORT поджатие.",
+      "status": "confirmed_author_rule",
+      "code": [["scenario_daily_prerequisite_ledger.py", "excluded_by_false_breakout=has_false_breakout"], ["scenario_reviewed_approach.py", "def reviewed_approach_fact"]],
+      "sources": [["direction_false_breakout_262_20261005/author_instruction.json", "262"]],
+      "primary_evidence_ids": ["no_reaction_and_near_retest", "close_beyond_not_unconditional"],
+      "limitation": "Общий детектор дневного безоткатного подхода как отдельного голоса не реализован; №262 использует source-bound review."
+    },
+    {
+      "id": "DIR11",
+      "rule": "Закрытие за уровнем не тождественно любому закрытию по сторону линии; текущий факт требует смены стороны телом и исключает возвратный ЛП.",
+      "status": "research_proxy",
+      "code": [["scenario_daily_body_breakout.py", "def assess_daily_body_breakout"], ["scenario_daily_prerequisite_ledger.py", "body_breakout['confirmed']"]],
+      "sources": [["author_145_direction_tie_20261002.json", "145"]],
+      "primary_evidence_ids": ["close_beyond_not_unconditional", "majority_context"],
+      "limitation": "Семантика автора подтверждена для №145; общая геометрия body-cross — консервативная реализация, не полный контекст продолжения."
+    },
+    {
+      "id": "DIR12",
+      "rule": "№145: LONG закрытие за уровнем против SHORT подхода ПН; при равенстве смотреть H1.",
+      "status": "source_bound_supervision",
+      "code": [["scenario_author_direction_review.py", "def reviewed_daily_direction_facts"], ["scenario_author_direction_review.py", "def apply_reviewed_daily_tie"]],
+      "sources": [["author_145_direction_tie_20261002.json", "145"]],
+      "primary_evidence_ids": ["majority_context", "no_reaction_and_near_retest"],
+      "limitation": "H1 подтверждение не добавляется к дневным голосам; оно разрешает отдельную причинную ветвь входа."
+    },
+    {
+      "id": "DIR13",
+      "rule": "Дневное равенство может разрешаться свежим H1 ЛП либо полным H1, сохраняя исходные ограничения входа.",
+      "status": "research_proxy",
+      "code": [["scenario_daily_tie_confirmation.py", "def apply_daily_tie_confirmation"], ["scenario_daily_tie_confirmation.py", "fresh_lp"]],
+      "sources": [["intraday_accumulation_20261005/report.json", "Incomplete prerequisite detection"]],
+      "primary_evidence_ids": ["majority_context", "yesterday_LP_nextday_retest"],
+      "limitation": "№307 показал, что геометрический H1 ЛП без контекста способен дать ошибочное разрешение. Новый source-bound veto решает этот пример, но не делает общий резолвер универсально верным."
+    },
+    {
+      "id": "DIR14",
+      "rule": "№264 дневное равенство 2:2 и отсутствие реакции после двух первых H1; LONG по наблюдаемому пробою.",
+      "status": "source_bound_supervision",
+      "code": [["scenario_no_reaction_review.py", "def validate_no_reaction_review"], ["scenario_no_reaction_breakout.py", "def apply_reviewed_no_reaction_breakout"]],
+      "sources": [["no_reaction_264_20261006/README.md", "2:2"], ["no_reaction_264_20261006/README.md", "02:11"]],
+      "primary_evidence_ids": ["no_reaction_and_near_retest", "adhesion_original"],
+      "limitation": "Последняя авторская интерпретация заменяет старый вход по 1ATR. Два подтверждённых бара не универсальное требование к любому прилипанию."
+    },
+    {
+      "id": "DIR15",
+      "rule": "Классификация D1 №264 как ПН расходится с текущей численной моделью тела ≥1.6 prior ATR.",
+      "status": "generalization_not_validated",
+      "code": [["scenario_close_at_extreme.py", "is_paranormal_body"]],
+      "sources": [["adhesion_candidate_20261007/README.md", "0,7031722"], ["knowledge_rules.md", "тело от 1,6 ATR"]],
+      "primary_evidence_ids": ["no_reaction_and_near_retest"],
+      "limitation": "Это реальное неразрешённое расхождение source label и прокси: тело 13.3 / priorATR18.9142857=0.70317. Ни замена тела на High-Low, ни гэп не объясняют его. Сохранять отдельно, не подгонять общий порог."
+    },
+    {
+      "id": "DIR16",
+      "rule": "Прилипание: близкие к уровню полные малые бары в сравнении с историей слева; касание необязательно.",
+      "status": "confirmed_author_rule",
+      "code": [["scenario_adhesion_full_range.py", "def "]],
+      "sources": [["adhesion_full_range_20261007/author_rule.json", "author"], ["adhesion_full_range_20261007/README.md", "Касание уровня необязательно"]],
+      "primary_evidence_ids": ["adhesion_original", "adhesion_day_direction"],
+      "limitation": "Числа для «очень близко» и «намного меньше», начало группы и универсальное окно предыстории автором не заданы."
+    },
+    {
+      "id": "DIR17",
+      "rule": "Первичная очередь прилипания по телам, закрытиям и медиане24h заменена признаками High-Low и относительным контекстом.",
+      "status": "historical_superseded_rule",
+      "code": [["scenario_adhesion_features.py", "def "], ["scenario_adhesion_retrieval.py", "def "], ["scenario_adhesion_full_range.py", "def "]],
+      "sources": [["adhesion_full_range_20261007/README.md", "равные"], ["adhesion_full_range_20261007/README.md", "24 часов"]],
+      "primary_evidence_ids": ["adhesion_original"],
+      "limitation": "Сходство с эталоном и место в очереди не определяют принадлежность к классу и не разрешают сделку; 28294 окна не размеченные сделки."
+    },
+    {
+      "id": "DIR18",
+      "rule": "Внешние BTC/ETH/ZEC/XRP примеры заданы в UTC; ETH третий бар исключён по длинному хвосту.",
+      "status": "source_bound_supervision",
+      "code": [["scenario_adhesion_full_range.py", "def "]],
+      "sources": [["adhesion_examples_20261006/author_examples.json", "UTC"], ["adhesion_examples_20261006/author_correction_ETH.json", "author"]],
+      "primary_evidence_ids": ["adhesion_original"],
+      "limitation": "Подтверждённые временные окна являются обучающей разметкой, не независимым тестом. Календарные идентификаторы не входят в runtime признаки."
+    },
+    {
+      "id": "DIR19",
+      "rule": "Модель границ прилипания после №150/197 обучается отдельно на увеличении полного бара и уходе закрытия за уровень.",
+      "status": "generalization_not_validated",
+      "code": [["scenario_adhesion_boundary_context.py", "prior3_is_research_convention_not_author_rule=True"], ["scenario_adhesion_boundary_context.py", "adhesion_confirmed=None"]],
+      "sources": [["adhesion_author_150_197_20261007/README.md", "19 из 19"], ["adhesion_author_150_197_20261007/README.md", "14 правильных"]],
+      "primary_evidence_ids": ["adhesion_original"],
+      "limitation": "8 групп/25H1; 17 продолжений и лишь 2 исключения. 19/19 на обучении; group-holdout14верных/5unknown,0wrong. Для каждой причины остановки только один пример; признаки выбирались на этих же данных."
+    },
+    {
+      "id": "DIR20",
+      "rule": "Поиск аналогов прилипания выполнялся только по train; validation/test не становились псевдоразметкой.",
+      "status": "generalization_not_validated",
+      "code": [["scenario_adhesion_boundary.py", "def "], ["scenario_adhesion_boundary_context.py", "training_only=True"]],
+      "sources": [["adhesion_full_range_scan_20261007/README.md", "Validation/test"], ["adhesion_author_150_197_20261007/README.md", "восемь"]],
+      "primary_evidence_ids": ["adhesion_original"],
+      "limitation": "Порядок 28294 неразмеченных окон, 12109 сменившихся статусов и неизвестные A/B/C не показатели качества сделок. Автоматический классификатор начала прилипания не валидирован."
+    },
+    {
+      "id": "DIR21",
+      "rule": "№185/307 после отсутствия реакции на противоположный дневной ЛП разрешён наблюдаемый 1 H1 ATR по авторскому review.",
+      "status": "source_bound_supervision",
+      "code": [["scenario_reviewed_reverse_lp_atr.py", "general_reverse_LP_selector_implemented=False"], ["scenario_reviewed_reverse_lp_atr.py", "known_at_ms"]],
+      "sources": [["author_h1_atr_corrections_20260928.json", "307"], ["direction_entry_260_307_20261007/README.md", "185"]],
+      "primary_evidence_ids": ["no_reaction_and_near_retest", "yesterday_LP_nextday_retest"],
+      "limitation": "Правило выведено из отдельного train185, затем проверено на уже известном test307; supervision не превращает307 в слепой тест и не создаёт общего no-reaction detector."
+    },
+    {
+      "id": "DIR22",
+      "rule": "№260 ранний вход после полного H1 и возврата в 0.2–0.3% разрешён автором.",
+      "status": "confirmed_author_rule",
+      "code": [["scenario_full_h1_zone_tie.py", "raw.get(\"policy\") != \"wait_for_level_proximity\""]],
+      "sources": [["early_entry260_and_chart307_20261007/author_instruction.json", "ранний"]],
+      "primary_evidence_ids": ["majority_context", "adhesion_day_direction"],
+      "limitation": "Исправлен адаптер уже готового входа, заблокированного дневным равенством. Старый frozen label14UTC не переписан; реальные минуты дают06:01 в проверенном окне05–15."
+    },
+    {
+      "id": "DIR23",
+      "rule": "№307 ранний SHORT отвергнут: ближний ретест через ЛП и опасный хвост; запрет касается данного H1 подтверждения.",
+      "status": "source_bound_supervision",
+      "code": [["scenario_reviewed_h1_lp_veto.py", "forbidden_scope=\"exact_reviewed_closed_H1_confirmation_only\""]],
+      "sources": [["early_entry260_and_chart307_20261007/author_307_rejection.json", "ближний"]],
+      "primary_evidence_ids": ["near_retest_geometry", "yesterday_LP_nextday_retest", "no_reaction_and_near_retest"],
+      "limitation": "Не вводится универсальный коэффициент опасного хвоста; известное в03:00 closedH1 достаточно для veto03:30, будущий review06:00 не используется. LONG06:01 остаётся отдельной ветвью."
+    },
+    {
+      "id": "DIR24",
+      "rule": "Ближний ретест и отсутствие реакции требуют структуры и контекста, а не переименования любого ЛП в противоположную сделку.",
+      "status": "generalization_not_validated",
+      "code": [["scenario_reviewed_h1_lp_veto.py", "general_dangerous_wick_detector=False"], ["scenario_reviewed_reverse_lp_atr.py", "automatic_no_reaction_detector=False"]],
+      "sources": [["false_breakout_retest307_20261007/knowledge_evidence.json", "30%"]],
+      "primary_evidence_ids": ["near_retest_geometry", "no_reaction_and_near_retest"],
+      "limitation": "В лекции до10баров и откатдо30% первоначального движения; это не30%ATR и не допустимый хвост. Опорный импульс автоматически не определён."
+    },
+    {
+      "id": "MOD01",
+      "rule": "Первая pixel-модель ТВХ воспроизводит отмеченные состояния, а не вероятность прибыли.",
+      "status": "research_proxy",
+      "code": [["scenario_model.py", "def "], ["scenario_image_features.py", "def "]],
+      "sources": [["training_report.json", "\"eligible_scenarios\": 81"], ["knowledge_rules.md", "не является вероятностью"]],
+      "primary_evidence_ids": ["majority_context"],
+      "limitation": "409 исходников,81eligible,67train+val final fit в сохранённом отчёте; pixelOHLC не цена биржи. Поздние404готовыхcase не делаютстарыйpixelтест404-сценарным."
+    },
+    {
+      "id": "MOD02",
+      "rule": "Отдельная pixel-модель направления использует 24 причинных OHLC-признака и разбиение по инструментам.",
+      "status": "research_proxy",
+      "code": [["scenario_direction_model.py", "def fit_direction_classifier"], ["scenario_direction_model.py", "groups using ALL author scenarios"]],
+      "sources": [["direction_training_report.json", "\"eligible_scenarios\": 165"]],
+      "primary_evidence_ids": ["majority_context", "compression_historical"],
+      "limitation": "Логистический score не число предпосылок и не win rate. Validation после отбора и refitне независимая оценка."
+    },
+    {
+      "id": "MOD03",
+      "rule": "Market_v2 сохраняет pixelмодели, использует проверенные BybitOHLC и прежние группы; нынешняя подготовка404/404.",
+      "status": "research_proxy",
+      "code": [["train_market_scenario_models.py", "historical test results"], ["train_market_scenario_models.py", "d_fit_cases ="]],
+      "sources": [["market_v2/training_report.json", "\"all_target_pairs_prepared\": true"]],
+      "primary_evidence_ids": ["majority_context"],
+      "limitation": "Testуже наблюдался в прошлых экспериментах; разбиение по инструментам не равно хронологическому walk-forward. Не сравнивать архивные размеры eligibilityс нынешними без версии источника."
+    },
+    {
+      "id": "MOD04",
+      "rule": "Расширенный D1 классификатор отделяет неразрешённую ТВХ от дневного направления:392eligible,12H1-dependent.",
+      "status": "research_proxy",
+      "code": [["train_market_direction.py", "new_entry_labels_created=0"], ["train_market_direction.py", "direction_requires_H1_or_further_review"]],
+      "sources": [["market_direction_expanded/training_report.json", "\"eligible_direction_scenarios\": 392"]],
+      "primary_evidence_ids": ["majority_context"],
+      "limitation": "Дневная метка в supplementalcase не является меткой входа. Исходнонеоднозначные№276/307нельзя оценивать как заранее известный D1прогноз."
+    },
+    {
+      "id": "MOD05",
+      "rule": "Контекстная модель направления использует доступный H1 для неоднозначных примеров.",
+      "status": "research_proxy",
+      "code": [["train_market_context_direction.py", "def "]],
+      "sources": [["market_context_direction/training_report.json", "\"eligible_direction_scenarios\": 404"], ["knowledge_rules.md", "№276 и №307"]],
+      "primary_evidence_ids": ["majority_context", "yesterday_LP_nextday_retest"],
+      "limitation": "Отчёт на выбранной точке демонстрации H1 не означает автоматическое обнаружение этой точки в непрерывном потоке. Исторически наблюдавшиесяtestгруппы не новый независимый тест."
+    },
+    {
+      "id": "MOD06",
+      "rule": "Совместная модель и исполнитель разные: замороженные веса дают готовность/направление, текущие авторские gates определяют разрешение входа.",
+      "status": "research_proxy",
+      "code": [["train_unified_setup_candidate.py", "def train"], ["unified_setup_pipeline.py", "def build_inputs"]],
+      "sources": [["main_action_refit_20261007/report.json", "519fe364caf607d4803540511b3f7afced20e41d925aeeb10cc3e16dc32013bd"]],
+      "primary_evidence_ids": ["majority_context"],
+      "limitation": "34верных H1boundaryответа из2433состояний не полный recallсделок; внутричасовые входы и устаревшиеwindowlabels оцениваются отдельно."
+    },
+    {
+      "id": "MOD07",
+      "rule": "Последний refitна17исправлениях не принят: восстановлений нет, появляется неверныйSHORT260.",
+      "status": "model_not_promoted",
+      "code": [["train_corrected_action_candidate.py", "Test examples cannot affect"]],
+      "sources": [["main_action_refit_20261007/report.json", "\"regression_acceptance_passed\": false"], ["main_action_refit_20261007/report.json", "\"candidate_promoted\": false"]],
+      "primary_evidence_ids": ["majority_context"],
+      "limitation": "Артефакт77d3... остаётся отвергнутым экспериментом; рабочие исследовательские веса519fe... сохранены. Последующиеadapterfixнеpromoteэтотrefit."
+    },
+    {
+      "id": "LEG01",
+      "rule": "Старый trend_direction использует swing/global/localконтекст и прокси базы/резкого подхода.",
+      "status": "research_proxy",
+      "code": [["trend_direction.py", "class TrendParams"], ["trend_direction.py", "confirm_ms = bars[i + wing].open_time"]],
+      "sources": [["knowledge_rules.md", "Папки `_knowledge_base/cards`"]],
+      "primary_evidence_ids": ["majority_context", "adhesion_day_direction"],
+      "limitation": "wing3 / swing6 / lookback180 / base8 / compression0.70 / approach0.50ATR — параметры автоматизации, не числовые авторские законы. Ссылки source_specs на rulebook сохранились в коде старых коммитов; сами файлы не следует считать прочитанными без наличия их байтов. Pivot confirm_ms помечен open правого опорного бара; при применении внутри дня надо проверять закрытие этого бара отдельно."
+    },
+    {
+      "id": "LEG02",
+      "rule": "Исторический situation_analyzer ранжирует текстовые примеры БД и требует направление во входных данных, а не угадывает его.",
+      "status": "research_proxy",
+      "code": [["situation_analyzer.py", "Analyzer не должен угадывать"], ["situation_analyzer.py", "def score_row"]],
+      "sources": [["knowledge_rules.md", "не обучается угадывать"]],
+      "primary_evidence_ids": ["majority_context"],
+      "limitation": "Баллы совпадений темы, токенов, инструмента и таймфрейма — оценка поиска, не количественные торговые предпосылки или вероятность дохода. Этот ранний модуль нельзя объявлять текущей обученной моделью направления."
+    },
+    {
+      "id": "LEG03",
+      "rule": "Исторический analyze_breakout_by_trend — отдельная гипотеза о тренде и частоте пробоя со своими условными правилами входа/стопа.",
+      "status": "research_proxy",
+      "code": [["analyze_breakout_by_trend.py", "Read-only исследование, не торговый сигнал"], ["analyze_breakout_by_trend.py", "ACCEPT_ATR = 0.25"]],
+      "sources": [["knowledge_rules.md", "Модель выбора ТВХ и проверка риска"]],
+      "primary_evidence_ids": ["majority_context"],
+      "limitation": "0.25 ATR для закрытия, 0.5 ATR для стопа, 10 дней ожидания и 20 баров исхода являются конвенциями этого отдельного исследования. Они не заменяют последние правила 0.2–0.3%, 30 часов и структурные стопы."
+    },
+    {
+      "id": "LEG04",
+      "rule": "Историческое извлечение картинок по стрелкам и последним касаниям отделено от причинной обучающей схемы.",
+      "status": "historical_superseded_rule",
+      "code": [["analyze_chart_native.py", "bar_source = \"arrow\""], ["analyze_chart_native.py", "bar_source = \"last_level_touch\""]],
+      "sources": [["knowledge_rules.md", "Стрелка задаёт обучающую метку"]],
+      "primary_evidence_ids": ["majority_context"],
+      "limitation": "Стрелка и правая часть картинки используются для проверки разметки, не предиктора онлайн-сигнала. Причинность текущих features не подтверждается одним наличием старого extractor."
+    }
+  ],
+  "findings": [
+    {"id":"F-DIR-01","severity":"material_scope_limit","status":"open","rules":["DIR01","DIR02"],"finding":"Реестр предпосылок частичный; не распознаются все смысловые условия базы (сила относительно рынка, запас до иных уровней, часть баз, ретестов и контекста). Большинство поднабора нельзя выдавать за завершённую авторскую систему.","recommended_next_step":"Дополнять реестр отдельными проверяемыми фактами с причинными источниками; новые численные пороги вводить после проверки, unknown сохранять unknown."},
+    {"id":"F-DIR-02","severity":"historical_contract_divergence","status":"bounded_current_workaround","rules":["DIR03","DIR05"],"finding":"Замороженные 24 признака содержат старый AND-вариант поджатия, текущий голос — новый OR-вариант. Это не ошибка подсчёта №260, но источник рассогласования признаков модели и авторского правила.","recommended_next_step":"При будущем refit версионировать признаки и проверить весь корпус; не перезаписывать старые model/schema."},
+    {"id":"F-DIR-03","severity":"resolved_author_supersession","status":"resolved_current_rule","rules":["DIR06","DIR07"],"finding":"Лекция определяла 10% High–Low, последний ответ пользователя — 10% тела с исключением для ПН. Текущий код корректно использует тело; старые артефакты удаления и восстановления предпосылки исторические.","recommended_next_step":"Не восстанавливать старую нормировку при чтении БД; в отчётах явно указывать тело."},
+    {"id":"F-DIR-04","severity":"material_source_proxy_conflict","status":"open_source_bound_exception","rules":["DIR14","DIR15"],"finding":"Авторская ПН-метка №264 не повторяется текущим детектором 1.6 prior D1 ATR: тело равно 0.70317 ATR. Сохранена явная разметка, но общего объяснения нет.","recommended_next_step":"Отдельно согласовать опорную шкалу и геометрию на нескольких примерах, без подбора порога по №264."},
+    {"id":"F-DIR-05","severity":"generalization_limit","status":"open","rules":["DIR08","DIR16","DIR19","DIR20","DIR21"],"finding":"Накопление внутри ПН, начало и границы прилипания, отсутствие реакции и исполнение после противоположного ЛП не имеют подтверждённой автоматической универсальной цепочки. 19/19 обучающих границ не являются проверкой обобщения.","recommended_next_step":"Сохранить source-bound review как supervision; использовать независимые примеры до утверждения детектора."},
+    {"id":"F-DIR-06","severity":"bounded_runtime_context_error","status":"fixed_for_reviewed_307_only","rules":["DIR13","DIR23","DIR24"],"finding":"Общий H1 LP tie-resolver первоначально давал SHORT №307 в 03:30 без учёта ближнего ретеста и опасного хвоста. Новый точечный veto устраняет данную ошибку; контекстный классификатор для остальных случаев не валидирован.","recommended_next_step":"Использовать первичные определения ретеста и отсутствия реакции для будущего детектора; не выводить универсальный процент опасного нижнего хвоста из одного примера."},
+    {"id":"F-DIR-07","severity":"model_validation_limit","status":"documented","rules":["MOD01","MOD02","MOD03","MOD04","MOD05","MOD06"],"finding":"Точность pixel-модели, модельная готовность, совпадение на границах H1, размеченные автором test-примеры и торговый win rate — разные величины. Старый test наблюдался многократно; после refit на train+validation последняя не является слепой проверкой.","recommended_next_step":"В каждом отчёте сохранять размеры, версии, группы и роль разметки; прибыль считать отдельным причинным портфельным прогоном."},
+    {"id":"F-DIR-08","severity":"rejected_experiment","status":"properly_not_promoted","rules":["MOD07"],"finding":"Refit 77d3 не прошёл регрессию и остался отклонённым; его нельзя считать моделью текущего алгоритма.","recommended_next_step":"Продолжать от 519fe с явными адаптерами, пока новый refit не пройдёт актуальные проверки."},
+    {"id":"F-DIR-09","severity":"legacy_api_semantics","status":"audit_followup_only","rules":["LEG01"],"finding":"Старый trend_direction учитывает правые pivot-бары, но confirm_ms содержит время их открытия; при переносе на поток между open и close это потенциально неверная метка доступности. Модуль не является текущим scenario-wrapper.","recommended_next_step":"Проверить интерфейсы, которые могут использовать старую метку; не утверждать ошибку нынешних сигналов без такого использования."}
+  ]
+}

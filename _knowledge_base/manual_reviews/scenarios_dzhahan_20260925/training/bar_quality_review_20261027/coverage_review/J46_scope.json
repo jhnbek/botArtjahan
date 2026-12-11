@@ -1,0 +1,124 @@
+{
+  "exact_saved_negative": {
+    "recorded_at": "2026-09-21T10:09:52.539355+00:00",
+    "action": "hide_robot_level",
+    "label": "human_rejected",
+    "training_signal": "negative",
+    "exchange": "bybit",
+    "symbol": "BTCUSDT",
+    "interval": "1d",
+    "price": 114710.0,
+    "side": "support",
+    "kb_status": "reject",
+    "kb_score": 9.75,
+    "basis_tags": [
+      "inflection",
+      "paranormal_bar",
+      "long_false_breakout_tail",
+      "two_bar_limit",
+      "post_chop_acceptance"
+    ],
+    "bsu": {
+      "index": 276,
+      "time": "2025-07-25T00:00:00+00:00"
+    },
+    "review_mode": "inflection",
+    "reason_codes": [
+      "внутри_канала"
+    ],
+    "reason_labels": [
+      "Внутри канала или рыночного шума"
+    ],
+    "reason_code": "внутри_канала",
+    "reason_label": "Внутри канала или рыночного шума",
+    "note": ""
+  },
+  "registry_id": "LEVEL-J0046",
+  "superseded_by": [],
+  "late_exact_author_override_found": false,
+  "current_v34_occurrence": "Only incidental /preferences/4/disfavored/observed_OHLC_identity/OHLC/low=114710 for September17 HIGH117239.5. It does not evaluate the July25 LOW114710 line.",
+  "old_review_scope_evidence": {
+    "path": "_knowledge_base/manual_reviews/inflection_20260921T105717032508Z/README.md",
+    "title": "# Ручные исправления уровней излома тренда",
+    "J46_is_listed_as_rejected_inflection": true
+  },
+  "implementation_scope_evidence_not_author_quote": {
+    "path": "knowledge_bot/chart_level_modes.py",
+    "mode_routing_lines_158_170": [
+      "def feedback_applies_to_mode(record, mode):",
+      "    recorded = record.get('review_mode')",
+      "    if mode == 'working_31_review':",
+      "        # The user explicitly requested the pre-rejection set of 31. Preserve",
+      "        # previous reviews; only corrections made in this view hide its lines.",
+      "        return recorded == mode",
+      "    if not recorded:",
+      "        # Old restores were global; old inflection deletions have basis tags.",
+      "        recorded = ('inflection' if record.get('action') == 'hide_robot_level'",
+      "                    and 'inflection' in record.get('basis_tags', []) else 'all_levels')",
+      "    if recorded == 'secondary_limit':",
+      "        recorded = 'inflection'",
+      "    return recorded in (mode, 'all_levels')"
+    ],
+    "whole_candidate_scope_lines_208_223": [
+      "def reviewed_level_rejections(records, chart_key):",
+      "    \"\"\"Active whole-candidate removals, replayed separately for each review.",
+      "",
+      "    The user requested these chart reviews to affect subsequent live discovery.",
+      "    Restores cancel only the source review's removal; another review's active",
+      "    objection remains. Old inflection/type-only reviews are deliberately absent:",
+      "    a bar can be an invalid inflection and still supply a valid limit level.",
+      "    \"\"\"",
+      "    records = tuple(records)",
+      "    return {",
+      "        mode: rejected_level_prices(",
+      "            (record for record in records",
+      "             if isinstance(record, dict) and record.get('review_mode') == mode),",
+      "            chart_key, mode)",
+      "        for mode in WHOLE_LEVEL_REVIEW_MODES",
+      "    }"
+    ],
+    "history": {
+      "mode_routing_commit": "90273e98cd02be476239d7b41f810892c1447a8e",
+      "whole_candidate_scope_commit": "b73b40d7840e30b32ee3482e929972d8a2471832"
+    },
+    "meaning": "Existing implementation routes old inflection feedback to the same mode; it deliberately excludes it from unconditional whole-candidate removals. Code history proves implementation scope, not an additional verbatim author instruction."
+  },
+  "current_group_bars": [
+    {
+      "global_ordinal": 276,
+      "date_UTC": "2025-07-25",
+      "OHLC": {
+        "open": 118328.0,
+        "high": 118440.3,
+        "low": 114710.0,
+        "close": 117616.3
+      },
+      "source_pointer": "/bars/276"
+    },
+    {
+      "global_ordinal": 329,
+      "date_UTC": "2025-09-16",
+      "OHLC": {
+        "open": 115315.6,
+        "high": 116947.3,
+        "low": 114688.0,
+        "close": 116748.9
+      },
+      "source_pointer": "/bars/329"
+    },
+    {
+      "global_ordinal": 330,
+      "date_UTC": "2025-09-17",
+      "OHLC": {
+        "open": 116748.9,
+        "high": 117239.5,
+        "low": 114710.0,
+        "close": 116400.2
+      },
+      "source_pointer": "/bars/330"
+    }
+  ],
+  "group_is_new_market_information_after_J46": false,
+  "conclusion": "Preserve the exact negative inflection/origin review. Its channel/noise reason deserves quality attention, but saved scope does not prove an unconditional all-types working ban. Current limit/mirror working quality also lacks affirmative author coverage. Do not manufacture either label.",
+  "evaluation_recommendation": "Add a typed negative-origin/inflection coverage record if that is the evaluator's explicit target; do not silently convert it to working_selection=0. Current group working selection requires a scope-resolving source or targeted clarification."
+}

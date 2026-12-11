@@ -1,0 +1,32 @@
+test_clean_prebar_still_independently_forms_LP2 (__main__.PriceReclaimProposalTests.test_clean_prebar_still_independently_forms_LP2) ... ok
+test_crossing_prebar_reclaim_does_not_restore_LP_or_add_votes (__main__.PriceReclaimProposalTests.test_crossing_prebar_reclaim_does_not_restore_LP_or_add_votes) ... ok
+test_future_poison_does_not_complete_or_change_reclaim (__main__.PriceReclaimProposalTests.test_future_poison_does_not_complete_or_change_reclaim) ... ok
+test_price_return_alone_is_insufficient (__main__.PriceReclaimProposalTests.test_price_return_alone_is_insufficient) ... ok
+test_real143_has_reclaim_but_no_LP2_at_D1_permission (__main__.PriceReclaimProposalTests.test_real143_has_reclaim_but_no_LP2_at_D1_permission) ... ok
+test_return_must_cross_entire_band_on_closed_bodies (__main__.PriceReclaimProposalTests.test_return_must_cross_entire_band_on_closed_bodies) ... ok
+test_selected_family_prior_ATR_and_existing_signals_keep_priority (__main__.PriceReclaimProposalTests.test_selected_family_prior_ATR_and_existing_signals_keep_priority) ... ok
+test_zone_boundary_clock_and_single_emission_are_preserved (__main__.PriceReclaimProposalTests.test_zone_boundary_clock_and_single_emission_are_preserved) ... ERROR
+
+======================================================================
+ERROR: test_zone_boundary_clock_and_single_emission_are_preserved (__main__.PriceReclaimProposalTests.test_zone_boundary_clock_and_single_emission_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Projects\bot_treiding\botArtjahan\_knowledge_base\manual_reviews\scenarios_dzhahan_20260925\training\LP_runtime_guard_20261014\test_proposed_pre_daily_reclaim.py", line 100, in test_zone_boundary_clock_and_single_emission_are_preserved
+    out=apply(h,at=at)
+  File "C:\Projects\bot_treiding\botArtjahan\_knowledge_base\manual_reviews\scenarios_dzhahan_20260925\training\LP_runtime_guard_20261014\test_proposed_pre_daily_reclaim.py", line 32, in apply
+    return proposal.apply_pre_daily_reclaim(base(PERMISSION,side) if b is None else b,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        h,100.,PERMISSION,PERMISSION-DAY,level_bounds=bounds,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        price_event=dict(price=h[-1]['close'] if price is None else price,observed_at_ms=at))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\bot_treiding\botArtjahan\_knowledge_base\manual_reviews\scenarios_dzhahan_20260925\training\LP_runtime_guard_20261014\proposed_pre_daily_reclaim.py", line 134, in apply_pre_daily_reclaim
+    event = _event(price_event, cutoff)
+  File "C:\Projects\bot_treiding\botArtjahan\knowledge_bot\scenario_entry_execution.py", line 27, in _event
+    raise ValueError('invalid_execution_price_event')
+ValueError: invalid_execution_price_event
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.222s
+
+FAILED (errors=1)

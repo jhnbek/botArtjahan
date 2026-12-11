@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source": "Explicit user messages in this conversation on 2026-09-29",
+  "author_text": "Если движение к уровню произошло 2 АТР безоткатного движения, то мы не заходим при первом пробое уровня. Если же после такого безоткатного движения в лонг была красная свеча хотя бы 0.5АТР, то в таком случае можно заходить после пробоя. На примере 323: был первый пробой уровня, потом начался распил уровня, далее распил закончился и цена была под уровнем, и после этого мы зашли в сделку когда цена коснулась уровня второй раз. То же самое делаем и для шорт направлений.",
+  "size_question": "Размер свечи считать по High-Low с хвостами или Open-Close?",
+  "size_answer": "По телу свечи",
+  "requirements": [
+    "Preserve the whole extended approach, skip its first breakout",
+    "LONG: a closed red H1 body >=0.5 H1 ATR permits considering the next breakout",
+    "SHORT: mirror, closed green H1 body >=0.5 H1 ATR",
+    "323: first breakout, chop, chop ends below level, then retouch from below",
+    "SHORT post-chop retouch mirrors from above",
+    "Eligibility is not unconditional entry and not an inferred fill",
+    "If qualifying opposite-body pullback precedes the first breakout, that very first breakout may be considered; a previous failed breakout is not required."
+  ],
+  "project_conventions": [
+    "Existing >=1 ATR extended threshold retained; 2 ATR treated as an example, not cancellation of prior rule",
+    "Opposite-body ATR frozen at its open from already closed H1",
+    "Chop ends with a closed H1 fully on one side, including wicks, using recorded KB method",
+    "Observable price origin is not claimed to be an exact author accumulation rectangle"
+  ],
+  "correct_author_labels_changed": false,
+  "first_breakout_clarification": "При пробое в лонг откат считается, если есть закрытая свеча с телом минимум 0.5 ATR; при пробое в шорт должен быть откат в лонг минимум на 0.5 ATR, и в этом случае можно заходить с первого пробоя."
+}

@@ -1,0 +1,466 @@
+{
+  "findings": [
+    {
+      "domain": "levels",
+      "source_report": "levels/findings.json",
+      "id": "LF01",
+      "classification": "conflict",
+      "severity": "confirmed_remaining_author_mismatch",
+      "finding": "Текущий пересчёт на тех же OHLC/журнале подтвердил:112577.7 остаётся; новая нужнаяБСУ107432.6 не выбирается;85211.1 отсутствует врабочейвыдаче. Также67679 и84288 проходятобщиеправила и убираются толькоавторскимиудалениями.",
+      "evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/confirmed_methodology_20260925/README.md",
+          "sha256": "946c67c02383507efcbe460002193b107f6b0c4cb91abee59e6f2e94837fddcb",
+          "bytes": 7784,
+          "needle": "Не все расхождения",
+          "hits": [
+            {
+              "line": 60,
+              "text": "Не все расхождения решены общими правилами: остаются вопрос выбора опоры"
+            }
+          ]
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/anchor_size_review_20260925/README.md",
+          "sha256": "caf14d8e0d72f9dd770b78ee7a17991af198e48c1796eccb948d122ad6019d0d",
+          "bytes": 11334,
+          "needle": "85 211",
+          "hits": [
+            {
+              "line": 81,
+              "text": "У 85 211,1 найденная плотная группа всё ещё не проходит отдельное численное"
+            },
+            {
+              "line": 93,
+              "text": "  около **71 800**, не 85 211. Их новая привязка ожидает уточнения пользователя."
+            }
+          ]
+        }
+      ],
+      "next_action": "Разобрать причины по всем9anchorcases и19manualreferences; настройки не менять по одному примеру.",
+      "recalculation": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/comparison_current_vs_checkpoint.json",
+        "sha256": "d9e87b248bb601d3ce86643bc39ac2910e50a9ba44bfdb4e6bcd79e3eb310aa9",
+        "bytes": 973440
+      }
+    },
+    {
+      "domain": "levels",
+      "source_report": "levels/findings.json",
+      "id": "LF02",
+      "classification": "conflict",
+      "severity": "confirmed_channel_mismatch",
+      "finding": "Пересчёт текущего кода: 21 автоматический канал до окончательногоотбора; 0/10 авторскихпарграниц совпали по обеимграницам0.1% и пересечениюдат.",
+      "evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/strong_levels_algorithm_20260923/README.md",
+          "sha256": "11aa6cc8d740682763e8cd35a8ce82070668f0b921d0d261db3b9e4bccce8906",
+          "bytes": 18070,
+          "needle": "0 из 10",
+          "hits": [
+            {
+              "line": 112,
+              "text": "10 описанных пользователем каналов при допуске 0,1% и пересечении дат (0 из 10)."
+            }
+          ]
+        }
+      ],
+      "next_action": "Разобрать10ожидаемыхканалов, как выборграниц/цен, так и периоды; не объявлять историческиесовпаденияотдельныхцен валидациейканалов.",
+      "recalculation": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/comparison_current_vs_checkpoint.json",
+        "sha256": "d9e87b248bb601d3ce86643bc39ac2910e50a9ba44bfdb4e6bcd79e3eb310aa9",
+        "bytes": 973440
+      }
+    },
+    {
+      "domain": "levels",
+      "source_report": "levels/findings.json",
+      "id": "LF03",
+      "classification": "inferred_convention",
+      "severity": "numeric_provenance",
+      "finding": "Численные окна/люфт/реакция/веса вL04,L09-L11,L14-L15,L17-L19 имеют проверяемую качественную основу, но не авторскую илиKBуниверсальную константу.",
+      "next_action": "Оставить явный статус настроек, проверять независимые примеры при изменении; не объявлять их дословными правилами базы."
+    },
+    {
+      "domain": "levels",
+      "source_report": "levels/findings.json",
+      "id": "LF04",
+      "classification": "not_established",
+      "severity": "partial_KB_implementation",
+      "finding": "KB учитывает временную частоту лимитных касаний; основной densityscore учитывает цену и число, но не интервалмежду ними. Есть отдельные признаки соседнейпары/cleanhold.",
+      "primary_topic": "limit_precision_frequency",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/level_evidence_strength.py",
+          "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+          "bytes": 8634,
+          "needle": "density =",
+          "hits": [
+            {
+              "line": 82,
+              "text": "            density = min(len(indices), 4) / (1 + span / tolerance)"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/level_selection.py",
+          "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+          "bytes": 18945,
+          "needle": "working_hold_max_gap",
+          "hits": [
+            {
+              "line": 93,
+              "text": "            if other['kind'] != kind or not 0 < abs(j-i) <= p.working_hold_max_gap:"
+            }
+          ]
+        }
+      ],
+      "diagnostic": [
+        {
+          "indices": [
+            20,
+            21
+          ],
+          "density": 2.0,
+          "known_index": 21
+        },
+        {
+          "indices": [
+            20,
+            200
+          ],
+          "density": 2.0,
+          "known_index": 200
+        }
+      ],
+      "next_action": "Проверить, нужно ли отдельное влияние временногоинтервала на общую силу, сохраняя явный откат возрастныхвесов. Не менять пороги в рамках аудита."
+    },
+    {
+      "domain": "levels",
+      "source_report": "levels/findings.json",
+      "id": "LF05",
+      "classification": "not_established",
+      "severity": "provenance_gap",
+      "finding": "Два SOURCE_SPECS отсутствуют на диске и во всех11 доступныхGitдеревьях; ссылки в документации не являются доступными первоисточниками.",
+      "paths": [
+        "_knowledge_base/rulebook/level_selection_strength.md",
+        "_knowledge_base/detector_specs/level_selection_strength_spec.md"
+      ],
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/level_discovery.py",
+          "sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+          "bytes": 73686,
+          "needle": "SOURCE_SPECS",
+          "hits": [
+            {
+              "line": 58,
+              "text": "SOURCE_SPECS = ["
+            },
+            {
+              "line": 1393,
+              "text": "        \"source_specs\": SOURCE_SPECS,"
+            }
+          ]
+        }
+      ],
+      "next_action": "Использовать новые ссылки на реальные lecture/source_unit + авторскиеисключения; не фабриковать отсутствующие specs. Расчётотсутствиемфайлов не блокирован."
+    },
+    {
+      "domain": "levels",
+      "source_report": "levels/findings.json",
+      "id": "LF06",
+      "classification": "not_established",
+      "severity": "provenance_gap",
+      "finding": "bsu_deletions_reset_20260923 пуст; обещанный reset.json отсутствует. Историю активных исключений брать из журнала с restore-событиями.",
+      "evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/strong_levels_algorithm_20260923/README.md",
+          "sha256": "11aa6cc8d740682763e8cd35a8ce82070668f0b921d0d261db3b9e4bccce8906",
+          "bytes": 18070,
+          "needle": "reset.json",
+          "hits": [
+            {
+              "line": 158,
+              "text": "аудит находится в `../bsu_deletions_reset_20260923/reset.json`."
+            }
+          ]
+        }
+      ],
+      "next_action": "Проверить цепочку reject/restore в сохранившихсяjournal snapshots, не восстанавливать отменённые удаления из старых списков."
+    },
+    {
+      "domain": "levels",
+      "source_report": "levels/findings.json",
+      "id": "LF07",
+      "classification": "confirmed_author_override",
+      "severity": "intentional_KB_difference",
+      "finding": "ЛП не усиливаетуровень, PNтело1.6ATR,18месяцев,1.5%расстояния и запретGAP/проторговкикакоснования — намеренные авторские уточнения; возврат старойKB отменит их.",
+      "rules": [
+        "L02",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L20"
+      ],
+      "next_action": "Сохранять и явно показывать приоритет пользователя над старой лекцией."
+    },
+    {
+      "domain": "levels",
+      "source_report": "levels/findings.json",
+      "id": "LF08",
+      "classification": "not_established",
+      "severity": "evaluation_scope",
+      "finding": "Прежние18/18ближайшихцен и новое качествоentryмодели не оценивают весь автоматический leveldetector; screenshotlinegeometry и priceproximity не доказывают правильныйБСУ.",
+      "rules": [
+        "L22"
+      ],
+      "next_action": "Раздельно оценивать точнуюцену,БСУ,типы,контакты,пропуски/лишниеуровни и торгуемость."
+    },
+    {
+      "domain": "levels",
+      "source_report": "levels/findings.json",
+      "id": "LF09",
+      "classification": "conflict",
+      "severity": "current_output_differs_from_saved_checkpoint",
+      "finding": "На тех же701закрытомD1/549вокне18месяцев и том жеjournal рабочаявыдача16вместо20. Совпадения с19ручнымиценами:9/19вmirror/limitвместо13/19; все типы11/19. Исчезли пятьстарыхцен, добавлена117900 вместо117896.7.",
+      "input_parity": {
+        "same_reference_prices": true,
+        "same_journal_sha256": true,
+        "same_source_snapshot": true,
+        "same_closed_bar_count": true,
+        "same_retained_bar_count": true
+      },
+      "recalculation": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/comparison_current_vs_checkpoint.json",
+        "sha256": "d9e87b248bb601d3ce86643bc39ac2910e50a9ba44bfdb4e6bcd79e3eb310aa9",
+        "bytes": 973440
+      },
+      "removed": [
+        62235.4,
+        67287.8,
+        79388.5,
+        90025.0,
+        117896.7
+      ],
+      "added": [
+        117900.0
+      ],
+      "next_action": "Отдельная регрессияобоснованности62235.4,67287.8,79388.5,90025; проверитьсмену117896.7→117900. Не сбрасывать код к архиву автоматически."
+    },
+    {
+      "domain": "entries",
+      "source_report": "entries/report.json",
+      "id": "ENTRY-A01",
+      "severity": "limitation",
+      "rule": "E08_H1_ATR_formula",
+      "finding": "Exact H1ATRindicator is project convention, author-confirmed timeframe only; different primary manual method exists.",
+      "action": "Keep distinction in future comparisons; do not silently retune or call it uniquely prescribed by KB."
+    },
+    {
+      "domain": "entries",
+      "source_report": "entries/report.json",
+      "id": "ENTRY-A02",
+      "severity": "provenance_ambiguity",
+      "rule": "E10_extended_threshold",
+      "finding": "Active extended threshold1ATR comes from earlier explicit teaching; later2ATR examples do not explicitly cancel it. Current interpretation is documented, not newly confirmed.",
+      "action": "If threshold policy is revisited, compare/source it explicitly; no arbitrary change during audit."
+    },
+    {
+      "domain": "entries",
+      "source_report": "entries/report.json",
+      "id": "ENTRY-A03",
+      "severity": "implementation_gap",
+      "rule": "E14_zone_after_confirmation",
+      "finding": "General automatic selector for mandatory after-full-H1-zone versus immediate confirmation is absent; scoped reviews/policies support selected cases.",
+      "action": "Do not describe portfolio default at_confirmation as all manual case corrections transferred automatically."
+    },
+    {
+      "domain": "entries",
+      "source_report": "entries/report.json",
+      "id": "ENTRY-A04",
+      "severity": "implementation_gap",
+      "rule": "E30_structural_stops",
+      "finding": "Primary KB discusses excessive technical stop/deepLP avoidance; new structural_stop validates adverse geometry and anchor only, without a general depth/stop-size quality veto.",
+      "action": "Scope future implementation with source timeframe and depth geometry;307review alone is not a universal detector."
+    },
+    {
+      "domain": "entries",
+      "source_report": "entries/report.json",
+      "id": "ENTRY-A05",
+      "severity": "historical_result",
+      "rule": "E33_portfolio_version",
+      "finding": "September2R/3R portfolio predates260/307routes and scoped307veto.",
+      "action": "Keep result version-pinned; recompute only when intended, never label it final current-algorithm result."
+    },
+    {
+      "domain": "entries",
+      "source_report": "entries/report.json",
+      "id": "ENTRY-A06",
+      "severity": "missing_legacy_sources",
+      "rule": "E34_legacy_detectors",
+      "finding": "Legacy code references missing detector_specs files.",
+      "paths": [
+        "_knowledge_base/detector_specs/fixation_return_entry_spec.md",
+        "_knowledge_base/detector_specs/bsu_bpu_entry_spec.md",
+        "_knowledge_base/detector_specs/tbx_entry_models_spec.md",
+        "_knowledge_base/detector_specs/risk_stop_take_spec.md"
+      ],
+      "action": "Historical constants remain hypotheses until recovered/linked to actual primaryevidence; do not transplant13%ATR cap into new pipeline."
+    },
+    {
+      "domain": "entries",
+      "source_report": "entries/report.json",
+      "id": "ENTRY-A07",
+      "severity": "research_generalization",
+      "rule": "E21_145_retest",
+      "finding": "145 boundedroute>.3% family selector,143 combination,priorATR episode boundaries and cancellation convention are engineered generalizations.",
+      "action": "Retain explicit research status; do not cite them as verbatim lecturer rules."
+    },
+    {
+      "domain": "entries",
+      "source_report": "entries/report.json",
+      "id": "ENTRY-A08",
+      "severity": "supersession",
+      "rule": "E25_expiry",
+      "finding": "24h scenarioexpiry superseded by30h; oldSCN00324h trade-exit timeout is a different subsystem.",
+      "action": "Preserve historicalfiles but current run must use30h originalscenario clock."
+    },
+    {
+      "domain": "entries",
+      "source_report": "entries/report.json",
+      "id": "ENTRY-A09",
+      "severity": "evaluation_scope",
+      "rule": "E17_readiness_execution",
+      "finding": "Entry-label agreement, hourlyboundary precision, modelreadiness and netprofitabletrade percentage measure different quantities.",
+      "action": "Never compare32/402hourlysignals directly with25.64%portfolio wins; first requiresintrabar coverage."
+    },
+    {
+      "domain": "direction",
+      "source_report": "direction/rule_register.json",
+      "id": "F-DIR-01",
+      "severity": "material_scope_limit",
+      "status": "open",
+      "rules": [
+        "DIR01",
+        "DIR02"
+      ],
+      "finding": "Реестр предпосылок частичный; не распознаются все смысловые условия базы (сила относительно рынка, запас до иных уровней, часть баз, ретестов и контекста). Большинство поднабора нельзя выдавать за завершённую авторскую систему.",
+      "recommended_next_step": "Дополнять реестр отдельными проверяемыми фактами с причинными источниками; новые численные пороги вводить после проверки, unknown сохранять unknown."
+    },
+    {
+      "domain": "direction",
+      "source_report": "direction/rule_register.json",
+      "id": "F-DIR-02",
+      "severity": "historical_contract_divergence",
+      "status": "bounded_current_workaround",
+      "rules": [
+        "DIR03",
+        "DIR05"
+      ],
+      "finding": "Замороженные 24 признака содержат старый AND-вариант поджатия, текущий голос — новый OR-вариант. Это не ошибка подсчёта №260, но источник рассогласования признаков модели и авторского правила.",
+      "recommended_next_step": "При будущем refit версионировать признаки и проверить весь корпус; не перезаписывать старые model/schema."
+    },
+    {
+      "domain": "direction",
+      "source_report": "direction/rule_register.json",
+      "id": "F-DIR-03",
+      "severity": "resolved_author_supersession",
+      "status": "resolved_current_rule",
+      "rules": [
+        "DIR06",
+        "DIR07"
+      ],
+      "finding": "Лекция определяла 10% High–Low, последний ответ пользователя — 10% тела с исключением для ПН. Текущий код корректно использует тело; старые артефакты удаления и восстановления предпосылки исторические.",
+      "recommended_next_step": "Не восстанавливать старую нормировку при чтении БД; в отчётах явно указывать тело."
+    },
+    {
+      "domain": "direction",
+      "source_report": "direction/rule_register.json",
+      "id": "F-DIR-04",
+      "severity": "material_source_proxy_conflict",
+      "status": "open_source_bound_exception",
+      "rules": [
+        "DIR14",
+        "DIR15"
+      ],
+      "finding": "Авторская ПН-метка №264 не повторяется текущим детектором 1.6 prior D1 ATR: тело равно 0.70317 ATR. Сохранена явная разметка, но общего объяснения нет.",
+      "recommended_next_step": "Отдельно согласовать опорную шкалу и геометрию на нескольких примерах, без подбора порога по №264."
+    },
+    {
+      "domain": "direction",
+      "source_report": "direction/rule_register.json",
+      "id": "F-DIR-05",
+      "severity": "generalization_limit",
+      "status": "open",
+      "rules": [
+        "DIR08",
+        "DIR16",
+        "DIR19",
+        "DIR20",
+        "DIR21"
+      ],
+      "finding": "Накопление внутри ПН, начало и границы прилипания, отсутствие реакции и исполнение после противоположного ЛП не имеют подтверждённой автоматической универсальной цепочки. 19/19 обучающих границ не являются проверкой обобщения.",
+      "recommended_next_step": "Сохранить source-bound review как supervision; использовать независимые примеры до утверждения детектора."
+    },
+    {
+      "domain": "direction",
+      "source_report": "direction/rule_register.json",
+      "id": "F-DIR-06",
+      "severity": "bounded_runtime_context_error",
+      "status": "fixed_for_reviewed_307_only",
+      "rules": [
+        "DIR13",
+        "DIR23",
+        "DIR24"
+      ],
+      "finding": "Общий H1 LP tie-resolver первоначально давал SHORT №307 в 03:30 без учёта ближнего ретеста и опасного хвоста. Новый точечный veto устраняет данную ошибку; контекстный классификатор для остальных случаев не валидирован.",
+      "recommended_next_step": "Использовать первичные определения ретеста и отсутствия реакции для будущего детектора; не выводить универсальный процент опасного нижнего хвоста из одного примера."
+    },
+    {
+      "domain": "direction",
+      "source_report": "direction/rule_register.json",
+      "id": "F-DIR-07",
+      "severity": "model_validation_limit",
+      "status": "documented",
+      "rules": [
+        "MOD01",
+        "MOD02",
+        "MOD03",
+        "MOD04",
+        "MOD05",
+        "MOD06"
+      ],
+      "finding": "Точность pixel-модели, модельная готовность, совпадение на границах H1, размеченные автором test-примеры и торговый win rate — разные величины. Старый test наблюдался многократно; после refit на train+validation последняя не является слепой проверкой.",
+      "recommended_next_step": "В каждом отчёте сохранять размеры, версии, группы и роль разметки; прибыль считать отдельным причинным портфельным прогоном."
+    },
+    {
+      "domain": "direction",
+      "source_report": "direction/rule_register.json",
+      "id": "F-DIR-08",
+      "severity": "rejected_experiment",
+      "status": "properly_not_promoted",
+      "rules": [
+        "MOD07"
+      ],
+      "finding": "Refit 77d3 не прошёл регрессию и остался отклонённым; его нельзя считать моделью текущего алгоритма.",
+      "recommended_next_step": "Продолжать от 519fe с явными адаптерами, пока новый refit не пройдёт актуальные проверки."
+    },
+    {
+      "domain": "direction",
+      "source_report": "direction/rule_register.json",
+      "id": "F-DIR-09",
+      "severity": "legacy_api_semantics",
+      "status": "audit_followup_only",
+      "rules": [
+        "LEG01"
+      ],
+      "finding": "Старый trend_direction учитывает правые pivot-бары, но confirm_ms содержит время их открытия; при переносе на поток между open и close это потенциально неверная метка доступности. Модуль не является текущим scenario-wrapper.",
+      "recommended_next_step": "Проверить интерфейсы, которые могут использовать старую метку; не утверждать ошибку нынешних сигналов без такого использования."
+    }
+  ],
+  "warning": "Findings include resolved supersessions, assumptions and open gaps; their count is not a count of runtime bugs.",
+  "additional_historical_context": "entries/independent_coverage_review.json",
+  "independent_semantic_review": "direction/independent_review.json"
+}

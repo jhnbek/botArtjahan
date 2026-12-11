@@ -1,0 +1,3507 @@
+{
+  "schema": "global_PN_range18_read_only_inventory_v1",
+  "status": "inventory_only_no_runtime_change",
+  "requested_rule": {
+    "scope": "all_current_project_PN_calculations",
+    "range": "High-Low",
+    "minimum_author_ATR": 1.8,
+    "inclusive": true,
+    "supersedes": "real_body_Open_Close>=1.6",
+    "source_at_creation": "latest explicit user instruction relayed by root; primary source document to be linked by parent before activation",
+    "exact_global_user_quote": "в будущем для определения пн бара используй информацию из базы и это правило применяться должно ко всем вычислениям, которые есть в проекте"
+  },
+  "coverage": {
+    "production_python_files_scanned": 215,
+    "test_python_files_scanned": 112,
+    "production_PN_reference_files": 22,
+    "test_PN_reference_files": 16,
+    "direct_old_helper_calls": 8,
+    "independent_inline_PN_computations": 1,
+    "historical_stage_python_matches": 104,
+    "root_non_python_launchers_numeric_PN_matches": 0
+  },
+  "direct_old_classifier_calls": [
+    {
+      "path": "knowledge_bot/approach_context.py",
+      "sha256": "0f4feb94895b866732931d064cd20539d5e98f43ea9d684922a61bae18f67d90",
+      "line": 191,
+      "expression": "is_paranormal_body(latest.open, latest.close, atr)",
+      "enclosing_function": "approach_motion",
+      "enclosing_signature": "bars: list[Bar], level_price: float, atr: float, direction: str, reversal_trade_direction: bool, params: ApproachParams"
+    },
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "sha256": "d3ca367df244700baee42dedc31dfc589d102384eef5d59f579f824211c4f81c",
+      "line": 93,
+      "expression": "is_paranormal_body(signal['open'], signal['close'], daily_scale)",
+      "enclosing_function": "assess_daily_false_breakout",
+      "enclosing_signature": "daily, hourly, level, cutoff, signal_daily_open, *, near_close_fraction=None, level_bounds=None, experimental_pn_widen=False, pn_timeframe=None, price_event=None, daily_scale_method='legacy_prior_TR14'"
+    },
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "sha256": "d3ca367df244700baee42dedc31dfc589d102384eef5d59f579f824211c4f81c",
+      "line": 99,
+      "expression": "is_paranormal_body(b['open'], b['close'], prior)",
+      "enclosing_function": "assess_daily_false_breakout",
+      "enclosing_signature": "daily, hourly, level, cutoff, signal_daily_open, *, near_close_fraction=None, level_bounds=None, experimental_pn_widen=False, pn_timeframe=None, price_event=None, daily_scale_method='legacy_prior_TR14'"
+    },
+    {
+      "path": "knowledge_bot/detector_prototype.py",
+      "sha256": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+      "line": 1174,
+      "expression": "is_paranormal_body(latest.open, latest.close, atr)",
+      "enclosing_function": "detect_false_breakout_reversal",
+      "enclosing_signature": "raw_config: dict[str, Any], symbol: str | None"
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "sha256": "de8a8b41e17c9d7e800a5b7849e60949d979070b401ad44c7970840207e60d3d",
+      "line": 384,
+      "expression": "is_paranormal_body(bars[index].open, bars[index].close, atr)",
+      "enclosing_function": "paranormal_bar",
+      "enclosing_signature": "bars, index, atr, lookback=20"
+    },
+    {
+      "path": "knowledge_bot/scenario_close_at_extreme.py",
+      "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+      "line": 81,
+      "expression": "is_paranormal_body(opening, closing, prior_atr)",
+      "enclosing_function": "analyze_close_at_extreme",
+      "enclosing_signature": "bar, prior_atr, *, intraday_accumulation_review=None, market_symbol=None, market_category=None"
+    },
+    {
+      "path": "knowledge_bot/scn002_spec_driven_backtest.py",
+      "sha256": "5640346cc66bb4717eae1215de98255ee408286fdc7441f1e761cdcd6ad26a41",
+      "line": 264,
+      "expression": "is_paranormal_body(bars[i].open, bars[i].close, atr, p.paranormal_atr_mult)",
+      "enclosing_function": "approach_features",
+      "enclosing_signature": "bars: list[Bar], i: int, level: float, atr: float, side: str, p: SpecParams"
+    },
+    {
+      "path": "knowledge_bot/scn002_strict_kb_backtest.py",
+      "sha256": "964469e6c42e6a5bdaeb19c326349e3926e8a82a3bb58f7c3c2daebed1d26f9b",
+      "line": 227,
+      "expression": "is_paranormal_body(bar.open, bar.close, atr, p.paranormal_atr_mult)",
+      "enclosing_function": "backtest_symbol",
+      "enclosing_signature": "symbol: str, bars: list[Bar], p: Params"
+    }
+  ],
+  "inline_bypass": {
+    "path": "knowledge_bot/scenario_no_reaction_review.py",
+    "line": 162,
+    "expression": "numeric_PN = body_atr >= 1.6 if body_atr is not None else None"
+  },
+  "proposed_current_file_changes": {
+    "knowledge_bot/detector_prototype.py": {
+      "scope": "shared classifier and older detector/CLI path",
+      "changes": [
+        "Introduce explicit is_paranormal_range(high,low,author_atr,minimum=1.8), inclusive boundary; do not silently reinterpret opening/closing parameters as high/low.",
+        "Change detect_false_breakout_reversal call to latest.high/low; expose range ratio/criterion evidence. Old body helper, if retained for historical reproduction, must be explicitly historical and unreachable from current calculations."
+      ],
+      "ATR_risk": "Detector consumes bars_by_tf-provided ATR; caller must provide/verify author formula provenance, not a renamed legacy TR number."
+    },
+    "knowledge_bot/level_structure.py": {
+      "scope": "level origin PN and round-origin strengthening",
+      "changes": [
+        "paranormal_bar must pass actual high/low to shared range classifier; retained lookback is incoming-context window, not PN size criterion.",
+        "Audit atr_series source separately: active discovery currently legacy priorTR14; use versioned author route or explicit author prior scale for PN, never merely range/oldTR."
+      ]
+    },
+    "knowledge_bot/level_discovery.py": {
+      "scope": "is_paranormal wrapper, basis tags, explanation text",
+      "changes": [
+        "Wrapper inherits high-low classification through level_structure.",
+        "Update description/body threshold source to new author range>=1.8; do not retune inflection, spacing, precision or score weights."
+      ]
+    },
+    "knowledge_bot/level_selection.py": {
+      "scope": "type-confluence qualification",
+      "changes": [
+        "Calls paranormal_bar for contact bars; inherits new shared classification and must use author ATR of each subject. No extra confluence vote/weight authorized."
+      ]
+    },
+    "knowledge_bot/approach_context.py": {
+      "scope": "CLI approach_motion and build_approach_context",
+      "changes": [
+        "Pass latest.high/low. build_approach_context currently gets atr_at from strict backtest helper (legacyTR14); migrate PN scale to mandatory author prior interval formula."
+      ]
+    },
+    "knowledge_bot/scn002_strict_kb_backtest.py": {
+      "scope": "runnable historical-style CLI still exposing current defaults",
+      "changes": [
+        "Update imported threshold/classifier, Params default, actual H/L call, report/help.",
+        "Preserve CLI research risk/entry filters; require>=1.8 if configurable stricter PN multiplier remains.",
+        "Its atr_at currently legacyTR14 feeds more than PN; isolate named author scale or stage broader scale migration deliberately. Do not claim updating helper alone fixes author ATR."
+      ]
+    },
+    "knowledge_bot/scn002_spec_driven_backtest.py": {
+      "scope": "approach_features CLI",
+      "changes": [
+        "Update SpecParams threshold and H/L classifier call; underlying imported atr_at requires same author-scale resolution as strict CLI."
+      ]
+    },
+    "knowledge_bot/daily_false_breakout_pipeline.py": {
+      "scope": "D1 signal PN and optional H1 widened-zone experiment",
+      "changes": [
+        "Change both direct calls to H/L. Add/rename range-prior-ATR diagnostic without deleting independently useful body ratio.",
+        "Current author path already supplies correct D1 scale and H1 closed_author_atr facade; historical legacy daily mode must remain clearly historical, not a current fallback.",
+        "The existence of PN does not activate experimental_pn_widen or authorize changing execution zone."
+      ]
+    },
+    "knowledge_bot/scenario_close_at_extreme.py": {
+      "scope": "active D1 wick premise and PN accumulation exception",
+      "changes": [
+        "Classify PN from high-low using shared1.8 helper. Publish paranormal_minimum_range_ATR and full_range_prior_ATR.",
+        "Keep directional wick<=10% of real BODY unchanged; a PN bar still needs separate accumulation evidence. PN class and reversal vote are distinct."
+      ]
+    },
+    "knowledge_bot/scenario_no_reaction_review.py": {
+      "scope": "independent diagnostic bypass at line162",
+      "changes": [
+        "Replace inline body_atr>=1.6 with shared H/L>=1.8 classification using available priorauthorATR. Rename prior_PN_numeric_1_6_ATR to explicit range criterion field/version.",
+        "Do not manufacture a withdrawn PN prerequisite from a new numeric class; retain explicit source-bound no-PN-vote context pending any later author supersession."
+      ]
+    },
+    "knowledge_bot/scenario_author_direction_review.py": {
+      "scope": "uses extreme.paranormal to validate reviewed opposition",
+      "changes": [
+        "Inherits new classification through analyze_close_at_extreme; regression145/273/38 and reviewed PN-without-accumulation predicates. No blanket opposite-direction vote from PN alone."
+      ]
+    },
+    "knowledge_bot/scenario_training_rules.py": {
+      "scope": "training contract metadata and source rule",
+      "changes": [
+        "Replace body1.6 constant/contract key/currentsource with range1.8 source; retain old contract/artifacts immutable.",
+        "Old period14 contract metadata is historical and cannot label current authorATR training as TR14. Separate continuous body-strength source from PN class."
+      ]
+    },
+    "knowledge_bot/desktop_app.py": {
+      "scope": "visible current methodology text",
+      "changes": [
+        "Replace body1.6 displayed threshold at line820 with High-Low1.8authorATR. Generic PN buttons/modes remain unchanged."
+      ]
+    }
+  },
+  "continuous_features_and_indirect_consumers": [
+    {
+      "path": "knowledge_bot/scenario_author_model_features.py",
+      "finding": "Current author features include signal_body_atr and signal_range_atr separately. No explicit PN1.6 binary feature or is_paranormal_body call found. Changing PN rule does not authorize replacing continuous body features by range features under the same schema.",
+      "sha256": "79ef06f2369fa5a9de288dd3b877aa087347a6e336c05caeeff17fec875dcf33"
+    },
+    {
+      "path": "knowledge_bot/scenario_prerequisites.py",
+      "finding": "Frozen historical feature extractor has impulse_body_tr and separate range features, not PN1.6 classification. Keep frozen schema; do not globally replace1.6/1.8 unrelated values.",
+      "sha256": "86cce76b3a6cf93ec1fb8de497d1d2b22e2b9b90039ba340ea0f7a8d4e4f9ae5"
+    },
+    {
+      "path": "knowledge_bot/level_evidence_strength.py",
+      "finding": "Progressive BODY ranking score2.5*r/(r+1.5) is independent of PN; retain unless separately authorized. Updating PN class must not turn this continuous body strength into range strength.",
+      "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695"
+    },
+    {
+      "path": "knowledge_bot/entry_context.py",
+      "finding": "Consumes paranormal_bar_to_level, adds no numeric PN detector; inherits corrected upstream value. Distinguish PN class from contextual reversal entry permission.",
+      "sha256": "e0cbbd2e607b437efb18f7e8ac3b6eb601e11a5364fa7c1f2e86d0ff03789ba0"
+    },
+    {
+      "path": "knowledge_bot/train_unified_setup_candidate.py",
+      "finding": "No direct PN classifier. Rebuild source-bound rule outputs/labels and assess model impact; do not assume retraining is unnecessary merely because feature names stay the same.",
+      "sha256": "c72c8c2aac9c90756c0e7eb57de6bb63bcf206bbc9d6f8783f71e8876bb7f05e"
+    }
+  ],
+  "current_production_references": [
+    {
+      "path": "knowledge_bot/approach_context.py",
+      "sha256": "0f4feb94895b866732931d064cd20539d5e98f43ea9d684922a61bae18f67d90",
+      "hits": [
+        {
+          "line": 19,
+          "text": "is_paranormal_body,"
+        },
+        {
+          "line": 53,
+          "text": "\"paranormal_bar_to_level\": \"паранормальный бар пришел к уровню\","
+        },
+        {
+          "line": 173,
+          "text": "\"paranormal_bar_to_level\": False,"
+        },
+        {
+          "line": 191,
+          "text": "paranormal = is_paranormal_body(latest.open, latest.close, atr)"
+        },
+        {
+          "line": 203,
+          "text": "\"paranormal_bar_to_level\": paranormal,"
+        },
+        {
+          "line": 204,
+          "text": "\"sharp_approach\": approach_bars <= 3 or paranormal,"
+        },
+        {
+          "line": 335,
+          "text": "\"paranormal_bar_to_level\": lp_motion[\"paranormal_bar_to_level\"],"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 191,
+          "expression": "is_paranormal_body(latest.open, latest.close, atr)",
+          "enclosing_function": "approach_motion",
+          "enclosing_signature": "bars: list[Bar], level_price: float, atr: float, direction: str, reversal_trade_direction: bool, params: ApproachParams"
+        }
+      ],
+      "functions": [
+        {
+          "name": "approach_motion",
+          "line": 165,
+          "end_line": 207,
+          "signature": "bars: list[Bar], level_price: float, atr: float, direction: str, reversal_trade_direction: bool, params: ApproachParams"
+        },
+        {
+          "name": "build_approach_context",
+          "line": 258,
+          "end_line": 382,
+          "signature": "symbol: str, timeframe: str, bars: list[Bar], levels: list[Level], breakout_direction_arg: str, params: ApproachParams"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/build_level_feedback_statistics.py",
+      "sha256": "867b2891b2e81e1e80899d660b12f9cfb0dfb24ee4401a3a91eb0dcae28e008c",
+      "hits": [
+        {
+          "line": 23,
+          "text": "\"излом_тренда\": \"inflection\", \"паранормальный_бар\": \"paranormal_bar\","
+        },
+        {
+          "line": 40,
+          "text": "or record.get('review_mode') not in ('mirror_limit', 'paranormal')]"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "compare_inflection_feedback",
+          "line": 29,
+          "end_line": 62,
+          "signature": "levels, records, exchange, symbol, interval, tolerance_ratio=0.001"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/chart_level_modes.py",
+      "sha256": "49517071c69917043da05119a69d0c407a327e68a2e460bfd422c238da083e8a",
+      "hits": [
+        {
+          "line": 16,
+          "text": "'paranormal': 'Уровни паранормального бара',"
+        },
+        {
+          "line": 75,
+          "text": "'all_levels': {'mirror_level', 'limit_level', 'two_bar_limit', 'paranormal_bar', 'inflection'},"
+        },
+        {
+          "line": 77,
+          "text": "'paranormal': {'paranormal_bar'},"
+        },
+        {
+          "line": 204,
+          "text": "WORKING_LEVEL_MODES = frozenset(('all_levels', 'mirror_limit', 'paranormal', 'inflection'))"
+        },
+        {
+          "line": 290,
+          "text": "names = {'inflection':'излом тренда', 'paranormal_bar':'паранормальный бар',"
+        },
+        {
+          "line": 337,
+          "text": "add(i, kind, 'Паранормальный бар' if mode == 'paranormal' else 'БСУ')"
+        },
+        {
+          "line": 390,
+          "text": "if mode == 'paranormal':"
+        },
+        {
+          "line": 391,
+          "text": "report['chart_title'] = 'Паранормальный бар'"
+        },
+        {
+          "line": 399,
+          "text": "if 'paranormal_bar' in level.basis_tags:"
+        },
+        {
+          "line": 400,
+          "text": "names.append('Паранормальный бар')"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "manual_candidate_levels",
+          "line": 265,
+          "end_line": 307,
+          "signature": "rows, manual_prices, *, as_of_ms=None, interval=None, excluded_contacts=(), excluded_level_prices=()"
+        },
+        {
+          "name": "evidence_markers",
+          "line": 310,
+          "end_line": 363,
+          "signature": "bars, level, mode, params"
+        },
+        {
+          "name": "typed_review_levels",
+          "line": 366,
+          "end_line": 405,
+          "signature": "rows, mode, *, as_of_ms=None, interval=None, excluded_contacts=(), excluded_level_prices=()"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "sha256": "d3ca367df244700baee42dedc31dfc589d102384eef5d59f579f824211c4f81c",
+      "hits": [
+        {
+          "line": 10,
+          "text": "from .detector_prototype import is_paranormal_body"
+        },
+        {
+          "line": 93,
+          "text": "pn_daily = is_paranormal_body(signal['open'], signal['close'], daily_scale)"
+        },
+        {
+          "line": 94,
+          "text": "pn_hourly = False"
+        },
+        {
+          "line": 99,
+          "text": "if is_paranormal_body(b['open'], b['close'], prior):"
+        },
+        {
+          "line": 100,
+          "text": "pn_hourly = True"
+        },
+        {
+          "line": 104,
+          "text": "pn_qualifies = pn_daily if pn_timeframe == 'D1' else pn_hourly if pn_timeframe == 'H1' else False"
+        },
+        {
+          "line": 110,
+          "text": "pn_daily=pn_daily, pn_hourly=pn_hourly, widened=widened,"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 93,
+          "expression": "is_paranormal_body(signal['open'], signal['close'], daily_scale)",
+          "enclosing_function": "assess_daily_false_breakout",
+          "enclosing_signature": "daily, hourly, level, cutoff, signal_daily_open, *, near_close_fraction=None, level_bounds=None, experimental_pn_widen=False, pn_timeframe=None, price_event=None, daily_scale_method='legacy_prior_TR14'"
+        },
+        {
+          "line": 99,
+          "expression": "is_paranormal_body(b['open'], b['close'], prior)",
+          "enclosing_function": "assess_daily_false_breakout",
+          "enclosing_signature": "daily, hourly, level, cutoff, signal_daily_open, *, near_close_fraction=None, level_bounds=None, experimental_pn_widen=False, pn_timeframe=None, price_event=None, daily_scale_method='legacy_prior_TR14'"
+        }
+      ],
+      "functions": [
+        {
+          "name": "assess_daily_false_breakout",
+          "line": 17,
+          "end_line": 136,
+          "signature": "daily, hourly, level, cutoff, signal_daily_open, *, near_close_fraction=None, level_bounds=None, experimental_pn_widen=False, pn_timeframe=None, price_event=None, daily_scale_method='legacy_prior_TR14'"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/desktop_app.py",
+      "sha256": "3e0c353381b19c4bb6b936b723848e74d41b70b10c29aec154a2fb27c70d82c3",
+      "hits": [
+        {
+          "line": 227,
+          "text": "if self._review_mode not in ('all_levels', 'mirror_limit', 'paranormal', 'inflection', 'manual_candidates'):"
+        },
+        {
+          "line": 261,
+          "text": "if self._review_mode in ('all_levels', 'mirror_limit', 'paranormal'):"
+        },
+        {
+          "line": 473,
+          "text": "self.show_paranormal_btn = QtWidgets.QPushButton(\"Показать уровни, образованные паранормальным баром\")"
+        },
+        {
+          "line": 474,
+          "text": "self.show_paranormal_btn.clicked.connect(lambda: self._on_fetch('paranormal'))"
+        },
+        {
+          "line": 475,
+          "text": "review_row.addWidget(self.show_paranormal_btn)"
+        },
+        {
+          "line": 750,
+          "text": "self.show_paranormal_btn):"
+        },
+        {
+          "line": 820,
+          "text": "f\"Свечи по {result['review_as_of']}. Порог тела паранормального бара: 1,6 ATR.\\n\""
+        },
+        {
+          "line": 884,
+          "text": "if self._review_mode in ('all_levels', 'mirror_limit', 'paranormal'):"
+        },
+        {
+          "line": 894,
+          "text": "\"Кружок отмечает экстремум паранормального бара, образовавшего уровень.\\n\")"
+        },
+        {
+          "line": 1113,
+          "text": "if self._review_mode in ('mirror_limit', 'all_levels') else \"Круг — паранормальный бар. \")"
+        },
+        {
+          "line": 1479,
+          "text": "(\"паранормальный_бар\", \"Уровень паранормального бара\"),"
+        },
+        {
+          "line": 1620,
+          "text": "if self._review_mode in ('all_levels', 'mirror_limit', 'paranormal', 'inflection', 'manual_candidates'):"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 474,
+          "expression": "self.show_paranormal_btn.clicked.connect(lambda: self._on_fetch('paranormal'))",
+          "enclosing_function": "_build_review_tab",
+          "enclosing_signature": "self"
+        }
+      ],
+      "functions": [
+        {
+          "name": "run",
+          "line": 211,
+          "end_line": 353,
+          "signature": "self"
+        },
+        {
+          "name": "_build_review_tab",
+          "line": 463,
+          "end_line": 486,
+          "signature": "self"
+        },
+        {
+          "name": "_set_analysis_buttons_enabled",
+          "line": 748,
+          "end_line": 751,
+          "signature": "self, enabled: bool"
+        },
+        {
+          "name": "_on_analysis_done",
+          "line": 788,
+          "end_line": 933,
+          "signature": "self, result: dict[str, Any]"
+        },
+        {
+          "name": "_draw_kb_levels",
+          "line": 974,
+          "end_line": 1123,
+          "signature": "self, packet: dict[str, Any]"
+        },
+        {
+          "name": "_ask_manual_level_reason",
+          "line": 1469,
+          "end_line": 1524,
+          "signature": "self, price: float, initial: dict[str, Any] | None=None"
+        },
+        {
+          "name": "_restore_last_robot_level",
+          "line": 1597,
+          "end_line": 1639,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/detector_prototype.py",
+      "sha256": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+      "hits": [
+        {
+          "line": 37,
+          "text": "PARANORMAL_BODY_ATR = 1.6"
+        },
+        {
+          "line": 40,
+          "text": "def is_paranormal_body(opening: float, closing: float, atr: float,"
+        },
+        {
+          "line": 41,
+          "text": "minimum: float = PARANORMAL_BODY_ATR) -> bool:"
+        },
+        {
+          "line": 46,
+          "text": "if not isfinite(minimum) or minimum < PARANORMAL_BODY_ATR:"
+        },
+        {
+          "line": 47,
+          "text": "raise ValueError(f'Paranormal body threshold must be at least {PARANORMAL_BODY_ATR:g} ATR')"
+        },
+        {
+          "line": 58,
+          "text": "\"paranormal_bar\","
+        },
+        {
+          "line": 1174,
+          "text": "paranormal_bar_to_level = is_paranormal_body(latest.open, latest.close, atr)"
+        },
+        {
+          "line": 1175,
+          "text": "sharp_approach = bool(raw_config.get(\"sharp_approach\")) or (approach_bars_count is not None and approach_bars_count <= 3) or paranormal_bar_to_level"
+        },
+        {
+          "line": 1219,
+          "text": "if paranormal_bar_to_level:"
+        },
+        {
+          "line": 1221,
+          "text": "strength_factors.append(\"paranormal_bar_to_level\")"
+        },
+        {
+          "line": 1275,
+          "text": "\"paranormal_bar_to_level\": paranormal_bar_to_level,"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 1174,
+          "expression": "is_paranormal_body(latest.open, latest.close, atr)",
+          "enclosing_function": "detect_false_breakout_reversal",
+          "enclosing_signature": "raw_config: dict[str, Any], symbol: str | None"
+        }
+      ],
+      "functions": [
+        {
+          "name": "is_paranormal_body",
+          "line": 40,
+          "end_line": 52,
+          "signature": "opening: float, closing: float, atr: float, minimum: float=PARANORMAL_BODY_ATR"
+        },
+        {
+          "name": "detect_false_breakout_reversal",
+          "line": 1149,
+          "end_line": 1287,
+          "signature": "raw_config: dict[str, Any], symbol: str | None"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/entry_context.py",
+      "sha256": "e0cbbd2e607b437efb18f7e8ac3b6eb601e11a5364fa7c1f2e86d0ff03789ba0",
+      "hits": [
+        {
+          "line": 243,
+          "text": "paranormal bar arriving at the level). Without any exhaustion context the"
+        },
+        {
+          "line": 264,
+          "text": "paranormal = bool(lp_motion.get(\"paranormal_bar_to_level\"))"
+        },
+        {
+          "line": 265,
+          "text": "exhaustion_context = sharp_approach and (atr_consumed >= 1.0 or paranormal)"
+        },
+        {
+          "line": 275,
+          "text": "\"paranormal_bar_to_level\": paranormal,"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "apply_false_breakout_regime_gate",
+          "line": 236,
+          "end_line": 287,
+          "signature": "scenario: dict[str, Any], approach: dict[str, Any]"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/lecture_terms.py",
+      "sha256": "3630790fc578bef9562c3b5bd456891fc4ee170cd1da63f0e26f014af7390a58",
+      "hits": [
+        {
+          "line": 33,
+          "text": "\"volatility\": [\"волатильность\", \"волатильности\", \"паранормальный бар\", \"паранормальные бары\"],"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": []
+    },
+    {
+      "path": "knowledge_bot/level_discovery.py",
+      "sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+      "hits": [
+        {
+          "line": 21,
+          "text": "structural bases: inflection, mirror_level, paranormal_bar, two_bar_limit,"
+        },
+        {
+          "line": 49,
+          "text": "from level_structure import paranormal_bar, profile_priority, exact_price, round_price_context"
+        },
+        {
+          "line": 72,
+          "text": "\"paranormal_bar\": {"
+        },
+        {
+          "line": 73,
+          "text": "\"summary\": \"уровень по паранормальному бару: тело |Close − Open| не менее 1,6 ATR\","
+        },
+        {
+          "line": 144,
+          "text": "paranormal_lookback: int = 20       # incoming-move window (paranormal body uses ATR)"
+        },
+        {
+          "line": 157,
+          "text": "return StructureParams(atr_period=p.atr_period, paranormal_lookback=p.paranormal_lookback,"
+        },
+        {
+          "line": 237,
+          "text": "def is_paranormal(bars: list[Bar], i: int, atr: float, p: DiscoveryParams) -> bool:"
+        },
+        {
+          "line": 238,
+          "text": "return paranormal_bar(bars, i, atr, p.paranormal_lookback)"
+        },
+        {
+          "line": 244,
+          "text": "lo = max(0, i - p.paranormal_lookback)"
+        },
+        {
+          "line": 279,
+          "text": "for j in range(i-p.paranormal_lookback-1, -1, -1):"
+        },
+        {
+          "line": 323,
+          "text": "for i in range(max(p.atr_period + 1, p.paranormal_lookback), len(bars)-p.pivot_wing):"
+        },
+        {
+          "line": 327,
+          "text": "previous = bars[i-p.paranormal_lookback:i]"
+        },
+        {
+          "line": 341,
+          "text": "start = (min if upper else max)(range(i-p.paranormal_lookback, i),"
+        },
+        {
+          "line": 428,
+          "text": "for j in range(p.paranormal_lookback, i - p.paranormal_lookback):"
+        },
+        {
+          "line": 429,
+          "text": "past = bars[j-p.paranormal_lookback:j]"
+        },
+        {
+          "line": 475,
+          "text": "start = max(0, i-max(p.inflection_context_lookback, p.paranormal_lookback))"
+        },
+        {
+          "line": 781,
+          "text": "\"paranormal_bar\","
+        },
+        {
+          "line": 964,
+          "text": "is_para = is_paranormal(bars, bsu_idx, atr_at_bsu, p)"
+        },
+        {
+          "line": 979,
+          "text": "basis.append(\"paranormal_bar\")"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 238,
+          "expression": "paranormal_bar(bars, i, atr, p.paranormal_lookback)",
+          "enclosing_function": "is_paranormal",
+          "enclosing_signature": "bars: list[Bar], i: int, atr: float, p: DiscoveryParams"
+        },
+        {
+          "line": 964,
+          "expression": "is_paranormal(bars, bsu_idx, atr_at_bsu, p)",
+          "enclosing_function": "_discover_levels_in_window",
+          "enclosing_signature": "bars, p, higher_levels=None, higher_timeframe='', selection_audit=None"
+        }
+      ],
+      "functions": [
+        {
+          "name": "structure_params",
+          "line": 156,
+          "end_line": 160,
+          "signature": "p"
+        },
+        {
+          "name": "is_paranormal",
+          "line": 237,
+          "end_line": 238,
+          "signature": "bars: list[Bar], i: int, atr: float, p: DiscoveryParams"
+        },
+        {
+          "name": "strong_move_into",
+          "line": 241,
+          "end_line": 253,
+          "signature": "bars: list[Bar], i: int, kind: str, atr: float, p: DiscoveryParams, required_atr: float | None=None"
+        },
+        {
+          "name": "historical_mirror_confirmation",
+          "line": 271,
+          "end_line": 291,
+          "signature": "bars: list[Bar], i: int, kind: str, atr: float, p: DiscoveryParams"
+        },
+        {
+          "name": "inflection_anchors",
+          "line": 314,
+          "end_line": 413,
+          "signature": "bars: list[Bar], p: DiscoveryParams"
+        },
+        {
+          "name": "historical_boundary_confirmation",
+          "line": 416,
+          "end_line": 464,
+          "signature": "bars: list[Bar], i: int, price: float, atr: float, p: DiscoveryParams"
+        },
+        {
+          "name": "inflection_context",
+          "line": 467,
+          "end_line": 488,
+          "signature": "bars: list[Bar], i: int, kind: str, atr: float, p: DiscoveryParams"
+        },
+        {
+          "name": "ordered_basis",
+          "line": 776,
+          "end_line": 788,
+          "signature": "tags: list[str]"
+        },
+        {
+          "name": "_discover_levels_in_window",
+          "line": 874,
+          "end_line": 1146,
+          "signature": "bars, p, higher_levels=None, higher_timeframe='', selection_audit=None"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/level_evidence_strength.py",
+      "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+      "hits": [
+        {
+          "line": 13,
+          "text": "This explicit ranking heuristic has no jump at the paranormal threshold."
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "progressive_body_strength",
+          "line": 10,
+          "end_line": 18,
+          "signature": "body_atr"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/level_origin_context.py",
+      "sha256": "445c7f141a312a48c28ebc522bb2b2dd84156c2832f142d304359e5743085cd7",
+      "hits": [
+        {
+          "line": 21,
+          "text": "first = max(params.atr_period + 1, params.paranormal_lookback)"
+        },
+        {
+          "line": 26,
+          "text": "previous = bars[index-params.paranormal_lookback:index]"
+        },
+        {
+          "line": 35,
+          "text": "start = (min if upper else max)(range(index-params.paranormal_lookback, index),"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "pending_reversal_origins",
+          "line": 11,
+          "end_line": 116,
+          "signature": "bars, params, structure_params, context_at, mirror_at, anchors=(), atrs=None"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/level_selection.py",
+      "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+      "hits": [
+        {
+          "line": 8,
+          "text": "from level_structure import StructureParams, atr_series, level_profile, chopping_runs, paranormal_bar"
+        },
+        {
+          "line": 28,
+          "text": "if 'paranormal_bar' in tags and any("
+        },
+        {
+          "line": 29,
+          "text": "e.get('atr', 0) > 0 and paranormal_bar(bars, e['index'], e['atr']) for e in contacts):"
+        },
+        {
+          "line": 30,
+          "text": "types.append('paranormal_bar')"
+        },
+        {
+          "line": 235,
+          "text": "params=StructureParams(atr_period=p.atr_period,paranormal_lookback=p.paranormal_lookback,"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 29,
+          "expression": "paranormal_bar(bars, e['index'], e['atr'])",
+          "enclosing_function": "level_type_confluence",
+          "enclosing_signature": "bars, level, profile"
+        }
+      ],
+      "functions": [
+        {
+          "name": "level_type_confluence",
+          "line": 12,
+          "end_line": 36,
+          "signature": "bars, level, profile"
+        },
+        {
+          "name": "select_working_levels",
+          "line": 234,
+          "end_line": 336,
+          "signature": "bars, levels, p, audit=None"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "sha256": "de8a8b41e17c9d7e800a5b7849e60949d979070b401ad44c7970840207e60d3d",
+      "hits": [
+        {
+          "line": 11,
+          "text": "from .detector_prototype import is_paranormal_body"
+        },
+        {
+          "line": 13,
+          "text": "from detector_prototype import is_paranormal_body"
+        },
+        {
+          "line": 19,
+          "text": "paranormal_lookback: int = 20"
+        },
+        {
+          "line": 381,
+          "text": "def paranormal_bar(bars, index, atr, lookback=20):"
+        },
+        {
+          "line": 384,
+          "text": "return is_paranormal_body(bars[index].open, bars[index].close, atr)"
+        },
+        {
+          "line": 388,
+          "text": "\"\"\"Round paranormal origin, held retest, then a strongly reacting mirror."
+        },
+        {
+          "line": 394,
+          "text": "if not paranormal_bar(bars,seed_index,atrs[seed_index],p.paranormal_lookback):return None"
+        },
+        {
+          "line": 471,
+          "text": "if round_origin:tags.append('paranormal_bar')"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 384,
+          "expression": "is_paranormal_body(bars[index].open, bars[index].close, atr)",
+          "enclosing_function": "paranormal_bar",
+          "enclosing_signature": "bars, index, atr, lookback=20"
+        },
+        {
+          "line": 394,
+          "expression": "paranormal_bar(bars, seed_index, atrs[seed_index], p.paranormal_lookback)",
+          "enclosing_function": "reinforced_round_origin",
+          "enclosing_signature": "bars, price, seed_index, kind, contacts, p, atrs"
+        }
+      ],
+      "functions": [
+        {
+          "name": "paranormal_bar",
+          "line": 381,
+          "end_line": 384,
+          "signature": "bars, index, atr, lookback=20"
+        },
+        {
+          "name": "reinforced_round_origin",
+          "line": 387,
+          "end_line": 407,
+          "signature": "bars, price, seed_index, kind, contacts, p, atrs"
+        },
+        {
+          "name": "level_profile",
+          "line": 410,
+          "end_line": 490,
+          "signature": "bars, price, seed_index, seed_kind, p=None, atrs=None"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_author_direction_review.py",
+      "sha256": "6c7e176ffd1fa4410de70d23e9c0487f3d04a435e65a27c15804dfef45802703",
+      "hits": [
+        {
+          "line": 31,
+          "text": "# The new reviewed example is a crossing D1 PN approach without inner"
+        },
+        {
+          "line": 33,
+          "text": "if not beyond or not extreme['paranormal'] or binding['accumulation_present'] is not False:"
+        },
+        {
+          "line": 38,
+          "text": "{'prerequisite_id': 'D1.paranormal_approach', 'direction': opposing}]:"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "reviewed_daily_direction_facts",
+          "line": 15,
+          "end_line": 45,
+          "signature": "bar, level, extreme"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_breakout_state.py",
+      "sha256": "5dabd90b3a84b66b2e63a6cd2e8d066300a3a9ac4396adff7517c8057e7dca38",
+      "hits": [
+        {
+          "line": 94,
+          "text": "# approach side. Merely following a PN first break with an"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "replay_breakout_state",
+          "line": 18,
+          "end_line": 153,
+          "signature": "bars, level, cutoff, daily_close, direction, *, pullback_measure"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_checklist.py",
+      "sha256": "4a07b30198ba76ef98428579a36315d0186adf40163d62ebcb3360311e77aa41",
+      "hits": [
+        {
+          "line": 177,
+          "text": "\"Подход не был резким паранормальным баром с уже пройденным ATR?\","
+        },
+        {
+          "line": 195,
+          "text": "\"Подход к уровню был резким, большими/паранормальными барами?\","
+        },
+        {
+          "line": 423,
+          "text": "\"Хвостатый/паранормальный бар подтверждён касаниями или ЛП, если по нему берётся уровень?\","
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": []
+    },
+    {
+      "path": "knowledge_bot/scenario_close_at_extreme.py",
+      "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+      "hits": [
+        {
+          "line": 1,
+          "text": "\"\"\"Author's 10%-of-body wick prerequisite with optional scoped PN reviews."
+        },
+        {
+          "line": 3,
+          "text": "Caller provides a closed D1 and the prior ATR (excluding that D1). A paranormal"
+        },
+        {
+          "line": 6,
+          "text": "confirm or reject accumulation; otherwise the PN exception stays unknown."
+        },
+        {
+          "line": 13,
+          "text": "from .detector_prototype import PARANORMAL_BODY_ATR, is_paranormal_body"
+        },
+        {
+          "line": 81,
+          "text": "pn = is_paranormal_body(opening, closing, prior_atr)"
+        },
+        {
+          "line": 86,
+          "text": "confirmed = None if qualifies and pn else bool(qualifies)"
+        },
+        {
+          "line": 89,
+          "text": "'PN_requires_intraday_accumulation_review' if pn else"
+        },
+        {
+          "line": 91,
+          "text": "applied = bool(qualifies and pn and review is not None)"
+        },
+        {
+          "line": 100,
+          "text": "body_wick_qualifies=qualifies, paranormal=pn,"
+        },
+        {
+          "line": 102,
+          "text": "paranormal_minimum_body_ATR=PARANORMAL_BODY_ATR,"
+        },
+        {
+          "line": 103,
+          "text": "intraday_accumulation_required=bool(qualifies and pn),"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 81,
+          "expression": "is_paranormal_body(opening, closing, prior_atr)",
+          "enclosing_function": "analyze_close_at_extreme",
+          "enclosing_signature": "bar, prior_atr, *, intraday_accumulation_review=None, market_symbol=None, market_category=None"
+        }
+      ],
+      "functions": [
+        {
+          "name": "analyze_close_at_extreme",
+          "line": 65,
+          "end_line": 108,
+          "signature": "bar, prior_atr, *, intraday_accumulation_review=None, market_symbol=None, market_category=None"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "sha256": "2aa1aded7d612b2ff00b56949254c2de0662678b2723f16f64289ad4c97d8604",
+      "hits": [
+        {
+          "line": 190,
+          "text": "'PN accumulation may use explicit per-D1 author supervision; the general H1 detector remains undefined and unknown adds no vote.',"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 112,
+          "expression": "analyze_close_at_extreme(bar, scale, intraday_accumulation_review=intraday_accumulation_review, market_symbol=market_symbol, market_category=market_category)",
+          "enclosing_function": "build_daily_prerequisite_ledger",
+          "enclosing_signature": "daily, level, cutoff, signal_daily_open, *, intraday_accumulation_review=None, direction_prerequisite_review=None, no_reaction_review=None, market_symbol=None, market_category=None, daily_scale_method=LEGACY_DAILY_SCALE"
+        },
+        {
+          "line": 117,
+          "expression": "reviewed_daily_direction_facts(bar, level, extreme)",
+          "enclosing_function": "build_daily_prerequisite_ledger",
+          "enclosing_signature": "daily, level, cutoff, signal_daily_open, *, intraday_accumulation_review=None, direction_prerequisite_review=None, no_reaction_review=None, market_symbol=None, market_category=None, daily_scale_method=LEGACY_DAILY_SCALE"
+        }
+      ],
+      "functions": [
+        {
+          "name": "build_daily_prerequisite_ledger",
+          "line": 31,
+          "end_line": 228,
+          "signature": "daily, level, cutoff, signal_daily_open, *, intraday_accumulation_review=None, direction_prerequisite_review=None, no_reaction_review=None, market_symbol=None, market_category=None, daily_scale_method=LEGACY_DAILY_SCALE"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_no_reaction_review.py",
+      "sha256": "05b56c1abc0134bec225c84355595d80c5f22fc115d002cd446f839239270f09",
+      "hits": [
+        {
+          "line": 4,
+          "text": "version without PN supplies only the prior near-level close, alongside the"
+        },
+        {
+          "line": 88,
+          "text": "# Removing the PN premise also removes its dependent no-pullback"
+        },
+        {
+          "line": 91,
+          "text": "for key in ('prior_PN_confirmed', 'no_pullback_after_PN_confirmed'):"
+        },
+        {
+          "line": 99,
+          "text": "for key in ('prior_PN_confirmed', 'no_pullback_after_PN_confirmed',"
+        },
+        {
+          "line": 146,
+          "text": "# The numeric observation never replaces the author's PN label. Each"
+        },
+        {
+          "line": 162,
+          "text": "numeric_PN = body_atr >= 1.6 if body_atr is not None else None"
+        },
+        {
+          "line": 165,
+          "text": "prior_PN_author_confirmation=not without_pn, prior_PN_numeric_1_6_ATR=numeric_PN,"
+        },
+        {
+          "line": 166,
+          "text": "prior_PN_label_disagrees_with_numeric_proxy=(numeric_PN is True if without_pn else numeric_PN is False),"
+        },
+        {
+          "line": 186,
+          "text": "('D1.paranormal_approach', opposite),"
+        },
+        {
+          "line": 187,
+          "text": "('D1.no_pullback_after_paranormal_approach', direction),"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "validate_no_reaction_review",
+          "line": 45,
+          "end_line": 198,
+          "signature": "review, daily, level, signal_daily_open, *, market_symbol=None, market_category=None, daily_scale_method='legacy_prior_TR14'"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_training_rules.py",
+      "sha256": "ef5641296ed4bb0365a72acc4230505db45817997e8bc7db3cb95b8a967a1ee1",
+      "hits": [
+        {
+          "line": 17,
+          "text": "ALLOWED_LEVEL_TYPES = (\"limit\", \"mirror\", \"paranormal\", \"inflection\")"
+        },
+        {
+          "line": 19,
+          "text": "PARANORMAL_MIN_BODY_ATR = 1.6"
+        },
+        {
+          "line": 131,
+          "text": "\"key\": \"paranormal_user_override\","
+        },
+        {
+          "line": 132,
+          "text": "\"path\": \"botArtjahan/_knowledge_base/manual_reviews/paranormal_body_1_6_20260925/README.md\","
+        },
+        {
+          "line": 134,
+          "text": "\"rule\": \"Paranormal requires real body >=1.6 prior ATR, not total high-low and not the historical 2.5 threshold.\","
+        },
+        {
+          "line": 152,
+          "text": "\"rule\": \"The continuous body score is 2.5*r/(r+1.5), separately from the >=1.6 paranormal classification.\","
+        },
+        {
+          "line": 196,
+          "text": "\"atr\": {\"period\": ATR_PERIOD, \"signal_bar_included\": False, \"paranormal_min_body_atr\": PARANORMAL_MIN_BODY_ATR},"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "build_training_contract",
+          "line": 187,
+          "end_line": 230,
+          "signature": "workspace: Path | str | None=None"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scn002_spec_driven_backtest.py",
+      "sha256": "5640346cc66bb4717eae1215de98255ee408286fdc7441f1e761cdcd6ad26a41",
+      "hits": [
+        {
+          "line": 22,
+          "text": "from detector_prototype import PARANORMAL_BODY_ATR, is_paranormal_body"
+        },
+        {
+          "line": 57,
+          "text": "paranormal_atr_mult: float = PARANORMAL_BODY_ATR  # real body, excluding wicks"
+        },
+        {
+          "line": 264,
+          "text": "paranormal = is_paranormal_body(bars[i].open, bars[i].close, atr, p.paranormal_atr_mult)"
+        },
+        {
+          "line": 281,
+          "text": "\"paranormal_approach_candle\": paranormal,"
+        },
+        {
+          "line": 282,
+          "text": "\"sharp_approach\": approach_bars <= 3 or paranormal,"
+        },
+        {
+          "line": 397,
+          "text": "if approach[\"paranormal_approach_candle\"]:"
+        },
+        {
+          "line": 398,
+          "text": "strength.append(\"paranormal_approach_candle\")"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 264,
+          "expression": "is_paranormal_body(bars[i].open, bars[i].close, atr, p.paranormal_atr_mult)",
+          "enclosing_function": "approach_features",
+          "enclosing_signature": "bars: list[Bar], i: int, level: float, atr: float, side: str, p: SpecParams"
+        }
+      ],
+      "functions": [
+        {
+          "name": "approach_features",
+          "line": 263,
+          "end_line": 285,
+          "signature": "bars: list[Bar], i: int, level: float, atr: float, side: str, p: SpecParams"
+        },
+        {
+          "name": "build_signal",
+          "line": 369,
+          "end_line": 472,
+          "signature": "symbol: str, bars: list[Bar], i: int, level: PivotLevel, opposite_levels: list[PivotLevel], side: str, setup_atr: float, risk_atr: float, risk_atr_interval: str, p: SpecParams"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scn002_strict_kb_backtest.py",
+      "sha256": "964469e6c42e6a5bdaeb19c326349e3926e8a82a3bb58f7c3c2daebed1d26f9b",
+      "hits": [
+        {
+          "line": 16,
+          "text": "* Sharp approach / paranormal bar leads to reversal (урок 27/31).                 -> PARANORMAL_ATR_MULT"
+        },
+        {
+          "line": 44,
+          "text": "from detector_prototype import PARANORMAL_BODY_ATR, is_paranormal_body"
+        },
+        {
+          "line": 203,
+          "text": "paranormal_atr_mult: float = PARANORMAL_BODY_ATR  # real body, excluding wicks"
+        },
+        {
+          "line": 204,
+          "text": "require_paranormal: bool = True"
+        },
+        {
+          "line": 227,
+          "text": "paranormal = is_paranormal_body(bar.open, bar.close, atr, p.paranormal_atr_mult)"
+        },
+        {
+          "line": 229,
+          "text": "trade = _try_short(symbol, bars, i, res, atr, paranormal, p, used_levels)"
+        },
+        {
+          "line": 231,
+          "text": "trade = _try_long(symbol, bars, i, sup, atr, paranormal, p, used_levels)"
+        },
+        {
+          "line": 240,
+          "text": "def _try_short(symbol, bars, i, res, atr, paranormal, p: Params, used) -> Trade | None:"
+        },
+        {
+          "line": 242,
+          "text": "if p.require_paranormal and not paranormal:"
+        },
+        {
+          "line": 272,
+          "text": "def _try_long(symbol, bars, i, sup, atr, paranormal, p: Params, used) -> Trade | None:"
+        },
+        {
+          "line": 274,
+          "text": "if p.require_paranormal and not paranormal:"
+        },
+        {
+          "line": 377,
+          "text": "print(f\"Rules: far_retest>={p.far_retest_days}d, paranormal>={p.paranormal_atr_mult}xATR \""
+        },
+        {
+          "line": 378,
+          "text": "f\"(required={p.require_paranormal}), TP={p.tp_r}R, fee={p.fee_rate*100:.2f}%/side\")"
+        },
+        {
+          "line": 419,
+          "text": "ap.add_argument(\"--paranormal-atr-mult\", type=float, default=PARANORMAL_BODY_ATR,"
+        },
+        {
+          "line": 420,
+          "text": "help=f\"Minimum candle body / ATR (at least {PARANORMAL_BODY_ATR:g}; wicks excluded)\")"
+        },
+        {
+          "line": 421,
+          "text": "ap.add_argument(\"--no-require-paranormal\", action=\"store_true\")"
+        },
+        {
+          "line": 432,
+          "text": "paranormal_atr_mult=args.paranormal_atr_mult,"
+        },
+        {
+          "line": 433,
+          "text": "require_paranormal=not args.no_require_paranormal,"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 227,
+          "expression": "is_paranormal_body(bar.open, bar.close, atr, p.paranormal_atr_mult)",
+          "enclosing_function": "backtest_symbol",
+          "enclosing_signature": "symbol: str, bars: list[Bar], p: Params"
+        }
+      ],
+      "functions": [
+        {
+          "name": "backtest_symbol",
+          "line": 212,
+          "end_line": 237,
+          "signature": "symbol: str, bars: list[Bar], p: Params"
+        },
+        {
+          "name": "_try_short",
+          "line": 240,
+          "end_line": 269,
+          "signature": "symbol, bars, i, res, atr, paranormal, p: Params, used"
+        },
+        {
+          "name": "_try_long",
+          "line": 272,
+          "end_line": 297,
+          "signature": "symbol, bars, i, sup, atr, paranormal, p: Params, used"
+        },
+        {
+          "name": "report",
+          "line": 369,
+          "end_line": 406,
+          "signature": "all_trades: list[Trade], p: Params"
+        },
+        {
+          "name": "parse_args",
+          "line": 412,
+          "end_line": 425,
+          "signature": "argv: list[str]"
+        },
+        {
+          "name": "main",
+          "line": 428,
+          "end_line": 451,
+          "signature": "argv: list[str]"
+        }
+      ]
+    }
+  ],
+  "current_test_references": [
+    {
+      "path": "tests/test_author_daily_atr.py",
+      "sha256": "54e37544fa7dfd0bd25f970fb5c4f001959aa92beec7e1893efff7d9f1679590",
+      "hits": [
+        {
+          "line": 63,
+          "text": "self.assertTrue(extreme['paranormal'])"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "test_ledger_uses_prior_atr_and_keeps_pn_accumulation_unknown",
+          "line": 58,
+          "end_line": 65,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_author_direction_tie.py",
+      "sha256": "0b14e80b8fac5739f7c8f8e532c2c3dcb72dd9eb195de5beac1b1130d734f709",
+      "hits": [
+        {
+          "line": 66,
+          "text": "('D1.paranormal_approach', 'short')})"
+        },
+        {
+          "line": 154,
+          "text": "{('D1.close_beyond_level', 'short'), ('D1.paranormal_approach', 'long')})"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "test_bound_author_source_and_real_D1_counts",
+          "line": 58,
+          "end_line": 66,
+          "signature": "self"
+        },
+        {
+          "name": "test_mirrored_review_swaps_D1_votes_and_closed_H1_entry",
+          "line": 132,
+          "end_line": 162,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_author_no_reaction_atr.py",
+      "sha256": "aa727ee09d6ae6223360b0c023944ae9186ddafd0cbc86769bc4f86649d59e68",
+      "hits": [
+        {
+          "line": 66,
+          "text": "self.assertFalse(observed['review']['prior_PN_confirmed'])"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "test_removed_PN_does_not_return_as_author_fact",
+          "line": 62,
+          "end_line": 68,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_body_strength_scale.py",
+      "sha256": "70c61824306fa667c2b12dda6f3a73220351535d36fa3a5bfce51e99eff9942a",
+      "hits": [
+        {
+          "line": 1,
+          "text": "\"\"\"Body size remains evidence below the paranormal threshold and above 2.5 ATR.\"\"\""
+        },
+        {
+          "line": 11,
+          "text": "from detector_prototype import is_paranormal_body"
+        },
+        {
+          "line": 50,
+          "text": "def test_continuous_strength_does_not_change_paranormal_boundary(self):"
+        },
+        {
+          "line": 51,
+          "text": "self.assertFalse(is_paranormal_body(100.0, 101.35, 1.0))"
+        },
+        {
+          "line": 52,
+          "text": "self.assertFalse(is_paranormal_body(100.0, 101.59999, 1.0))"
+        },
+        {
+          "line": 53,
+          "text": "self.assertTrue(is_paranormal_body(100.0, 101.6, 1.0))"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 51,
+          "expression": "is_paranormal_body(100.0, 101.35, 1.0)",
+          "enclosing_function": "test_continuous_strength_does_not_change_paranormal_boundary",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 52,
+          "expression": "is_paranormal_body(100.0, 101.59999, 1.0)",
+          "enclosing_function": "test_continuous_strength_does_not_change_paranormal_boundary",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 53,
+          "expression": "is_paranormal_body(100.0, 101.6, 1.0)",
+          "enclosing_function": "test_continuous_strength_does_not_change_paranormal_boundary",
+          "enclosing_signature": "self"
+        }
+      ],
+      "functions": [
+        {
+          "name": "test_continuous_strength_does_not_change_paranormal_boundary",
+          "line": 50,
+          "end_line": 59,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_chart_level_modes.py",
+      "sha256": "6c3efd86496ee00534b17b8927b13140bce3addf795f93d94482413cd3154a62",
+      "hits": [
+        {
+          "line": 23,
+          "text": "['limit_level', 'mirror_level'], ['paranormal_bar'], ['inflection']])]"
+        },
+        {
+          "line": 29,
+          "text": "self.assertEqual(result[1]['chart_title'], 'Паранормальный бар')"
+        },
+        {
+          "line": 79,
+          "text": "self.assertEqual(len(evidence_markers(bars,level,'paranormal',DiscoveryParams())),1)"
+        },
+        {
+          "line": 93,
+          "text": "if mode=='paranormal':"
+        },
+        {
+          "line": 126,
+          "text": "self.assertEqual(len(evidence_markers(bars,level,'paranormal',DiscoveryParams())),1)"
+        },
+        {
+          "line": 193,
+          "text": "self.assertFalse(feedback_applies_to_mode(typed,'paranormal'))"
+        },
+        {
+          "line": 223,
+          "text": "for mode in ('all_levels', 'mirror_limit', 'paranormal', 'inflection'):"
+        },
+        {
+          "line": 462,
+          "text": "for button,mode in [(window.show_mirror_limit_btn,'mirror_limit'),(window.show_paranormal_btn,'paranormal'),(window.show_inflection_btn,'inflection')]:"
+        },
+        {
+          "line": 469,
+          "text": "self.assertFalse(window.show_paranormal_btn.isEnabled())"
+        },
+        {
+          "line": 472,
+          "text": "self.assertTrue(window.show_paranormal_btn.isEnabled())"
+        },
+        {
+          "line": 546,
+          "text": "for mode in ['mirror_limit','paranormal','mirror_limit']:"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 469,
+          "expression": "window.show_paranormal_btn.isEnabled()",
+          "enclosing_function": "test_buttons_start_their_own_mode_and_recover_after_error",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 472,
+          "expression": "window.show_paranormal_btn.isEnabled()",
+          "enclosing_function": "test_buttons_start_their_own_mode_and_recover_after_error",
+          "enclosing_signature": "self"
+        }
+      ],
+      "functions": [
+        {
+          "name": "test_all_levels_uses_one_selection_and_keeps_combined_types",
+          "line": 18,
+          "end_line": 31,
+          "signature": "self"
+        },
+        {
+          "name": "test_all_tail_touches_including_adjacent_bars_but_not_body_crossings",
+          "line": 71,
+          "end_line": 79,
+          "signature": "self"
+        },
+        {
+          "name": "test_modes_filter_the_real_robot_output_and_preserve_marker_coordinates",
+          "line": 81,
+          "end_line": 99,
+          "signature": "self"
+        },
+        {
+          "name": "test_classified_contacts_and_false_breakouts_have_distinct_symbols",
+          "line": 101,
+          "end_line": 126,
+          "signature": "self"
+        },
+        {
+          "name": "test_feedback_is_scoped_to_the_reviewed_type",
+          "line": 187,
+          "end_line": 193,
+          "signature": "self"
+        },
+        {
+          "name": "test_restore_recalculates_excluded_live_level_offline_and_preserves_manual_lines",
+          "line": 221,
+          "end_line": 270,
+          "signature": "self"
+        },
+        {
+          "name": "test_buttons_start_their_own_mode_and_recover_after_error",
+          "line": 458,
+          "end_line": 474,
+          "signature": "self"
+        },
+        {
+          "name": "test_switch_replaces_lines_and_draws_every_evidence_marker",
+          "line": 529,
+          "end_line": 576,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_cross_level_origin.py",
+      "sha256": "77c2067bc2fe1d8cfd81cd7b1f714b10069c1f58e76e1f011a250903c2d99da0",
+      "hits": [
+        {
+          "line": 95,
+          "text": "p = DiscoveryParams(atr_period=1, paranormal_lookback=3)"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "test_pending_origin_uses_past_move_without_future_reversal",
+          "line": 92,
+          "end_line": 101,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_daily_false_breakout_pipeline.py",
+      "sha256": "a26ca300061c6535ce6ff56a990c230aa75beb23b03b86f5efc2c80335a4cba3",
+      "hits": [
+        {
+          "line": 126,
+          "text": "self.assertTrue(out['pn_daily'])"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "test_widening_is_off_by_default_and_requires_known_unsuccessful_hour",
+          "line": 123,
+          "end_line": 133,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_level_selection.py",
+      "sha256": "f927e2688416819b58365755060d6d6e689de0f54c8da495eaf57f78fdb2114d",
+      "hits": [
+        {
+          "line": 136,
+          "text": "self.rejection(review_mode='paranormal'),"
+        },
+        {
+          "line": 137,
+          "text": "self.rejection(action='restore_robot_level', review_mode='paranormal'),"
+        },
+        {
+          "line": 142,
+          "text": "self.assertEqual(rejected_level_prices(records, self.chart_key, 'paranormal'), ())"
+        },
+        {
+          "line": 190,
+          "text": "records = [self.rejection(), self.rejection(200, review_mode='paranormal'),"
+        },
+        {
+          "line": 191,
+          "text": "self.rejection(action='restore_robot_level', review_mode='paranormal'),"
+        },
+        {
+          "line": 193,
+          "text": "for mode, expected in [('mirror_limit', (100,)), ('paranormal', (200,))]:"
+        },
+        {
+          "line": 215,
+          "text": "basis_tags=['limit_level', 'mirror_level', 'paranormal_bar', 'inflection'],"
+        },
+        {
+          "line": 237,
+          "text": "def test_false_breakout_cannot_supply_paranormal_or_inflection_evidence(self):"
+        },
+        {
+          "line": 252,
+          "text": "bars[0] = replace(bars[0], open=98.5)  # body 1.2 ATR, not paranormal"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "test_replay_is_scoped_before_restoring_same_price_in_other_mode",
+          "line": 134,
+          "end_line": 145,
+          "signature": "self"
+        },
+        {
+          "name": "test_typed_worker_forwards_only_active_same_context_and_mode_rejections",
+          "line": 184,
+          "end_line": 205,
+          "signature": "self"
+        },
+        {
+          "name": "fixture",
+          "line": 209,
+          "end_line": 219,
+          "signature": "self"
+        },
+        {
+          "name": "test_false_breakout_cannot_supply_paranormal_or_inflection_evidence",
+          "line": 237,
+          "end_line": 242,
+          "signature": "self"
+        },
+        {
+          "name": "test_small_body_and_pending_inflection_are_not_confirmed_types",
+          "line": 249,
+          "end_line": 255,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_level_structure.py",
+      "sha256": "a7161dded7de2fe4957ad1f0347f94a67354011adfb6c27070935ca515acf748",
+      "hits": [
+        {
+          "line": 40,
+          "text": "def test_round_origin_needs_paranormal_and_ordered_reacting_confirmations(self):"
+        },
+        {
+          "line": 427,
+          "text": "self.assertIn('paranormal_bar',profile['basis_tags'])"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "test_round_origin_needs_paranormal_and_ordered_reacting_confirmations",
+          "line": 40,
+          "end_line": 58,
+          "signature": "self"
+        },
+        {
+          "name": "test_l12_round_origin_qualifies_under_revised_1_6_body_threshold",
+          "line": 413,
+          "end_line": 431,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_no_reaction_review.py",
+      "sha256": "3d0e617414f353162f6474e9451eb4de6d16ab72de3871436ac65272cdc9da59",
+      "hits": [
+        {
+          "line": 22,
+          "text": "daily_counts={'long': 2, 'short': 2}, prior_PN_confirmed=True,"
+        },
+        {
+          "line": 43,
+          "text": "('D1.paranormal_approach', 'short'),"
+        },
+        {
+          "line": 44,
+          "text": "('D1.no_pullback_after_paranormal_approach', 'long'),"
+        },
+        {
+          "line": 48,
+          "text": "self.assertTrue(result['observation']['prior_PN_label_disagrees_with_numeric_proxy'])"
+        },
+        {
+          "line": 99,
+          "text": "changes += [(key, value) for key in ('prior_PN_confirmed',"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "setUp",
+          "line": 10,
+          "end_line": 29,
+          "signature": "self"
+        },
+        {
+          "name": "test_three_distinct_D1_facts_preserve_manual_PN_disagreement",
+          "line": 40,
+          "end_line": 51,
+          "signature": "self"
+        },
+        {
+          "name": "test_invalid_schema_source_counts_and_confirmations_are_rejected",
+          "line": 93,
+          "end_line": 104,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_no_reaction_without_pn.py",
+      "sha256": "186fb08de40de8c9056084d2c9d65215f8b65b19ad693a0b33342c30146b61df",
+      "hits": [
+        {
+          "line": 1,
+          "text": "\"\"\"The author's PN removal changes premises, not H1 execution or old reviews.\"\"\""
+        },
+        {
+          "line": 25,
+          "text": "prior_PN_confirmed=False, no_pullback_after_PN_confirmed=False)"
+        },
+        {
+          "line": 35,
+          "text": "self.assertFalse(fact['evidence']['observation']['prior_PN_author_confirmation'])"
+        },
+        {
+          "line": 36,
+          "text": "self.assertFalse(result['observation']['prior_PN_label_disagrees_with_numeric_proxy'])"
+        },
+        {
+          "line": 41,
+          "text": "for key in ('prior_PN_confirmed', 'no_pullback_after_PN_confirmed'):"
+        },
+        {
+          "line": 63,
+          "text": "self.assertTrue(old['observation']['prior_PN_author_confirmation'])"
+        },
+        {
+          "line": 94,
+          "text": "def test_numeric_PN_cannot_override_explicit_author_removal(self):"
+        },
+        {
+          "line": 98,
+          "text": "self.assertTrue(result['observation']['prior_PN_numeric_1_6_ATR'])"
+        },
+        {
+          "line": 99,
+          "text": "self.assertFalse(result['observation']['prior_PN_author_confirmation'])"
+        },
+        {
+          "line": 100,
+          "text": "self.assertTrue(result['observation']['prior_PN_label_disagrees_with_numeric_proxy'])"
+        },
+        {
+          "line": 167,
+          "text": "self.assertFalse(context['observation']['prior_PN_author_confirmation'])"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "setUp",
+          "line": 20,
+          "end_line": 25,
+          "signature": "self"
+        },
+        {
+          "name": "test_v2_keeps_only_independent_prior_near_close_fact",
+          "line": 27,
+          "end_line": 38,
+          "signature": "self"
+        },
+        {
+          "name": "test_v2_requires_both_PN_flags_explicitly_false",
+          "line": 40,
+          "end_line": 47,
+          "signature": "self"
+        },
+        {
+          "name": "test_v1_still_requires_PN_flags_and_keeps_three_facts",
+          "line": 59,
+          "end_line": 67,
+          "signature": "self"
+        },
+        {
+          "name": "test_numeric_PN_cannot_override_explicit_author_removal",
+          "line": 94,
+          "end_line": 101,
+          "signature": "self"
+        },
+        {
+          "name": "test_real_264_ledger_removes_exactly_two_dependent_votes_and_keeps_independent_LP",
+          "line": 153,
+          "end_line": 168,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_paranormal_body.py",
+      "sha256": "9c8eefb35a3a74c454b883bde675d049a095abbcb2580f97b962fc13d859a6db",
+      "hits": [
+        {
+          "line": 8,
+          "text": "from detector_prototype import (is_paranormal_body, detect_false_breakout_reversal,"
+        },
+        {
+          "line": 10,
+          "text": "from level_discovery import Bar, DiscoveryParams, is_paranormal"
+        },
+        {
+          "line": 11,
+          "text": "from level_structure import paranormal_bar"
+        },
+        {
+          "line": 18,
+          "text": "class ParanormalBodyTests(unittest.TestCase):"
+        },
+        {
+          "line": 24,
+          "text": "self.assertTrue(is_paranormal_body(opening,opening+sign*16*scale,10*scale))"
+        },
+        {
+          "line": 25,
+          "text": "self.assertFalse(is_paranormal_body(opening,opening+sign*15.999*scale,10*scale))"
+        },
+        {
+          "line": 26,
+          "text": "self.assertFalse(is_paranormal_body(100,100,10))"
+        },
+        {
+          "line": 30,
+          "text": "self.assertFalse(is_paranormal_body(100,150,atr))"
+        },
+        {
+          "line": 31,
+          "text": "self.assertFalse(is_paranormal_body(math.nan,150,10))"
+        },
+        {
+          "line": 33,
+          "text": "is_paranormal_body(100,150,10,minimum=1.5)"
+        },
+        {
+          "line": 40,
+          "text": "self.assertEqual(paranormal_bar(bars,20,10),expected)"
+        },
+        {
+          "line": 41,
+          "text": "self.assertEqual(is_paranormal(bars,20,10,DiscoveryParams()),expected)"
+        },
+        {
+          "line": 43,
+          "text": "self.assertEqual(motion['paranormal_bar_to_level'],expected)"
+        },
+        {
+          "line": 45,
+          "text": "self.assertEqual(backtest['paranormal_approach_candle'],expected)"
+        },
+        {
+          "line": 47,
+          "text": "'paranormal_bar_to_level':True,"
+        },
+        {
+          "line": 50,
+          "text": "self.assertEqual(detection['paranormal_bar_to_level'],expected)"
+        },
+        {
+          "line": 52,
+          "text": "self.assertEqual(Params().paranormal_atr_mult,1.6)"
+        },
+        {
+          "line": 53,
+          "text": "self.assertEqual(SpecParams().paranormal_atr_mult,1.6)"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 26,
+          "expression": "is_paranormal_body(100, 100, 10)",
+          "enclosing_function": "test_body_boundary_inclusive_and_symmetric",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 31,
+          "expression": "is_paranormal_body(math.nan, 150, 10)",
+          "enclosing_function": "test_missing_volatility_and_invalid_numbers_cannot_qualify",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 33,
+          "expression": "is_paranormal_body(100, 150, 10, minimum=1.5)",
+          "enclosing_function": "test_missing_volatility_and_invalid_numbers_cannot_qualify",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 30,
+          "expression": "is_paranormal_body(100, 150, atr)",
+          "enclosing_function": "test_missing_volatility_and_invalid_numbers_cannot_qualify",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 40,
+          "expression": "paranormal_bar(bars, 20, 10)",
+          "enclosing_function": "test_wicks_and_old_boolean_flag_do_not_qualify_small_body_in_any_path",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 41,
+          "expression": "is_paranormal(bars, 20, 10, DiscoveryParams())",
+          "enclosing_function": "test_wicks_and_old_boolean_flag_do_not_qualify_small_body_in_any_path",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 24,
+          "expression": "is_paranormal_body(opening, opening + sign * 16 * scale, 10 * scale)",
+          "enclosing_function": "test_body_boundary_inclusive_and_symmetric",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 25,
+          "expression": "is_paranormal_body(opening, opening + sign * 15.999 * scale, 10 * scale)",
+          "enclosing_function": "test_body_boundary_inclusive_and_symmetric",
+          "enclosing_signature": "self"
+        }
+      ],
+      "functions": [
+        {
+          "name": "test_body_boundary_inclusive_and_symmetric",
+          "line": 19,
+          "end_line": 26,
+          "signature": "self"
+        },
+        {
+          "name": "test_missing_volatility_and_invalid_numbers_cannot_qualify",
+          "line": 28,
+          "end_line": 33,
+          "signature": "self"
+        },
+        {
+          "name": "test_wicks_and_old_boolean_flag_do_not_qualify_small_body_in_any_path",
+          "line": 35,
+          "end_line": 53,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_review_constraint_integration.py",
+      "sha256": "7210ca7d40599c6538590d0403db77a67df5be15e8a271aedb707a0e48c9aa24",
+      "hits": [
+        {
+          "line": 44,
+          "text": "self.assertEqual(working_rejected_level_prices(records, KEY, 'paranormal'), (103,))"
+        },
+        {
+          "line": 82,
+          "text": "for mode in ('mirror_limit', 'paranormal', 'inflection'):"
+        },
+        {
+          "line": 104,
+          "text": "for mode in ('mirror_limit', 'paranormal', 'inflection'):"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "test_legacy_wrong_inflection_is_not_a_rejection_of_valid_other_types",
+          "line": 39,
+          "end_line": 45,
+          "signature": "self"
+        },
+        {
+          "name": "test_actual_twenty_removals_are_constraints_not_a_forced_eleven_level_cap",
+          "line": 69,
+          "end_line": 88,
+          "signature": "self"
+        },
+        {
+          "name": "test_live_workers_pass_reviewed_constraints_to_discovery_before_filtering",
+          "line": 90,
+          "end_line": 116,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_rounding_review.py",
+      "sha256": "29ca2dd59eef9d05b97bac3740de2ca513b23ce90b4f3418565750d9c8743d1b",
+      "hits": [
+        {
+          "line": 125,
+          "text": "self.assertNotIn('paranormal',fact)"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "test_real_source_binding_and_quote_do_not_assert_PN_or_actions",
+          "line": 111,
+          "end_line": 125,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_scenario_close_at_extreme.py",
+      "sha256": "f0feb1c4b8c0cdcdc9cb7847e6452786bbd6a9b0754eafafd4715e32c80dca29",
+      "hits": [
+        {
+          "line": 39,
+          "text": "def test_paranormal_threshold_requires_intraday_evidence_in_both_directions(self):"
+        },
+        {
+          "line": 41,
+          "text": "# Body 10 / ATR 6.25 = exactly 1.6; zero wick cannot bypass PN."
+        },
+        {
+          "line": 43,
+          "text": "self.assertIs(r['paranormal'], True)"
+        }
+      ],
+      "PN_related_calls": [
+        {
+          "line": 29,
+          "expression": "analyze_close_at_extreme(dict(open=108, close=109, high=110, low=90), 10.0)",
+          "enclosing_function": "test_a_short_body_near_range_extreme_does_not_pass",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 35,
+          "expression": "analyze_close_at_extreme(dict(open=100, close=100, high=high, low=low), 10.0)",
+          "enclosing_function": "test_doji_and_zero_range_have_no_direction_vote",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 42,
+          "expression": "analyze_close_at_extreme(self.bar(0.0, mirror=mirror), 6.25)",
+          "enclosing_function": "test_paranormal_threshold_requires_intraday_evidence_in_both_directions",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 46,
+          "expression": "analyze_close_at_extreme(self.bar(0.0, mirror=mirror), 6.251)",
+          "enclosing_function": "test_paranormal_threshold_requires_intraday_evidence_in_both_directions",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 54,
+          "expression": "analyze_close_at_extreme(dict(open=100, close=110, high=109, low=99), 10.0)",
+          "enclosing_function": "test_invalid_geometry_or_scale_is_rejected",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 25,
+          "expression": "analyze_close_at_extreme(self.bar(1.0001, opposite_wick, mirror), 10.0)",
+          "enclosing_function": "test_above_ten_percent_body_fails_even_with_large_opposite_wick",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 52,
+          "expression": "analyze_close_at_extreme(self.bar(), atr)",
+          "enclosing_function": "test_invalid_geometry_or_scale_is_rejected",
+          "enclosing_signature": "self"
+        },
+        {
+          "line": 18,
+          "expression": "analyze_close_at_extreme(self.bar(wick, mirror=mirror), 10.0)",
+          "enclosing_function": "test_ten_percent_body_inclusive_and_mirrored",
+          "enclosing_signature": "self"
+        }
+      ],
+      "functions": [
+        {
+          "name": "test_paranormal_threshold_requires_intraday_evidence_in_both_directions",
+          "line": 39,
+          "end_line": 47,
+          "signature": "self"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_working_31_review.py",
+      "sha256": "c6e83e2b6f44a77c9eed0902f1fa3367756926c641e1916100e12680e0ef7810",
+      "hits": [
+        {
+          "line": 82,
+          "text": "for button in (window.show_mirror_limit_btn, window.show_paranormal_btn,"
+        }
+      ],
+      "PN_related_calls": [],
+      "functions": [
+        {
+          "name": "test_archive_offline_count_manual_lines_and_persisted_corrections",
+          "line": 44,
+          "end_line": 116,
+          "signature": "self"
+        }
+      ]
+    }
+  ],
+  "historical_reproduction_files": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_candidate_20261007/save_checkpoint.py",
+      "sha256": "449be11ebc7450fc1d5cddc311b69f21bbe7ca97e5342345f2200549006dd54e",
+      "matching_lines": [
+        53,
+        54
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/approach_context.py",
+      "sha256": "0f4feb94895b866732931d064cd20539d5e98f43ea9d684922a61bae18f67d90",
+      "matching_lines": [
+        19,
+        53,
+        173,
+        191,
+        203,
+        204,
+        335
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/build_level_feedback_statistics.py",
+      "sha256": "867b2891b2e81e1e80899d660b12f9cfb0dfb24ee4401a3a91eb0dcae28e008c",
+      "matching_lines": [
+        23,
+        40
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/chart_level_modes.py",
+      "sha256": "49517071c69917043da05119a69d0c407a327e68a2e460bfd422c238da083e8a",
+      "matching_lines": [
+        16,
+        75,
+        77,
+        204,
+        290,
+        337,
+        390,
+        391,
+        399,
+        400
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/daily_false_breakout_pipeline.py",
+      "sha256": "d3ca367df244700baee42dedc31dfc589d102384eef5d59f579f824211c4f81c",
+      "matching_lines": [
+        10,
+        93,
+        94,
+        99,
+        100,
+        104,
+        110
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/desktop_app.py",
+      "sha256": "3e0c353381b19c4bb6b936b723848e74d41b70b10c29aec154a2fb27c70d82c3",
+      "matching_lines": [
+        227,
+        261,
+        473,
+        474,
+        475,
+        750,
+        820,
+        884,
+        894,
+        1113,
+        1479,
+        1620
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/detector_prototype.py",
+      "sha256": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+      "matching_lines": [
+        37,
+        40,
+        41,
+        46,
+        47,
+        58,
+        1174,
+        1175,
+        1219,
+        1221,
+        1275
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/entry_context.py",
+      "sha256": "e0cbbd2e607b437efb18f7e8ac3b6eb601e11a5364fa7c1f2e86d0ff03789ba0",
+      "matching_lines": [
+        243,
+        264,
+        265,
+        275
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/lecture_terms.py",
+      "sha256": "3630790fc578bef9562c3b5bd456891fc4ee170cd1da63f0e26f014af7390a58",
+      "matching_lines": [
+        33
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/level_discovery.py",
+      "sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+      "matching_lines": [
+        21,
+        49,
+        72,
+        73,
+        144,
+        157,
+        237,
+        238,
+        244,
+        279,
+        323,
+        327,
+        341,
+        428,
+        429,
+        475,
+        781,
+        964,
+        979
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/level_evidence_strength.py",
+      "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+      "matching_lines": [
+        13
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/level_origin_context.py",
+      "sha256": "445c7f141a312a48c28ebc522bb2b2dd84156c2832f142d304359e5743085cd7",
+      "matching_lines": [
+        21,
+        26,
+        35
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/level_selection.py",
+      "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+      "matching_lines": [
+        8,
+        28,
+        29,
+        30,
+        235
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/level_structure.py",
+      "sha256": "de8a8b41e17c9d7e800a5b7849e60949d979070b401ad44c7970840207e60d3d",
+      "matching_lines": [
+        11,
+        13,
+        19,
+        381,
+        384,
+        388,
+        394,
+        471
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/scenario_author_direction_review.py",
+      "sha256": "6c7e176ffd1fa4410de70d23e9c0487f3d04a435e65a27c15804dfef45802703",
+      "matching_lines": [
+        31,
+        33,
+        38
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/scenario_breakout_state.py",
+      "sha256": "5dabd90b3a84b66b2e63a6cd2e8d066300a3a9ac4396adff7517c8057e7dca38",
+      "matching_lines": [
+        94
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/scenario_checklist.py",
+      "sha256": "4a07b30198ba76ef98428579a36315d0186adf40163d62ebcb3360311e77aa41",
+      "matching_lines": [
+        177,
+        195,
+        423
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/scenario_close_at_extreme.py",
+      "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+      "matching_lines": [
+        1,
+        3,
+        6,
+        13,
+        81,
+        86,
+        89,
+        91,
+        100,
+        102,
+        103
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "sha256": "620d937d7923fe3f7c026dddee4c1a98821ff3d5c7422523679fdf28b3ef318a",
+      "matching_lines": [
+        179
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/scenario_no_reaction_review.py",
+      "sha256": "05b56c1abc0134bec225c84355595d80c5f22fc115d002cd446f839239270f09",
+      "matching_lines": [
+        4,
+        88,
+        91,
+        99,
+        146,
+        162,
+        165,
+        166,
+        186,
+        187
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/scenario_training_rules.py",
+      "sha256": "ef5641296ed4bb0365a72acc4230505db45817997e8bc7db3cb95b8a967a1ee1",
+      "matching_lines": [
+        17,
+        19,
+        131,
+        132,
+        134,
+        152,
+        196
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/scn002_spec_driven_backtest.py",
+      "sha256": "5640346cc66bb4717eae1215de98255ee408286fdc7441f1e761cdcd6ad26a41",
+      "matching_lines": [
+        22,
+        57,
+        264,
+        281,
+        282,
+        397,
+        398
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/knowledge_bot/scn002_strict_kb_backtest.py",
+      "sha256": "964469e6c42e6a5bdaeb19c326349e3926e8a82a3bb58f7c3c2daebed1d26f9b",
+      "matching_lines": [
+        16,
+        44,
+        203,
+        204,
+        227,
+        229,
+        231,
+        240,
+        242,
+        272,
+        274,
+        377,
+        378,
+        419,
+        420,
+        421,
+        432,
+        433
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_author_daily_atr.py",
+      "sha256": "54e37544fa7dfd0bd25f970fb5c4f001959aa92beec7e1893efff7d9f1679590",
+      "matching_lines": [
+        63
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_author_direction_tie.py",
+      "sha256": "0b14e80b8fac5739f7c8f8e532c2c3dcb72dd9eb195de5beac1b1130d734f709",
+      "matching_lines": [
+        66,
+        154
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_author_no_reaction_atr.py",
+      "sha256": "aa727ee09d6ae6223360b0c023944ae9186ddafd0cbc86769bc4f86649d59e68",
+      "matching_lines": [
+        66
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_body_strength_scale.py",
+      "sha256": "70c61824306fa667c2b12dda6f3a73220351535d36fa3a5bfce51e99eff9942a",
+      "matching_lines": [
+        1,
+        11,
+        50,
+        51,
+        52,
+        53
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_chart_level_modes.py",
+      "sha256": "6c3efd86496ee00534b17b8927b13140bce3addf795f93d94482413cd3154a62",
+      "matching_lines": [
+        23,
+        29,
+        79,
+        93,
+        126,
+        193,
+        223,
+        462,
+        469,
+        472,
+        546
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_cross_level_origin.py",
+      "sha256": "77c2067bc2fe1d8cfd81cd7b1f714b10069c1f58e76e1f011a250903c2d99da0",
+      "matching_lines": [
+        95
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_daily_false_breakout_pipeline.py",
+      "sha256": "a26ca300061c6535ce6ff56a990c230aa75beb23b03b86f5efc2c80335a4cba3",
+      "matching_lines": [
+        126
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_level_selection.py",
+      "sha256": "f927e2688416819b58365755060d6d6e689de0f54c8da495eaf57f78fdb2114d",
+      "matching_lines": [
+        136,
+        137,
+        142,
+        190,
+        191,
+        193,
+        215,
+        237,
+        252
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_level_structure.py",
+      "sha256": "a7161dded7de2fe4957ad1f0347f94a67354011adfb6c27070935ca515acf748",
+      "matching_lines": [
+        40,
+        427
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_no_reaction_review.py",
+      "sha256": "3d0e617414f353162f6474e9451eb4de6d16ab72de3871436ac65272cdc9da59",
+      "matching_lines": [
+        22,
+        43,
+        44,
+        48,
+        99
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_no_reaction_without_pn.py",
+      "sha256": "186fb08de40de8c9056084d2c9d65215f8b65b19ad693a0b33342c30146b61df",
+      "matching_lines": [
+        1,
+        25,
+        35,
+        36,
+        41,
+        63,
+        94,
+        98,
+        99,
+        100,
+        167
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_paranormal_body.py",
+      "sha256": "9c8eefb35a3a74c454b883bde675d049a095abbcb2580f97b962fc13d859a6db",
+      "matching_lines": [
+        8,
+        10,
+        11,
+        18,
+        24,
+        25,
+        26,
+        30,
+        31,
+        33,
+        40,
+        41,
+        43,
+        45,
+        47,
+        50,
+        52,
+        53
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_review_constraint_integration.py",
+      "sha256": "7210ca7d40599c6538590d0403db77a67df5be15e8a271aedb707a0e48c9aa24",
+      "matching_lines": [
+        44,
+        82,
+        104
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_scenario_close_at_extreme.py",
+      "sha256": "f0feb1c4b8c0cdcdc9cb7847e6452786bbd6a9b0754eafafd4715e32c80dca29",
+      "matching_lines": [
+        39,
+        41,
+        43
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/source_code/tests/test_working_31_review.py",
+      "sha256": "c6e83e2b6f44a77c9eed0902f1fa3367756926c641e1916100e12680e0ef7810",
+      "matching_lines": [
+        82
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/direction/check_alignment.py",
+      "sha256": "611332af8a8228e1cba0d5659c469bca240841b4c3ed492159ea6596c69a3e11",
+      "matching_lines": [
+        70,
+        145,
+        321,
+        323,
+        325,
+        326,
+        358
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/entries/build_alignment.py",
+      "sha256": "825d96a186113d4786d56f3c8199305df120c1f4d76743431e21fb86ff71dfd2",
+      "matching_lines": [
+        246
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/align_author_corrections.py",
+      "sha256": "2d6722a9b6d2a71527e9abb464f21df9e981cf6806efdb9b3bde4babcccabad4",
+      "matching_lines": [
+        69,
+        82,
+        114,
+        238
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/build_registry.py",
+      "sha256": "a93b882afd5985bde41d40626b1b3ea33d810fcff9a330455907bd9fd700ec23",
+      "matching_lines": [
+        30,
+        124,
+        140
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_confirmation_zone_20261007/publish_revision.py",
+      "sha256": "ffddcf46430d745b0bfdb831a5110acbf7e2cae8a6b27489d555d539fe61e7aa",
+      "matching_lines": [
+        58
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_context_gap_20261007/publish_progress.py",
+      "sha256": "f61e56d3db8e2da735d7e41628358280c9816078627f0d6acbd164ae03962155",
+      "matching_lines": [
+        66
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_d1_context_20261008/measure_context.py",
+      "sha256": "d697963b50503eeae6fb654e218b51467040fee229cdb86e6aa5d89b0cdcac84",
+      "matching_lines": [
+        18,
+        57
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_d1_context_20261008/publish_context_checkpoint.py",
+      "sha256": "63df2170af82c9a5467bb3e52586ec0bb4f4f708e6d11f2321fef91ce2a96fa0",
+      "matching_lines": [
+        69,
+        71
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/build_context_label_inventory.py",
+      "sha256": "290dc93612f6511e7e26299851bd9fd429e9bdbfa98cb20efff88e20e0e70949",
+      "matching_lines": [
+        73,
+        90,
+        93,
+        103,
+        109,
+        116,
+        199
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/before_source_bound_approach_promotion/scenario_daily_prerequisite_ledger.py",
+      "sha256": "790d239b39de57e892e396818618f5f3d2ddb49f1cdfed12363feabcc5ed1efd",
+      "matching_lines": [
+        170
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/source_checkpoint/scenario_daily_prerequisite_ledger.py",
+      "sha256": "016b9937d988292935383ff9ea9a96a81400f0be17cf6b812a206653c2583fe2",
+      "matching_lines": [
+        139
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/source_checkpoint/scenario_daily_prerequisite_ledger_before_automatic_approach.py",
+      "sha256": "ae1a60cfaaee7cde56ab87a0e1b6411f25aab882d0da8f213318722ebbe7ee20",
+      "matching_lines": [
+        151
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/before_price_luft_clarification/knowledge_bot/daily_false_breakout_pipeline.py",
+      "sha256": "63021ef448cc8cfa41cb61c353284e6e74501447546d105eb3b29cae47a2d2c7",
+      "matching_lines": [
+        10,
+        84,
+        85,
+        90,
+        91,
+        95,
+        101
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/before_price_luft_clarification/knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "sha256": "3d571098ee183811b8608cc367693484c6b09c8020322c40ace310f5601264a5",
+      "matching_lines": [
+        135
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/before_price_luft_clarification/tests/test_author_daily_atr.py",
+      "sha256": "54e37544fa7dfd0bd25f970fb5c4f001959aa92beec7e1893efff7d9f1679590",
+      "matching_lines": [
+        63
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/build_source_scope_review.py",
+      "sha256": "bbeb86223c9f91c12aa3c4a9041da61acea274286adf4163183274564acf9c5b",
+      "matching_lines": [
+        41,
+        42,
+        43,
+        45,
+        48,
+        49,
+        51,
+        52,
+        54,
+        74,
+        75,
+        79,
+        81,
+        84,
+        87,
+        89,
+        91,
+        97
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/expanded_entry_scope_review.py",
+      "sha256": "8e360b07b10e6c91dff851015f169d19ea25653cab3114683f83619de83b2ad1",
+      "matching_lines": [
+        109
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/independent_code_review.py",
+      "sha256": "ace28c7c3a77a399128ba0c1b8e15906664bd9e0fe212905c6bb3793c3235523",
+      "matching_lines": [
+        127,
+        176
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/source_checkpoint/daily_false_breakout_pipeline.py",
+      "sha256": "63021ef448cc8cfa41cb61c353284e6e74501447546d105eb3b29cae47a2d2c7",
+      "matching_lines": [
+        10,
+        84,
+        85,
+        90,
+        91,
+        95,
+        101
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/source_checkpoint/level_structure.py",
+      "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+      "matching_lines": [
+        11,
+        13,
+        19,
+        371,
+        374,
+        378,
+        384,
+        461
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/source_checkpoint/scenario_author_direction_review.py",
+      "sha256": "b1f9db12f65b64ecc2e054f093198d4a49a393e94c55fe04043ed239ad091555",
+      "matching_lines": [
+        31,
+        33,
+        38
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/source_checkpoint/scenario_daily_prerequisite_ledger.py",
+      "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+      "matching_lines": [
+        128
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/source_checkpoint/scenario_no_reaction_review.py",
+      "sha256": "7eb223a31c66f17cd619c95c93524fcb6e9d4d4dbbc1b340dfca5c1bad8f545f",
+      "matching_lines": [
+        4,
+        83,
+        86,
+        94,
+        140,
+        150,
+        153,
+        154,
+        168,
+        169
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_accumulation_reviews_20261002/previous_checkpoint/scenario_close_at_extreme.py",
+      "sha256": "93068f990a4b129f118c071721e2a27ac9cac41a0a4d0d42327699d2bc2f733e",
+      "matching_lines": [
+        1,
+        3,
+        10,
+        28,
+        29,
+        32,
+        38,
+        40,
+        41
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_accumulation_reviews_20261002/previous_checkpoint/scenario_daily_prerequisite_ledger.py",
+      "sha256": "13c35debbd4c4389af0603d2fb2ff7487bcc4345d7fcc6a2deb327a0280a1799",
+      "matching_lines": [
+        87
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_accumulation_reviews_20261002/previous_checkpoint/test_scenario_close_at_extreme.py",
+      "sha256": "f0feb1c4b8c0cdcdc9cb7847e6452786bbd6a9b0754eafafd4715e32c80dca29",
+      "matching_lines": [
+        39,
+        41,
+        43
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/build_knowledge_evidence.py",
+      "sha256": "784c813deda37d681c849d351882ad4a4def6937738d48c9a144ea1a9a133c2e",
+      "matching_lines": [
+        77
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_false_breakout_262_20261005/previous_checkpoint/scenario_daily_prerequisite_ledger.py",
+      "sha256": "106f055b8bcc99b1b7ef8043468539e7f528ebc8cbbe409f574f69b541370997",
+      "matching_lines": [
+        102
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_wick_body_20261002/build_review.py",
+      "sha256": "5a460e1e7f393c068f44f17c0911b1b2b22d7d25ab1e539b0648263965a2fc95",
+      "matching_lines": [
+        39,
+        76
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/direction/run_audit.py",
+      "sha256": "fd2b0a53307eb24103864bf85148458386b53729d14bea9f4d5d0c2d0467d8aa",
+      "matching_lines": [
+        35
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/entries/build_audit.py",
+      "sha256": "dced164a547ac5c64063c6cf78a92617b494f5c1baef0db6cfebf837fe9c1430",
+      "matching_lines": [
+        203
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/entries/review_coverage.py",
+      "sha256": "9ada465763471e302774d15b115025f7870d017cd53d1a17c598f53e6133d8d1",
+      "matching_lines": [
+        59,
+        62,
+        63,
+        64
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/audit_levels.py",
+      "sha256": "a4c242681483c48a94a343a08b62fad17acfa0130cca242e90d26e7983006b49",
+      "matching_lines": [
+        43,
+        44,
+        159,
+        160,
+        161,
+        331
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/author_engine/detector_prototype.py",
+      "sha256": "b4c4d8e3d44d5aefc07b679785b1bed78d64dac33388f21d500677465267bda0",
+      "matching_lines": [
+        37,
+        40,
+        41,
+        46,
+        47,
+        58,
+        1174,
+        1175,
+        1219,
+        1221,
+        1275
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/author_engine/level_discovery.py",
+      "sha256": "9b712aed86954c8b18f3cc0d4b9af8a774a3d1a83d76ef0565c0c49409fde870",
+      "matching_lines": [
+        21,
+        50,
+        73,
+        74,
+        145,
+        158,
+        238,
+        239,
+        245,
+        280,
+        324,
+        328,
+        342,
+        429,
+        430,
+        476,
+        782,
+        969,
+        984
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/author_engine/level_evidence_strength.py",
+      "sha256": "4c59d28ba22bc4383a101d797d8ee9e116754f11d9081d227cf5f3a6f84e0eab",
+      "matching_lines": [
+        13
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/author_engine/level_origin_context.py",
+      "sha256": "02a32ce5cee59047850402b1f84262cadf57613b0d9fab1d45833ea0873400d9",
+      "matching_lines": [
+        21,
+        26,
+        35
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/author_engine/level_selection.py",
+      "sha256": "a5e09fb0da2f357b37adae68ddf3a11576eb567085de4e10daf82651e7e4968d",
+      "matching_lines": [
+        8,
+        28,
+        29,
+        30,
+        235
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/author_engine/level_structure.py",
+      "sha256": "7d08e2ff9d11c2b7865862f859191f13a4208eebb306acce4cf8c0f87ab75a36",
+      "matching_lines": [
+        12,
+        14,
+        20,
+        375,
+        378,
+        382,
+        388,
+        465
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/author_engine/scn002_strict_kb_backtest.py",
+      "sha256": "3a9f8d57729ab26cf599e729edd12168c0a5150cd39e4525c1c14e76a2f6bb82",
+      "matching_lines": [
+        16,
+        45,
+        192,
+        193,
+        216,
+        218,
+        220,
+        229,
+        231,
+        261,
+        263,
+        366,
+        367,
+        408,
+        409,
+        410,
+        421,
+        422
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/finalize_verification.py",
+      "sha256": "3ac980381f75b072039efea38f95375264aeb514c606ba491c0b9c225464ef98",
+      "matching_lines": [
+        59
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/historical_engine/detector_prototype.py",
+      "sha256": "b4c4d8e3d44d5aefc07b679785b1bed78d64dac33388f21d500677465267bda0",
+      "matching_lines": [
+        37,
+        40,
+        41,
+        46,
+        47,
+        58,
+        1174,
+        1175,
+        1219,
+        1221,
+        1275
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/historical_engine/level_discovery.py",
+      "sha256": "5a4b64cc57b98bab31f9f4f25b65acdbca6d1de3181d89722b81241d1d8daa8d",
+      "matching_lines": [
+        21,
+        49,
+        72,
+        73,
+        144,
+        157,
+        237,
+        238,
+        244,
+        279,
+        323,
+        327,
+        341,
+        428,
+        429,
+        475,
+        781,
+        964,
+        979
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/historical_engine/level_evidence_strength.py",
+      "sha256": "4c59d28ba22bc4383a101d797d8ee9e116754f11d9081d227cf5f3a6f84e0eab",
+      "matching_lines": [
+        13
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/historical_engine/level_origin_context.py",
+      "sha256": "bfc20f57f82818f6fd48250d09dda024c7351abfb12b9da32a6f14d3fbc37415",
+      "matching_lines": [
+        21,
+        26,
+        35
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/historical_engine/level_selection.py",
+      "sha256": "a5e09fb0da2f357b37adae68ddf3a11576eb567085de4e10daf82651e7e4968d",
+      "matching_lines": [
+        8,
+        28,
+        29,
+        30,
+        235
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/historical_engine/level_structure.py",
+      "sha256": "c51e1a7d08b8b9375bd38c2f8b8defceaf293eb15d0bb92bcc9381e84f0bbe68",
+      "matching_lines": [
+        11,
+        13,
+        19,
+        381,
+        384,
+        388,
+        394,
+        471
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/historical_engine/scn002_strict_kb_backtest.py",
+      "sha256": "0289427016c87a93da59d028c145288ebd7fd8b4b41f9135d93c6dfb39bc2d69",
+      "matching_lines": [
+        16,
+        44,
+        203,
+        204,
+        227,
+        229,
+        231,
+        240,
+        242,
+        272,
+        274,
+        377,
+        378,
+        419,
+        420,
+        421,
+        432,
+        433
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/test_candidate.py",
+      "sha256": "208a4017c18c00855f65a2ac5475ca5b59c24c4b93f7891e1314c9f37d84e485",
+      "matching_lines": [
+        17,
+        80,
+        81
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/build_accumulation38_resolution.py",
+      "sha256": "43946ca25d5240872bf31925b446bf42b184f254e654fe41eee5abb7e22b622d",
+      "matching_lines": [
+        50,
+        54,
+        56,
+        58,
+        69,
+        84,
+        85,
+        97,
+        121,
+        123,
+        132,
+        133,
+        138,
+        139
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/build_pn38_source_check.py",
+      "sha256": "11335ddcb5893a938eb33c8478a6e45215fe15190619c807c553520ab095b269",
+      "matching_lines": [
+        1,
+        42,
+        44,
+        46,
+        49,
+        55,
+        56,
+        65,
+        70,
+        71
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/build_rounding38_source.py",
+      "sha256": "a29e65522a2ed731a1d7e1530abe15fb81d8c338bfe467ed4579f57e9dd9a961",
+      "matching_lines": [
+        92,
+        95,
+        96,
+        98
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/build_source_context_review.py",
+      "sha256": "99c44edc6087c2a1df5acbf862d848921c75c88b6a8f6c3cc3b4f70ee17310f0",
+      "matching_lines": [
+        57,
+        62,
+        80,
+        82,
+        194
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/minute_38_author_context_replay.py",
+      "sha256": "38763e53307d334b6da549de54499df7700812d5e9e1f20d818a90f34e8c7e5d",
+      "matching_lines": [
+        95
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/pending_implementation/test_rounding_review.py",
+      "sha256": "29ca2dd59eef9d05b97bac3740de2ca513b23ce90b4f3418565750d9c8743d1b",
+      "matching_lines": [
+        125
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/review_pending_rounding.py",
+      "sha256": "60e838de0d56aecdd0af282c11af25e77ac82c20ca3e0860110da0022f1711c3",
+      "matching_lines": [
+        32,
+        52,
+        71
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/review_rounding_integration.py",
+      "sha256": "5b4939998e84b70c7cfd49c8ad29849be73ab3e06b40b055884dd39e89185410",
+      "matching_lines": [
+        64,
+        116,
+        178,
+        179
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/source_checkpoint/scenario_daily_prerequisite_ledger.py",
+      "sha256": "620d937d7923fe3f7c026dddee4c1a98821ff3d5c7422523679fdf28b3ef318a",
+      "matching_lines": [
+        179
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/intraday_accumulation_20261005/build_intraday_dataset.py",
+      "sha256": "d52272dcc79c31ec49c52a67ce701f275550989b01800b6d41fc5ccfb4d8defd",
+      "matching_lines": [
+        52
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/intraday_accumulation_20261005/previous_checkpoint/scenario_daily_prerequisite_ledger.py",
+      "sha256": "aa5bc05ed55a9e6fe14c0378228dc241fba91969af9a22cbba054dcf0040a0ee",
+      "matching_lines": [
+        95
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/no_reaction_264_20261006/previous_checkpoint/scenario_daily_prerequisite_ledger.py",
+      "sha256": "3ab9c1fd3a46adbfb47cec4053f7371d5ce021c64deef66883f1c48a55b98b5f",
+      "matching_lines": [
+        120
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remove_pn264_20261008/evaluate_revision.py",
+      "sha256": "b00d12637de584e49b6eff11430292519c08e9a84ac808333c69d81031f6389c",
+      "matching_lines": [
+        1,
+        156
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remove_pn264_20261008/publish_revision.py",
+      "sha256": "bb7fdd4146dd4c91ccbdea0d77217ffd6aabc21f117d49eebeb8c5f9f832607f",
+      "matching_lines": [
+        1,
+        63,
+        90,
+        135,
+        136
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remove_pn264_20261008/source_checkpoint/scenario_no_reaction_review.py",
+      "sha256": "6e90995702697aaa2f356c2dd55986f523dcd5e93f8b112df4c2f494a32d9632",
+      "matching_lines": [
+        77,
+        123,
+        133,
+        136,
+        137,
+        151,
+        152
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/revisions/before_full_bar_confirmation_159/code/scenario_breakout_state.py",
+      "sha256": "29b2ec9466ced84879dc5051408f9a9db3dcdcf1a97728293d50e6a208b79b22",
+      "matching_lines": [
+        94
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/visual_analysis/estimate_pixel_atr.py",
+      "sha256": "eabd8610273a18d27c4a00eeb56ce366a9edf5fdd4e77d9216244d71d7af5dbe",
+      "matching_lines": [
+        130
+      ],
+      "disposition": "immutable_prior_stage_recipe_or_checkpoint_keep_historical_not_live_default"
+    }
+  ],
+  "immutable_artifact_policy": [
+    "Do not edit past model.json, labels, source screenshots, previous PN corrections or SHA-bound reports to make old results look current.",
+    "Create new criterion/version/provenance and rerun current checks. Old script/checkpoint copies remain explicitly historical.",
+    "V/autonomous_candidate is now an intermediate ATR/piercing prototype with body1.6 PN; keep it frozen and create a new W-derived1.8range candidate rather than rewrite its verified outputs."
+  ],
+  "meaningful_tests_required": [
+    "Exact1.8range boundary, mirrored candle direction, small body/large wick classification, large body versus total-range separation.",
+    "No body-only or legacyTR classifier remains reachable in current paths; instrument direct callers with correct author scale.",
+    "Malformed/nonfinite/zero/inverted ranges and invalidATR fail closed with no accidental true PN.",
+    "Prior subject exclusion/futureOHLC poison; D1/H1 time alignment.",
+    "Wick10%-of-body condition unchanged; PN+accumulation can be classifiedPN without opposing reversal vote.",
+    "145/273/38 explicit accumulation context and withdrawn no-reaction-PN context remain distinct from numeric classification.",
+    "Level origin/round-origin/confluence and CLI reports use same new criterion; immutable historical tests isolated rather than silently reinterpreted.",
+    "Replay full current corpus; feature/schema hashes and model state unchanged until an explicitly versioned evaluation/training decision."
+  ],
+  "active_runtime_modified": false,
+  "models_or_labels_modified": false
+}

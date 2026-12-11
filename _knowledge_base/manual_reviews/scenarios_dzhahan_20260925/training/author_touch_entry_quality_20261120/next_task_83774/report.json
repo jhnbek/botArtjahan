@@ -1,0 +1,217 @@
+{
+  "schema": "bounded_83774_native_causal_vs_independent_strength_review_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "83774.3_180_event_closed": true,
+    "74900.0_510_event_closed": true,
+    "74900.0_554_event_closed": true,
+    "74900.0_693_event_closed": true,
+    "74900.0_694_event_closed": true,
+    "71805.2_504_event_closed": true,
+    "71805.2_517_event_closed": true,
+    "85211.1_398_event_closed": true,
+    "85211.1_420_event_closed": true,
+    "85211.1_421_event_closed": true,
+    "Apr20_both_open_and_prior_close_on_held_side": true,
+    "Apr20_existing_own_continuation_guards_do_not_match": true,
+    "Apr20_current_low_is_new_pullback_not_monotone_wick": true,
+    "Apr20_old_positive_credit_still_present": true,
+    "old_causal_gate_remains_explicit_FAIL": true,
+    "qualified_boundary_trial_not_promoted": true,
+    "selected_screen_not_a_new_selector_run": true,
+    "gate_reads_native_episode_and_evidence_fields": true,
+    "gate_does_not_read_independent_strength": true,
+    "comparator_disables_foreign_attribution": true,
+    "selector_retains_native_score_then_sets_separate_comparison_score": true
+  },
+  "model_causal_acceptance_passed": false,
+  "algorithm_fix_implemented": false,
+  "promotion_authorized": false,
+  "scope": "Read-only targeted OHLC/code review. Ten own-contact contrasts and21already-saved working episodes inspected; no PN, discovery, comparator, population selector or source/candidate mutations.",
+  "layer_contract": {
+    "gate_native_fields": [
+      "selection_audit[].reaction_episodes",
+      "selection_audit[].origin_evidence.own_reactions",
+      "selection_audit[].origin_evidence.body_strength_evidence"
+    ],
+    "gate_own_comparison_fields": [],
+    "own_comparison_fields": [
+      "selection_audit[].independent_strength",
+      "selection_audit[].strength_score"
+    ],
+    "native_score_field": "selection_audit[].native_admission_strength_score",
+    "semantic_conclusion": "No necessary conflict between the old Apr causal gate and latest independent-strength rule: the gate tests native evidence, while comparison is already computed separately without foreign roles. A native attribution correction must not silently subtract from independent score.",
+    "diagnostic_naming_limit": "The old gate observations.working_score now reports the independent score next to native episodes; no numeric score assertion uses it. A future layer-explicit report should name it comparison_score and include native_admission_strength_score separately."
+  },
+  "exact_Apr20": {
+    "price": 83774.3,
+    "date": "2025-04-20",
+    "index": 180,
+    "open": 85048.5,
+    "previous_close": 85048.5,
+    "low": 83882.7,
+    "close": 85145.5,
+    "open_above_own_line": 1274.2,
+    "low_miss": 108.4,
+    "body_change": 97.0,
+    "context_basis": "rejection_tail",
+    "tail_ATR": 0.6236358967775081,
+    "arrival_ATR": -0.07596182650746777,
+    "immediate_previous_close_changes": [
+      {
+        "date": "2025-04-18",
+        "change": -486.9
+      },
+      {
+        "date": "2025-04-19",
+        "change": 628.9
+      }
+    ],
+    "current_low_vs_previous_low": -441.4,
+    "episode": {
+      "physical_end": "2025-04-22",
+      "distance_ATR": 5.149195446569946,
+      "quality": 4.0,
+      "derived_body_weight": 0.08359071229627993
+    },
+    "finding": "Open and previous close are on the held side; no wrong-side admission bug. The contact bar has a real intraday pullback and a small positive body. Its daily OHLC does not establish the sequence of high/low or exclusive ownership of the later rise."
+  },
+  "existing_guard_analysis": [
+    {
+      "module": "continuation_context.py",
+      "finding": "Immediate own body-cross continuation does not match: Apr19 opened84419.6 and closed85048.5, both above83774.3."
+    },
+    {
+      "module": "reaction_credit_context.py",
+      "finding": "The earlier monotone close+wick chain does not match: Apr20 low83882.7 is below Apr19 low84324.1. Further back Apr18 close also interrupts the rising sequence after Apr16 body-cross. This is not a missing invocation of an existing predicate."
+    },
+    {
+      "module": "level_selection.py:stopping_contexts",
+      "finding": "The existing rejection_tail route requires a tail, not a positive multibar incoming movement. Apr20 therefore qualifies despite negative arrival and no hold. This is an explicit modeling assumption, not an arithmetic/clock bug."
+    }
+  ],
+  "candidate_hypothesis": {
+    "status": "descriptive_feature_only_not_a_veto",
+    "feature": "Separate current-bar approach to the own line from a wick pullback while current and preceding closes move away. Use signed open/close/wick positions and existing context; no foreign price or new magnitude threshold.",
+    "Apr20": "Current body moves97away from support; prior close step628.9away; arrival<=0.",
+    "control_71805_Mar23": "Current body moves3036.9toward resistance, while the3bar arrival statistic is negative. A global positive-arrival requirement would wrongly conflate this confirmed reinforcement with Apr20.",
+    "other_saved_selected_hits": [
+      {
+        "price": 104203.9,
+        "date": "2025-11-13",
+        "quality": 3.3827207604114244,
+        "scope": "Current saved reaction only; no new author label inferred."
+      },
+      {
+        "price": 90025.0,
+        "date": "2026-01-12",
+        "quality": 3.665259207131126,
+        "scope": "Current saved reaction only; no new author label inferred."
+      }
+    ],
+    "why_no_behavioral_patch": "The feature distinguishes these immediate candle roles but does not prove that a legitimate wick rejection cannot occur after an upward close. Sources do not authorize a universal veto or a new body/arrival threshold; two other current selected reactions also match."
+  },
+  "required_controls": [
+    {
+      "level": 74900,
+      "roles": [
+        "16Mar2026 incoming_stop",
+        "29Apr2026 reversal",
+        "15–16Sep2026 clean_hold"
+      ],
+      "requirement": "Preserve independent own confirmations/score under injected or removed foreign context. Late native attribution must not automatically erase valid native stop/hold evidence or authorize entry."
+    },
+    {
+      "level": 71805.2,
+      "roles": [
+        "4Feb+10Mar2026 independent mirror existence",
+        "23Mar2026 reinforcement",
+        "25Mar2026 LP entry confirmation"
+      ],
+      "requirement": "No mandatory strong single origin, positive3bar arrival, or all-types-together requirement. Mar23 arrival=-1.020007 but current bar approaches resistance."
+    },
+    {
+      "level": 85211.1,
+      "roles": [
+        "24Nov2025 own ordinary quote",
+        "16–17Dec2025 held group"
+      ],
+      "requirement": "Keep group existence and clocks despite own origin continuation classification. No backdating November origin into April; no removal of clean_hold because origin lacks standalone episode."
+    },
+    {
+      "level": 83774.3,
+      "roles": [
+        "20Apr2025 ordinary near-touch",
+        "21–22Apr2025 disputed native causal growth",
+        "1Dec2025 separate diagnostic"
+      ],
+      "requirement": "Preserve contact and comparative own geometry; separately validate native attribution and derived-body removal. December still has no author zero-credit label."
+    }
+  ],
+  "rejected_shortcuts": [
+    "Restore foreign masks or foreign channel penalties in independent comparison.",
+    "Require positive3bar arrival for all rejection tails.",
+    "Require a single strong/PN origin or continuous holding.",
+    "Repeat global own-chop termination or tune ATR1.5/new weights.",
+    "Treat any nearest mirror/qualified departure boundary as owner of all later growth."
+  ],
+  "next_bounded_task": {
+    "target": "Native causal/admission credit, not independent comparative strength.",
+    "prerequisite": "Do not resurrect the rejected broad adapter merely because score layers now differ: native evidence still feeds salience and hard channel guards, so old native collateral can change selection.",
+    "executable_contract": "On a copied fixture, any future native attribution adapter must preserve the entire independent_strength object and comparison score byte-for-byte. The native Apr gate can then change independently, while74900/71805/85211 admission evidence and named roles are checked separately.",
+    "remaining_causal_obligation": "The rejected qualification showed that its boundary-strength witness may itself include an unallocated breakout continuation. An authoritative precontact boundary proof establishes existence, not exclusive causal ownership. No sufficient generic ownership predicate was established in this bounded own-only review.",
+    "no_new_user_question_required_now": "The apparent rule conflict is resolved by actual layer separation. A new question about already-explained April exclusion is unnecessary. If later implementation proposes changing comparative strength rather than native attribution, that is a separate scope decision requiring explicit support."
+  },
+  "source_quotes": {
+    "old_April": "по поводу того что 20 апреля было движение к цене 83 774, а затем цена 21-22 апреля выросла. Но ты здесь спутал всё наоброт. Признак пробоя - это закрытие возле уровня, а не так как в твоем случае, когда лои коснулись уровня робота, а рост был в лонг.\n\nВ случае с 20 апреля цена закрытия находится возде уровня  85 211, а на следюущий день начинается сразу рост (предпосылка на пробой - это закрытие возле уровня)\n\nв случае с 95700 все также, сильное движение началось в лонг, а ты описываешь лои",
+    "independent_strength": "касание 15 сентября не должно подавляться и-за распила, когда мы сравниваем силу уровня, мы должны сравнивать их так, будто бы другого уровня не существует",
+    "current_touch_rule": "Каждое касание - усиливает уровень (это правило есть в базе данных)"
+  },
+  "primary_contexts": [
+    {
+      "path": "knowledge/catalog/lectures/20dee445cff73c0b6e9820009610618d3d45d6cab70e1e16a40916275c37d52c/source_unit-0001.md",
+      "sha256": "f32319cada91ff836729f1b01edf8ffc84b22ab8b0f1809c49e57d2b9306ceb5",
+      "line_start": 23,
+      "line_end": 39,
+      "exact_context": "## 00:01:00.970 - 00:02:09.940\n\nПродолжены пробои\\. Вот мы видим, например, картинку\\. Давайте в цветах ее нарисуем\\. Возможно, будут понятнее\\. Шли к уровню\\. Но в данном случае тут есть две предпосылки\\. Или даже четыре\\. Первое – это ближний ретест\\. То есть подошли, были здесь, например, как минимум вчера даже\\. Второй момент – это закрытие вблизи уровня\\.\n\n[Открыть кадр](../../../blobs/8e/8e5e6eccd1ad5b0b80ec3dcdba954126dcdd4af75da8bfbf8348720bf7683cd1)\n\n<a id=\"e-2101ff5d6487a451b26e0d55dec7c90781c3c4e5331a2e413f24c9e211d2b584\"></a>\n\n## 00:02:11.220 - 00:02:40.360\n\nТретий момент – это закрытие на хаях\\. Четвертый момент – это отсутствие реакции на ложный пробой и идет на ближний ретест\\. Хорошо, у нас есть предпосылки\\. И любые предпосылки, которые будут в дальнейшем и были, если мы говорим про предпосылки к пробою, то да, мы ожидаем здесь пробой\\. Но насколько глубокий будет пробой, будет такой пробой\\.\n\n<a id=\"e-140f27be8210b77062dc5b82dc7423e8f9c97d940de5501f588da6d86671d987\"></a>\n\n## 00:02:41.260 - 00:03:10.120\n\nИ что дальше будет, мы не знаем\\. Дальше надо смотреть, как бар закроется\\. Возможно, будет такой пробой\\. Тут все зависит от запаса хода и насколько было сильное накопление перед этим уровнем\\. И важно понимать одно, что если, например, вы видите на график предпосылки к пробоям, это не значит, что если уровень этот будет пробит, то оно будет тут идти и идти и идти\\.",
+      "source_hash_matches": true,
+      "supports": "Close near the level, close near the high, and a nearby retest are breakout premises. The later depth and continuation are unknown; subsequent closes and surrounding accumulation matter.",
+      "does_not_establish": "A premise is not a guaranteed breakout, guaranteed entry, or unlimited future move."
+    },
+    {
+      "path": "knowledge/catalog/lectures/20dee445cff73c0b6e9820009610618d3d45d6cab70e1e16a40916275c37d52c/source_unit-0003.md",
+      "sha256": "44aa5512440a2154f7e2147025d54b82930a666adde52abee534c584d763cae4",
+      "line_start": 231,
+      "line_end": 255,
+      "exact_context": "## 01:51:32.620 - 01:52:01.680\n\nберут за уровень, да, и можно торговать относительно него пробоем\\. Да, это так, но не всегда\\. Все зависит от общей картинки на графике, от общей ситуации, от тренда зависит\\. Ну, от многих факторов зависит, сколько прошли, потому что даже если будет какой\\-то пробой, например, произошел какой\\-то пробой, и следующий бар вот так вот\\.\\.\\.\n\n[Открыть кадр](../../../blobs/c6/c66443d1db0927342bcc44dba27ce9f967fd544310c517d39ca229c491fda8d2)\n\n<a id=\"e-c31370be54b8a0ba186e0f51df590253f8e94dcf23ce1cb346167e5af3e84788\"></a>\n\n## 01:52:02.030 - 01:52:31.520\n\nвы продали полностью, да, и пошло движение дальше\\. То, да, тут был выкупной бар, и это к пробою\\. Ну, пробой произошел, и пошли дальше по тренду, например\\. То есть важно совмещать, понимать в целом ситуацию, то есть выкупной бар сам по себе, или там закрытие вблизи уровня, само по себе это хорошо, но лучше дополнять всегда это к остальным предпосылкам, что, например, мы видим уровень, мы видим\\.\\.\\.\n\n<a id=\"e-90542f6cf015ab80328ff41e8e2e05698e5568024947514a77f9b4c45109e13d\"></a>\n\n## 01:52:33.360 - 01:53:07.260\n\nотсутствие реакции на ложный пробой, например, ближний ретест, выкупной бар, например, то в целом эта комбинация, она уже имеет больше шансов на успех, чем просто, если был бы здесь выкупной бар, к примеру\\. Тут ближний ретест, был ложный пробой, но несмотря на то, что люди продают, после ложного пробоя пошла паника продаж, кто\\-то удержал и выкупил это все, идет обратно туда, где были вчера\\.\n\n[Открыть кадр](../../../blobs/f0/f0acc47b6b90dfc3b6bd48ad6597edc65d6ddeb9083167d06b16b008ab5a7611)\n\n<a id=\"e-592c431a7977b065f96ae30830c57524eb14f096284969d9447b54a68cd5e3f9\"></a>\n\n## 01:53:07.710 - 01:53:38.700\n\nИ плюс выкупной бар\\. То тут уже больше шансов на успех\\. Тут уже три предпосылки\\. Ближний ретест\\. Потом отсутствие реакции на ложный пробой\\. Выкупной бар\\. Плюс закрытие вблизи уровня\\. Плюс закрытие на хаях\\. Уже пять предпосылок\\. Здесь уже больше шансов на то, что будет пробой\\. То выкупной бар это из предпосылок к пробою\\. Ну или если говорить про шорт, то продажный бар\\.",
+      "source_hash_matches": true,
+      "supports": "A buying-back candle and close near a level belong to a contextual combination of breakout premises; retest and lack of response to a false breakout add context.",
+      "does_not_establish": "No mechanical reassignment of every subsequent rise to the nearest high or close is prescribed. These passages do not define a new close-distance threshold."
+    }
+  ],
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_touch_entry_quality_20261120/next_task_83774/analyze.py": "3721701aeb0c18e012cd4dd3973db0295ba13b55999fb0dfd9af9eea180bd613",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/public_result/snapshot.json": "942dde9c8f41cc4ad327e5547e323555acf87810a96892e33625796d4c8f73ad",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/continuation_context.py": "473c3c37b76ddb259563f654c0d1bd74e8d69bed6e892dddd131a2e2a3d6ec60",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/reaction_credit_context.py": "c534e5a1ac68f3943a442fb637b01368ff1b3533c2dc858311d513d21f306a09",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/level_selection.py": "d267bb3833d8ffd59119c46995ee5d71fcd654f4c805ede21591c7ba1e269979",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/independent_strength.py": "f102ad3e82e4ed7a4ce4ae662d11cddb068aa99eea016a5e18b0ca19f5345f6e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/causal_credit_acceptance.json": "5030f304f9f26af65998d330301fc636a472f68637697ac599f7ff12315ae813",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/final_decision.json": "58556977091ca80c10e62f1b5a426389786d4c415d962527a2988b2dcc8e315f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/mechanism_review/report.json": "99eb32ea241ca5c45b8af16f0ad7cfc6057a9b890f3a1ebf492c74d20e595109",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/candidate/engine/boundary_qualification.py": "2694b6ac2bf6418405793bc1c6d8a7d1b486fc725ed6a9e9727c00ee03c25e1c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/candidate/engine/late_contact_attribution.py": "589bb78962ac90ac68d98a96d532059cbdc0a236e1068b0973ec60dc0bedeca0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/late_contact_attribution_20261030/mechanism_review/regression_diagnosis.json": "37914aea73764cb7ac75c4b8cf6fc15268d28555dc8a43871654b2e87c015e54",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/breakout_strength_attribution_20261020/author_reply.json": "245ff11a0b78e0385f36fe959463cc58accdb010f23d10023fd5bfb84a1ffcc3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/author_independent_strength.json": "3ccce1912db147bfe363356d7a825e05984246dfb7cbcf2ad3f62a83e60c557c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/author_instruction.json": "b73c8caf3c880dbc37ccd4afd65eeb518821c8fa8ee0f8c7c10321ac957e50f8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_71805_mirror_20261023/author_reply.json": "73b186e3a0efed86effae5c180f4b821fc24f5e2b573c669acac600c11b0d201",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_touch_entry_quality_20261120/author_answers.json": "9f174c49a26ed62a5eaecbfbaec1e6791ecf8546c14031e4c7a203ec13b9a0e0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_touch_entry_quality_20261120/lp_entry_confirmation.json": "258f0f46f0c4f3c33c5acff98938bbbd05fec882632ea40f20d6729ce0de969a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_touch_entry_quality_20261120/next_task_83774/evidence.json": "054cda8c6458067282d36a62dae3397f57e3fa7d565dd246fbee132260232acd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_quality_resume_20261030/strength_review/causality_gate/evaluate.py": "82bc5de1f5352ddb9b8c28af6280d8a1aa7f120b74d3222b3e9a9c0dbd761bf0",
+    "knowledge/catalog/lectures/20dee445cff73c0b6e9820009610618d3d45d6cab70e1e16a40916275c37d52c/source_unit-0001.md": "f32319cada91ff836729f1b01edf8ffc84b22ab8b0f1809c49e57d2b9306ceb5",
+    "knowledge/catalog/lectures/20dee445cff73c0b6e9820009610618d3d45d6cab70e1e16a40916275c37d52c/source_unit-0003.md": "44aa5512440a2154f7e2147025d54b82930a666adde52abee534c584d763cae4"
+  }
+}

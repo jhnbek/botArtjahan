@@ -1,0 +1,60 @@
+test_adjacent_touch_and_luft_remain_contacts (__main__.RuntimePrebarTests.test_adjacent_touch_and_luft_remain_contacts) ... ok
+test_author_geometry_ignores_poison_after_decision_index (__main__.RuntimePrebarTests.test_author_geometry_ignores_poison_after_decision_index) ... ERROR
+test_clean_prebar_allows_LP1_both_directions (__main__.RuntimePrebarTests.test_clean_prebar_allows_LP1_both_directions) ... ok
+test_clean_prebar_allows_LP2_only_at_return_close (__main__.RuntimePrebarTests.test_clean_prebar_allows_LP2_only_at_return_close) ... ok
+test_crossing_prebar_blocks_LP1_and_LP2 (__main__.RuntimePrebarTests.test_crossing_prebar_blocks_LP1_and_LP2) ... ok
+test_entry_advisor_cannot_resurrect_rejected_LP_from_flags (__main__.RuntimePrebarTests.test_entry_advisor_cannot_resurrect_rejected_LP_from_flags) ... ERROR
+test_exact_touch_and_luft_prebar_are_not_crossings (__main__.RuntimePrebarTests.test_exact_touch_and_luft_prebar_are_not_crossings) ... ok
+test_hourly_public_LP2_cannot_borrow_future_return (__main__.RuntimePrebarTests.test_hourly_public_LP2_cannot_borrow_future_return) ... ERROR
+test_imports_are_candidate_files (__main__.RuntimePrebarTests.test_imports_are_candidate_files) ... ok
+test_legacy_advisor_clean_prebar_keeps_real_trigger (__main__.RuntimePrebarTests.test_legacy_advisor_clean_prebar_keeps_real_trigger) ... ok
+test_legacy_advisor_missing_or_crossing_prebar_clears_LP_flags (__main__.RuntimePrebarTests.test_legacy_advisor_missing_or_crossing_prebar_clears_LP_flags) ... ok
+test_missing_prebar_cannot_authorize_either_pattern (__main__.RuntimePrebarTests.test_missing_prebar_cannot_authorize_either_pattern) ... ok
+test_one_noncrossing_bar_resets_after_chop (__main__.RuntimePrebarTests.test_one_noncrossing_bar_resets_after_chop) ... ok
+
+======================================================================
+ERROR: test_author_geometry_ignores_poison_after_decision_index (__main__.RuntimePrebarTests.test_author_geometry_ignores_poison_after_decision_index)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Projects\bot_treiding\botArtjahan\_knowledge_base\manual_reviews\scenarios_dzhahan_20260925\training\LP_runtime_guard_20261014\test_runtime_prebar.py", line 136, in test_author_geometry_ignores_poison_after_decision_index
+    expected = geometry.analyze_prerequisites_with_author_atr(
+        observed, LEVEL, decision_index=12, interval_ms=HOUR)
+  File "C:\Projects\bot_treiding\botArtjahan\_knowledge_base\manual_reviews\scenarios_dzhahan_20260925\training\LP_runtime_guard_20261014\candidate_runtime\scenario_author_daily_geometry.py", line 19, in analyze_prerequisites_with_author_atr
+    observed, level, index = _closed_prefix(bars, level, decision_index)
+                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\bot_treiding\botArtjahan\_knowledge_base\manual_reviews\scenarios_dzhahan_20260925\training\LP_runtime_guard_20261014\candidate_runtime\scenario_prerequisites.py", line 56, in _closed_prefix
+    raise ValueError(f"At least {MIN_CLOSED_BARS} complete closed bars are required")
+ValueError: At least 16 complete closed bars are required
+
+======================================================================
+ERROR: test_entry_advisor_cannot_resurrect_rejected_LP_from_flags (__main__.RuntimePrebarTests.test_entry_advisor_cannot_resurrect_rejected_LP_from_flags)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Projects\bot_treiding\botArtjahan\_knowledge_base\manual_reviews\scenarios_dzhahan_20260925\training\LP_runtime_guard_20261014\test_runtime_prebar.py", line 188, in test_entry_advisor_cannot_resurrect_rejected_LP_from_flags
+    candidate = entry.build_false_breakout_entry_candidate(
+        'TESTUSDT', '1h', 'long', True, {'false_breakout_reversal': report},
+        level, [level], candles, 1., entry.EntryParams())
+  File "C:\Projects\bot_treiding\botArtjahan\_knowledge_base\manual_reviews\scenarios_dzhahan_20260925\training\LP_runtime_guard_20261014\candidate_runtime\entry_context.py", line 464, in build_false_breakout_entry_candidate
+    target_price = next_level_price(levels, level, direction)
+  File "C:\Projects\bot_treiding\botArtjahan\_knowledge_base\manual_reviews\scenarios_dzhahan_20260925\training\LP_runtime_guard_20261014\candidate_runtime\approach_context.py", line 136, in next_level_price
+    working = [lv for lv in levels if lv.kb_status == "pass" and id(lv) != id(current_level)]
+                                      ^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'kb_status'
+
+======================================================================
+ERROR: test_hourly_public_LP2_cannot_borrow_future_return (__main__.RuntimePrebarTests.test_hourly_public_LP2_cannot_borrow_future_return)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Projects\bot_treiding\botArtjahan\_knowledge_base\manual_reviews\scenarios_dzhahan_20260925\training\LP_runtime_guard_20261014\test_runtime_prebar.py", line 149, in test_hourly_public_LP2_cannot_borrow_future_return
+    pending = hourly.assess_closed_hourly_false_breakout(
+        observed, LEVEL, 13*HOUR, direction, 12*HOUR, **kwargs)
+  File "C:\Projects\bot_treiding\botArtjahan\_knowledge_base\manual_reviews\scenarios_dzhahan_20260925\training\LP_runtime_guard_20261014\candidate_runtime\scenario_hourly_false_breakout.py", line 41, in assess_closed_hourly_false_breakout
+    h=closed_prefix(hourly,cutoff,HOUR,limit=80)
+  File "C:\Projects\bot_treiding\botArtjahan\_knowledge_base\manual_reviews\scenarios_dzhahan_20260925\training\LP_runtime_guard_20261014\candidate_runtime\prepare_market_training.py", line 32, in closed_prefix
+    raise ValueError('insufficient_causal_market_history')
+ValueError: insufficient_causal_market_history
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.140s
+
+FAILED (errors=3)

@@ -1,0 +1,672 @@
+{
+  "schema": "BTC_author_neighbor_review_pending_v1",
+  "user_request": "продолжи работу с уровнями. Можешь спросить у меня почему я не выбираю бары, которые выбирает робот",
+  "recorded_utc": "2026-10-15T04:47:47.424603+00:00",
+  "preference_source": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/countertrend_origin_20261014/source_preferences_v4.json",
+    "sha256": "9783b7b671d1aeb0f087b3cca8e2b5470fd3cf508a83c47afa279d85a1a8b846"
+  },
+  "pair": {
+    "id": "P120_119844",
+    "status": "inferred",
+    "preferred": {
+      "reference_price": 120321.0,
+      "manual_line_price": null,
+      "author_explicitly_assigned_this_BSU": false,
+      "role": "exact_wick_matching_latest_author_price_not_explicit_positive_inflection_label",
+      "exchange": "bybit",
+      "market": "linear",
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "observed_OHLC_identity": {
+        "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+        "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+        "json_pointer": "/bars/273",
+        "open_time_ms": 1753142400000,
+        "bar_open_UTC": "2025-07-22T00:00:00Z",
+        "actual_close_time_ms": 1753228800000,
+        "OHLC": {
+          "open": 117393.0,
+          "high": 120321.0,
+          "low": 116123.0,
+          "close": 120043.6
+        },
+        "wick": "high",
+        "observed_wick_price": 120321.0,
+        "price_identity_exact": true
+      },
+      "other_author_observed_bars": [
+        {
+          "date": "2025-07-15",
+          "source_pointer": "/bars/266",
+          "OHLC": {
+            "open": 119841.6,
+            "high": 119946.6,
+            "low": 115750.0,
+            "close": 117745.7
+          }
+        },
+        {
+          "date": "2025-07-16",
+          "source_pointer": "/bars/267",
+          "OHLC": {
+            "open": 117745.7,
+            "high": 120114.6,
+            "low": 117031.0,
+            "close": 118626.3
+          }
+        },
+        {
+          "date": "2025-07-23",
+          "source_pointer": "/bars/274",
+          "OHLC": {
+            "open": 120043.6,
+            "high": 120194.7,
+            "low": 117300.0,
+            "close": 118743.4
+          }
+        }
+      ]
+    },
+    "disfavored": {
+      "reference_price": 119844.9,
+      "manual_line_price": null,
+      "author_explicitly_assigned_this_BSU": false,
+      "role": "candidate_origin",
+      "exchange": "bybit",
+      "market": "linear",
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "observed_OHLC_identity": {
+        "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+        "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+        "json_pointer": "/bars/279",
+        "open_time_ms": 1753660800000,
+        "bar_open_UTC": "2025-07-28T00:00:00Z",
+        "actual_close_time_ms": 1753747200000,
+        "OHLC": {
+          "open": 119429.9,
+          "high": 119844.9,
+          "low": 117401.5,
+          "close": 118068.9
+        },
+        "wick": "high",
+        "observed_wick_price": 119844.9,
+        "price_identity_exact": true
+      },
+      "other_author_observed_bars": []
+    },
+    "relation_scope": "separate_scoped_inflection_negative_and_level_positive",
+    "author_source_ids": [
+      "J47",
+      "J48",
+      "J148",
+      "user_corrections_20260924_levels_15"
+    ],
+    "primary_context_ids": [
+      "origin_quality",
+      "weak_internal"
+    ],
+    "interpretation": "J47 explicitly rejects119844.9 as an inflection inside a channel. J148 later approves the120321 price as a strong/limit/channel level; no direct pair is stated.",
+    "strict_pairwise_training_eligible": false,
+    "exact_origin_learning_eligible": false,
+    "supersession": [
+      "J48 old120321 negative visibility is superseded by later positive level selection; its negative inflection-type scope is not automatically reversed"
+    ],
+    "constraints": [
+      "No invented direct120321>119844 comparison.",
+      "The supplied15/16/23July confirmations do not by themselves establish a new explicitJuly22 BSU assignment."
+    ],
+    "pairwise_label": null
+  },
+  "sources": {
+    "J47": {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "line_start": 47,
+      "line_end": 47,
+      "source_kind": "exact_preserved_journal_record_not_verified_chat_transcript",
+      "record": {
+        "recorded_at": "2026-09-21T10:10:01.587291+00:00",
+        "action": "hide_robot_level",
+        "price": 119844.9,
+        "note": "",
+        "reason_codes": [
+          "внутри_канала"
+        ],
+        "reason_labels": [
+          "Внутри канала или рыночного шума"
+        ],
+        "reason_label": "Внутри канала или рыночного шума",
+        "bsu": {
+          "index": 279,
+          "time": "2025-07-28T00:00:00+00:00"
+        },
+        "review_mode": "inflection"
+      },
+      "quote": "Внутри канала или рыночного шума",
+      "quote_field": "reason_label",
+      "not_a_verbatim_chat_claim": true
+    },
+    "J48": {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "line_start": 48,
+      "line_end": 48,
+      "source_kind": "exact_preserved_journal_record_not_verified_chat_transcript",
+      "record": {
+        "recorded_at": "2026-09-21T10:10:12.531200+00:00",
+        "action": "hide_robot_level",
+        "price": 120321.0,
+        "note": "",
+        "reason_codes": [
+          "запиленный",
+          "внутри_канала"
+        ],
+        "reason_labels": [
+          "Уровень запилен ценой",
+          "Внутри канала или рыночного шума"
+        ],
+        "reason_label": "Уровень запилен ценой; Внутри канала или рыночного шума",
+        "bsu": {
+          "index": 273,
+          "time": "2025-07-22T00:00:00+00:00"
+        },
+        "review_mode": "inflection"
+      },
+      "quote": "Уровень запилен ценой; Внутри канала или рыночного шума",
+      "quote_field": "reason_label",
+      "not_a_verbatim_chat_claim": true
+    },
+    "J148": {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "line_start": 148,
+      "line_end": 148,
+      "source_kind": "exact_preserved_journal_record_not_verified_chat_transcript",
+      "record": {
+        "recorded_at": "2026-09-24T09:06:06.081060+00:00",
+        "action": "add_manual_level",
+        "price": 120321,
+        "note": "Подтверждения: 15, 16 и 23 июля 2025. Пользователь исправил цену на 120321.",
+        "human_explanation": "Подтверждения: 15, 16 и 23 июля 2025.",
+        "reason_codes": [
+          "сильная_реакция",
+          "лимитный",
+          "несколько_касаний",
+          "граница_канала"
+        ],
+        "reason_labels": [
+          "Есть сильная реакция от уровня",
+          "Лимитный уровень",
+          "Есть несколько касаний",
+          "Граница канала или диапазона"
+        ],
+        "reason_label": "Есть сильная реакция от уровня; Лимитный уровень; Есть несколько касаний; Граница канала или диапазона"
+      },
+      "quote": "Подтверждения: 15, 16 и 23 июля 2025. Пользователь исправил цену на 120321.",
+      "quote_field": "note",
+      "not_a_verbatim_chat_claim": true
+    },
+    "user_corrections_20260924_levels_15": {
+      "path": "_knowledge_base/manual_reviews/user_corrections_20260924/review.json",
+      "sha256": "45f2ccddd0f72f9cd3e5e7d7ef7a583b9364bb879de57c93e908a5aaf659050c",
+      "json_pointer": "/levels/15",
+      "line_start": 522,
+      "line_end": 522,
+      "source_kind": "preserved_structured_author_review_summary_not_original_verbatim_chat",
+      "quote": "Подтверждения: 15, 16 и 23 июля 2025.",
+      "record": {
+        "id": "L16",
+        "user_item": 16,
+        "price_approx": 120321,
+        "explicit_types": [],
+        "touches": [
+          {
+            "date": "2025-07-15",
+            "role": "confirmation"
+          },
+          {
+            "date": "2025-07-16",
+            "role": "confirmation"
+          },
+          {
+            "date": "2025-07-23",
+            "role": "confirmation"
+          }
+        ],
+        "statement": "Подтверждения: 15, 16 и 23 июля 2025.",
+        "previous_price_approx": 120114
+      },
+      "not_a_verbatim_chat_claim": true
+    }
+  },
+  "primary_contexts": {
+    "origin_quality": {
+      "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+      "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+      "line_start": 455,
+      "line_end": 527,
+      "excerpt": "## 00:29:24.140 - 00:29:49.690\n\nУ нас есть основа уровня\\. Всегда идет основа уровня\\. Это точка, по которой проведен уровень\\. То есть мы провели уровень\\. Сейчас я удалю\\. Если вы смотрели видео про TradingView, где записывал инструкцию, как установить, как настроить, то мы берем просто горизонтальную линию\\. В первую очередь мы берем точку, которая станет основой уровня\\.\n\n[Открыть кадр](../../../blobs/a6/a6bbab70ddcf3d983432170149d9d2458c35862d9c1837bcb33861a62ed08c71)\n\n<a id=\"e-83efd26f36202b22434e2ba2c54f0ed40f54855b771426539018c381799ba55a\"></a>\n\n## 00:29:50.090 - 00:30:20.120\n\nМы не берем уровень ближайший правый бар\\. Нет, нам не интересно\\. Нам нужна точка, в которой произошло историческое событие\\. А почему паранормальный бар? Не просто потому, что это в теории, что паранормальный бар – это уровень\\. Нет, что здесь произошло? Тут было накопление, и отсюда вышло вот это накопление, и полетели\\.\n\n<a id=\"e-a396d87c560ebd85771012a2ba2e41f19d8d1ca1aa2e08611e71ab8dd0f7e22b\"></a>\n\n## 00:30:21.030 - 00:30:48.780\n\nПочему именно здесь остановились? Вот это надо себе задать вопрос\\. А мы не знаем, почему именно здесь стало интересно кому\\-то останавливать движение\\. Но именно эта точка, в которой произошло это историческое событие, и не пошли ниже\\. Именно там мы остановили это сильное падение после накопления\\. То эта точка, она и есть уровень\\. Это остановка сильного падения, паранормальный бар\\. И после этого встали в накопление\\.\n\n[Открыть кадр](../../../blobs/83/8392e2d5682abe657da69d109832a3074ab845d4d2db273fc5ac793da24bd363)\n\n<a id=\"e-6dd64dd995764b55a8bfda5e471a88eb793064ec453dfa9311ae8a7b1e7657df\"></a>\n\n## 00:30:49.060 - 00:31:14.480\n\nТо есть мы всегда проводим уровень слева и смотрим на подтверждение уровню справа\\. Бывает такое, что уровень не подтверждается в текущий момент, но в какой\\-то момент, когда он уже подтверждается, мы имеем право его торговать\\. В данном случае, то этот уровень, он подтверждается, и даже вчера его подтвердили ложным пробоем\\. Ложный пробой – это тоже подтверждение уровня\\.\n\n<a id=\"e-a8709ea8f017c316de41b25390fd8901da021ea8a0ef882aeb61e47e56e17b98\"></a>\n\n## 00:31:14.900 - 00:31:32.900\n\nИ когда видим ложный пробой у уровня, мы говорим, что да, уровень там есть, мы можем его торговать\\. Плюс еще ложный пробой, он усиливает уровень\\. Но первым делом, что мы делаем, мы проводим слева направо, то есть взяли точку, одну точку, это вот этот бар, его лаи\\.\n\n<a id=\"e-888eae903c4d4cd5203744d236c564a0e6ca9d1b86588254ada67c55951cb801\"></a>\n\n## 00:31:33.390 - 00:32:01.470\n\nМы взяли его low за основу уровня\\. И все, мы провели линию, которая просто проходит через весь график\\. То есть на правую сторону она проходит\\. И мы смотрим, ага, после этого здесь еще был ложный пробой\\. Усилили уровень\\. И было касание в эту же цену\\. И потом отскочили\\. То есть уровень отрабатывает\\. Мы видим, что этот уровень мы можем торговать\\. Почему? Не просто\\.\\.\\.\n\n<a id=\"e-565295904dfb5846e5e073be2425c0559a1ddb724935b541cc3867b9e17c216d\"></a>\n\n## 00:32:01.820 - 00:32:31.050\n\nкак бы простые слова, что уровень есть, отрабатывает все, там можно уже его трогать\\. Но почему? Почему нам интересен этот уровень? Потому что, когда образовали этот уровень, после этого к нему вернулись, попытались пробить, и когда зашли обратно сюда и пошли наверх, то есть люди, которые зашли в лонг, в этой точке\\. И их стоп\\-лоссы\\.\\.\\.\n\n[Открыть кадр](../../../blobs/02/0212c36ebde47c7a5119cd3e26c0a82d81138f4b1cff77fb727f875d3ad453e9)\n\n<a id=\"e-039dba7365b51c0624db42ed791023a5289c4a69d0d70ed8561cf1810df568fa\"></a>\n\n## 00:32:31.270 - 00:32:52.580\n\nстоят вот здесь, в этой зоне\\. То есть это люди, которые здесь лонговали\\. И их стоп\\-лоссы будут ниже этого уровня\\. Поэтому интересно, когда один из них закроется рядом, и тогда будет интересно брать это в шорт\\. Здесь может быть очень хорошее движение вниз от такого уровня\\.\n\n<a id=\"e-dc493976188d02357850d81daa84b1953853135211d34d959360f7125827c93c\"></a>\n\n## 00:32:54.780 - 00:33:27.080\n\nМы смотрим просто подтверждение, то есть сначала мы берем одну точку, даже не глядя на правую сторону графика, мы всегда вот смотрим, где произошло\\. Давайте я сделаю эту штуку красным, вот так и вот так\\. Там, где я мышкой вожу, это красное такое перекрестие, а вот внизу у нас вот этот черный уровень, если я сейчас сделаю его потолще, вот так\\. То есть даже если не смотреть на правую сторону, мы всегда проводим уровень слева,\n\n[Открыть кадр](../../../blobs/c6/c6cf11149e5ca56311a5a3050d7c20762182eac74213e5aa26d1bc2537fbe074)\n\n<a id=\"e-62d1bc3b208fe342c3d12d13a0156a87011a2d9f6352d764fa86543ee2dc6fce\"></a>\n\n## 00:33:28.110 - 00:34:00.400\n\nИ смотрим потом, чтобы он подтверждался\\. Вот если вы посмотрите, наверху тоже был уровень, с которого сорвались в итоге и улетели\\. И образовался новый уровень\\. Но сейчас не о верхнем уровне, а у нас нижний уровень\\. И нам важно, чтобы уровень, который взят с левой стороны, то есть с левой стороны графика, то есть у нас всегда при открытии графика мы можем видеть,\n\n[Открыть кадр](../../../blobs/9b/9bff326b849cbe0a8a55e3e0a7053eb6ae796130c6857d397a3f3529eaff812e)\n\n<a id=\"e-d1edac1309049f74e12fd53c342f156add36290bce38329886e89ce7dcd6634e\"></a>\n\n## 00:34:00.830 - 00:34:21.700\n\nвсе, что происходило ранее, оно находится слева, все, что происходит потом, оно находится справа\\. То это текущий день, это вчерашний день\\. И вот так вот, уходя назад в историю, каждый бар – это прошлый, прошлый, прошлый день\\. Этот бар, по которому взят уровень, это 17 августа\\.",
+      "interpretation": "Choose the meaningful originating event, then observe later support. This does not dictate a generic oldest-bar or largest-body ranking. LP-strength sentences are superseded by the later author rule.",
+      "role": "context_for_author_explanation_not_new_labels"
+    },
+    "weak_internal": {
+      "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0002.md",
+      "sha256": "365304227af6f33a3c722b336120d260ee7271e634353f29aca955285f519e74",
+      "line_start": 337,
+      "line_end": 405,
+      "excerpt": "<a id=\"e-13adc7adb17b2a46992d150260be7a01fb80e43d36a12acb37c94e97ea6c42e7\"></a>\n\n## 01:12:55.440 - 01:13:33.220\n\nименно по прошлому дню\\. Это локальный уровень\\. Но есть еще другие моменты по локальному уровню\\. Давайте сейчас сначала нарисуем\\. Локальный уровень — это тот уровень, который зажат между двумя сильными уровнями\\. Например, вот здесь есть сильный уровень, с которого сделали сильное движение\\. Потом здесь была остановка этого сильного движения\\. Образовался еще один уровень\\.\n\n[Открыть кадр](../../../blobs/ce/ceb5caf495eafa7579168118a314c59f2268755bcd2cc2a39dc831d5c0dd6a67)\n\n<a id=\"e-8c7a29ef19dcfd4187a65c9f7998f95ae988b1c11d90f583c35b403415e5fed0\"></a>\n\n## 01:13:38.310 - 01:14:05.730\n\nА вот с этой точки, с этой точки, что произошло? Ну, произошел такой незначительный излом\\. Но смогли обновить вот эти цены? Нет\\. То есть вот здесь опять развернулись\\. И поэтому вот этот уровень, он зажат между вот этим уровнем, с которого было сделано хорошее движение, и между вот этим уровнем\\.\n\n[Открыть кадр](../../../blobs/94/94792d7dd859ed4a7aa493f9973f0c034b93a28035ebf52445c5ee0d4741e051)\n\n<a id=\"e-1db41f6d5eb90b541cb18945e8fd4e55c2df4f9c62c284075730ef0294c1e708\"></a>\n\n## 01:14:06.130 - 01:14:22.070\n\nкоторый остановил падение\\. То есть у нас есть два сильных уровня, которые оставили неплохой след на графике\\. То есть это один уровень, с которого сделали сильное движение вниз, второй уровень – это тот уровень, который остановил это падение и началась, например, проторговка\\.\n\n<a id=\"e-0fc80544fcd78970349bb6f9c9127c231ed9d5dfd6c3038befa8e947bb6e55bf\"></a>\n\n## 01:14:22.350 - 01:14:37.070\n\nто в данном случае это локальный уровень\\. То есть он особо этот уровень ничего не сделал, и поэтому, например, пробой вот этого уровня, он может как бы вот особо сильное движение с него не пойти и может вот так опять согнуться\\.\n\n<a id=\"e-f127f32b213f8d43919f91ab516b4ee234e51802bff5dde9c3595e36b273d76f\"></a>\n\n## 01:14:38.050 - 01:15:01.610\n\nЭто локальный уровень\\. Сильный уровень – это тот уровень, после которого мы говорим, что расположение сил поменялись\\. Это сильный уровень\\. Для чего нам нужен сильный уровень? Ложный пробой, например, торговать ложный пробой\\. Только у сильного уровня\\. Почему? Потому что локальные уровни\\.\\.\\.\n\n<a id=\"e-7fcfd618483c1591393ead798ed4e07f57b6e967d6067107a00cc4e43d3a7fd1\"></a>\n\n## 01:15:02.380 - 01:15:29.060\n\nТам часто будут выбивать по стопу\\. То есть вы будете заходить, ставить стоп\\-лосс, будут выбивать по стопу\\. Потому что локальные уровни, там часто может копиться позиция\\. Будут, получается, кто\\-то будет покупать за счет того, что вы выходите\\. А сильный уровень, там уже совсем другая игра\\. И здесь, если импульса нет, у сильного уровня начинается возврат\\.\n\n<a id=\"e-c12e494d326ad30e719968ed275acbdacac5e50472ecc0d901f1bfe476317e83\"></a>\n\n## 01:15:29.420 - 01:15:57.140\n\nТут больше участников рынка сосредоточены на этой точке, то есть может произойти более сильное движение от такого уровня\\. И тут бывает тяжело и крупняку удержать это движение, если он хочет все\\-таки опять идти пробивать, он может тоже не удержать это движение\\. Поэтому от сильных уровней можно ожидать более сильное движение\\. А локальный уровень – это уровень, который зажат между двумя сильными уровнями\\.\n\n<a id=\"e-9695bfb4d1e54ac0f88187a5d7b9eda4a9759b24647a568f1fcedb6f8294bbe2\"></a>\n\n## 01:15:57.740 - 01:16:06.060\n\nИ ложный пробой, например, можно торговать от вот этого верхнего уровня\\. Или если цена сюда вернется\\.\\.\\.\n\n<a id=\"e-6397953310f8a18752cc3e43f21194889e2917ee61a9bb29cb53bc063b5b38c6\"></a>\n\n## 01:16:06.510 - 01:16:35.070\n\nот вот этого сильного уровня\\. То есть сильный уровень, если там происходит ложный пробой, все это та точка, где должен был быть импульс, потому что это уровень сильный, и там участники рынка сосредоточены, как бы сосредоточено их внимание на этой цене, и тут или происходит паника, или кто\\-то удержал\\. Это сильный уровень\\. То есть и на сильном уровне не происходит эта паника, не происходит сильное движение вниз, то на этом уровне\\.\\.\\.\n\n<a id=\"e-6c1db1a4fe503efcc807ef2e6dad3987c93057a73f202665a4c958f56e8edaa4\"></a>\n\n## 01:16:35.100 - 01:17:01.240\n\nэто та точка, где можно ловить ложный пробой или ловить сильный импульс на пробой\\. То есть мы торгуем только сильные уровни, смотрим\\. Но бывают ситуации, когда сильных уровней особо так нет, которые бы нравились, и поэтому иногда приходится торговать в локальные уровни, это если говорить про криптовалюту\\. Ну, как, например, уровень\\.\\.\\.\n\n<a id=\"e-927473dc19413e72a7e853425cbdebef208381c02cb8a490617ec08741015c2a\"></a>\n\n## 01:17:02.260 - 01:17:35.970\n\nкоторый я показал в продолжении, просто брать хаи прошлого дня\\. Это тоже локальный уровень, но от него не так тяжело зайти\\. Сейчас я покажу локальный уровень, который\\.\\.\\. Сейчас найдем локальный уровень, который не стоит вообще трогать\\. На BNB там красивое накопление было, сейчас уберем\\. Где больше касаний, там и проведем\\.",
+      "interpretation": "The weak internal wave between two meaningful boundaries is the relevant negative context, not a ban on every internal level.",
+      "role": "context_for_author_explanation_not_new_labels"
+    }
+  },
+  "latest_rows": {
+    "120321.0": {
+      "price": 120321.0,
+      "bsu_index": 273,
+      "bsu_time": "2025-07-22T00:00:00+00:00",
+      "decision": "rejected",
+      "reasons": [
+        "too_close_to_stronger_level"
+      ],
+      "strength_score": 4.024886437295401,
+      "reaction_episodes": [
+        {
+          "index": 273,
+          "end_index": 284,
+          "best": {
+            "index": 274,
+            "known_index": 284,
+            "kind": "H",
+            "distance_atr": 2.466228815969964,
+            "efficiency": 0.6826652202061216,
+            "quality": 1.683608637732818,
+            "stopping_context": {
+              "basis": "clean_hold",
+              "tail_atr": 0.04775691068730489,
+              "arrival_atr": 0.87018085045861,
+              "hold_indices": [
+                273,
+                274
+              ],
+              "known_index": 274,
+              "formation_chop": [
+                {
+                  "indices": [
+                    268,
+                    269
+                  ],
+                  "kind": "H",
+                  "role": "repeated_wick_sweeps"
+                }
+              ]
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        }
+      ],
+      "clean_contact_count": 3,
+      "min_distance_percent": 1.5,
+      "confirmed_inflection": false,
+      "interaction_chopping": {
+        "runs": [
+          {
+            "indices": [
+              268,
+              269
+            ],
+            "kind": "H",
+            "role": "repeated_wick_sweeps"
+          }
+        ],
+        "crossing_count": 4,
+        "interaction_count": 15,
+        "fraction": 0.26666666666666666
+      },
+      "origin_evidence": {
+        "valid": true,
+        "bsu_body_atr": 0.8439627339476441,
+        "dense_group": null,
+        "original_foundation_valid": true,
+        "own_mirror_research_route": false,
+        "own_mirror_witness": null,
+        "confirmed_PN_research_route": false,
+        "PN_route_known_index": null,
+        "PN_route_is_subset_not_universal_rule": true,
+        "own_reactions": [
+          {
+            "index": 273,
+            "end_index": 283,
+            "best": {
+              "index": 273,
+              "known_index": 283,
+              "kind": "H",
+              "distance_atr": 2.2517878407723253,
+              "efficiency": 0.6609871673847835,
+              "quality": 1.488402866423597,
+              "stopping_context": {
+                "basis": "clean_hold",
+                "tail_atr": 0.08832538383651665,
+                "arrival_atr": -0.14299542134456011,
+                "hold_indices": [
+                  273,
+                  274
+                ],
+                "known_index": 274,
+                "formation_chop": [
+                  {
+                    "indices": [
+                      268,
+                      269
+                    ],
+                    "kind": "H",
+                    "role": "repeated_wick_sweeps"
+                  }
+                ]
+              },
+              "entry_gain_excluded_atr": 0.0
+            }
+          }
+        ],
+        "stopped_movements": [
+          {
+            "index": 274,
+            "known_index": 284,
+            "body_atr": 0.4109433175091857,
+            "arrival_atr": 0.87018085045861,
+            "magnitude": 0.87018085045861
+          }
+        ],
+        "stopped_movement_score": 0.87018085045861,
+        "density_score": 0.0,
+        "arrival_strength_score": 0.87018085045861,
+        "body_strength_evidence": [
+          {
+            "index": 273,
+            "known_index": 283,
+            "body_atr": 0.8439627339476441,
+            "weight": 0.9001452131944337,
+            "sources": [
+              "price_origin"
+            ],
+            "contributes_to_score": true
+          },
+          {
+            "index": 274,
+            "known_index": 284,
+            "body_atr": 0.4109433175091857,
+            "weight": 0.5376184025762062,
+            "sources": [
+              "ordinary_reaction"
+            ],
+            "contributes_to_score": true
+          }
+        ],
+        "body_strength_score": 1.43776361577064,
+        "body_strength_rule": "2.5 * body_atr / (body_atr + 1.5); top 2 distinct ordinary bars",
+        "strength_bonus": 2.30794446622925
+      },
+      "type_confluence": {
+        "types": [
+          "limit_level"
+        ],
+        "type_count": 1,
+        "strength_bonus": 0.0
+      },
+      "stopping_contacts": [
+        {
+          "index": 273,
+          "kind": "H",
+          "basis": "clean_hold",
+          "tail_atr": 0.08832538383651665,
+          "arrival_atr": -0.14299542134456011,
+          "hold_indices": [
+            273,
+            274
+          ],
+          "known_index": 274,
+          "formation_chop": [
+            {
+              "indices": [
+                268,
+                269
+              ],
+              "kind": "H",
+              "role": "repeated_wick_sweeps"
+            }
+          ]
+        },
+        {
+          "index": 274,
+          "kind": "H",
+          "basis": "clean_hold",
+          "tail_atr": 0.04775691068730489,
+          "arrival_atr": 0.87018085045861,
+          "hold_indices": [
+            273,
+            274
+          ],
+          "known_index": 274,
+          "formation_chop": [
+            {
+              "indices": [
+                268,
+                269
+              ],
+              "kind": "H",
+              "role": "repeated_wick_sweeps"
+            }
+          ]
+        },
+        {
+          "index": 294,
+          "kind": "H",
+          "basis": "incoming_stop",
+          "tail_atr": 0.07851082164992858,
+          "arrival_atr": 0.9417155546717028,
+          "hold_indices": [],
+          "known_index": 294,
+          "formation_chop": []
+        }
+      ],
+      "stronger_price": 119844.9,
+      "gap_percent": 0.39726346302596593
+    },
+    "119844.9": {
+      "price": 119844.9,
+      "bsu_index": 279,
+      "bsu_time": "2025-07-28T00:00:00+00:00",
+      "decision": "kept",
+      "reasons": [],
+      "strength_score": 4.403077969389182,
+      "reaction_episodes": [
+        {
+          "index": 278,
+          "end_index": 284,
+          "best": {
+            "index": 279,
+            "known_index": 284,
+            "kind": "H",
+            "distance_atr": 2.9960499198534496,
+            "efficiency": 1.0,
+            "quality": 2.9960499198534496,
+            "stopping_context": {
+              "basis": "clean_hold",
+              "tail_atr": 0.16969806012627203,
+              "arrival_atr": 0.741600968301218,
+              "hold_indices": [
+                278,
+                279
+              ],
+              "known_index": 279,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        }
+      ],
+      "clean_contact_count": 3,
+      "min_distance_percent": 1.5,
+      "confirmed_inflection": false,
+      "interaction_chopping": {
+        "runs": [
+          {
+            "indices": [
+              265,
+              266,
+              267,
+              268,
+              269
+            ],
+            "kind": "H",
+            "role": "repeated_wick_sweeps"
+          }
+        ],
+        "crossing_count": 5,
+        "interaction_count": 18,
+        "fraction": 0.2777777777777778
+      },
+      "origin_evidence": {
+        "valid": true,
+        "bsu_body_atr": 0.556527855016521,
+        "dense_group": null,
+        "original_foundation_valid": true,
+        "own_mirror_research_route": false,
+        "own_mirror_witness": null,
+        "confirmed_PN_research_route": false,
+        "PN_route_known_index": null,
+        "PN_route_is_subset_not_universal_rule": true,
+        "own_reactions": [
+          {
+            "index": 279,
+            "end_index": 284,
+            "best": {
+              "index": 279,
+              "known_index": 284,
+              "kind": "H",
+              "distance_atr": 2.9960499198534496,
+              "efficiency": 1.0,
+              "quality": 2.9960499198534496,
+              "stopping_context": {
+                "basis": "clean_hold",
+                "tail_atr": 0.16969806012627203,
+                "arrival_atr": 0.741600968301218,
+                "hold_indices": [
+                  278,
+                  279
+                ],
+                "known_index": 279,
+                "formation_chop": []
+              },
+              "entry_gain_excluded_atr": 0.0
+            }
+          }
+        ],
+        "stopped_movements": [
+          {
+            "index": 279,
+            "known_index": 284,
+            "body_atr": 0.556527855016521,
+            "arrival_atr": 0.741600968301218,
+            "magnitude": 0.741600968301218
+          }
+        ],
+        "stopped_movement_score": 0.741600968301218,
+        "density_score": 0.0,
+        "arrival_strength_score": 0.741600968301218,
+        "body_strength_evidence": [
+          {
+            "index": 279,
+            "known_index": 284,
+            "body_atr": 0.556527855016521,
+            "weight": 0.6765381923456248,
+            "sources": [
+              "ordinary_reaction",
+              "price_origin"
+            ],
+            "contributes_to_score": true
+          }
+        ],
+        "body_strength_score": 0.6765381923456248,
+        "body_strength_rule": "2.5 * body_atr / (body_atr + 1.5); top 2 distinct ordinary bars",
+        "strength_bonus": 1.418139160646843
+      },
+      "type_confluence": {
+        "types": [
+          "limit_level"
+        ],
+        "type_count": 1,
+        "strength_bonus": 0.0
+      },
+      "stopping_contacts": [
+        {
+          "index": 272,
+          "kind": "H",
+          "basis": null,
+          "tail_atr": 0.8119802396323528,
+          "arrival_atr": -0.2203749509091326,
+          "hold_indices": [],
+          "known_index": 272,
+          "formation_chop": [
+            {
+              "indices": [
+                265,
+                266,
+                267,
+                268,
+                269
+              ],
+              "kind": "H",
+              "role": "repeated_wick_sweeps"
+            }
+          ]
+        },
+        {
+          "index": 278,
+          "kind": "H",
+          "basis": "clean_hold",
+          "tail_atr": 0.10752590217299071,
+          "arrival_atr": -0.13033074615263074,
+          "hold_indices": [
+            278,
+            279
+          ],
+          "known_index": 279,
+          "formation_chop": []
+        },
+        {
+          "index": 279,
+          "kind": "H",
+          "basis": "clean_hold",
+          "tail_atr": 0.16969806012627203,
+          "arrival_atr": 0.741600968301218,
+          "hold_indices": [
+            278,
+            279
+          ],
+          "known_index": 279,
+          "formation_chop": []
+        }
+      ]
+    }
+  },
+  "established": [
+    "The author selected price120321 and named confirmations15/16/23July.",
+    "The July28 bar119844.9 was rejected in inflection review as internal channel noise.",
+    "The current candidate selects119844.9 as a limit level, not as an inflection."
+  ],
+  "unresolved": [
+    "Direct choice between the two exact origins and the reason beyond the saved channel label.",
+    "An explicit author assignment of July22 as BSU is not supplied by a price match alone."
+  ],
+  "not_reasked": [
+    "May19 vs Aug29",
+    "July10 vs Aug22",
+    "July10 vs Aug23",
+    "Sep18 own-level confirmation"
+  ],
+  "old_LP_strength_lecture_superseded_by_latest_author_rule": true,
+  "detector_changed": false,
+  "author_new_answer_received": false
+}

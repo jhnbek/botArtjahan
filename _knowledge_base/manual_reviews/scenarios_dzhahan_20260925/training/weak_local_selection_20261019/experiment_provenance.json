@@ -1,0 +1,138 @@
+{
+  "schema": "weak_local_experiment_reanchor_provenance_v1",
+  "status": "diagnostic_rejected_candidate",
+  "transitions": [
+    {
+      "old_price": 68839.0,
+      "new_price": 68841.7,
+      "absolute_price_gap": 2.6999999999970896,
+      "gap_percent_of_lower_price": 0.003922195267213483,
+      "old_origin_UTC": "2026-02-08T00:00:00+00:00",
+      "new_origin_UTC": "2026-02-26T00:00:00+00:00",
+      "old_global_origin_index": 474,
+      "new_global_origin_index": 492,
+      "shared_best_reaction_bars": [
+        {
+          "global_index": 667,
+          "kind": "L"
+        }
+      ],
+      "new_reaction_set_is_subset_of_old": true,
+      "exact_origin_changed": true,
+      "interpretation": "Near-price representative changed while already-known reaction evidence was reused. This alone neither validates nor rejects the new origin."
+    },
+    {
+      "old_price": 83774.3,
+      "new_price": 83755.3,
+      "absolute_price_gap": 19.0,
+      "gap_percent_of_lower_price": 0.02268513156779332,
+      "old_origin_UTC": "2025-04-06T00:00:00+00:00",
+      "new_origin_UTC": "2025-12-01T00:00:00+00:00",
+      "old_global_origin_index": 166,
+      "new_global_origin_index": 405,
+      "shared_best_reaction_bars": [
+        {
+          "global_index": 405,
+          "kind": "L"
+        }
+      ],
+      "new_reaction_set_is_subset_of_old": true,
+      "exact_origin_changed": true,
+      "interpretation": "Near-price representative changed while already-known reaction evidence was reused. This alone neither validates nor rejects the new origin."
+    },
+    {
+      "old_price": 104203.9,
+      "new_price": 104211.6,
+      "absolute_price_gap": 7.7000000000116415,
+      "gap_percent_of_lower_price": 0.007389358747620427,
+      "old_origin_UTC": "2025-05-15T00:00:00+00:00",
+      "new_origin_UTC": "2025-11-10T00:00:00+00:00",
+      "old_global_origin_index": 205,
+      "new_global_origin_index": 384,
+      "shared_best_reaction_bars": [
+        {
+          "global_index": 387,
+          "kind": "H"
+        }
+      ],
+      "new_reaction_set_is_subset_of_old": true,
+      "exact_origin_changed": true,
+      "interpretation": "Near-price representative changed while already-known reaction evidence was reused. This alone neither validates nor rejects the new origin."
+    }
+  ],
+  "historical_author_record": {
+    "journal_id": "J16",
+    "line": 16,
+    "record": {
+      "recorded_at": "2026-09-11T05:25:12.145536+00:00",
+      "action": "hide_robot_level",
+      "label": "human_rejected",
+      "training_signal": "negative",
+      "exchange": "bybit",
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "price": 83755.3,
+      "side": "support",
+      "kb_status": "reject",
+      "kb_score": 6.75,
+      "reason_codes": [
+        "мало_касаний",
+        "нет_реакции"
+      ],
+      "reason_labels": [
+        "Мало касаний",
+        "Нет сильной реакции от уровня"
+      ],
+      "reason_code": "мало_касаний",
+      "reason_label": "Мало касаний; Нет сильной реакции от уровня",
+      "note": ""
+    }
+  },
+  "historical_source_scope": [
+    "J16 explicitly hides robot quote83755.3 for few contacts and no strong reaction.",
+    "It is not a manual-line drawing record and contains no BSU date; do not create an exactDec1-origin negative label.",
+    "Selecting this previously hidden quote cannot be presented as an established author-quality improvement.",
+    "Current Apr6 existence/weak-working label remains separate; this audit does not widen it into a price-zone blacklist."
+  ],
+  "generic_audit_feature": {
+    "name": "nearby_representative_change_with_reused_reaction_evidence",
+    "inputs": "selected set difference, raw origin identity, existing reaction index and kind",
+    "effect": "review annotation only; zero score/rejection effect",
+    "threshold_added": false,
+    "pairing": "nearest added price for each removed price, reported with exact distance; not a new same-area rule"
+  },
+  "next_required_evidence": "Resolve attribution of Dec1 reaction and independently validate full prewindow response/channel context before another selection formula.",
+  "author_labels_changed": false,
+  "candidate_changed": false,
+  "production_promotion_allowed": false,
+  "checks": [
+    {
+      "name": "journal16_exact_hidden_robot_quote",
+      "passed": true
+    },
+    {
+      "name": "journal16_has_no_unique_BSU_assignment",
+      "passed": true
+    },
+    {
+      "name": "all_three_replacements_reuse_old_best_reaction_evidence",
+      "passed": true
+    },
+    {
+      "name": "83755_is_working_replacement_of83774",
+      "passed": true
+    },
+    {
+      "name": "experiment_remains_not_promoted",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/weak_local_selection_20261019/experiment.json": "d5be2b04c44c082f577b7a3a098ad590a89087415bbb90a76becf3fdc6a43e87",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90025_review_20261019/result/snapshot.json": "58a886443bebf8bd866371130af269cfe6b20a087d55df15f77093374f315497",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90025_review_20261019/result/preselection.json": "420ae9d578b42fb5dfc602609300c7f6f0d34e7a7ada3d6bf318625561358eeb",
+    "_knowledge_base/user_level_feedback.jsonl": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/weak_local_selection_20261019/experiment_provenance.py": "260e1516bdd3046b8ba9a9e045d15b579388a1868b24b9e2258ef039c6cf7f02"
+  }
+}

@@ -1,0 +1,1850 @@
+{
+  "validation_search": [
+    {
+      "regularization": 0.01,
+      "validation": {
+        "entry": 62,
+        "entry_positive": 48,
+        "wait": 12,
+        "wait_positive": 5,
+        "entry_recall": 0.7741935483870968,
+        "wait_specificity": 0.5833333333333333,
+        "balanced_accuracy": 0.678763440860215
+      }
+    },
+    {
+      "regularization": 0.1,
+      "validation": {
+        "entry": 62,
+        "entry_positive": 49,
+        "wait": 12,
+        "wait_positive": 2,
+        "entry_recall": 0.7903225806451613,
+        "wait_specificity": 0.8333333333333334,
+        "balanced_accuracy": 0.8118279569892473
+      }
+    },
+    {
+      "regularization": 1.0,
+      "validation": {
+        "entry": 62,
+        "entry_positive": 47,
+        "wait": 12,
+        "wait_positive": 1,
+        "entry_recall": 0.7580645161290323,
+        "wait_specificity": 0.9166666666666666,
+        "balanced_accuracy": 0.8373655913978495
+      }
+    }
+  ],
+  "selected_regularization": 1.0,
+  "selection_uses_test": false,
+  "entry_metrics": {
+    "train": {
+      "entry": 267,
+      "entry_positive": 200,
+      "wait": 87,
+      "wait_positive": 28,
+      "entry_recall": 0.7490636704119851,
+      "wait_specificity": 0.6781609195402298,
+      "balanced_accuracy": 0.7136122949761075
+    },
+    "validation": {
+      "entry": 62,
+      "entry_positive": 46,
+      "wait": 12,
+      "wait_positive": 1,
+      "entry_recall": 0.7419354838709677,
+      "wait_specificity": 0.9166666666666666,
+      "balanced_accuracy": 0.8293010752688172
+    },
+    "test": {
+      "entry": 75,
+      "entry_positive": 57,
+      "wait": 16,
+      "wait_positive": 1,
+      "entry_recall": 0.76,
+      "wait_specificity": 0.9375,
+      "balanced_accuracy": 0.84875
+    }
+  },
+  "summary": {
+    "train": {
+      "baseline": {
+        "entries": 267,
+        "direction_correct": 255,
+        "entry_positive": 193,
+        "joint_correct": 185,
+        "verified_waits": 87,
+        "premature": 45
+      },
+      "candidate": {
+        "entries": 267,
+        "direction_correct": 255,
+        "entry_positive": 204,
+        "joint_correct": 196,
+        "verified_waits": 87,
+        "premature": 49
+      }
+    },
+    "validation": {
+      "baseline": {
+        "entries": 62,
+        "direction_correct": 58,
+        "entry_positive": 46,
+        "joint_correct": 44,
+        "verified_waits": 12,
+        "premature": 8
+      },
+      "candidate": {
+        "entries": 62,
+        "direction_correct": 58,
+        "entry_positive": 46,
+        "joint_correct": 44,
+        "verified_waits": 12,
+        "premature": 8
+      }
+    },
+    "test": {
+      "baseline": {
+        "entries": 75,
+        "direction_correct": 69,
+        "entry_positive": 55,
+        "joint_correct": 52,
+        "verified_waits": 16,
+        "premature": 8
+      },
+      "candidate": {
+        "entries": 75,
+        "direction_correct": 69,
+        "entry_positive": 57,
+        "joint_correct": 54,
+        "verified_waits": 16,
+        "premature": 5
+      }
+    }
+  },
+  "failures": [
+    {
+      "scenario_id": 3,
+      "split": "train",
+      "utc": "2026-05-04T14:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.1665620676503556
+    },
+    {
+      "scenario_id": 4,
+      "split": "train",
+      "utc": "2026-04-27T04:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "direction_and_entry",
+      "score": -0.8167171741113421
+    },
+    {
+      "scenario_id": 12,
+      "split": "train",
+      "utc": "2026-05-17T23:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.8237216241089723
+    },
+    {
+      "scenario_id": 13,
+      "split": "train",
+      "utc": "2026-04-23T00:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.08399665634376427
+    },
+    {
+      "scenario_id": 14,
+      "split": "train",
+      "utc": "2026-04-17T07:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.8115263159541829
+    },
+    {
+      "scenario_id": 14,
+      "split": "train",
+      "utc": "2026-04-17T08:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.8766970133596768
+    },
+    {
+      "scenario_id": 14,
+      "split": "train",
+      "utc": "2026-04-17T11:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 1.1436421920363529
+    },
+    {
+      "scenario_id": 14,
+      "split": "train",
+      "utc": "2026-04-17T12:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.892797435705374
+    },
+    {
+      "scenario_id": 14,
+      "split": "train",
+      "utc": "2026-04-17T13:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.7813743954758415
+    },
+    {
+      "scenario_id": 20,
+      "split": "train",
+      "utc": "2026-03-15T22:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.9879044312105427
+    },
+    {
+      "scenario_id": 38,
+      "split": "train",
+      "utc": "2025-07-10T12:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.39660872023840815
+    },
+    {
+      "scenario_id": 38,
+      "split": "train",
+      "utc": "2025-07-10T13:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.37152097151531394
+    },
+    {
+      "scenario_id": 38,
+      "split": "train",
+      "utc": "2025-07-10T15:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.02922723376082942
+    },
+    {
+      "scenario_id": 38,
+      "split": "train",
+      "utc": "2025-07-10T16:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.39321887006072087
+    },
+    {
+      "scenario_id": 38,
+      "split": "train",
+      "utc": "2025-07-10T17:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.15899020186320328
+    },
+    {
+      "scenario_id": 41,
+      "split": "train",
+      "utc": "2025-06-12T00:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.2979736725469242
+    },
+    {
+      "scenario_id": 42,
+      "split": "train",
+      "utc": "2025-06-06T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "direction_and_entry",
+      "score": -1.0810095901426002
+    },
+    {
+      "scenario_id": 44,
+      "split": "train",
+      "utc": "2025-03-28T04:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.5361044521344086
+    },
+    {
+      "scenario_id": 45,
+      "split": "train",
+      "utc": "2025-03-24T02:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "direction_and_entry",
+      "score": -0.38924795739272444
+    },
+    {
+      "scenario_id": 58,
+      "split": "train",
+      "utc": "2025-08-07T10:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.7732705169316066
+    },
+    {
+      "scenario_id": 60,
+      "split": "train",
+      "utc": "2025-06-25T09:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.20434964969994426
+    },
+    {
+      "scenario_id": 61,
+      "split": "train",
+      "utc": "2025-06-09T09:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.933252746533002
+    },
+    {
+      "scenario_id": 63,
+      "split": "train",
+      "utc": "2025-05-29T16:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.8930303320568191
+    },
+    {
+      "scenario_id": 64,
+      "split": "train",
+      "utc": "2025-05-21T02:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.18964459788573979
+    },
+    {
+      "scenario_id": 64,
+      "split": "train",
+      "utc": "2025-05-21T03:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.04693515403196519
+    },
+    {
+      "scenario_id": 64,
+      "split": "train",
+      "utc": "2025-05-21T04:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.0505821707735125
+    },
+    {
+      "scenario_id": 64,
+      "split": "train",
+      "utc": "2025-05-21T05:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.1410116636102835
+    },
+    {
+      "scenario_id": 65,
+      "split": "train",
+      "utc": "2025-05-08T01:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.6535123934490233
+    },
+    {
+      "scenario_id": 70,
+      "split": "train",
+      "utc": "2026-06-02T18:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.3879180358425016
+    },
+    {
+      "scenario_id": 74,
+      "split": "train",
+      "utc": "2026-03-16T04:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.20093473549818477
+    },
+    {
+      "scenario_id": 89,
+      "split": "train",
+      "utc": "2026-06-04T00:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "direction_and_entry",
+      "score": -0.6815910408034237
+    },
+    {
+      "scenario_id": 91,
+      "split": "train",
+      "utc": "2026-03-16T10:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.11692378984961191
+    },
+    {
+      "scenario_id": 94,
+      "split": "train",
+      "utc": "2026-01-22T11:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.9586949444818205
+    },
+    {
+      "scenario_id": 94,
+      "split": "train",
+      "utc": "2026-01-22T12:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.0405951629856645
+    },
+    {
+      "scenario_id": 94,
+      "split": "train",
+      "utc": "2026-01-22T13:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.1572212637873436
+    },
+    {
+      "scenario_id": 94,
+      "split": "train",
+      "utc": "2026-01-22T14:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.184664664675042
+    },
+    {
+      "scenario_id": 94,
+      "split": "train",
+      "utc": "2026-01-22T15:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.1154098566189399
+    },
+    {
+      "scenario_id": 94,
+      "split": "train",
+      "utc": "2026-01-22T16:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.0869462027384413
+    },
+    {
+      "scenario_id": 96,
+      "split": "train",
+      "utc": "2026-01-04T15:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.036797492123258335
+    },
+    {
+      "scenario_id": 97,
+      "split": "train",
+      "utc": "2025-12-17T17:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.6792785600822807
+    },
+    {
+      "scenario_id": 98,
+      "split": "train",
+      "utc": "2025-08-29T06:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.032530656972758115
+    },
+    {
+      "scenario_id": 99,
+      "split": "train",
+      "utc": "2025-08-18T01:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.4440839162460175
+    },
+    {
+      "scenario_id": 100,
+      "split": "train",
+      "utc": "2025-08-11T01:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.10041915566879919
+    },
+    {
+      "scenario_id": 103,
+      "split": "train",
+      "utc": "2025-06-10T03:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.1111566968358361
+    },
+    {
+      "scenario_id": 104,
+      "split": "train",
+      "utc": "2025-05-20T06:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.6806689124831614
+    },
+    {
+      "scenario_id": 104,
+      "split": "train",
+      "utc": "2025-05-20T07:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.7742837658411146
+    },
+    {
+      "scenario_id": 104,
+      "split": "train",
+      "utc": "2025-05-20T08:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.8246549257912759
+    },
+    {
+      "scenario_id": 104,
+      "split": "train",
+      "utc": "2025-05-20T09:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.0303431315330405
+    },
+    {
+      "scenario_id": 104,
+      "split": "train",
+      "utc": "2025-05-20T10:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.8727236957452152
+    },
+    {
+      "scenario_id": 104,
+      "split": "train",
+      "utc": "2025-05-20T11:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.8870507725312298
+    },
+    {
+      "scenario_id": 108,
+      "split": "train",
+      "utc": "2026-02-15T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.4080995113437764
+    },
+    {
+      "scenario_id": 110,
+      "split": "train",
+      "utc": "2026-01-02T09:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.4118599574510532
+    },
+    {
+      "scenario_id": 113,
+      "split": "train",
+      "utc": "2025-11-10T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.3599206532739573
+    },
+    {
+      "scenario_id": 118,
+      "split": "train",
+      "utc": "2025-07-17T05:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "direction",
+      "score": 0.3127833900285777
+    },
+    {
+      "scenario_id": 119,
+      "split": "train",
+      "utc": "2025-07-09T12:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.21297938578139222
+    },
+    {
+      "scenario_id": 122,
+      "split": "train",
+      "utc": "2025-06-14T10:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.8214894074743518
+    },
+    {
+      "scenario_id": 122,
+      "split": "train",
+      "utc": "2025-06-14T11:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.001608087620413
+    },
+    {
+      "scenario_id": 122,
+      "split": "train",
+      "utc": "2025-06-14T12:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.2681490315013744
+    },
+    {
+      "scenario_id": 122,
+      "split": "train",
+      "utc": "2025-06-14T13:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.11103684770588
+    },
+    {
+      "scenario_id": 122,
+      "split": "train",
+      "utc": "2025-06-14T14:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.1255542116352533
+    },
+    {
+      "scenario_id": 122,
+      "split": "train",
+      "utc": "2025-06-14T15:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.1840594078210336
+    },
+    {
+      "scenario_id": 123,
+      "split": "train",
+      "utc": "2025-04-22T13:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "direction",
+      "score": 0.48066228428126356
+    },
+    {
+      "scenario_id": 125,
+      "split": "train",
+      "utc": "2025-03-15T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.2088655786251167
+    },
+    {
+      "scenario_id": 127,
+      "split": "train",
+      "utc": "2025-01-15T01:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.6310935183512122
+    },
+    {
+      "scenario_id": 129,
+      "split": "train",
+      "utc": "2026-05-06T02:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.32776871654774953
+    },
+    {
+      "scenario_id": 130,
+      "split": "train",
+      "utc": "2026-05-02T21:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.5971584442608623
+    },
+    {
+      "scenario_id": 131,
+      "split": "train",
+      "utc": "2026-04-07T04:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "direction",
+      "score": 0.45938545081885584
+    },
+    {
+      "scenario_id": 133,
+      "split": "train",
+      "utc": "2026-02-26T00:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.5323395077373043
+    },
+    {
+      "scenario_id": 133,
+      "split": "train",
+      "utc": "2026-02-26T01:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.06663654583978106
+    },
+    {
+      "scenario_id": 133,
+      "split": "train",
+      "utc": "2026-02-26T02:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.04683052932635365
+    },
+    {
+      "scenario_id": 133,
+      "split": "train",
+      "utc": "2026-02-26T03:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.17416330234377983
+    },
+    {
+      "scenario_id": 142,
+      "split": "train",
+      "utc": "2025-10-02T04:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.5425826972645769
+    },
+    {
+      "scenario_id": 144,
+      "split": "train",
+      "utc": "2025-09-24T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.3303039922235197
+    },
+    {
+      "scenario_id": 145,
+      "split": "train",
+      "utc": "2025-09-07T01:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -1.2038752343241708
+    },
+    {
+      "scenario_id": 146,
+      "split": "train",
+      "utc": "2025-08-20T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.15619191799080218
+    },
+    {
+      "scenario_id": 149,
+      "split": "train",
+      "utc": "2025-04-07T01:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.4121421998942665
+    },
+    {
+      "scenario_id": 149,
+      "split": "train",
+      "utc": "2025-04-07T02:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.5661272781369722
+    },
+    {
+      "scenario_id": 149,
+      "split": "train",
+      "utc": "2025-04-07T03:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.1729818137901256
+    },
+    {
+      "scenario_id": 149,
+      "split": "train",
+      "utc": "2025-04-07T05:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.6421137240592603
+    },
+    {
+      "scenario_id": 150,
+      "split": "train",
+      "utc": "2025-03-25T12:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.4981334238851486
+    },
+    {
+      "scenario_id": 155,
+      "split": "test",
+      "utc": "2026-06-15T02:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.7607802551428915
+    },
+    {
+      "scenario_id": 157,
+      "split": "test",
+      "utc": "2026-05-11T00:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.0656076665675756
+    },
+    {
+      "scenario_id": 158,
+      "split": "test",
+      "utc": "2026-05-04T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "direction_and_entry",
+      "score": -1.0775167940252741
+    },
+    {
+      "scenario_id": 159,
+      "split": "test",
+      "utc": "2026-04-11T11:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.8096383357272702
+    },
+    {
+      "scenario_id": 159,
+      "split": "test",
+      "utc": "2026-04-11T12:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.48149768115737834
+    },
+    {
+      "scenario_id": 159,
+      "split": "test",
+      "utc": "2026-04-11T13:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.7010019151016343
+    },
+    {
+      "scenario_id": 159,
+      "split": "test",
+      "utc": "2026-04-11T16:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.33484280381681053
+    },
+    {
+      "scenario_id": 159,
+      "split": "test",
+      "utc": "2026-04-11T17:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.00488052932675373
+    },
+    {
+      "scenario_id": 160,
+      "split": "test",
+      "utc": "2026-03-27T06:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.03349064613015035
+    },
+    {
+      "scenario_id": 161,
+      "split": "test",
+      "utc": "2026-03-16T03:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.18562028064693345
+    },
+    {
+      "scenario_id": 166,
+      "split": "test",
+      "utc": "2026-01-28T21:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "direction",
+      "score": 0.5552534022765856
+    },
+    {
+      "scenario_id": 167,
+      "split": "test",
+      "utc": "2026-01-03T03:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.11566619549690224
+    },
+    {
+      "scenario_id": 173,
+      "split": "test",
+      "utc": "2025-09-07T01:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.714864809429873
+    },
+    {
+      "scenario_id": 182,
+      "split": "train",
+      "utc": "2026-06-04T01:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.44357369761458776
+    },
+    {
+      "scenario_id": 185,
+      "split": "train",
+      "utc": "2026-03-16T03:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.47576677010961876
+    },
+    {
+      "scenario_id": 190,
+      "split": "train",
+      "utc": "2025-09-13T01:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.6843813696880712
+    },
+    {
+      "scenario_id": 191,
+      "split": "train",
+      "utc": "2025-05-30T00:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "direction",
+      "score": 0.2793622490287905
+    },
+    {
+      "scenario_id": 192,
+      "split": "train",
+      "utc": "2025-05-10T06:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.5489500776545232
+    },
+    {
+      "scenario_id": 194,
+      "split": "train",
+      "utc": "2026-06-23T08:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.5939940227645172
+    },
+    {
+      "scenario_id": 195,
+      "split": "train",
+      "utc": "2026-03-16T01:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.43421491330099626
+    },
+    {
+      "scenario_id": 200,
+      "split": "train",
+      "utc": "2026-01-05T15:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.44012825731743344
+    },
+    {
+      "scenario_id": 201,
+      "split": "train",
+      "utc": "2025-10-30T12:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "direction",
+      "score": 0.5762394038035314
+    },
+    {
+      "scenario_id": 202,
+      "split": "train",
+      "utc": "2025-07-10T10:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.004827843712877755
+    },
+    {
+      "scenario_id": 213,
+      "split": "train",
+      "utc": "2025-12-01T00:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.5473325988548944
+    },
+    {
+      "scenario_id": 214,
+      "split": "train",
+      "utc": "2025-10-18T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.2616365021765894
+    },
+    {
+      "scenario_id": 215,
+      "split": "train",
+      "utc": "2025-04-22T03:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.9549643903619653
+    },
+    {
+      "scenario_id": 215,
+      "split": "train",
+      "utc": "2025-04-22T09:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.0432408497989506
+    },
+    {
+      "scenario_id": 216,
+      "split": "validation",
+      "utc": "2026-06-24T15:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.143263951404438
+    },
+    {
+      "scenario_id": 217,
+      "split": "validation",
+      "utc": "2026-06-04T01:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.44888986993328506
+    },
+    {
+      "scenario_id": 218,
+      "split": "validation",
+      "utc": "2026-05-15T13:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.38893549988027554
+    },
+    {
+      "scenario_id": 219,
+      "split": "validation",
+      "utc": "2026-01-31T00:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.31464443657202273
+    },
+    {
+      "scenario_id": 219,
+      "split": "validation",
+      "utc": "2026-01-31T01:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.3758247706474891
+    },
+    {
+      "scenario_id": 219,
+      "split": "validation",
+      "utc": "2026-01-31T02:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.2476091875664158
+    },
+    {
+      "scenario_id": 219,
+      "split": "validation",
+      "utc": "2026-01-31T03:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.14130495529439802
+    },
+    {
+      "scenario_id": 219,
+      "split": "validation",
+      "utc": "2026-01-31T04:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.12098546230401369
+    },
+    {
+      "scenario_id": 219,
+      "split": "validation",
+      "utc": "2026-01-31T05:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.059986604593555176
+    },
+    {
+      "scenario_id": 230,
+      "split": "train",
+      "utc": "2025-11-30T17:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.6447206523598112
+    },
+    {
+      "scenario_id": 230,
+      "split": "train",
+      "utc": "2025-11-30T18:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.5861306832826522
+    },
+    {
+      "scenario_id": 230,
+      "split": "train",
+      "utc": "2025-11-30T19:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.3613574644899694
+    },
+    {
+      "scenario_id": 230,
+      "split": "train",
+      "utc": "2025-11-30T20:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.3559861671010669
+    },
+    {
+      "scenario_id": 230,
+      "split": "train",
+      "utc": "2025-11-30T21:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.5658503077853235
+    },
+    {
+      "scenario_id": 230,
+      "split": "train",
+      "utc": "2025-11-30T23:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "direction",
+      "score": 0.6722964595614023
+    },
+    {
+      "scenario_id": 235,
+      "split": "train",
+      "utc": "2026-03-15T22:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.08461022344129995
+    },
+    {
+      "scenario_id": 239,
+      "split": "validation",
+      "utc": "2026-06-10T09:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "direction",
+      "score": 0.03116042613352396
+    },
+    {
+      "scenario_id": 240,
+      "split": "validation",
+      "utc": "2026-04-07T12:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "direction_and_entry",
+      "score": -0.4688710943534703
+    },
+    {
+      "scenario_id": 241,
+      "split": "validation",
+      "utc": "2026-02-14T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.10726049328063428
+    },
+    {
+      "scenario_id": 247,
+      "split": "validation",
+      "utc": "2025-07-10T16:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.7938320495273569
+    },
+    {
+      "scenario_id": 248,
+      "split": "validation",
+      "utc": "2025-06-07T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.042841784577992814
+    },
+    {
+      "scenario_id": 260,
+      "split": "train",
+      "utc": "2025-04-20T14:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "direction",
+      "score": 0.26726577330335655
+    },
+    {
+      "scenario_id": 261,
+      "split": "train",
+      "utc": "2025-01-14T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.28335480799975843
+    },
+    {
+      "scenario_id": 264,
+      "split": "train",
+      "utc": "2026-04-22T02:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "direction",
+      "score": 0.6491047077810094
+    },
+    {
+      "scenario_id": 272,
+      "split": "train",
+      "utc": "2026-05-05T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.3631441760856373
+    },
+    {
+      "scenario_id": 273,
+      "split": "train",
+      "utc": "2026-01-21T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.07902916247256561
+    },
+    {
+      "scenario_id": 274,
+      "split": "train",
+      "utc": "2026-01-11T22:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.8439681112550517
+    },
+    {
+      "scenario_id": 278,
+      "split": "test",
+      "utc": "2026-06-02T06:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "direction",
+      "score": 0.49484522253039576
+    },
+    {
+      "scenario_id": 283,
+      "split": "test",
+      "utc": "2025-07-28T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.41345127768162204
+    },
+    {
+      "scenario_id": 285,
+      "split": "test",
+      "utc": "2025-06-21T13:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.39541934407859736
+    },
+    {
+      "scenario_id": 289,
+      "split": "test",
+      "utc": "2026-05-07T08:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.6067706946307371
+    },
+    {
+      "scenario_id": 290,
+      "split": "test",
+      "utc": "2026-04-27T03:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "direction_and_entry",
+      "score": -0.7057294971704688
+    },
+    {
+      "scenario_id": 300,
+      "split": "test",
+      "utc": "2026-05-06T09:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "direction",
+      "score": 0.37046827723483505
+    },
+    {
+      "scenario_id": 307,
+      "split": "test",
+      "utc": "2025-04-20T06:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.12344675785966105
+    },
+    {
+      "scenario_id": 308,
+      "split": "test",
+      "utc": "2025-04-11T15:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.13724879882621052
+    },
+    {
+      "scenario_id": 312,
+      "split": "test",
+      "utc": "2025-03-04T01:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.24600705535980624
+    },
+    {
+      "scenario_id": 317,
+      "split": "test",
+      "utc": "2026-04-06T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.37033521884324405
+    },
+    {
+      "scenario_id": 320,
+      "split": "test",
+      "utc": "2026-03-23T09:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "direction_and_entry",
+      "score": -0.5960837635517726
+    },
+    {
+      "scenario_id": 323,
+      "split": "test",
+      "utc": "2025-07-05T11:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.5398275384073636
+    },
+    {
+      "scenario_id": 326,
+      "split": "test",
+      "utc": "2025-01-14T00:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.27454803991894505
+    },
+    {
+      "scenario_id": 327,
+      "split": "train",
+      "utc": "2026-05-20T05:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.005074788240382017
+    },
+    {
+      "scenario_id": 329,
+      "split": "train",
+      "utc": "2026-05-28T01:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 0.900660123762353
+    },
+    {
+      "scenario_id": 329,
+      "split": "train",
+      "utc": "2026-05-28T03:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.6902479795025908
+    },
+    {
+      "scenario_id": 332,
+      "split": "train",
+      "utc": "2026-03-17T02:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.1796979948293745
+    },
+    {
+      "scenario_id": 343,
+      "split": "train",
+      "utc": "2026-03-05T00:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.04547286911162607
+    },
+    {
+      "scenario_id": 345,
+      "split": "train",
+      "utc": "2026-02-23T01:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.20072217454277427
+    },
+    {
+      "scenario_id": 346,
+      "split": "train",
+      "utc": "2026-02-19T00:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.6233434907248444
+    },
+    {
+      "scenario_id": 351,
+      "split": "train",
+      "utc": "2025-07-09T19:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.5753520727570358
+    },
+    {
+      "scenario_id": 357,
+      "split": "validation",
+      "utc": "2026-07-06T14:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.8767704123166218
+    },
+    {
+      "scenario_id": 357,
+      "split": "validation",
+      "utc": "2026-07-06T15:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "premature",
+      "score": 0.8739805733183345
+    },
+    {
+      "scenario_id": 357,
+      "split": "validation",
+      "utc": "2026-07-06T20:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.4166471914244867
+    },
+    {
+      "scenario_id": 359,
+      "split": "validation",
+      "utc": "2026-06-05T00:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.06926485932066076
+    },
+    {
+      "scenario_id": 363,
+      "split": "validation",
+      "utc": "2026-02-18T18:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.7192178474062385
+    },
+    {
+      "scenario_id": 370,
+      "split": "validation",
+      "utc": "2025-06-17T03:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.14636008663006764
+    },
+    {
+      "scenario_id": 371,
+      "split": "validation",
+      "utc": "2025-05-27T01:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "short",
+      "failure": "direction_and_entry",
+      "score": -0.45895961704884236
+    },
+    {
+      "scenario_id": 376,
+      "split": "validation",
+      "utc": "2026-06-25T13:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "direction",
+      "score": 0.8066702697743477
+    },
+    {
+      "scenario_id": 380,
+      "split": "validation",
+      "utc": "2025-12-01T00:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -1.089379590032774
+    },
+    {
+      "scenario_id": 382,
+      "split": "validation",
+      "utc": "2025-10-30T13:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.04740542351442514
+    },
+    {
+      "scenario_id": 387,
+      "split": "validation",
+      "utc": "2025-07-11T05:00:00+00:00",
+      "author_direction": "long",
+      "predicted_direction": "long",
+      "failure": "entry_miss",
+      "score": -0.2681656503878209
+    },
+    {
+      "scenario_id": 389,
+      "split": "validation",
+      "utc": "2025-04-06T18:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.45703960634341856
+    },
+    {
+      "scenario_id": 405,
+      "split": "train",
+      "utc": "2025-09-22T02:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.6628320834382497
+    },
+    {
+      "scenario_id": 407,
+      "split": "train",
+      "utc": "2025-05-17T00:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.7259685673227819
+    },
+    {
+      "scenario_id": 408,
+      "split": "train",
+      "utc": "2025-03-09T09:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.3720868761174527
+    },
+    {
+      "scenario_id": 408,
+      "split": "train",
+      "utc": "2025-03-09T12:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "long",
+      "failure": "premature",
+      "score": 1.2610247768789835
+    },
+    {
+      "scenario_id": 408,
+      "split": "train",
+      "utc": "2025-03-09T15:00:00+00:00",
+      "author_direction": "short",
+      "predicted_direction": "short",
+      "failure": "entry_miss",
+      "score": -0.9692389599673017
+    }
+  ],
+  "regressions": [
+    {
+      "scenario_id": 3,
+      "split": "train",
+      "utc": "2026-05-04T14:00:00+00:00",
+      "label": "entry"
+    },
+    {
+      "scenario_id": 38,
+      "split": "train",
+      "utc": "2025-07-10T17:00:00+00:00",
+      "label": "verified_wait"
+    },
+    {
+      "scenario_id": 64,
+      "split": "train",
+      "utc": "2025-05-21T03:00:00+00:00",
+      "label": "verified_wait"
+    },
+    {
+      "scenario_id": 74,
+      "split": "train",
+      "utc": "2026-03-16T04:00:00+00:00",
+      "label": "entry"
+    },
+    {
+      "scenario_id": 110,
+      "split": "train",
+      "utc": "2026-01-02T09:00:00+00:00",
+      "label": "entry"
+    },
+    {
+      "scenario_id": 125,
+      "split": "train",
+      "utc": "2025-03-15T00:00:00+00:00",
+      "label": "entry"
+    },
+    {
+      "scenario_id": 133,
+      "split": "train",
+      "utc": "2026-02-26T01:00:00+00:00",
+      "label": "verified_wait"
+    },
+    {
+      "scenario_id": 133,
+      "split": "train",
+      "utc": "2026-02-26T02:00:00+00:00",
+      "label": "verified_wait"
+    },
+    {
+      "scenario_id": 133,
+      "split": "train",
+      "utc": "2026-02-26T03:00:00+00:00",
+      "label": "verified_wait"
+    },
+    {
+      "scenario_id": 308,
+      "split": "test",
+      "utc": "2025-04-11T15:00:00+00:00",
+      "label": "entry"
+    },
+    {
+      "scenario_id": 343,
+      "split": "train",
+      "utc": "2026-03-05T00:00:00+00:00",
+      "label": "entry"
+    },
+    {
+      "scenario_id": 389,
+      "split": "validation",
+      "utc": "2025-04-06T18:00:00+00:00",
+      "label": "entry"
+    }
+  ],
+  "target_scenarios": 404,
+  "excluded": [
+    23,
+    54,
+    59,
+    85,
+    109
+  ],
+  "continuous_replay": true,
+  "replay_states": 2433,
+  "unlabelled_states": 1914,
+  "unlabelled_states_scored_as_negatives": false,
+  "direction_weights_changed": false,
+  "labels_changed": false,
+  "fresh_independent_test": false,
+  "automatic_order_execution_allowed": false,
+  "status": "research_candidate_not_promoted",
+  "unresolved": [
+    "causal accumulation boundary and significant pullback definition",
+    "qualified repeated breakout definition",
+    "H1 proxies do not establish intrabar execution"
+  ],
+  "provenance": {
+    "base": {
+      "preparation_report_sha256": "77e763c67a3b776d456ca0c65ac741ecc22122e91b5b5c95069449cf69ae7731",
+      "cases_sha256": "e644575264c74bb021461b50119ef0304f88847de6dac0870968de3da40e8ccf",
+      "source_sha256": {
+        "training/user_scope.json": "ec0f928bcfea07116055d2ae4aa2dbb83af3aab803754fce63b60813b1051cf0",
+        "visual_analysis/scenario_analysis.jsonl": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+        "training/market_daily_alignment.jsonl": "81538e14acae7f1aac95f62609d5bf41fcfc49647d17abf66f9daa303e442c66",
+        "training/market_hourly_alignment.jsonl": "86d3d2bf99c36cc0e15d9ad1f7c53e9f9487381ab471b8afdf6e3c0131818c76",
+        "training/market_daily_anchor_reviews.jsonl": "d68819c9a714c90076eaf4b6525aa9b7f1ba7f9258558a105abefb56e490004f",
+        "training/image_extraction_audit.json": "4b0f7c6879cd5e3f9b0ad1aa1fe49960b439cc0bfcff3d3e388d33d113a5a5e7",
+        "training/direction_training_ledger.jsonl": "982fff401a7993e81f83714ff8d03ca7e0ef1b1ac45550c97f569a26a6715406",
+        "training/market_daily_role_reviews_003_031.jsonl": "f80cd713df13b57741bb477596d61a6a52353ed4092a9820ea8bf988b5712191",
+        "training/market_daily_role_reviews_040_155.jsonl": "fd017b82726523a717f5c3db823e5899e21e108cf13df31a92e47c0e027fae41",
+        "training/market_daily_role_reviews_061_201.jsonl": "764f9d129643f6be735ee6e743250d9f1dce9f73536f17677eaadb3e09fd66f5",
+        "training/author_tvx_corrections_20260928.json": "7830c9804bca12397f4f867cbc56975f105b8e3f8f98b5212547fdfa40cb757c",
+        "training/author_h1_atr_corrections_20260928.json": "2817a3315287995e7fa70f2ececf7e0a08680728546405e579e5fc3ae5040513",
+        "training/atr_method_sources/closed_bar_transcript.md": "4e669e3cf5d4d92011c3500554a83c5edd8f9284ec293c2ea74886cd409e2b9d",
+        "training/atr_method_sources/indicator_settings.md": "bd130c9625be2c9a994bf8141c370549319478c9bbfa5b8dec81c13977eed48c",
+        "training/atr_method_sources/pine_excerpt.jpg": "a716a7e1532b2e8a46cdcc13a62a76c4d9367c052c332c826682f9948b8c8261",
+        "training/h1_atr_method.json": "16d625f1e2a8097ff62c9d559a8fc778ed1881e3ff1d0a4ca1618066a5fcb1e8",
+        "training/atr_condition_reviews.jsonl": "d0a710bf857b230423b101ae1837c8d504eab54f50a84a1db7527817d3145799",
+        "training/author_final_entry_corrections_20260929.json": "6384f97543eac7f6c9203b5b75b5d7616e796ce2e80a39facd64f97e35d16bd9",
+        "training/chop_method_sources/catalog_MM_010_009.md": "83a3d1a0c61eba17730954e1dcc94117db1db7ffebae4bc1fa1e7a762c1149e7",
+        "training/chop_method_sources/lecture.md": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c",
+        "training/chop_end_method.json": "d3a6348bc0914ddac3b914e36e12f8b9ea55774c262ebe2cf82bca3bc5ce56c9",
+        "training/market_direction_reviews.jsonl": "dd30c9403b116dd6a0cc433d4e1754c6b73c6e9f2246291165d1e082b34abed9",
+        "training/market_direction_pending_reviews.jsonl": "86e6f3a7b95d14cb9421a9d2b76dfef27eb59a66c825dd1c81132453f50cdee5",
+        "training/market_timing_questions.jsonl": "8acf4dffef09b1162a312a9c5e13e38302756463e69600fa5f0165073645761d"
+      },
+      "review_sources_sha256": {
+        "training/anchor_reviews_001_153.jsonl": "99bbc00b4e89daed1e216e7e03f7d9a7adfae6d3d251e106135886d920d24681",
+        "training/anchor_reviews_154_305.jsonl": "217a816831945063239fbabbd3fc82a44101497ff91d02e84eba772962ca6905",
+        "training/anchor_reviews_306_409.jsonl": "2ec553e61626ea970112cfcb18b391863577d864e17d2ff7b2823b782b5437e5",
+        "training/anchor_reviews_expansion_20260927.jsonl": "0d98561f044ab037743c59d84a98d16b14a472afe8167e85e77a8e528d302394",
+        "training/anchor_reviews_market_001_153.jsonl": "defc17af5a0b43a7b02b5004cde6dc9bea7a435649b5df838866b82935bedcd6",
+        "training/anchor_reviews_market_154_409.jsonl": "48e2d21d533a31ae8affdda048221ec79237f04f9a9ed717c1330956ea5c68f6",
+        "training/anchor_reviews_resume_20260927.jsonl": "d20e93e66b08ef53d4c1efb91da75a5b1d09d9446ccdf09a8b33c12ec708b9dc",
+        "training/anchor_alignment_supplement_20260927.jsonl": "5d3229345e5e08709372fd7878ad1cdb21e8b510099d666f5245f1de68e51586",
+        "training/anchor_alignment_supplement_delayed_20260927.jsonl": "8cb6a6135b8bf70ed9647cfc6b475fe4caa4bab39ac344fe45e61a8376891fbd",
+        "training/anchor_alignment_supplement_market_recovery.jsonl": "cf87ed5e20cde397265a61b1d213a197b1b0dc81088a56984fd9db9c08d7e9ba",
+        "training/anchor_alignment_supplement_market_root_conditions.jsonl": "114f1a37e02e22c0778dfc2b183efa29b5f4fb4465cf0a27f1efe8750aedbf9c",
+        "training/anchor_alignment_supplement_market_snap_levels.jsonl": "0ad4161254c4c1eb9a44f186e6de6e56693859bb947d52138acdab331ced32a1",
+        "training/anchor_alignment_supplement_zz_market_conditions.jsonl": "f79a14961a10c28562760207a1e4b22c742c9386f2ac27eade3c87da56ce2ab7"
+      },
+      "preparation_sha256": "f13f4649560c1d63f1bd6312df447194f0e817b65148d725d8f8d6543c36c853",
+      "feature_code_sha256": {
+        "scenario_prerequisites.py": "86cce76b3a6cf93ec1fb8de497d1d2b22e2b9b90039ba340ea0f7a8d4e4f9ae5",
+        "scenario_image_features.py": "0de84d215f09d9a518d7ffe4a6a6e0f4a702f576b520a7b9e78af088beb43120",
+        "scenario_model.py": "9b3c553e8ee0c88d718fc4921227b1af6a883d15974a795fb0254536c2840877",
+        "scenario_training_rules.py": "ef5641296ed4bb0365a72acc4230505db45817997e8bc7db3cb95b8a967a1ee1",
+        "scenario_author_entry.py": "8239a022f58accd0a52a86d6b8c4909a884ba26d47dfa1959df85199e2081f76",
+        "scenario_hourly_atr.py": "bcdfa41daca51c4eb968ef13f2fe6a1f1b4a36ccb5bb1916228c1b31079fdb47"
+      },
+      "training_code_sha256": "148d9a55e79f52a1ce58d30322e4b590e499a888685716e8f7931febc48a9e7c",
+      "fitting_helper_sha256": {
+        "scenario_direction_model.py": "65f1d38bcca4e05c853f017a268c4088330737650242cf1f7cf00e9b7b0ba666",
+        "train_scenario_entry_model.py": "75e4c97f26a8f355c796954eb890e6f856d104e4b853679dd812604b8fa11800"
+      }
+    },
+    "direction_model_sha256": "4fff5d92332f5e9d44bdf14b385b3f23ad789b2dd1a78f81eabf177a421299b6",
+    "baseline_entry_sha256": "6583a1b0fc4c4f25b47b61ea8c38782b6b46cc7981d8cca64b09b76b1939d48b",
+    "author_rule_sha256": "48686a5ed1d5e454c434da2eca46e0b6a1c5e9ba8b71c752d4f6ab847a34b6d2",
+    "code_sha256": {
+      "whole_approach_pipeline.py": "3d50be7cab660fd39ba873ca1442395eb975e6facd8d74845c2889edfe3be7ed",
+      "train_whole_approach_candidate.py": "1aa6228af98b3fc0ac40c4c2acdcdcc826accbfc64af882da6d4a0c894b9c231",
+      "scenario_breakout_approach.py": "68cea5018c281719e234e91c3826d27d02a79bb522edd89fdf02ce197320ee3d",
+      "scenario_hourly_atr.py": "bcdfa41daca51c4eb968ef13f2fe6a1f1b4a36ccb5bb1916228c1b31079fdb47",
+      "train_market_context_direction.py": "15e5acfbaa36ea9a29c4fd20e33fea2a101f5692d5142c00b97f72329282b6e3",
+      "scenario_model.py": "9b3c553e8ee0c88d718fc4921227b1af6a883d15974a795fb0254536c2840877"
+    }
+  },
+  "artifacts_sha256": {
+    "model.json": "a10ae0bba6ed3a9ecdc83cdf507f85e69b34da47d47556fe3460a86630af7d99",
+    "cases.jsonl": "8e68d7f04a46c2b0549b58047d40e361d294fb344f431e6086248be17c20fcfe",
+    "predictions.jsonl": "04f78c248ab876d266ebd30d7ec1c53cc31883aafee2f0d5bb3da75bbaecc1fd"
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "schema": "partial_original_caption_execution_policy_supervision_v1",
+  "created_date": "2026-10-02",
+  "status": "assistant_source_transcription_for_review_not_new_author_confirmation",
+  "semantics": {
+    "allowed_alternatives_are_positive_permissions": true,
+    "unmentioned_policy_is_unknown_not_negative": true,
+    "OR_alternatives_preserved": true,
+    "no_mutually_exclusive_classifier_targets_created": true,
+    "no_test_case_used_for_fitting": true,
+    "no_runtime_or_model_change": true,
+    "no_profitability_or_exact_fill_inferred": true,
+    "family_permission_does_not_define_global_policy_selector": true
+  },
+  "records": [
+    {
+      "scenario_id": 32,
+      "split": "train",
+      "source_image": "images/1H_32.jpg",
+      "original_image_viewed": true,
+      "observed_caption_verbatim": [
+        "1) ХОРОШАЯ ТВХ, БАР ПОЛНОСТЬЮ ЗАКРЕПИЛСЯ ПОД УРОВНЕМ (ТВХ УКАЗАНА СТРЕЛКОЙ)",
+        "2) ДО ЭТОГО БЫЛ ЛП ДВУМЯ БАРАМИ"
+      ],
+      "allowed_alternatives": [
+        {
+          "family": "full_H1",
+          "execution_policy": "at_confirmation",
+          "description": "The author marks a complete below-level H1 as a permitted entry after a two-bar false breakout."
+        }
+      ],
+      "prerequisite_tags": [
+        "two_bar_false_breakout"
+      ],
+      "limitations": [
+        "The source validates the marked full-bar entry. It does not establish that every earlier qualifying full H1 was forbidden.",
+        "A zone alternative is unmentioned, not a negative label."
+      ],
+      "source_image_sha256": "02465f18c30bfd85e36e63c7b82b12f9d7d97daa149b744524464e4507f2994b",
+      "original_prepared_entry_delay_hours": 6.0,
+      "original_prepared_anchor_within_latest_30h_window": true,
+      "exact_execution_time_relabelled": false
+    },
+    {
+      "scenario_id": 38,
+      "split": "train",
+      "source_image": "images/1H_38.jpg",
+      "original_image_viewed": true,
+      "observed_caption_verbatim": [
+        "1) ОТСУТСТВИЕ РЕАКЦИИ НА ЛП",
+        "2) ПРИЛИПАНИЕ К УРОВНЮ",
+        "3) ПРОТОРГОВКА ВОЗЛЕ УРОВНЯ",
+        "3) ЗАКРЕПЛЕНИЕ БАРА НАД УРОВНЕМ (ОТТУДА ЗАХОДИМ В ЛОНГ)",
+        "ТВХ: КАК ТОЛЬКО бар закрепился над уровнем",
+        "ЗАКРЫТИЕ ДНЕВКИ"
+      ],
+      "allowed_alternatives": [
+        {
+          "family": "full_H1",
+          "execution_policy": "at_confirmation",
+          "description": "Enter as soon as the hourly bar fixes above the level after no false-breakout reaction and trading around the level."
+        }
+      ],
+      "prerequisite_tags": [
+        "no_false_breakout_reaction",
+        "sticking_to_level",
+        "trading_around_level"
+      ],
+      "limitations": [
+        "The repeated number 3 is retained from the caption.",
+        "No numerical chop-duration or distance discriminator is supplied.",
+        "Unmentioned zone waiting remains unknown."
+      ],
+      "source_image_sha256": "4ee89b25881c7c10fe4aefdd3eb3282e6741a03f09260f060865232b57d9549d",
+      "original_prepared_entry_delay_hours": 18.0,
+      "original_prepared_anchor_within_latest_30h_window": true,
+      "exact_execution_time_relabelled": false
+    },
+    {
+      "scenario_id": 45,
+      "split": "train",
+      "source_image": "images/1H_45.jpg",
+      "original_image_viewed": true,
+      "observed_caption_verbatim": [
+        "ТВХ ПОСЛЕ ЗАКРЫТИЯ ЭТОГО БАРА ВОЗЛЕ УРОВНЯ ЛИБО ЖЕ ЧЕРЕЗ ЛОЖНЫЙ ПРОБОЙ (КОТОРОГО НЕ БЫЛО)",
+        "ЗАКРЫТИЕ ДНЕВКИ"
+      ],
+      "allowed_alternatives": [
+        {
+          "family": "selected_H1_close",
+          "execution_policy": "after_selected_bar_close",
+          "description": "Close of the arrow-selected near-level bar."
+        },
+        {
+          "family": "closed_H1_false_breakout",
+          "execution_policy": "after_false_breakout",
+          "description": "Alternative false breakout, which the author says did not occur."
+        }
+      ],
+      "prerequisite_tags": [
+        "near_level_qualitative"
+      ],
+      "limitations": [
+        "The caption does not explicitly call this a complete full-bar confirmation. It is excluded from full-H1 execution policy counts.",
+        "The absent alternative remains permitted supervision, not an observed fill or another successful example."
+      ],
+      "source_image_sha256": "2407543340fe9358146727a92e090ad69b636bdf864e9f5ae0706179aab10b31",
+      "original_prepared_entry_delay_hours": 2.0,
+      "original_prepared_anchor_within_latest_30h_window": true,
+      "exact_execution_time_relabelled": false
+    },
+    {
+      "scenario_id": 92,
+      "split": "train",
+      "source_image": "images/1H_92.jpg",
+      "original_image_viewed": true,
+      "observed_caption_verbatim": [
+        "ТВХ: ПОСЛЕ ЗАКРЫТИЯ ДНЕВКИ, НО Т.К. ДО УРОВНЯ ДАЛЕКО (ОКОЛО 2.5%, ТО ВЫБИРАЕМ НАИБОЛЕЕ БЛИЗКИЙ БАР К УРОВНЮ, ЧТОБЫ ХОТЯ БЫ БЫЛО 0.5% ОТ УРОВНЯ"
+      ],
+      "allowed_alternatives": [
+        {
+          "family": "D1_permission_near_level",
+          "execution_policy": "defer_toward_level_other_tolerance",
+          "description": "D1 permission is present, but distance around 2.5% motivates waiting for the closest near-level bar; caption names 0.5%."
+        }
+      ],
+      "prerequisite_tags": [
+        "far_D1_close"
+      ],
+      "limitations": [
+        "This is positive evidence for delayed proximity in a different scope and with 0.5%, not a 0.2-0.3% full-H1-zone label.",
+        "Choosing the closest future bar is retrospective wording; a live causal first-observed-zone rule cannot be inferred from that superlative.",
+        "The missing closing parenthesis is retained; no precision beyond the caption is added."
+      ],
+      "source_image_sha256": "6111ee55ebdf6604c4974faa6b1e887ef3d0dd15738a80c6df89d64e408100d7",
+      "original_prepared_entry_delay_hours": 2.0,
+      "original_prepared_anchor_within_latest_30h_window": true,
+      "exact_execution_time_relabelled": false
+    },
+    {
+      "scenario_id": 219,
+      "split": "validation",
+      "source_image": "images/1H_219.jpg",
+      "original_image_viewed": true,
+      "observed_caption_verbatim": [
+        "закрытие дневки",
+        "1) прилипание к уровню после закрытия дневки",
+        "2) отсутствие реакции на лп",
+        "твх: после того как бар закрепится под уровнем"
+      ],
+      "allowed_alternatives": [
+        {
+          "family": "full_H1",
+          "execution_policy": "at_confirmation",
+          "description": "Below-level H1 confirmation permits short entry after post-D1 sticking to the line without false-breakout reaction."
+        }
+      ],
+      "prerequisite_tags": [
+        "post_D1_sticking_to_level",
+        "no_false_breakout_reaction"
+      ],
+      "limitations": [
+        "Caption permission does not prove an exact tick or execution price.",
+        "Unmentioned zone waiting remains unknown."
+      ],
+      "source_image_sha256": "79f3ac558da4583039c65034c3e6301683db6b89babbd21ef85ca00db03763d3",
+      "original_prepared_entry_delay_hours": 6.0,
+      "original_prepared_anchor_within_latest_30h_window": true,
+      "exact_execution_time_relabelled": false
+    },
+    {
+      "scenario_id": 357,
+      "split": "validation",
+      "source_image": "images/1H_357.jpg",
+      "original_image_viewed": true,
+      "observed_caption_verbatim": [
+        "закрытие дневки",
+        "ТВХ: после закрепления бара над уровнем т.к. подошли к уровню пн баром, то сразу после пробития не заходим",
+        "если тут выбили по стопу, то повторно перезаходим"
+      ],
+      "allowed_alternatives": [
+        {
+          "family": "full_H1",
+          "execution_policy": "at_confirmation",
+          "description": "Wait for above-level bar confirmation because the approach used a PN bar; immediate initial breakout is explicitly deferred."
+        }
+      ],
+      "explicitly_deferred_modes": [
+        "immediate_initial_breakout_before_full_H1"
+      ],
+      "prerequisite_tags": [
+        "PN_bar_approach"
+      ],
+      "limitations": [
+        "The later conditional reentry after a stop is separate; it is not a second first-entry target.",
+        "A PN-bar threshold is not specified here.",
+        "Do not turn the explicit initial-breakout prohibition into a prohibition of every ATR or zone alternative."
+      ],
+      "source_image_sha256": "ea4ff8555e79e0fc4f2c8c57d818e643b888bfad8f9b4250027b98717247b284",
+      "original_prepared_entry_delay_hours": 20.0,
+      "original_prepared_anchor_within_latest_30h_window": true,
+      "exact_execution_time_relabelled": false
+    },
+    {
+      "scenario_id": 368,
+      "split": "validation",
+      "source_image": "images/1H_368.jpg",
+      "original_image_viewed": true,
+      "observed_caption_verbatim": [
+        "закрытие дневки",
+        "твх: после того как будет пройден 1 атр на часовике или 1 бар закрепится под уровнем",
+        "выбили по стопу, перезаходим заново"
+      ],
+      "allowed_alternatives": [
+        {
+          "family": "one_H1_ATR",
+          "execution_policy": "at_ATR_threshold",
+          "description": "One H1 ATR traversed."
+        },
+        {
+          "family": "full_H1",
+          "execution_policy": "at_confirmation",
+          "description": "One bar fixes below the level."
+        }
+      ],
+      "prerequisite_tags": [],
+      "limitations": [
+        "Both OR branches are positive permissions; no mutually exclusive class is created.",
+        "The stop and subsequent reentry are not live pre-entry features.",
+        "The earliest OR branch requires separate causal market replay; this transcription does not assign its exact time."
+      ],
+      "source_image_sha256": "d62514641f5a3410f433974618ee0fe20214c14af08032309b11193b35c1fbb0",
+      "original_prepared_entry_delay_hours": 9.0,
+      "original_prepared_anchor_within_latest_30h_window": true,
+      "exact_execution_time_relabelled": false
+    },
+    {
+      "scenario_id": 376,
+      "split": "validation",
+      "source_image": "images/1H_376.jpg",
+      "original_image_viewed": true,
+      "observed_caption_verbatim": [
+        "ЗАКРЫТИЕ ДНЕВКИ",
+        "МЫ НЕ ВЗЯЛИ В ЛОНГ, ХОТЬ И БЫЛА НЕБОЛЬШАЯ РЕАКЦИЯ НА ЛП, ПОТОМУ ЧТО ДО УРОВНЯ ОСТАВАЛОСЬ БОЛЕЕ 1%, А ДЛ ТВХ МЕЖДУ ЦЕНОЙ И УРОВНЕМ ДОЛЖНО БЫТЬ МЕНЕЕ 1%",
+        "ТВХ: ПОСЛЕ ПРОХОЖДЕНИЯ 1 АТР НА ЧАСОВИКЕ"
+      ],
+      "allowed_alternatives": [
+        {
+          "family": "one_H1_ATR",
+          "execution_policy": "at_ATR_threshold",
+          "direction": "short",
+          "description": "Short entry after one H1 ATR."
+        }
+      ],
+      "explicitly_deferred_modes": [
+        "long_false_breakout_entry_farther_than_one_percent"
+      ],
+      "prerequisite_tags": [
+        "rejected_far_long_false_breakout",
+        "short_after_ATR"
+      ],
+      "limitations": [
+        "The less-than-1% statement is about a rejected long false-breakout alternative. It does not label a 0.2-0.3% full-H1-zone policy.",
+        "The apparent typo ДЛ is retained.",
+        "No universal distance relaxation is introduced."
+      ],
+      "source_image_sha256": "d982302d8cac28ca945c8a27a2996cdbb1be3cc05ecc825193a540ad731fa93d",
+      "original_prepared_entry_delay_hours": 13.0,
+      "original_prepared_anchor_within_latest_30h_window": true,
+      "exact_execution_time_relabelled": false
+    }
+  ]
+}

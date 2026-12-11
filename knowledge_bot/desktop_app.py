@@ -414,6 +414,9 @@ class MainWindow(QtWidgets.QMainWindow):
         self.resize(1180, 760)
         self._worker: AnalyzeWorker | None = None
         self._symbols_worker: SymbolsWorker | None = None
+        self._catalog_worker = None
+        self._catalog_dialog = None
+        self._closing_catalog = False
         self._execution_engines: dict[str, exec_layer.ExecutionEngine] = {}
         self._last_close: float | None = None
         self._chart_price_bounds: tuple[float, float] | None = None
@@ -476,6 +479,13 @@ class MainWindow(QtWidgets.QMainWindow):
         self.inflection_info = QtWidgets.QLabel("Выберите тип уровней: каждая кнопка загружает график самостоятельно.")
         self.inflection_info.setWordWrap(True)
         layout.addLayout(review_row)
+        catalog_row = QtWidgets.QHBoxLayout()
+        self.show_catalog_btn = QtWidgets.QPushButton("Каталог обучения")
+        self.show_catalog_btn.setToolTip("Открыть проверенный архивный разбор уровней с дневными барами")
+        self.show_catalog_btn.clicked.connect(self._open_saved_formation_catalog)
+        catalog_row.addWidget(self.show_catalog_btn)
+        catalog_row.addStretch()
+        layout.addLayout(catalog_row)
         layout.addWidget(self.inflection_info)
         splitter = QtWidgets.QSplitter(QtCore.Qt.Horizontal)
         splitter.addWidget(self._build_chart())
@@ -750,6 +760,53 @@ class MainWindow(QtWidgets.QMainWindow):
                        self.show_paranormal_btn):
             button.setEnabled(enabled)
 
+    def _open_saved_formation_catalog(self) -> None:
+        # Separate offline view: no discovery, feedback, chart state or orders.
+        from catalog_dialog import CatalogLoadWorker
+        if self._catalog_worker is not None:
+            return
+        if self._catalog_dialog is not None and self._catalog_dialog.isVisible():
+            self._catalog_dialog.raise_()
+            self._catalog_dialog.activateWindow()
+            return
+        self.show_catalog_btn.setEnabled(False)
+        self.statusBar().showMessage("Открываю сохранённый каталог обучения...")
+        self._catalog_worker = CatalogLoadWorker(self)
+        self._catalog_worker.loaded.connect(self._catalog_loaded)
+        self._catalog_worker.failed.connect(self._catalog_failed)
+        self._catalog_worker.finished.connect(self._catalog_load_finished)
+        self._catalog_worker.start()
+
+    def _catalog_loaded(self, payload: dict) -> None:
+        from catalog_dialog import CatalogDialog
+        if self._closing_catalog:
+            return
+        if self._catalog_dialog is not None:
+            self._catalog_dialog.deleteLater()
+        self._catalog_dialog = CatalogDialog(payload, bar_item_type=OHLCBarItem, parent=self)
+        self._catalog_dialog.show()
+        self.statusBar().showMessage(f"Открыт архивный каталог на {payload['as_of_label']}.")
+
+    def _catalog_failed(self, message: str) -> None:
+        self.statusBar().showMessage(f"Не удалось открыть каталог: {message}")
+
+    def _catalog_load_finished(self) -> None:
+        worker, self._catalog_worker = self._catalog_worker, None
+        if worker is not None:
+            worker.deleteLater()
+        self.show_catalog_btn.setEnabled(True)
+        if self._closing_catalog:
+            self.close()
+
+    def closeEvent(self, event) -> None:
+        # Finish the short local read asynchronously before destroying its thread.
+        if self._catalog_worker is not None:
+            self._closing_catalog = True
+            self._catalog_worker.requestInterruption()
+            event.ignore()
+            return
+        super().closeEvent(event)
+
     def _on_fetch(self, review_mode='all_levels') -> None:
         # QPushButton.clicked may pass a checked boolean.
         if not isinstance(review_mode, str):
@@ -817,7 +874,7 @@ class MainWindow(QtWidgets.QMainWindow):
                     for lv in self._inflection_levels]
             self.analysis_view.setPlainText(
                 f"BTCUSDT · 1d · сохранённый набор из 31 уровня\n"
-                f"Свечи по {result['review_as_of']}. Порог тела паранормального бара: 1,6 ATR.\n"
+                f"Свечи по {result['review_as_of']}. ПН-бар: полный диапазон High–Low от 1,8 авторского ATR.\n"
                 + history_note
                 + "Все зеркальные и лимитные уровни после отбора силы и расстояния 1,5%, "
                   "до применения удалений отдельных уровней. Отбора по близости к вашим линиям нет.\n"

@@ -1,0 +1,112 @@
+{
+  "schema": "independent_case260_supervision_quarantine_review_v1",
+  "created_utc": "2026-10-08T06:35:38.724478+00:00",
+  "all_checks_passed": true,
+  "blocking_findings": [],
+  "scope": "Independent read/code review plus label equality, source hash, normalization and poison-selection checks; no full refit repeated",
+  "author_scope": {
+    "exact_three_latest_quotes_match_saved_sources": true,
+    "conditional_permission_and_engineering_choice_disclosed": true,
+    "all260_labels_quarantined_not_negative": true,
+    "no_short_or_wait_label_invented": true,
+    "early_LONG_and_compression_retained_as_context": true,
+    "D1_tie_H1_hierarchy_preserved": true,
+    "no_repeat1400_question_needed": true
+  },
+  "label_checks": {
+    "physical_states": 2433,
+    "physical_scenarios": 404,
+    "quarantined_case_states": 15,
+    "changed_states": [
+      {
+        "scenario_id": 260,
+        "cutoff_ms": 1745157600000,
+        "old_label": "long",
+        "new_label": "unlabelled",
+        "split": "train"
+      }
+    ],
+    "all_other_rows_unchanged": true,
+    "features_and_snapshots_unchanged_within_each_schema": true,
+    "groups_splits_unchanged": true,
+    "validation_test_exactly_unchanged": true,
+    "control_candidate_identical_key_group_split_label": true,
+    "label_counts": {
+      "short": 155,
+      "unlabelled": 1920,
+      "long": 238,
+      "wait": 120
+    }
+  },
+  "model_checks": [
+    {
+      "model": "model.json",
+      "feature_schema": "joint_closed_context_author_ATR_003percent_v2",
+      "feature_count": 185,
+      "fitted_states": 427,
+      "fitted_scenarios": 328,
+      "normalization_independently_reconstructed": true,
+      "regularization": 0.1,
+      "poison_reports_verified_against_frozen_code": true,
+      "full_train_not_repeated_by_this_independent_review": true
+    },
+    {
+      "model": "model_legacy_refit.json",
+      "feature_schema": "joint_closed_context_two_sided_approach_v1",
+      "feature_count": 185,
+      "fitted_states": 427,
+      "fitted_scenarios": 328,
+      "normalization_independently_reconstructed": true,
+      "regularization": 0.1,
+      "poison_reports_verified_against_frozen_code": true,
+      "full_train_not_repeated_by_this_independent_review": true
+    }
+  ],
+  "source_verification_counts": {
+    "source_sha256": 450,
+    "code_sha256": 179,
+    "original_models_sha256": 31
+  },
+  "additional_baseline_model_related_artifacts_verified": 55,
+  "historical_control_models_not_covered_by_glob_but_verified_here": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/model_legacy_refit.json": "7a9c383b26e050311b2a2546a1240540d169327d25439237048f46da64c6909a"
+  },
+  "nonblocking_findings": [
+    {
+      "id": "N1",
+      "issue": "Originals glob '*model.json' omits names such as model_legacy_refit.json",
+      "impact": "No historical write is performed; independent review separately verifies all baseline model-related JSON hashes including omitted controls.",
+      "resolved_for_this_checkpoint_by": "independent baseline artifacts verification",
+      "future_hardening": "Use baseline model paths or include model*.json in the inventory."
+    }
+  ],
+  "limitations": [
+    "Historical accepted weights still contain260; quarantine applies to separately versioned refits and the new supervision view.",
+    "Author-ATR and legacy schemas intentionally have different numerical values; each preserves its prior feature definition. Labels, identities, groups and splits match.",
+    "Final model normalization uses labelled train+validation after regularization selection using train fitting and validation scoring. Test and unknown rows are excluded.",
+    "Producer completed full train poison repetitions. Independent review verifies code, masks and immutable reports without repeating fitting.",
+    "No runtime case filter, direction override or automatic promotion is introduced. Full public-executor evaluation and promotion are separate work."
+  ],
+  "production_code_matches_published_checkpoint": true,
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/fitting_verification.json": "03136b29732bae1bdcae1a9a714f6cd82497a9687e5e41d91beba3fbc30f1b13",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/label_verification.json": "882588bcd0e3bcf4d3e7f390a3161d691b67d39dcdbc7979e2d7cc9ce0c6d104",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/author_instruction.json": "6e7f81c9a293884c38a69a36355a973cf35e9a88edee8f3c43b7d06689047a0a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_readiness_resume_20261008/author260_no_reaction_context.json": "e24d1a19f6918559f2ac8e0a5181378868d58daf3952197903dd057357c69a42",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_readiness_resume_20261008/author_D1_tie_clarification.json": "d981884d1cdb320e1634b03f5e19640a42399349580cd18a5139f237ee0c09d8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/source_checkpoint/TRAINING_STATE.json": "f6de5983acb104e42c5481f292097a9fac9607c6d3d6cb4298a59f6e3396cfb9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/model.json": "f25776cc4013b8bda642b6c601bf712f889c175c7a4725654c1fea1ee4662bd5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/model_legacy_refit.json": "65bd411f285bafd5e4eabd59505f0cbba7cb8e682a120cb2c5e30d543fdd0874",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/prepare_and_refit.py": "73dd355813891ce09e87b296f94e5e92d94e4873a52892ff9d91e1d49b974150",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/training_states.jsonl": "67ecf35f4aeb47f5aa2c9a4b7639095147076498c989e6f0ffa030d1e7027eb5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/label_corrections.json": "ba36945c660836a23aa2e321d63b1d070b0ee4224a526928030e7b1e6e7f19d2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/fitting.json": "dbf298a5e5b7c7b5071df38aad8a5f37f4b3cb0b1453ecfb3028b41b92528c2f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/fitting_legacy_control.json": "1f545eab955b1cfcf83a12cac3843d1a14f9d25dcbe61cb78acb4bae573abd6f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/train_author_ATR_model.py": "2f5838477934a87554c8900dd6df5056b614c03712717f07ebba5e94a5ae950a",
+    "knowledge_bot/train_unified_setup_candidate.py": "c72c8c2aac9c90756c0e7eb57de6bb63bcf206bbc9d6f8783f71e8876bb7f05e",
+    "knowledge_bot/unified_setup_pipeline.py": "1582923c05c9e025ad6e46bd8136fa1a40dab34563d9003b788a224882f34700",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/training_states.jsonl": "882703f96051567f072fc38af520ce98b0ba25b51442299da3105913a48edc6e"
+  },
+  "previous_models_or_reports_changed": false,
+  "automatic_order_execution_allowed": false
+}

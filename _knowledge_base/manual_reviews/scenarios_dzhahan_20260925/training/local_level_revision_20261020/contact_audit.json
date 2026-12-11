@@ -1,0 +1,1743 @@
+{
+  "schema": "101333_native_contacts_closed_OHLC_audit_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "702_source_701_closed_1_excluded": true,
+    "actual_cutoff_matches_snapshot": true,
+    "all_saved_events_and_known_indices_closed": true,
+    "saved_event_prices_match_raw_wicks": true,
+    "three_ordinary_contacts_one_exact_two_near": true,
+    "only_one_exact_OHLC_price_across_closed_history": true,
+    "May13_is47_above_underreach_not_penetration": true,
+    "legacy_exact_count_is_precise_count_not_exact_price": true,
+    "Nov8_contact_adds_no_working_episode": true,
+    "no_LP_or_chop_is_an_ordinary_confirmation": true,
+    "qualification_May18_not_claimed_earliest_discovery": true,
+    "baseline_already_rejects101333_by100688": true,
+    "author_restores100688_local_without_new_numeric_rule": true,
+    "June9Low_is105252_6": true,
+    "all_bound_inputs_unchanged": true
+  },
+  "scope": {
+    "active_BASE": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/contact_density_review_20261020",
+    "local_offset": 152,
+    "source_rows": 702,
+    "closed_rows": 701,
+    "excluded_unclosed_rows": 1,
+    "snapshot_requested_asof_ms": 1790143200000,
+    "observed_closed_cutoff_UTC": "2026-09-23T00:00:00+00:00",
+    "profile_read_only": true,
+    "full_PN_discovery_or_selector_replay": false,
+    "candidate_runtime_old_artifacts_or_labels_modified": false
+  },
+  "author_reply": {
+    "schema": "author_local_level_restoration_and_weak_neighbor_v1",
+    "source": "Direct user reply in this conversation, 2026-10-20",
+    "verbatim": "101 333 - там только минимум от 15 мая и больше нету касаний? это слабый уровень. А уровень 100 688 я бы оставил как локальный для более аккуратной торговли",
+    "symbol": "BTCUSDT",
+    "interval": "1d",
+    "weak_level": {
+      "price": 101333.0,
+      "origin_date_UTC": "2025-05-15",
+      "wick": "L",
+      "working_selection": false,
+      "foundation_existence": null,
+      "reason": "weak_reviewed_level",
+      "author_question_about_other_contacts_is_not_a_verified_count": true,
+      "automatic_contact_count_to_be_checked_separately": true
+    },
+    "local_level": {
+      "price": 100688.0,
+      "origin_date_UTC": "2025-05-12",
+      "wick": "L",
+      "working_selection_permitted": true,
+      "author_requested_local_retention": true,
+      "major_level_required": false,
+      "usage_role": "local",
+      "tradeability_caveat_verbatim": "для более аккуратной торговли",
+      "supersedes_source": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/contact_density_review_20261020/author_100688_exclusion.json",
+      "supersedes_active_label_id": "A20261020_100688_CONTEXTUAL_EXCLUSION",
+      "caution_execution_rule_defined": false,
+      "new_risk_stop_target_or_numeric_spacing_rule": null
+    },
+    "accepted_upper_wick_104203_9_changed": false,
+    "BTC_3_5_percent_rule_still_revoked": true,
+    "no_universal_two_contact_or_LP_tail_ban": true,
+    "algorithm_change_claimed": false
+  },
+  "summary": "Native profile has3 ordinary contacts: May13 near-touch, May15 exact Low, Nov8 near-touch. Only May15 exactly equals101333. This does not contradict the author's working-strength rejection; native confirmation geometry and sufficient strength are different judgments.",
+  "ordinary_contacts": [
+    {
+      "global_index": 203,
+      "date_UTC": "2025-05-13T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 102746.0,
+        "high": 104949.9,
+        "low": 101380.0,
+        "close": 104070.6
+      },
+      "wick_price": 101380.0,
+      "signed_wick_minus_level": 47.0,
+      "absolute_gap": 47.0,
+      "absolute_gap_percent": 0.04638173151885368,
+      "exact_price": false,
+      "directional_geometry": "underreach",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 51,
+      "role": "near_touch",
+      "confirms_level": true,
+      "entry_context_only": false,
+      "saved_event_price": 101380.0,
+      "contact_rule": "close_wick",
+      "gap_ATR": 0.023478399872117656,
+      "contact_known": {
+        "global_index": 203,
+        "bar_open_UTC": "2025-05-13T00:00:00Z",
+        "known_after_close_UTC": "2025-05-14T00:00:00+00:00"
+      },
+      "reaction_confirmed": {
+        "global_index": 208,
+        "bar_open_UTC": "2025-05-18T00:00:00Z",
+        "known_after_close_UTC": "2025-05-19T00:00:00+00:00"
+      },
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true,
+      "distance_limits_existing": {
+        "ATR": 0.08,
+        "price_fraction": 0.0015
+      },
+      "stopping_context": {
+        "index": 203,
+        "kind": "L",
+        "basis": "clean_hold",
+        "tail_atr": 0.6823722175598451,
+        "arrival_atr": 1.0172141629700693,
+        "hold_indices": [
+          203,
+          205
+        ],
+        "known_index": 205,
+        "formation_chop": []
+      },
+      "working_episodes_starting_here": [
+        {
+          "index": 203,
+          "end_index": 212,
+          "best": {
+            "index": 203,
+            "known_index": 212,
+            "kind": "L",
+            "distance_atr": 5.152010150661393,
+            "efficiency": 0.706283170689949,
+            "quality": 2.825132682759796,
+            "stopping_context": {
+              "basis": "clean_hold",
+              "tail_atr": 0.6823722175598451,
+              "arrival_atr": 1.0172141629700693,
+              "hold_indices": [
+                203,
+                205
+              ],
+              "known_index": 205,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "global_index": 205,
+      "date_UTC": "2025-05-15T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 103445.0,
+        "high": 104203.9,
+        "low": 101333.0,
+        "close": 103710.0
+      },
+      "wick_price": 101333.0,
+      "signed_wick_minus_level": 0.0,
+      "absolute_gap": 0.0,
+      "absolute_gap_percent": 0.0,
+      "exact_price": true,
+      "directional_geometry": "exact",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 53,
+      "role": "touch",
+      "confirms_level": true,
+      "entry_context_only": false,
+      "saved_event_price": 101333.0,
+      "contact_rule": "close_wick",
+      "gap_ATR": 0.0,
+      "contact_known": {
+        "global_index": 205,
+        "bar_open_UTC": "2025-05-15T00:00:00Z",
+        "known_after_close_UTC": "2025-05-16T00:00:00+00:00"
+      },
+      "reaction_confirmed": {
+        "global_index": 208,
+        "bar_open_UTC": "2025-05-18T00:00:00Z",
+        "known_after_close_UTC": "2025-05-19T00:00:00+00:00"
+      },
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true,
+      "distance_limits_existing": {
+        "ATR": 0.08,
+        "price_fraction": 0.0015
+      },
+      "stopping_context": {
+        "index": 205,
+        "kind": "L",
+        "basis": "clean_hold",
+        "tail_atr": 0.7187878622867803,
+        "arrival_atr": -0.23789427828525542,
+        "hold_indices": [
+          203,
+          205
+        ],
+        "known_index": 205,
+        "formation_chop": []
+      },
+      "working_episodes_starting_here": []
+    },
+    {
+      "global_index": 382,
+      "date_UTC": "2025-11-08T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 103300.5,
+        "high": 103378.7,
+        "low": 101408.7,
+        "close": 102268.6
+      },
+      "wick_price": 101408.7,
+      "signed_wick_minus_level": 75.69999999999709,
+      "absolute_gap": 75.69999999999709,
+      "absolute_gap_percent": 0.0747041931058955,
+      "exact_price": false,
+      "directional_geometry": "underreach",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 230,
+      "role": "near_touch",
+      "confirms_level": true,
+      "entry_context_only": false,
+      "saved_event_price": 101408.7,
+      "contact_rule": "close_wick",
+      "gap_ATR": 0.016810492234306983,
+      "contact_known": {
+        "global_index": 382,
+        "bar_open_UTC": "2025-11-08T00:00:00Z",
+        "known_after_close_UTC": "2025-11-09T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true,
+      "distance_limits_existing": {
+        "ATR": 0.08,
+        "price_fraction": 0.0015
+      },
+      "stopping_context": {
+        "index": 382,
+        "kind": "L",
+        "basis": null,
+        "tail_atr": 0.19095564428376852,
+        "arrival_atr": 0.1187393685295144,
+        "hold_indices": [],
+        "known_index": 382,
+        "formation_chop": [
+          {
+            "indices": [
+              378,
+              379
+            ],
+            "kind": "L",
+            "role": "repeated_wick_sweeps"
+          }
+        ]
+      },
+      "working_episodes_starting_here": []
+    }
+  ],
+  "counts_and_field_semantics": {
+    "native_ordinary_contact_count": 3,
+    "exact_OHLC_price_contact_count": 1,
+    "exact_OHLC_global_indices": [
+      205
+    ],
+    "precise_contact_count": 2,
+    "precise_global_indices": [
+      205,
+      382
+    ],
+    "precise_means_gap_at_most_existing_0_02ATR": true,
+    "legacy_top_level_exact_touch_count": 2,
+    "legacy_assignment": "level_discovery.py:1235 assigns profile.precise_contact_count to Level.exact_touch_count",
+    "misleading_legacy_name_is_not_used_as_exact_OHLC_count_here": true,
+    "all_saved_event_rows": 22,
+    "role_row_counts": {
+      "false_breakout": 10,
+      "near_touch": 2,
+      "touch": 1,
+      "chop": 9
+    },
+    "distinct_endpoint_counts_by_role": {
+      "false_breakout": 5,
+      "near_touch": 2,
+      "touch": 1,
+      "chop": 9
+    },
+    "LP_rows_include_six_foreign_parent_records_for_one_Oct10_endpoint": true,
+    "LP_and_chop_rows_not_added_to_contact_count": true
+  },
+  "all_saved_profile_events": [
+    {
+      "global_index": 202,
+      "date_UTC": "2025-05-12T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 104080.0,
+        "high": 105842.1,
+        "low": 100688.0,
+        "close": 102746.0
+      },
+      "wick_price": 100688.0,
+      "signed_wick_minus_level": -645.0,
+      "absolute_gap": 645.0,
+      "absolute_gap_percent": 0.636515251694907,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 50,
+      "role": "false_breakout",
+      "confirms_level": false,
+      "entry_context_only": true,
+      "saved_event_price": 100688.0,
+      "contact_rule": null,
+      "gap_ATR": 0.31315848246798006,
+      "contact_known": {
+        "global_index": 202,
+        "bar_open_UTC": "2025-05-12T00:00:00Z",
+        "known_after_close_UTC": "2025-05-13T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 203,
+      "date_UTC": "2025-05-13T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 102746.0,
+        "high": 104949.9,
+        "low": 101380.0,
+        "close": 104070.6
+      },
+      "wick_price": 101380.0,
+      "signed_wick_minus_level": 47.0,
+      "absolute_gap": 47.0,
+      "absolute_gap_percent": 0.04638173151885368,
+      "exact_price": false,
+      "directional_geometry": "underreach",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 51,
+      "role": "near_touch",
+      "confirms_level": true,
+      "entry_context_only": false,
+      "saved_event_price": 101380.0,
+      "contact_rule": "close_wick",
+      "gap_ATR": 0.023478399872117656,
+      "contact_known": {
+        "global_index": 203,
+        "bar_open_UTC": "2025-05-13T00:00:00Z",
+        "known_after_close_UTC": "2025-05-14T00:00:00+00:00"
+      },
+      "reaction_confirmed": {
+        "global_index": 208,
+        "bar_open_UTC": "2025-05-18T00:00:00Z",
+        "known_after_close_UTC": "2025-05-19T00:00:00+00:00"
+      },
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true,
+      "distance_limits_existing": {
+        "ATR": 0.08,
+        "price_fraction": 0.0015
+      },
+      "stopping_context": {
+        "index": 203,
+        "kind": "L",
+        "basis": "clean_hold",
+        "tail_atr": 0.6823722175598451,
+        "arrival_atr": 1.0172141629700693,
+        "hold_indices": [
+          203,
+          205
+        ],
+        "known_index": 205,
+        "formation_chop": []
+      },
+      "working_episodes_starting_here": [
+        {
+          "index": 203,
+          "end_index": 212,
+          "best": {
+            "index": 203,
+            "known_index": 212,
+            "kind": "L",
+            "distance_atr": 5.152010150661393,
+            "efficiency": 0.706283170689949,
+            "quality": 2.825132682759796,
+            "stopping_context": {
+              "basis": "clean_hold",
+              "tail_atr": 0.6823722175598451,
+              "arrival_atr": 1.0172141629700693,
+              "hold_indices": [
+                203,
+                205
+              ],
+              "known_index": 205,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "global_index": 205,
+      "date_UTC": "2025-05-15T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 103445.0,
+        "high": 104203.9,
+        "low": 101333.0,
+        "close": 103710.0
+      },
+      "wick_price": 101333.0,
+      "signed_wick_minus_level": 0.0,
+      "absolute_gap": 0.0,
+      "absolute_gap_percent": 0.0,
+      "exact_price": true,
+      "directional_geometry": "exact",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 53,
+      "role": "touch",
+      "confirms_level": true,
+      "entry_context_only": false,
+      "saved_event_price": 101333.0,
+      "contact_rule": "close_wick",
+      "gap_ATR": 0.0,
+      "contact_known": {
+        "global_index": 205,
+        "bar_open_UTC": "2025-05-15T00:00:00Z",
+        "known_after_close_UTC": "2025-05-16T00:00:00+00:00"
+      },
+      "reaction_confirmed": {
+        "global_index": 208,
+        "bar_open_UTC": "2025-05-18T00:00:00Z",
+        "known_after_close_UTC": "2025-05-19T00:00:00+00:00"
+      },
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true,
+      "distance_limits_existing": {
+        "ATR": 0.08,
+        "price_fraction": 0.0015
+      },
+      "stopping_context": {
+        "index": 205,
+        "kind": "L",
+        "basis": "clean_hold",
+        "tail_atr": 0.7187878622867803,
+        "arrival_atr": -0.23789427828525542,
+        "hold_indices": [
+          203,
+          205
+        ],
+        "known_index": 205,
+        "formation_chop": []
+      },
+      "working_episodes_starting_here": []
+    },
+    {
+      "global_index": 226,
+      "date_UTC": "2025-06-05T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 104630.0,
+        "high": 105866.7,
+        "low": 100350.0,
+        "close": 101455.2
+      },
+      "wick_price": 100350.0,
+      "signed_wick_minus_level": -983.0,
+      "absolute_gap": 983.0,
+      "absolute_gap_percent": 0.9700689804900674,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 74,
+      "role": "chop",
+      "confirms_level": false,
+      "entry_context_only": false,
+      "saved_event_price": 100350.0,
+      "contact_rule": null,
+      "gap_ATR": 0.44718405968519637,
+      "contact_known": {
+        "global_index": 227,
+        "bar_open_UTC": "2025-06-06T00:00:00Z",
+        "known_after_close_UTC": "2025-06-07T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 227,
+      "date_UTC": "2025-06-06T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 101455.2,
+        "high": 105320.4,
+        "low": 101046.0,
+        "close": 104227.5
+      },
+      "wick_price": 101046.0,
+      "signed_wick_minus_level": -287.0,
+      "absolute_gap": 287.0,
+      "absolute_gap_percent": 0.28322461587044695,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 75,
+      "role": "chop",
+      "confirms_level": false,
+      "entry_context_only": false,
+      "saved_event_price": 101046.0,
+      "contact_rule": null,
+      "gap_ATR": 0.1420890556771261,
+      "contact_known": {
+        "global_index": 227,
+        "bar_open_UTC": "2025-06-06T00:00:00Z",
+        "known_after_close_UTC": "2025-06-07T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 242,
+      "date_UTC": "2025-06-21T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 103243.9,
+        "high": 103949.9,
+        "low": 100800.0,
+        "close": 102083.9
+      },
+      "wick_price": 100800.0,
+      "signed_wick_minus_level": -533.0,
+      "absolute_gap": 533.0,
+      "absolute_gap_percent": 0.52598857233083,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 90,
+      "role": "false_breakout",
+      "confirms_level": false,
+      "entry_context_only": true,
+      "saved_event_price": 100800.0,
+      "contact_rule": null,
+      "gap_ATR": 0.16551458577878816,
+      "contact_known": {
+        "global_index": 242,
+        "bar_open_UTC": "2025-06-21T00:00:00Z",
+        "known_after_close_UTC": "2025-06-22T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 243,
+      "date_UTC": "2025-06-22T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 102083.9,
+        "high": 103347.0,
+        "low": 98125.0,
+        "close": 100904.3
+      },
+      "wick_price": 98125.0,
+      "signed_wick_minus_level": -3208.0,
+      "absolute_gap": 3208.0,
+      "absolute_gap_percent": 3.1657998874996296,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 91,
+      "role": "chop",
+      "confirms_level": false,
+      "entry_context_only": false,
+      "saved_event_price": 98125.0,
+      "contact_rule": null,
+      "gap_ATR": 0.8436199923211652,
+      "contact_known": {
+        "global_index": 243,
+        "bar_open_UTC": "2025-06-22T00:00:00Z",
+        "known_after_close_UTC": "2025-06-23T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 244,
+      "date_UTC": "2025-06-23T00:00:00Z",
+      "kind": "H",
+      "OHLC": {
+        "open": 100904.3,
+        "high": 106024.8,
+        "low": 99581.0,
+        "close": 105283.5
+      },
+      "wick_price": 106024.8,
+      "signed_wick_minus_level": 4691.800000000003,
+      "absolute_gap": 4691.800000000003,
+      "absolute_gap_percent": 4.630081020003359,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 92,
+      "role": "chop",
+      "confirms_level": false,
+      "entry_context_only": false,
+      "saved_event_price": 106024.8,
+      "contact_rule": null,
+      "gap_ATR": 1.2940112196548075,
+      "contact_known": {
+        "global_index": 244,
+        "bar_open_UTC": "2025-06-23T00:00:00Z",
+        "known_after_close_UTC": "2025-06-24T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 353,
+      "date_UTC": "2025-10-10T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 121603.0,
+        "high": 122490.0,
+        "low": 101045.9,
+        "close": 112732.5
+      },
+      "wick_price": 101045.9,
+      "signed_wick_minus_level": -287.1000000000058,
+      "absolute_gap": 287.1000000000058,
+      "absolute_gap_percent": 0.28332330040559917,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 201,
+      "role": "false_breakout",
+      "confirms_level": false,
+      "entry_context_only": true,
+      "saved_event_price": 101045.9,
+      "contact_rule": null,
+      "gap_ATR": 0.0779028371719469,
+      "contact_known": {
+        "global_index": 353,
+        "bar_open_UTC": "2025-10-10T00:00:00Z",
+        "known_after_close_UTC": "2025-10-11T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "research_causally_retained_PN_subset",
+      "foreign_parent_price": 105252.6,
+      "foreign_parent_origin_index": 230,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 353,
+      "date_UTC": "2025-10-10T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 121603.0,
+        "high": 122490.0,
+        "low": 101045.9,
+        "close": 112732.5
+      },
+      "wick_price": 101045.9,
+      "signed_wick_minus_level": -287.1000000000058,
+      "absolute_gap": 287.1000000000058,
+      "absolute_gap_percent": 0.28332330040559917,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 201,
+      "role": "false_breakout",
+      "confirms_level": false,
+      "entry_context_only": true,
+      "saved_event_price": 101045.9,
+      "contact_rule": null,
+      "gap_ATR": 0.0779028371719469,
+      "contact_known": {
+        "global_index": 353,
+        "bar_open_UTC": "2025-10-10T00:00:00Z",
+        "known_after_close_UTC": "2025-10-11T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "research_causally_retained_PN_subset",
+      "foreign_parent_price": 105320.4,
+      "foreign_parent_origin_index": 227,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 353,
+      "date_UTC": "2025-10-10T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 121603.0,
+        "high": 122490.0,
+        "low": 101045.9,
+        "close": 112732.5
+      },
+      "wick_price": 101045.9,
+      "signed_wick_minus_level": -287.1000000000058,
+      "absolute_gap": 287.1000000000058,
+      "absolute_gap_percent": 0.28332330040559917,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 201,
+      "role": "false_breakout",
+      "confirms_level": false,
+      "entry_context_only": true,
+      "saved_event_price": 101045.9,
+      "contact_rule": null,
+      "gap_ATR": 0.0779028371719469,
+      "contact_known": {
+        "global_index": 353,
+        "bar_open_UTC": "2025-10-10T00:00:00Z",
+        "known_after_close_UTC": "2025-10-11T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "research_causally_retained_PN_subset",
+      "foreign_parent_price": 109740.9,
+      "foreign_parent_origin_index": 253,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 353,
+      "date_UTC": "2025-10-10T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 121603.0,
+        "high": 122490.0,
+        "low": 101045.9,
+        "close": 112732.5
+      },
+      "wick_price": 101045.9,
+      "signed_wick_minus_level": -287.1000000000058,
+      "absolute_gap": 287.1000000000058,
+      "absolute_gap_percent": 0.28332330040559917,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 201,
+      "role": "false_breakout",
+      "confirms_level": false,
+      "entry_context_only": true,
+      "saved_event_price": 101045.9,
+      "contact_rule": null,
+      "gap_ATR": 0.0779028371719469,
+      "contact_known": {
+        "global_index": 353,
+        "bar_open_UTC": "2025-10-10T00:00:00Z",
+        "known_after_close_UTC": "2025-10-11T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "research_causally_retained_PN_subset",
+      "foreign_parent_price": 110450.9,
+      "foreign_parent_origin_index": 261,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 353,
+      "date_UTC": "2025-10-10T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 121603.0,
+        "high": 122490.0,
+        "low": 101045.9,
+        "close": 112732.5
+      },
+      "wick_price": 101045.9,
+      "signed_wick_minus_level": -287.1000000000058,
+      "absolute_gap": 287.1000000000058,
+      "absolute_gap_percent": 0.28332330040559917,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 201,
+      "role": "false_breakout",
+      "confirms_level": false,
+      "entry_context_only": true,
+      "saved_event_price": 101045.9,
+      "contact_rule": null,
+      "gap_ATR": 0.0779028371719469,
+      "contact_known": {
+        "global_index": 353,
+        "bar_open_UTC": "2025-10-10T00:00:00Z",
+        "known_after_close_UTC": "2025-10-11T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "research_causally_retained_PN_subset",
+      "foreign_parent_price": 108560.0,
+      "foreign_parent_origin_index": 338,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 353,
+      "date_UTC": "2025-10-10T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 121603.0,
+        "high": 122490.0,
+        "low": 101045.9,
+        "close": 112732.5
+      },
+      "wick_price": 101045.9,
+      "signed_wick_minus_level": -287.1000000000058,
+      "absolute_gap": 287.1000000000058,
+      "absolute_gap_percent": 0.28332330040559917,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 201,
+      "role": "false_breakout",
+      "confirms_level": false,
+      "entry_context_only": true,
+      "saved_event_price": 101045.9,
+      "contact_rule": null,
+      "gap_ATR": 0.0779028371719469,
+      "contact_known": {
+        "global_index": 353,
+        "bar_open_UTC": "2025-10-10T00:00:00Z",
+        "known_after_close_UTC": "2025-10-11T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "research_causally_retained_PN_subset",
+      "foreign_parent_price": 111500.0,
+      "foreign_parent_origin_index": 335,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 378,
+      "date_UTC": "2025-11-04T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 106536.4,
+        "high": 107266.7,
+        "low": 98888.1,
+        "close": 101441.9
+      },
+      "wick_price": 98888.1,
+      "signed_wick_minus_level": -2444.899999999994,
+      "absolute_gap": 2444.899999999994,
+      "absolute_gap_percent": 2.412738199796704,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 226,
+      "role": "chop",
+      "confirms_level": false,
+      "entry_context_only": false,
+      "saved_event_price": 98888.1,
+      "contact_rule": null,
+      "gap_ATR": 0.747826778493517,
+      "contact_known": {
+        "global_index": 379,
+        "bar_open_UTC": "2025-11-05T00:00:00Z",
+        "known_after_close_UTC": "2025-11-06T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 379,
+      "date_UTC": "2025-11-05T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 101441.9,
+        "high": 104500.0,
+        "low": 98894.6,
+        "close": 103835.2
+      },
+      "wick_price": 98894.6,
+      "signed_wick_minus_level": -2438.399999999994,
+      "absolute_gap": 2438.399999999994,
+      "absolute_gap_percent": 2.406323705012182,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 227,
+      "role": "chop",
+      "confirms_level": false,
+      "entry_context_only": false,
+      "saved_event_price": 98894.6,
+      "contact_rule": null,
+      "gap_ATR": 0.6152324531082044,
+      "contact_known": {
+        "global_index": 379,
+        "bar_open_UTC": "2025-11-05T00:00:00Z",
+        "known_after_close_UTC": "2025-11-06T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 380,
+      "date_UTC": "2025-11-06T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 103835.2,
+        "high": 104167.0,
+        "low": 100234.5,
+        "close": 101296.2
+      },
+      "wick_price": 100234.5,
+      "signed_wick_minus_level": -1098.5,
+      "absolute_gap": 1098.5,
+      "absolute_gap_percent": 1.0840496185842716,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 228,
+      "role": "chop",
+      "confirms_level": false,
+      "entry_context_only": false,
+      "saved_event_price": 100234.5,
+      "contact_rule": null,
+      "gap_ATR": 0.24412955645537673,
+      "contact_known": {
+        "global_index": 380,
+        "bar_open_UTC": "2025-11-06T00:00:00Z",
+        "known_after_close_UTC": "2025-11-07T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 381,
+      "date_UTC": "2025-11-07T00:00:00Z",
+      "kind": "H",
+      "OHLC": {
+        "open": 101296.2,
+        "high": 104047.6,
+        "low": 99201.8,
+        "close": 103300.5
+      },
+      "wick_price": 104047.6,
+      "signed_wick_minus_level": 2714.600000000006,
+      "absolute_gap": 2714.600000000006,
+      "absolute_gap_percent": 2.6788903910868185,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 229,
+      "role": "chop",
+      "confirms_level": false,
+      "entry_context_only": false,
+      "saved_event_price": 104047.6,
+      "contact_rule": null,
+      "gap_ATR": 0.6669713319770834,
+      "contact_known": {
+        "global_index": 381,
+        "bar_open_UTC": "2025-11-07T00:00:00Z",
+        "known_after_close_UTC": "2025-11-08T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 382,
+      "date_UTC": "2025-11-08T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 103300.5,
+        "high": 103378.7,
+        "low": 101408.7,
+        "close": 102268.6
+      },
+      "wick_price": 101408.7,
+      "signed_wick_minus_level": 75.69999999999709,
+      "absolute_gap": 75.69999999999709,
+      "absolute_gap_percent": 0.0747041931058955,
+      "exact_price": false,
+      "directional_geometry": "underreach",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 230,
+      "role": "near_touch",
+      "confirms_level": true,
+      "entry_context_only": false,
+      "saved_event_price": 101408.7,
+      "contact_rule": "close_wick",
+      "gap_ATR": 0.016810492234306983,
+      "contact_known": {
+        "global_index": 382,
+        "bar_open_UTC": "2025-11-08T00:00:00Z",
+        "known_after_close_UTC": "2025-11-09T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true,
+      "distance_limits_existing": {
+        "ATR": 0.08,
+        "price_fraction": 0.0015
+      },
+      "stopping_context": {
+        "index": 382,
+        "kind": "L",
+        "basis": null,
+        "tail_atr": 0.19095564428376852,
+        "arrival_atr": 0.1187393685295144,
+        "hold_indices": [],
+        "known_index": 382,
+        "formation_chop": [
+          {
+            "indices": [
+              378,
+              379
+            ],
+            "kind": "L",
+            "role": "repeated_wick_sweeps"
+          }
+        ]
+      },
+      "working_episodes_starting_here": []
+    },
+    {
+      "global_index": 383,
+      "date_UTC": "2025-11-09T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 102268.6,
+        "high": 105442.9,
+        "low": 101237.3,
+        "close": 104665.0
+      },
+      "wick_price": 101237.3,
+      "signed_wick_minus_level": -95.69999999999709,
+      "absolute_gap": 95.69999999999709,
+      "absolute_gap_percent": 0.09444110013519494,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 231,
+      "role": "false_breakout",
+      "confirms_level": false,
+      "entry_context_only": true,
+      "saved_event_price": 101237.3,
+      "contact_rule": null,
+      "gap_ATR": 0.018695422844751244,
+      "contact_known": {
+        "global_index": 383,
+        "bar_open_UTC": "2025-11-09T00:00:00Z",
+        "known_after_close_UTC": "2025-11-10T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 386,
+      "date_UTC": "2025-11-12T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 103009.7,
+        "high": 105316.9,
+        "low": 100741.8,
+        "close": 101595.6
+      },
+      "wick_price": 100741.8,
+      "signed_wick_minus_level": -591.1999999999971,
+      "absolute_gap": 591.1999999999971,
+      "absolute_gap_percent": 0.5834229717860885,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 234,
+      "role": "false_breakout",
+      "confirms_level": false,
+      "entry_context_only": true,
+      "saved_event_price": 100741.8,
+      "contact_rule": null,
+      "gap_ATR": 0.1507186669861869,
+      "contact_known": {
+        "global_index": 386,
+        "bar_open_UTC": "2025-11-12T00:00:00Z",
+        "known_after_close_UTC": "2025-11-13T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    },
+    {
+      "global_index": 387,
+      "date_UTC": "2025-11-13T00:00:00Z",
+      "kind": "L",
+      "OHLC": {
+        "open": 101595.6,
+        "high": 104031.9,
+        "low": 97931.0,
+        "close": 99629.0
+      },
+      "wick_price": 97931.0,
+      "signed_wick_minus_level": -3402.0,
+      "absolute_gap": 3402.0,
+      "absolute_gap_percent": 3.357247885683835,
+      "exact_price": false,
+      "directional_geometry": "penetration",
+      "distance_is_not_automatically_piercing": true,
+      "local_index": 235,
+      "role": "chop",
+      "confirms_level": false,
+      "entry_context_only": false,
+      "saved_event_price": 97931.0,
+      "contact_rule": null,
+      "gap_ATR": 0.8201266109629864,
+      "contact_known": {
+        "global_index": 387,
+        "bar_open_UTC": "2025-11-13T00:00:00Z",
+        "known_after_close_UTC": "2025-11-14T00:00:00+00:00"
+      },
+      "reaction_confirmed": null,
+      "context_source": "native_same_quote_profile",
+      "foreign_parent_price": null,
+      "foreign_parent_origin_index": null,
+      "role_count_is_not_a_count_of_independent_contact_bars": true
+    }
+  ],
+  "full_closed_history_geometry": {
+    "outer_price_envelope_fraction": 0.002,
+    "source": "Existing StructureParams.confirmed_near_price_fraction; necessary envelope only",
+    "all_wicks_inside_outer_envelope": [
+      {
+        "global_index": 47,
+        "date_UTC": "2024-12-08T00:00:00Z",
+        "kind": "H",
+        "OHLC": {
+          "open": 99913.0,
+          "high": 101464.8,
+          "low": 98729.1,
+          "close": 101186.8
+        },
+        "wick_price": 101464.8,
+        "signed_wick_minus_level": 131.8000000000029,
+        "absolute_gap": 131.8000000000029,
+        "absolute_gap_percent": 0.13006621732308618,
+        "exact_price": false,
+        "directional_geometry": "penetration",
+        "distance_is_not_automatically_piercing": true,
+        "in_configured_native_window": false,
+        "saved_profile_roles": [],
+        "not_a_new_automatic_contact": true
+      },
+      {
+        "global_index": 48,
+        "date_UTC": "2024-12-09T00:00:00Z",
+        "kind": "H",
+        "OHLC": {
+          "open": 101186.8,
+          "high": 101296.1,
+          "low": 93888.0,
+          "close": 97329.0
+        },
+        "wick_price": 101296.1,
+        "signed_wick_minus_level": -36.89999999999418,
+        "absolute_gap": 36.89999999999418,
+        "absolute_gap_percent": 0.03641459346905172,
+        "exact_price": false,
+        "directional_geometry": "underreach",
+        "distance_is_not_automatically_piercing": true,
+        "in_configured_native_window": false,
+        "saved_profile_roles": [],
+        "not_a_new_automatic_contact": true
+      },
+      {
+        "global_index": 54,
+        "date_UTC": "2024-12-15T00:00:00Z",
+        "kind": "L",
+        "OHLC": {
+          "open": 101419.9,
+          "high": 105338.2,
+          "low": 101243.4,
+          "close": 104515.6
+        },
+        "wick_price": 101243.4,
+        "signed_wick_minus_level": -89.60000000000582,
+        "absolute_gap": 89.60000000000582,
+        "absolute_gap_percent": 0.08842134349126723,
+        "exact_price": false,
+        "directional_geometry": "penetration",
+        "distance_is_not_automatically_piercing": true,
+        "in_configured_native_window": false,
+        "saved_profile_roles": [],
+        "not_a_new_automatic_contact": true
+      },
+      {
+        "global_index": 93,
+        "date_UTC": "2025-01-23T00:00:00Z",
+        "kind": "L",
+        "OHLC": {
+          "open": 103670.4,
+          "high": 106875.0,
+          "low": 101205.1,
+          "close": 103862.4
+        },
+        "wick_price": 101205.1,
+        "signed_wick_minus_level": -127.89999999999418,
+        "absolute_gap": 127.89999999999418,
+        "absolute_gap_percent": 0.12621752045236417,
+        "exact_price": false,
+        "directional_geometry": "penetration",
+        "distance_is_not_automatically_piercing": true,
+        "in_configured_native_window": false,
+        "saved_profile_roles": [],
+        "not_a_new_automatic_contact": true
+      },
+      {
+        "global_index": 99,
+        "date_UTC": "2025-01-29T00:00:00Z",
+        "kind": "L",
+        "OHLC": {
+          "open": 101278.0,
+          "high": 104777.0,
+          "low": 101265.3,
+          "close": 103700.0
+        },
+        "wick_price": 101265.3,
+        "signed_wick_minus_level": -67.69999999999709,
+        "absolute_gap": 67.69999999999709,
+        "absolute_gap_percent": 0.06680943029417573,
+        "exact_price": false,
+        "directional_geometry": "penetration",
+        "distance_is_not_automatically_piercing": true,
+        "in_configured_native_window": false,
+        "saved_profile_roles": [],
+        "not_a_new_automatic_contact": true
+      },
+      {
+        "global_index": 101,
+        "date_UTC": "2025-01-31T00:00:00Z",
+        "kind": "L",
+        "OHLC": {
+          "open": 104684.6,
+          "high": 105998.0,
+          "low": 101468.4,
+          "close": 102377.6
+        },
+        "wick_price": 101468.4,
+        "signed_wick_minus_level": 135.39999999999418,
+        "absolute_gap": 135.39999999999418,
+        "absolute_gap_percent": 0.13361886058835146,
+        "exact_price": false,
+        "directional_geometry": "underreach",
+        "distance_is_not_automatically_piercing": true,
+        "in_configured_native_window": false,
+        "saved_profile_roles": [],
+        "not_a_new_automatic_contact": true
+      },
+      {
+        "global_index": 103,
+        "date_UTC": "2025-02-02T00:00:00Z",
+        "kind": "H",
+        "OHLC": {
+          "open": 100576.5,
+          "high": 101410.0,
+          "low": 95994.3,
+          "close": 97645.7
+        },
+        "wick_price": 101410.0,
+        "signed_wick_minus_level": 77.0,
+        "absolute_gap": 77.0,
+        "absolute_gap_percent": 0.07598709206280284,
+        "exact_price": false,
+        "directional_geometry": "penetration",
+        "distance_is_not_automatically_piercing": true,
+        "in_configured_native_window": false,
+        "saved_profile_roles": [],
+        "not_a_new_automatic_contact": true
+      },
+      {
+        "global_index": 203,
+        "date_UTC": "2025-05-13T00:00:00Z",
+        "kind": "L",
+        "OHLC": {
+          "open": 102746.0,
+          "high": 104949.9,
+          "low": 101380.0,
+          "close": 104070.6
+        },
+        "wick_price": 101380.0,
+        "signed_wick_minus_level": 47.0,
+        "absolute_gap": 47.0,
+        "absolute_gap_percent": 0.04638173151885368,
+        "exact_price": false,
+        "directional_geometry": "underreach",
+        "distance_is_not_automatically_piercing": true,
+        "in_configured_native_window": true,
+        "saved_profile_roles": [
+          {
+            "role": "near_touch",
+            "confirms_level": true,
+            "foreign_parent_price": null
+          }
+        ],
+        "not_a_new_automatic_contact": true
+      },
+      {
+        "global_index": 205,
+        "date_UTC": "2025-05-15T00:00:00Z",
+        "kind": "L",
+        "OHLC": {
+          "open": 103445.0,
+          "high": 104203.9,
+          "low": 101333.0,
+          "close": 103710.0
+        },
+        "wick_price": 101333.0,
+        "signed_wick_minus_level": 0.0,
+        "absolute_gap": 0.0,
+        "absolute_gap_percent": 0.0,
+        "exact_price": true,
+        "directional_geometry": "exact",
+        "distance_is_not_automatically_piercing": true,
+        "in_configured_native_window": true,
+        "saved_profile_roles": [
+          {
+            "role": "touch",
+            "confirms_level": true,
+            "foreign_parent_price": null
+          }
+        ],
+        "not_a_new_automatic_contact": true
+      },
+      {
+        "global_index": 382,
+        "date_UTC": "2025-11-08T00:00:00Z",
+        "kind": "L",
+        "OHLC": {
+          "open": 103300.5,
+          "high": 103378.7,
+          "low": 101408.7,
+          "close": 102268.6
+        },
+        "wick_price": 101408.7,
+        "signed_wick_minus_level": 75.69999999999709,
+        "absolute_gap": 75.69999999999709,
+        "absolute_gap_percent": 0.0747041931058955,
+        "exact_price": false,
+        "directional_geometry": "underreach",
+        "distance_is_not_automatically_piercing": true,
+        "in_configured_native_window": true,
+        "saved_profile_roles": [
+          {
+            "role": "near_touch",
+            "confirms_level": true,
+            "foreign_parent_price": null
+          }
+        ],
+        "not_a_new_automatic_contact": true
+      },
+      {
+        "global_index": 383,
+        "date_UTC": "2025-11-09T00:00:00Z",
+        "kind": "L",
+        "OHLC": {
+          "open": 102268.6,
+          "high": 105442.9,
+          "low": 101237.3,
+          "close": 104665.0
+        },
+        "wick_price": 101237.3,
+        "signed_wick_minus_level": -95.69999999999709,
+        "absolute_gap": 95.69999999999709,
+        "absolute_gap_percent": 0.09444110013519494,
+        "exact_price": false,
+        "directional_geometry": "penetration",
+        "distance_is_not_automatically_piercing": true,
+        "in_configured_native_window": true,
+        "saved_profile_roles": [
+          {
+            "role": "false_breakout",
+            "confirms_level": false,
+            "foreign_parent_price": null
+          }
+        ],
+        "not_a_new_automatic_contact": true
+      }
+    ],
+    "all_exact_price_wicks": [
+      {
+        "global_index": 205,
+        "date_UTC": "2025-05-15T00:00:00Z",
+        "kind": "L",
+        "OHLC": {
+          "open": 103445.0,
+          "high": 104203.9,
+          "low": 101333.0,
+          "close": 103710.0
+        },
+        "wick_price": 101333.0,
+        "signed_wick_minus_level": 0.0,
+        "absolute_gap": 0.0,
+        "absolute_gap_percent": 0.0,
+        "exact_price": true,
+        "directional_geometry": "exact",
+        "distance_is_not_automatically_piercing": true
+      }
+    ],
+    "bars_whose_HL_range_contains_line": 40,
+    "range_crossings_are_not_wick_contacts": true,
+    "prewindow_matches_not_silently_added_as_native_contacts": true,
+    "additional_geometry_does_not_establish_author_working_strength": true
+  },
+  "specific_June9_check": {
+    "bar": {
+      "open_time": "2025-06-09T00:00:00Z",
+      "open_time_ms": 1749427200000,
+      "open": 105670.8,
+      "high": 110660.8,
+      "low": 105252.6,
+      "close": 110219.9,
+      "volume": 104403.417,
+      "close_time_ms": 1749427200000,
+      "evidence_source": "botArtjahan\\_knowledge_base\\manual_reviews\\inflection_algorithm_v2\\candles_before.json"
+    },
+    "global_index": 230,
+    "Low101530_exists_in_any_closed_bar": false,
+    "no_claim_of_a_missing_101530_contact": true
+  },
+  "evidence_clocks": {
+    "origin_quote_known_after_close": {
+      "global_index": 205,
+      "bar_open_UTC": "2025-05-15T00:00:00Z",
+      "known_after_close_UTC": "2025-05-16T00:00:00+00:00"
+    },
+    "May13_quote_known_after_close": {
+      "global_index": 203,
+      "bar_open_UTC": "2025-05-13T00:00:00Z",
+      "known_after_close_UTC": "2025-05-14T00:00:00+00:00"
+    },
+    "May13_May15_clean_hold_known_after_close": {
+      "global_index": 205,
+      "bar_open_UTC": "2025-05-15T00:00:00Z",
+      "known_after_close_UTC": "2025-05-16T00:00:00+00:00"
+    },
+    "saved_structural_qualification": {
+      "global_index": 208,
+      "bar_open_UTC": "2025-05-18T00:00:00Z",
+      "known_after_close_UTC": "2025-05-19T00:00:00+00:00"
+    },
+    "saved_best_working_episode_known_after_close": {
+      "global_index": 212,
+      "bar_open_UTC": "2025-05-22T00:00:00Z",
+      "known_after_close_UTC": "2025-05-23T00:00:00+00:00"
+    },
+    "later_Nov8_contact_known_after_close": {
+      "global_index": 382,
+      "bar_open_UTC": "2025-11-08T00:00:00Z",
+      "known_after_close_UTC": "2025-11-09T00:00:00+00:00"
+    },
+    "first_actual_full_engine_candidate_availability_established": false,
+    "earlier_prefix_discovery_replayed": false,
+    "qualification_time_is_evidence_lower_bound_not_earliest_selection": true
+  },
+  "working_evidence": {
+    "record": {
+      "price": 101333.0,
+      "bsu_index": 205,
+      "bsu_time": "2025-05-15T00:00:00+00:00",
+      "decision": "rejected",
+      "reasons": [
+        "too_close_to_stronger_level"
+      ],
+      "strength_score": 4.516050163423802,
+      "reaction_episodes": [
+        {
+          "index": 203,
+          "end_index": 212,
+          "best": {
+            "index": 203,
+            "known_index": 212,
+            "kind": "L",
+            "distance_atr": 5.152010150661393,
+            "efficiency": 0.706283170689949,
+            "quality": 2.825132682759796,
+            "stopping_context": {
+              "basis": "clean_hold",
+              "tail_atr": 0.6823722175598451,
+              "arrival_atr": 1.0172141629700693,
+              "hold_indices": [
+                203,
+                205
+              ],
+              "known_index": 205,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        }
+      ],
+      "clean_contact_count": 3,
+      "min_distance_percent": 1.5,
+      "confirmed_inflection": false,
+      "interaction_chopping": {
+        "runs": [
+          {
+            "indices": [
+              226,
+              227
+            ],
+            "kind": "L",
+            "role": "repeated_wick_sweeps"
+          },
+          {
+            "indices": [
+              243,
+              244
+            ]
+          },
+          {
+            "indices": [
+              378,
+              379
+            ],
+            "kind": "L",
+            "role": "repeated_wick_sweeps"
+          }
+        ],
+        "crossing_count": 6,
+        "interaction_count": 18,
+        "fraction": 0.3333333333333333
+      },
+      "origin_evidence": {
+        "valid": true,
+        "bsu_body_atr": 0.09018881794791514,
+        "dense_group": null,
+        "original_foundation_valid": true,
+        "own_mirror_research_route": false,
+        "own_mirror_witness": null,
+        "confirmed_PN_research_route": false,
+        "PN_route_known_index": null,
+        "PN_route_is_subset_not_universal_rule": true,
+        "own_reactions": [
+          {
+            "index": 205,
+            "end_index": 212,
+            "best": {
+              "index": 205,
+              "known_index": 212,
+              "kind": "L",
+              "distance_atr": 3.510046693984237,
+              "efficiency": 0.7724715945263747,
+              "quality": 2.711411366564034,
+              "stopping_context": {
+                "basis": "clean_hold",
+                "tail_atr": 0.7187878622867803,
+                "arrival_atr": -0.23789427828525542,
+                "hold_indices": [
+                  203,
+                  205
+                ],
+                "known_index": 205,
+                "formation_chop": []
+              },
+              "entry_gain_excluded_atr": 0.0
+            }
+          }
+        ],
+        "stopped_movements": [
+          {
+            "index": 203,
+            "known_index": 212,
+            "body_atr": 0.6616912440554721,
+            "arrival_atr": 1.0172141629700693,
+            "magnitude": 1.0172141629700693
+          }
+        ],
+        "stopped_movement_score": 1.0172141629700693,
+        "density_score": 0.0,
+        "arrival_strength_score": 1.0172141629700693,
+        "body_strength_evidence": [
+          {
+            "index": 203,
+            "known_index": 212,
+            "body_atr": 0.6616912440554721,
+            "weight": 0.7652471714856196,
+            "sources": [
+              "ordinary_reaction"
+            ],
+            "contributes_to_score": true
+          },
+          {
+            "index": 205,
+            "known_index": 212,
+            "body_atr": 0.09018881794791514,
+            "weight": 0.14178947954165083,
+            "sources": [
+              "price_origin"
+            ],
+            "contributes_to_score": true
+          }
+        ],
+        "body_strength_score": 0.9070366510272705,
+        "body_strength_rule": "2.5 * body_atr / (body_atr + 1.5); top 2 distinct ordinary bars",
+        "strength_bonus": 1.9242508139973398
+      },
+      "type_confluence": {
+        "types": [
+          "limit_level"
+        ],
+        "type_count": 1,
+        "strength_bonus": 0.0
+      },
+      "stopping_contacts": [
+        {
+          "index": 203,
+          "kind": "L",
+          "basis": "clean_hold",
+          "tail_atr": 0.6823722175598451,
+          "arrival_atr": 1.0172141629700693,
+          "hold_indices": [
+            203,
+            205
+          ],
+          "known_index": 205,
+          "formation_chop": []
+        },
+        {
+          "index": 205,
+          "kind": "L",
+          "basis": "clean_hold",
+          "tail_atr": 0.7187878622867803,
+          "arrival_atr": -0.23789427828525542,
+          "hold_indices": [
+            203,
+            205
+          ],
+          "known_index": 205,
+          "formation_chop": []
+        },
+        {
+          "index": 382,
+          "kind": "L",
+          "basis": null,
+          "tail_atr": 0.19095564428376852,
+          "arrival_atr": 0.1187393685295144,
+          "hold_indices": [],
+          "known_index": 382,
+          "formation_chop": [
+            {
+              "indices": [
+                378,
+                379
+              ],
+              "kind": "L",
+              "role": "repeated_wick_sweeps"
+            }
+          ]
+        }
+      ],
+      "stronger_price": 100688.0,
+      "gap_percent": 0.6405927220721437
+    },
+    "one_shared_May_departure_not_two_independent_reactions": true,
+    "Nov8_is_geometric_confirmation_without_a_working_stopping_basis": true
+  },
+  "label_revision_effect_without_code_change": {
+    "old100688_exclusion_source": {
+      "schema": "author_contextual_neighbor_exclusion_v1",
+      "source": "Direct reply to the clarification question in this conversation, 2026-10-20",
+      "question": "По BTC 100 688: расстояние до 97 963,2 — около 2,78%, до 104 203,9 — около 3,49%. Правильно ли, что 100 688 исключаем из рабочего набора из-за этих соседей, или пока сохраняем с замечанием о близости?",
+      "verbatim_answer": "Исключаем 100 688",
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "price": 100688.0,
+      "origin_date_UTC": "2025-05-12",
+      "origin_wick": "low",
+      "working_selection": false,
+      "foundation_existence": null,
+      "reason": "too_close_to_reviewed_neighbors_97963_2_and_104203_9",
+      "scope": "Exclude this reviewed line from the working set in the stated neighborhood; not a denial of its possible foundation or a universal price blacklist.",
+      "neighbor_working_status_changed": false,
+      "minimum_spacing_percent_assigned": null,
+      "minimum_spacing_ATR_assigned": null,
+      "BTC_3_5_percent_rule_still_revoked": true,
+      "algorithm_change_claimed": false
+    },
+    "old_label_superseded_by_current_reply": true,
+    "100688_current_decision": "kept",
+    "101333_current_decision": "rejected",
+    "101333_rejected_due_to": 100688.0,
+    "selection_membership_already_matches_new_local_retention_and_weak_neighbor_reply": true,
+    "local_caution_is_not_an_implemented_execution_rule": true,
+    "no_claim_full_algorithm_or_other_pending_strength_targets_solved": true
+  },
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_level_revision_20261020/contact_audit.py": "77e7a4a7d595649d33e3696804ea6e269f3732b5fea3ba50fae7990fad5dee43",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_level_revision_20261020/author_reply.json": "93a0368b00141e5f29eff881901e1b5315add8b497062d0236675cbc667e94e4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/contact_density_review_20261020/result/preselection.json": "420ae9d578b42fb5dfc602609300c7f6f0d34e7a7ada3d6bf318625561358eeb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/contact_density_review_20261020/result/snapshot.json": "baf037e731286745fbd149681e0c8a1700a1e76a31f31a22c9e2f5e1c4bbe8cf",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/contact_density_review_20261020/candidate/engine/level_structure.py": "dbe306af6ff3c11c9ce4519b7d39ec2d9146880b3d8a8f356ce1f78f56e3acf8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/contact_density_review_20261020/candidate/engine/level_discovery.py": "410027df85574b7cdf3c6b0094cb729366bcef25078510d1e6340af5206375a8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/contact_density_review_20261020/candidate/engine/level_selection.py": "8af210e735bf423b67f412cc74f504da40136e4aa93d089059ec9884d86688fc",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/contact_density_review_20261020/author_100688_exclusion.json": "b385ad645a0e69425a8a2e79d5759787f4534bc837a62d662c719a46df646128"
+  }
+}

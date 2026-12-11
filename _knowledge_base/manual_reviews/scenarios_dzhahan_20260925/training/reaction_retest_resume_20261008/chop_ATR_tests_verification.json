@@ -1,0 +1,34 @@
+{
+  "schema": "reviewed_chop_ATR_family_verification_v1",
+  "created_utc": "2026-10-08T09:09:42.646630+00:00",
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "source_sha256": {
+    "knowledge_bot/scenario_reviewed_chop_atr.py": "3e7e45ce228ef8dba409983ee706b8c3f86e0ecbc23c44abbac6dc699492d5da",
+    "tests/test_reviewed_chop_atr.py": "9919c8690a206d769a032f4b3ee67fbab64eae6bfd7de6f391a0e8f8d05012cf",
+    "knowledge_bot/scenario_author_atr.py": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f",
+    "knowledge_bot/scenario_breakout_state.py": "5dabd90b3a84b66b2e63a6cd2e8d066300a3a9ac4396adff7517c8057e7dca38",
+    "knowledge_bot/daily_false_breakout_pipeline.py": "d3ca367df244700baee42dedc31dfc589d102384eef5d59f579f824211c4f81c",
+    "knowledge_bot/scenario_prior_atr_chop.py": "0d6a5fa6b2a29de4400b1e0867247e276a50d60546a8201431e07a5ab4136ce9",
+    "knowledge_bot/scenario_setup_expiry.py": "8d18b9233b777161828ac7fd84279255b492cf37d13a91d4e740fc6803947e4f",
+    "knowledge_bot/scenario_daily_direction_guard.py": "e75b1bbdfd735d51d8baa67b0b7be137ce612c6350cb9370fcbd220661839e49",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/reaction_retest_resume_20261008/author_chop_ATR_instruction.json": "fa5304ffef21286cec3ef5bc8276710bc16eca293024e2bd5cc9911b7e7750e9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/reaction_retest_resume_20261008/review_inputs.json": "5c522906c6e0d98ec7bea1ab7422a13eefcecedfe9116ceb8543369049943e3c"
+  },
+  "source_changes_during_tests": [],
+  "log_sha256": "c91512e8fcd0234d57291397b8f515b625a6c3cbf4303a93ae5f2f11059f71f9",
+  "checks": [
+    "Actual causal chop first observed02:00 in185 and04:00 in307; old03/06 review clocks absent.",
+    "Earlier quote equal to one H1ATR permits the reviewed direction; these synthetic quotes are unit probes, not claimed exchange observations.",
+    "Both directions, no ongoing-hour high/low fill, missing quote waits, closed-prefix future poison parity.",
+    "Later fullH1 alone cannot bypass pendingATR; an earlier observed chop remains evidenced.",
+    "Exact source/market/D1/level/ledger/recount/authorATR/canonicalcycle checks.",
+    "Original30hdeadline and canonical dedup; no-review exact parity and no input mutation.",
+    "Explicit confirmation zone/retest preserves its own already-satisfied execution; its WAIT remains WAIT. Pending prior195 restriction cannot be bypassed by ATR."
+  ],
+  "implementation_scope": "Source-reviewed family selection; automatic observation/ATRtrigger. No new general no-reaction detector or D1vote.",
+  "historical_existing_files_modified_by_this_work": false,
+  "automatic_order_execution_allowed": false,
+  "full_corpus_and_real_M1_replay": "Root-owned separate evaluation; not claimed by this focused report."
+}

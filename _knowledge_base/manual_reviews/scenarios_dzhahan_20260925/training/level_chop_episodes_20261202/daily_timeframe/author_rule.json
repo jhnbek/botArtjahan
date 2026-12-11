@@ -1,0 +1,60 @@
+{
+  "source": "direct_author_message",
+  "verbatim": "распил на дневке заканчивается на дневных барах, на часовик мы не смотрим когда речь идет о распиле на дневке",
+  "confirmed_timeframe": "D1",
+  "release": "closed D1 wholly above or wholly below the level",
+  "intraday_H1_can_end_D1_chop": false,
+  "prior_rule": "author_chop_end_20261124/author_reply.json",
+  "prior_chop_definition": "level_chop_context_20261014/author_instruction.json",
+  "knowledge_sources": "author_chop_end_20261124/method_sources.json",
+  "closed_D1_scope": "level_chop_episodes_20261202/daily_timeframe/btc.json",
+  "corpus": "level_chop_episodes_20261202/daily_timeframe/corpus.json",
+  "active_weights_changed": false,
+  "unconfirmed": [],
+  "release_clarification": {
+    "verbatim": "1. Распил заканчивается, когда бар полностью находится за уровнем или под уровнем (и он никак не касается уровня). Это же все расписано в базе данных",
+    "source": "direct_author_message",
+    "timeframe": "D1",
+    "bar_must_be_closed": true,
+    "above": "low > level",
+    "below": "high < level",
+    "exact_touch_keeps_chop": true,
+    "reference": "knowledge/catalog/lectures/1650b5e63e59bd818a8ce3e8d83297c4ad6d5685f8a143cd8008aaa9823d399e/source_unit-0001.md",
+    "reference_lines": [
+      79,
+      85
+    ]
+  },
+  "independent_daily_setups": "level_chop_episodes_20261202/daily_timeframe/author_64_90.json",
+  "latest_verified_corpus": "level_chop_episodes_20261202/daily_timeframe/corpus_closed_D1.json",
+  "superseded_open_D1_onset": {
+    "verbatim": "по поводу 114 710: распил - это когда два бара и более подряд пересекли уровень. там распил начинается сразу же как второй бар касается уровня",
+    "timeframe": "D1",
+    "first_bar": "previous closed daily bar crossed the level",
+    "second_bar": "first observed touch, including exact contact, during the immediately following UTC day",
+    "closed_second_bar_required": false,
+    "source": "direct_author_message",
+    "prior_closed_two_bar_LP_rule": "level_chop_context_20261014/author_instruction.json",
+    "entry_filter_scope": "Conditional local level supplied by the level selector. Active chop is observed on ordinary levels too; they retain independent entry rules.",
+    "minute_replay": "level_chop_episodes_20261202/daily_timeframe/btc_onset.json",
+    "local_30h_replay": "level_chop_episodes_20261202/daily_timeframe/oct27_30h_after.json",
+    "scope_check": {
+      "normal_levels": "level_chop_episodes_20261202/daily_timeframe/corpus_onset.json",
+      "all_levels_treated_as_conditional_local": "level_chop_episodes_20261202/daily_timeframe/corpus_onset_comparison.json",
+      "additional_signals_blocked_by_blanket_filter": 22,
+      "of_which_previously_labelled_entries": 12,
+      "unchanged_normal_level_actions_vs_prior_replay": 2433
+    }
+  },
+  "onset": {
+    "verbatim": "Я бы вошел в лонг после закрепления Н1. Дневной распил считатеся только тогда, когда две дневки подряд закрылись с распилом. А в данном случае у нас только одна дневка коснулась уровня, а вторая дневка ещё не была закрыта. Поэтому распила там нету до тех пор, пока вторая дневка не закроется",
+    "source": "level_chop_episodes_20261202/remaining_levels/closed_D1_review.json",
+    "timeframe": "D1",
+    "closed_second_bar_required": true,
+    "first_bar": "previous completed D1 crossed level",
+    "second_bar": "immediately following completed D1 crosses or touches level; preserve isolated two-bar LP with a separated prebar",
+    "known_at": "close time of second D1 in UTC",
+    "scope": "all levels including local",
+    "closed_D1_checks": "level_chop_episodes_20261202/daily_timeframe/btc_closed_D1.json"
+  }
+}

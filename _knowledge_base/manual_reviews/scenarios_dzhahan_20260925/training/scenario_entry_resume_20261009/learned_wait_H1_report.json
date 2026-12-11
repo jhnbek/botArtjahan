@@ -1,0 +1,3065 @@
+{
+  "schema": "positive_learned_wait_original_30h_closed_H1_scan_v1",
+  "all_checks_passed": true,
+  "model_sha256": "00f70deddf7b287e7993919d8bed2732e9972f0c9597f230f47d74fc8db4597c",
+  "cases": 26,
+  "selected_scenario_ids": [
+    3,
+    4,
+    12,
+    14,
+    20,
+    42,
+    44,
+    74,
+    88,
+    97,
+    98,
+    150,
+    166,
+    218,
+    230,
+    239,
+    247,
+    290,
+    346,
+    351,
+    363,
+    380,
+    388,
+    389,
+    407,
+    408
+  ],
+  "public_calls": 806,
+  "grid": "H1 close quotes at offsets0..29h; offset30 is expiry control only",
+  "current_reviews_preserved": true,
+  "supervision_excluded260_not_scored": true,
+  "no_future_M1_or_H1_high_low_used_as_price_event": true,
+  "signals_are_not_fills": true,
+  "latest_positive_label_actions_reproduced": true,
+  "status_counts": {
+    "same_direction_signal_before_label_point": 1,
+    "no_same_direction_signal_on_closed_H1_grid": 15,
+    "same_direction_signal_after_label_point": 10
+  },
+  "results": [
+    {
+      "scenario_id": 3,
+      "symbol": "BTCUSDT",
+      "split": "train",
+      "level": 79466.23394699038,
+      "label": "long",
+      "label_cutoff_ms": 1777903200000,
+      "label_cutoff_utc": "2026-05-04T14:00:00+00:00",
+      "signal_daily_open_ms": 1777766400000,
+      "original_start_ms": 1777852800000,
+      "original_deadline_ms": 1777960800000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1777903200000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": "repeat_entry",
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 3,
+        "reviewed": true,
+        "decision_bar_x": 741,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": 707,
+        "daily_close_verified": true,
+        "usable_for_entry_training": true,
+        "approximate_decision": true,
+        "reference_level_y": 206,
+        "reason": "Daily close is the black down arrow at x707. First TVX at x629 is before that close and is not selected; author explicitly marks a repeated TVX at x742. Use only completed bars before that repeated entry hour.",
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "input_ohlc_policy": "strictly_before_entry_hour",
+        "entry_variant": "repeat_entry",
+        "earlier_entry_labels_require_review": true,
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_3.jpg",
+        "source_sha256": "c9135e4a8babae303100f2ce1d81c9a016e5e27e483034cd238ea0151892f55a",
+        "image_width": 911,
+        "image_height": 521,
+        "coordinate_refinement": {
+          "decision_bar_x": {
+            "manual_visual_x": 742,
+            "nearest_bar_stem_x": 741
+          }
+        },
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": false,
+        "entry_anchor_verification_method": "independent_author_entry_arrow_and_caption",
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false,
+        "wait_interval_review_basis": "Repeated entry; do not label earlier valid first-entry interval as wait."
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1777903200000,
+        "end_ms_exclusive": 1777906800000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": {
+        "at_ms": 1777881600000,
+        "utc": "2026-05-04T08:00:00+00:00",
+        "hour_offset": 8,
+        "price": 79662.5,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "long",
+        "selected_setup": "full_bar_confirmation",
+        "reason": "causal_full_bar_beyond_level",
+        "setup_cycle": "1777766400000:0x1.366a3be3f330bp+16:long"
+      },
+      "consumed_first_chronological_signal": {
+        "at_ms": 1777881600000,
+        "utc": "2026-05-04T08:00:00+00:00",
+        "hour_offset": 8,
+        "price": 79662.5,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "long",
+        "selected_setup": "full_bar_confirmation",
+        "reason": "causal_full_bar_beyond_level",
+        "setup_cycle": "1777766400000:0x1.366a3be3f330bp+16:long"
+      },
+      "first_raw_signal_per_side": {
+        "long": {
+          "at_ms": 1777881600000,
+          "utc": "2026-05-04T08:00:00+00:00",
+          "hour_offset": 8,
+          "price": 79662.5,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "full_bar_confirmation",
+          "reason": "causal_full_bar_beyond_level",
+          "setup_cycle": "1777766400000:0x1.366a3be3f330bp+16:long"
+        },
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": {
+          "at_ms": 1777881600000,
+          "utc": "2026-05-04T08:00:00+00:00",
+          "hour_offset": 8,
+          "price": 79662.5,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "full_bar_confirmation",
+          "reason": "causal_full_bar_beyond_level",
+          "setup_cycle": "1777766400000:0x1.366a3be3f330bp+16:long"
+        },
+        "short": null
+      },
+      "raw_signals": [
+        {
+          "at_ms": 1777881600000,
+          "utc": "2026-05-04T08:00:00+00:00",
+          "hour_offset": 8,
+          "price": 79662.5,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "full_bar_confirmation",
+          "reason": "causal_full_bar_beyond_level",
+          "setup_cycle": "1777766400000:0x1.366a3be3f330bp+16:long"
+        },
+        {
+          "at_ms": 1777885200000,
+          "utc": "2026-05-04T09:00:00+00:00",
+          "hour_offset": 9,
+          "price": 79664.5,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "full_bar_confirmation",
+          "reason": "causal_full_bar_beyond_level",
+          "setup_cycle": "1777766400000:0x1.366a3be3f330bp+16:long"
+        },
+        {
+          "at_ms": 1777914000000,
+          "utc": "2026-05-04T17:00:00+00:00",
+          "hour_offset": 17,
+          "price": 79977.5,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1777766400000:0x1.366a3be3f330bp+16:long"
+        }
+      ],
+      "consumed_signals": [
+        {
+          "at_ms": 1777881600000,
+          "utc": "2026-05-04T08:00:00+00:00",
+          "hour_offset": 8,
+          "price": 79662.5,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "full_bar_confirmation",
+          "reason": "causal_full_bar_beyond_level",
+          "setup_cycle": "1777766400000:0x1.366a3be3f330bp+16:long"
+        }
+      ],
+      "reason_counts": {
+        "joint_model_entry_readiness": 3,
+        "extended_first_breakout_just_closed": 1,
+        "causal_full_bar_beyond_level": 20,
+        "learned_wait": 4,
+        "entry_direction_opposes_prerequisite_majority": 1,
+        "closed_full_H1_ended_chop": 1,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "same_direction_signal_before_label_point",
+      "first_same_direction_offset_from_label_hours": -6.0,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Подход снизу к средней линии и выход вверх.",
+        "hourly_entry": "Первый ТВХ над линией после накопления; повторный ТВХ после возврата из глубокого ухода под уровень.",
+        "annotations": [
+          "Автор: поджатие, накопление, обновление лоев.",
+          "Час: сложный ложный пробой, повторный ТВХ; отмечено закрытие дневки."
+        ],
+        "ambiguity": [
+          "Сложный ЛП — термин автора; по текущему правилу последовательность многобарная."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_3.jpg": "ab41adc343a0922ea11503c748a7a2538faa2d00c20afe82c4231791f735d029",
+        "images/1H_3.jpg": "c9135e4a8babae303100f2ce1d81c9a016e5e27e483034cd238ea0151892f55a"
+      }
+    },
+    {
+      "scenario_id": 4,
+      "symbol": "BTCUSDT",
+      "split": "train",
+      "level": 79461.29615937929,
+      "label": "short",
+      "label_cutoff_ms": 1777262400000,
+      "label_cutoff_utc": "2026-04-27T04:00:00+00:00",
+      "signal_daily_open_ms": 1777161600000,
+      "original_start_ms": 1777248000000,
+      "original_deadline_ms": 1777356000000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1777262400000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 4,
+        "reviewed": true,
+        "decision_bar_x": 620,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": 546,
+        "daily_close_verified": true,
+        "usable_for_entry_training": true,
+        "approximate_decision": true,
+        "reference_level_y": 88,
+        "reason": "Daily close dated 26 April is black up arrow x545. Independent right-side arrow points to no-new-low/TVX bar x620. The exact intrabar trigger time is not given; preserve a pre-hour approximation.",
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "input_ohlc_policy": "strictly_before_entry_hour",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_4.jpg",
+        "source_sha256": "7232d2d6feb60c9c92f39653b682ed73e087b95d3e6df3a98d8a7f6ca5cb4982",
+        "image_width": 879,
+        "image_height": 470,
+        "coordinate_refinement": {
+          "daily_close_bar_x": {
+            "manual_visual_x": 545,
+            "nearest_bar_stem_x": 546
+          }
+        },
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": false,
+        "entry_anchor_verification_method": "independent_author_entry_arrow_and_caption",
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1777262400000,
+        "end_ms_exclusive": 1777266000000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "learned_wait": 4,
+        "incoming_extended_approach_or_chop_not_released": 2,
+        "joint_model_entry_readiness": 24,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Отбой вниз от верхней синей линии.",
+        "hourly_entry": "Стрелка после хвостатого касания и серии баров под линией перед падением.",
+        "annotations": [
+          "Автор: откат от уровня.",
+          "Час: хвостатый бар коснулся уровня; не обновились лои; ТВХ сразу после того как не обновили лои; закрытие дневки 26 апреля."
+        ],
+        "ambiguity": [
+          "Для шорта подпись «не обновил лои» выглядит неоднозначно; не заменена на хаи."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_4.jpg": "e952ae4a36a593f0718daa268e23f38780c8dd2b4b6f5fc7cb322dfd7097977e",
+        "images/1H_4.jpg": "7232d2d6feb60c9c92f39653b682ed73e087b95d3e6df3a98d8a7f6ca5cb4982"
+      }
+    },
+    {
+      "scenario_id": 12,
+      "symbol": "ETHUSDT",
+      "split": "train",
+      "level": 2158.595303609664,
+      "label": "short",
+      "label_cutoff_ms": 1779058800000,
+      "label_cutoff_utc": "2026-05-17T23:00:00+00:00",
+      "signal_daily_open_ms": 1778889600000,
+      "original_start_ms": 1778976000000,
+      "original_deadline_ms": 1779084000000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1779058800000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 12,
+        "reviewed": true,
+        "decision_bar_x": 606,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": null,
+        "daily_close_verified": false,
+        "usable_for_entry_training": false,
+        "approximate_decision": true,
+        "reference_level_y": 344,
+        "reason": "Right horizontal arrow localizes the post-accumulation breakdown bar x607. No independent labeled daily-close coordinate is visible; market UTC alignment is needed before admission.",
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "input_ohlc_policy": "strictly_before_entry_hour",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_12.jpg",
+        "source_sha256": "c1fab8a620ba42c69b156ee180052bccd3cf515bac5037162ac4022f28ab97cd",
+        "image_width": 738,
+        "image_height": 567,
+        "coordinate_refinement": {
+          "decision_bar_x": {
+            "manual_visual_x": 607,
+            "nearest_bar_stem_x": 606
+          }
+        },
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": true,
+        "entry_anchor_verification_method": "independent_author_entry_arrow_and_caption",
+        "market_recovery_requirement": "independently_reviewed_signal_D1_closed_no_later_than_entry_state; source_images_and_transforms_unchanged",
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1779058800000,
+        "end_ms_exclusive": 1779062400000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "learned_wait": 24,
+        "extended_first_breakout_just_closed": 1,
+        "causal_full_bar_beyond_level": 5,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Последовательное снижение максимумов к средней линии и пробой вниз.",
+        "hourly_entry": "Стрелка у выхода из второго накопления перед пересечением синей линии вниз.",
+        "annotations": [
+          "Автор: пробой уровня, поджатие сверху, последние 6 баров с понижающимися хаями, закругление сверху.",
+          "Час: два накопления обведены овалом и прямоугольником."
+        ],
+        "ambiguity": [
+          "Точная команда/время ТВХ не подписаны."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_12.jpg": "6f387866d210028d5a75c8c5eb382ecbbeea40869d1db8bbdd7c92aca75936f8",
+        "images/1H_12.jpg": "c1fab8a620ba42c69b156ee180052bccd3cf515bac5037162ac4022f28ab97cd"
+      }
+    },
+    {
+      "scenario_id": 14,
+      "symbol": "ETHUSDT",
+      "split": "train",
+      "level": 2384.0498744916304,
+      "label": "long",
+      "label_cutoff_ms": 1776430800000,
+      "label_cutoff_utc": "2026-04-17T13:00:00+00:00",
+      "signal_daily_open_ms": 1776297600000,
+      "original_start_ms": 1776384000000,
+      "original_deadline_ms": 1776492000000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1776430800000,
+      "approximate_decision": null,
+      "decision_timing": "ambiguous",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 14,
+        "reviewed": true,
+        "original_image_viewed": true,
+        "image_file": "images/1H_14.jpg",
+        "decision_bar_x": null,
+        "decision_timing": "ambiguous",
+        "usable_for_entry_training": false,
+        "reason": "Вертикальная стрелка x305 отмечает закрытие дня. Вход указан позже на горизонтальной стрелке при пробое x448, внутри бара; нельзя включать завершенный пробойный бар.",
+        "signal_x_override_ifneeded": null,
+        "entry_time_resolution": "unresolved",
+        "review_method": "direct_visual_inspection_of_original_JPEG"
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1776430800000,
+        "end_ms_exclusive": 1776434400000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "learned_wait": 4,
+        "joint_model_entry_readiness": 11,
+        "causal_full_bar_beyond_level": 15,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Отмечен дневной выход над верхней линией; следующий бар возвращает вниз.",
+        "hourly_entry": "Часовое поджатие снизу малыми барами; ТВХ сразу после пробития вверх.",
+        "annotations": [
+          "Автор: пробой уровня, выкупной бар.",
+          "Час: поджатие снизу, небольшие бары; закрытие дневки отмечено раньше пробоя."
+        ],
+        "ambiguity": [
+          "Успех/длительность удержания по картинке не измеряются; виден последующий возврат."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_14.jpg": "b77707e9e0ce803ad4360251775f72b6c4583882bf0968c062b350869bddb9bf",
+        "images/1H_14.jpg": "fa1b63ee123fca4eededf6096537b199eb178ee55df425eefbe941d87fd38877"
+      }
+    },
+    {
+      "scenario_id": 20,
+      "symbol": "ETHUSDT",
+      "split": "train",
+      "level": 2158.3302369233925,
+      "label": "long",
+      "label_cutoff_ms": 1773612000000,
+      "label_cutoff_utc": "2026-03-15T22:00:00+00:00",
+      "signal_daily_open_ms": 1773446400000,
+      "original_start_ms": 1773532800000,
+      "original_deadline_ms": 1773640800000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1773612000000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 20,
+        "reviewed": true,
+        "decision_bar_x": 752,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": null,
+        "daily_close_verified": false,
+        "usable_for_entry_training": false,
+        "approximate_decision": true,
+        "reference_level_y": 227,
+        "reason": "Author arrow marks breakout entry x752, but no daily-close annotation is visible. Need market UTC signal-day alignment.",
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "input_ohlc_policy": "strictly_before_entry_hour",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_20.jpg",
+        "source_sha256": "dd33d8e0ce0a3177306512e3ea518dbb96f77a4462c726ff2b45250603de2070",
+        "image_width": 842,
+        "image_height": 533,
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": true,
+        "entry_anchor_verification_method": "independent_author_entry_arrow_and_caption",
+        "market_recovery_requirement": "independently_reviewed_signal_D1_closed_no_later_than_entry_state; source_images_and_transforms_unchanged",
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1773612000000,
+        "end_ms_exclusive": 1773615600000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "joint_model_entry_readiness": 16,
+        "learned_wait": 8,
+        "causal_full_bar_beyond_level": 6,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Дневной пробой верхней линии с закрытием над ней после выкупного бара.",
+        "hourly_entry": "Час: закругление снизу и выход вверх через линию; стрелка у пробойного бара.",
+        "annotations": [
+          "Автор: пробой, предшествующий выкупной бар, закрытие за уровнем.",
+          "Час: ЛП двумя барами (раньше слева), ближний ретест, поджатие снизу, закругление."
+        ],
+        "ambiguity": [
+          "Точный момент ТВХ отдельно не подписан."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_20.jpg": "4607fe2c342200acf05d931936f27408e9e0fc98754ec420c41f8f84efc20545",
+        "images/1H_20.jpg": "dd33d8e0ce0a3177306512e3ea518dbb96f77a4462c726ff2b45250603de2070"
+      }
+    },
+    {
+      "scenario_id": 42,
+      "symbol": "ETHUSDT",
+      "split": "train",
+      "level": 2384.671580060428,
+      "label": "long",
+      "label_cutoff_ms": 1749168000000,
+      "label_cutoff_utc": "2025-06-06T00:00:00+00:00",
+      "signal_daily_open_ms": 1749081600000,
+      "original_start_ms": 1749168000000,
+      "original_deadline_ms": 1749276000000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1749168000000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 42,
+        "reviewed": true,
+        "decision_bar_x": 347,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": 316,
+        "daily_close_verified": true,
+        "usable_for_entry_training": true,
+        "approximate_decision": true,
+        "reference_level_y": 328,
+        "reason": "Black arrow x315 explicitly marks daily close. Wider down-arrow x348 marks later false-breakout entry; use only bars before entry hour.",
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "input_ohlc_policy": "strictly_before_entry_hour",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_42.jpg",
+        "source_sha256": "0ba6c2f4f17f26821e15301ae7f05eff51bb4857ade422861bc078451ded0248",
+        "image_width": 751,
+        "image_height": 489,
+        "coordinate_refinement": {
+          "decision_bar_x": {
+            "manual_visual_x": 348,
+            "nearest_bar_stem_x": 347
+          },
+          "daily_close_bar_x": {
+            "manual_visual_x": 315,
+            "nearest_bar_stem_x": 316
+          }
+        },
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": false,
+        "entry_anchor_verification_method": "independent_author_entry_arrow_and_caption",
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1749168000000,
+        "end_ms_exclusive": 1749171600000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "learned_wait": 30,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Большой красный подход к нижней линии; следующий зеленый тестирует ее и растет.",
+        "hourly_entry": "После закрытия дневки дождаться нижнего прокола; стрелка «заход через ЛП».",
+        "annotations": [
+          "Автор: подошли ПН баром; высокая вероятность разворота на следующий день через ЛП."
+        ],
+        "ambiguity": [
+          "Вероятность — авторская оценка без статистики; ПН не подтвержден."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_42.jpg": "fa14e6658225133c74c7e87274f458aeac1f6fb0dae58216118f3f2d27585036",
+        "images/1H_42.jpg": "0ba6c2f4f17f26821e15301ae7f05eff51bb4857ade422861bc078451ded0248"
+      }
+    },
+    {
+      "scenario_id": 44,
+      "symbol": "ETHUSDT",
+      "split": "train",
+      "level": 1969.3846051015994,
+      "label": "short",
+      "label_cutoff_ms": 1743134400000,
+      "label_cutoff_utc": "2025-03-28T04:00:00+00:00",
+      "signal_daily_open_ms": 1743033600000,
+      "original_start_ms": 1743120000000,
+      "original_deadline_ms": 1743228000000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1743134400000,
+      "approximate_decision": true,
+      "decision_timing": "pre_hour_proxy_not_exact_intrabar_entry",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 44,
+        "entry_override": {
+          "timing": "first_level_breakout_after_daily_close",
+          "alternative_H1_ATR_allowed": true,
+          "source": "training/author_final_entry_corrections_20260929.json"
+        },
+        "decision_timing": "pre_hour_proxy_not_exact_intrabar_entry",
+        "source_kind": "author_entry_override_resolved_against_market_history",
+        "approximate_decision": true
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1743134400000,
+        "end_ms_exclusive": 1743138000000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "learned_wait": 5,
+        "extended_first_breakout_just_closed": 1,
+        "causal_full_bar_beyond_level": 24,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Поджатие к средней линии сверху, затем сильный пробой вниз.",
+        "hourly_entry": "Часовое накопление над линией с понижением максимумов; стрелка на пробойном красном баре.",
+        "annotations": [
+          "Автор: поджатие сверху; после ПН нет отката; хороший запас хода с открытия дня.",
+          "Час: накопление возле уровня, поджатие сверху."
+        ],
+        "ambiguity": [
+          "ПН/запас хода количественно не подтверждены; точная команда ТВХ не дана."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_44.jpg": "1e75211a07965f696f5147d26f75e14fea4b1b6d84f6193ba896816a27b5e754",
+        "images/1H_44.jpg": "fd69d41cc5a116c57ac49165eac62d43beaa28d5cf2bb692f8a6ef57cd1c1bba"
+      }
+    },
+    {
+      "scenario_id": 74,
+      "symbol": "SOLUSDT",
+      "split": "train",
+      "level": 92.25733349509859,
+      "label": "long",
+      "label_cutoff_ms": 1773633600000,
+      "label_cutoff_utc": "2026-03-16T04:00:00+00:00",
+      "signal_daily_open_ms": 1773532800000,
+      "original_start_ms": 1773619200000,
+      "original_deadline_ms": 1773727200000,
+      "entry_resolution": "closed_hourly_bar",
+      "case_decision_time_ms": 1773633600000,
+      "approximate_decision": true,
+      "decision_timing": "closed_hourly_bar",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 74,
+        "entry_override": {
+          "timing": "hour_open_after_closed_breakout",
+          "hour_utc": 4,
+          "source": "training/author_tvx_corrections_20260928.json"
+        },
+        "decision_timing": "closed_hourly_bar",
+        "source_kind": "author_entry_override_resolved_against_market_history",
+        "approximate_decision": true
+      },
+      "tentative_annotation_hour": null,
+      "raw_first_chronological_signal": {
+        "at_ms": 1773637200000,
+        "utc": "2026-03-16T05:00:00+00:00",
+        "hour_offset": 5,
+        "price": 93.59,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "long",
+        "selected_setup": "pre_daily_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_pre_D1_chop",
+        "setup_cycle": "1773532800000:0x1.7107826e86749p+6:long"
+      },
+      "consumed_first_chronological_signal": {
+        "at_ms": 1773637200000,
+        "utc": "2026-03-16T05:00:00+00:00",
+        "hour_offset": 5,
+        "price": 93.59,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "long",
+        "selected_setup": "pre_daily_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_pre_D1_chop",
+        "setup_cycle": "1773532800000:0x1.7107826e86749p+6:long"
+      },
+      "first_raw_signal_per_side": {
+        "long": {
+          "at_ms": 1773637200000,
+          "utc": "2026-03-16T05:00:00+00:00",
+          "hour_offset": 5,
+          "price": 93.59,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "pre_daily_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_pre_D1_chop",
+          "setup_cycle": "1773532800000:0x1.7107826e86749p+6:long"
+        },
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": {
+          "at_ms": 1773637200000,
+          "utc": "2026-03-16T05:00:00+00:00",
+          "hour_offset": 5,
+          "price": 93.59,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "pre_daily_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_pre_D1_chop",
+          "setup_cycle": "1773532800000:0x1.7107826e86749p+6:long"
+        },
+        "short": null
+      },
+      "raw_signals": [
+        {
+          "at_ms": 1773637200000,
+          "utc": "2026-03-16T05:00:00+00:00",
+          "hour_offset": 5,
+          "price": 93.59,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "pre_daily_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_pre_D1_chop",
+          "setup_cycle": "1773532800000:0x1.7107826e86749p+6:long"
+        }
+      ],
+      "consumed_signals": [
+        {
+          "at_ms": 1773637200000,
+          "utc": "2026-03-16T05:00:00+00:00",
+          "hour_offset": 5,
+          "price": 93.59,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "pre_daily_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_pre_D1_chop",
+          "setup_cycle": "1773532800000:0x1.7107826e86749p+6:long"
+        }
+      ],
+      "reason_counts": {
+        "learned_wait": 3,
+        "joint_model_entry_readiness": 2,
+        "closed_full_H1_ended_pre_D1_chop": 1,
+        "causal_full_bar_beyond_level": 24,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "same_direction_signal_after_label_point",
+      "first_same_direction_offset_from_label_hours": 1.0,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Дневной рост закрывается у средней линии, следующий бар идет выше.",
+        "hourly_entry": "Отмечено открытие дневки перед рывком; ТВХ сразу после пробоя линии вверх.",
+        "annotations": [
+          "Автор: закрытие на уровне.",
+          "Час: открытие дневки; ТВХ сразу после пробоя."
+        ],
+        "ambiguity": []
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_74.jpg": "22ef5c80c8d8ad616a7dcebcfe9c62503a3b88e523c483cebba80369fd1720a3",
+        "images/1H_74.jpg": "d80b7e9b56ff5e97946d3de28bbe3c6f52962344bf7d4b12ee8392679b626add"
+      }
+    },
+    {
+      "scenario_id": 88,
+      "symbol": "HYPEUSDT",
+      "split": "train",
+      "level": 38.82888685137385,
+      "label": "long",
+      "label_cutoff_ms": 1776816000000,
+      "label_cutoff_utc": "2026-04-22T00:00:00+00:00",
+      "signal_daily_open_ms": 1776729600000,
+      "original_start_ms": 1776816000000,
+      "original_deadline_ms": 1776924000000,
+      "entry_resolution": "closed_hourly_bar",
+      "case_decision_time_ms": 1776816000000,
+      "approximate_decision": false,
+      "decision_timing": "after_bar_close",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 88,
+        "reviewed": true,
+        "decision_bar_x": 473,
+        "decision_timing": "after_bar_close",
+        "daily_close_bar_x": 473,
+        "usable_for_entry_training": true,
+        "approximate_decision": false,
+        "reference_level_y": 422,
+        "daily_close_verified": true,
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "source_sha256": "5b8beca503d872102e1da5de3a7044ca8a12c1abf723e9982cb03488b7f3c3a6",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_88.jpg",
+        "input_ohlc_policy": "through_closed_entry_bar",
+        "image_width": 905,
+        "image_height": 548,
+        "reason": "Author explicitly labels daily close and immediate entry after that close at H1 stem x473. Other arrows mark prerequisites, not the decision cutoff.",
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": false,
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false,
+        "wait_interval_review_reason": "A later preferred entry arrow does not by itself label every preceding post-D1 hour as an invalid entry. Use positive demonstration only."
+      },
+      "tentative_annotation_hour": null,
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "learned_wait": 30,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Спуск к нижней линии и отбой без выраженного выхода за нее.",
+        "hourly_entry": "Вход сразу после закрытия дневки после нижнего отскока.",
+        "annotations": [
+          "Автор: откат от уровня; такая же подпись возле часового минимума."
+        ],
+        "ambiguity": []
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_88.jpg": "b9b916e64f42fbeb378e600ffe9bf7f006fbebf0cc4d3bd2d38a50d66c84e2e0",
+        "images/1H_88.jpg": "5b8beca503d872102e1da5de3a7044ca8a12c1abf723e9982cb03488b7f3c3a6"
+      }
+    },
+    {
+      "scenario_id": 97,
+      "symbol": "HYPEUSDT",
+      "split": "train",
+      "level": 25.631083443869272,
+      "label": "short",
+      "label_cutoff_ms": 1765990800000,
+      "label_cutoff_utc": "2025-12-17T17:00:00+00:00",
+      "signal_daily_open_ms": 1765843200000,
+      "original_start_ms": 1765929600000,
+      "original_deadline_ms": 1766037600000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1765990800000,
+      "approximate_decision": null,
+      "decision_timing": "ambiguous",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 97,
+        "reviewed": true,
+        "original_image_viewed": true,
+        "image_file": "images/1H_97.jpg",
+        "decision_bar_x": null,
+        "decision_timing": "ambiguous",
+        "usable_for_entry_training": false,
+        "reason": "Автострелка x486 помечает предшествующий верхний импульс, не вход. ТВХ на горизонтальной стрелке позже: полный бар под линией либо 1 ATR; точный закрытый бар не однозначен.",
+        "signal_x_override_ifneeded": null,
+        "entry_time_resolution": "unresolved",
+        "review_method": "direct_visual_inspection_of_original_JPEG"
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1765990800000,
+        "end_ms_exclusive": 1765994400000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": {
+        "at_ms": 1765998000000,
+        "utc": "2025-12-17T19:00:00+00:00",
+        "hour_offset": 19,
+        "price": 24.868,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1765843200000:0x1.9a18eaf407730p+4:short"
+      },
+      "consumed_first_chronological_signal": {
+        "at_ms": 1765998000000,
+        "utc": "2025-12-17T19:00:00+00:00",
+        "hour_offset": 19,
+        "price": 24.868,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1765843200000:0x1.9a18eaf407730p+4:short"
+      },
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1765998000000,
+          "utc": "2025-12-17T19:00:00+00:00",
+          "hour_offset": 19,
+          "price": 24.868,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1765843200000:0x1.9a18eaf407730p+4:short"
+        }
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1765998000000,
+          "utc": "2025-12-17T19:00:00+00:00",
+          "hour_offset": 19,
+          "price": 24.868,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1765843200000:0x1.9a18eaf407730p+4:short"
+        }
+      },
+      "raw_signals": [
+        {
+          "at_ms": 1765998000000,
+          "utc": "2025-12-17T19:00:00+00:00",
+          "hour_offset": 19,
+          "price": 24.868,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1765843200000:0x1.9a18eaf407730p+4:short"
+        }
+      ],
+      "consumed_signals": [
+        {
+          "at_ms": 1765998000000,
+          "utc": "2025-12-17T19:00:00+00:00",
+          "hour_offset": 19,
+          "price": 24.868,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1765843200000:0x1.9a18eaf407730p+4:short"
+        }
+      ],
+      "reason_counts": {
+        "learned_wait": 17,
+        "joint_model_entry_readiness": 2,
+        "closed_full_H1_ended_chop": 1,
+        "causal_full_bar_beyond_level": 10,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "same_direction_signal_after_label_point",
+      "first_same_direction_offset_from_label_hours": 2.0,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Поджатие сверху и закрытие возле линии, далее пробой вниз.",
+        "hourly_entry": "ТВХ после полного бара за линией вниз либо прохождения 1 часового ATR; до этого верхний выброс у отмеченного локального уровня.",
+        "annotations": [
+          "Автор: поджатие сверху, закрытие возле уровня; пробой в шорт.",
+          "Час: набрали лонгистов, крупняк копит шорт; локальный уровень отмечен стрелкой."
+        ],
+        "ambiguity": [
+          "Мотивы участников — авторская гипотеза.",
+          "В условии написано «или же будет пройдено 1 ATR»; ATR не проверен."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_97.jpg": "619f7840312b7c30349aed3a3ad381a8a97b4b452a62544f38d4fafa8664a402",
+        "images/1H_97.jpg": "dfdf47341c296814755de6ab7a90e3eee9cc55ff70d6a927cc56c9fe86082862"
+      }
+    },
+    {
+      "scenario_id": 98,
+      "symbol": "HYPEUSDT",
+      "split": "train",
+      "level": 45.50488555498241,
+      "label": "short",
+      "label_cutoff_ms": 1756447200000,
+      "label_cutoff_utc": "2025-08-29T06:00:00+00:00",
+      "signal_daily_open_ms": 1756339200000,
+      "original_start_ms": 1756425600000,
+      "original_deadline_ms": 1756533600000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1756447200000,
+      "approximate_decision": null,
+      "decision_timing": "ambiguous",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 98,
+        "reviewed": true,
+        "original_image_viewed": true,
+        "image_file": "images/1H_98.jpg",
+        "decision_bar_x": null,
+        "decision_timing": "ambiguous",
+        "usable_for_entry_training": false,
+        "reason": "Вертикальная стрелка x352 отмечает закрытие дня; вход позже при полном баре под линией либо 1 ATR. Полный OHLC пробойного бара нельзя считать известным при альтернативном внутрибараном входе.",
+        "signal_x_override_ifneeded": null,
+        "entry_time_resolution": "unresolved",
+        "review_method": "direct_visual_inspection_of_original_JPEG"
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1756447200000,
+        "end_ms_exclusive": 1756450800000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": {
+        "at_ms": 1756450800000,
+        "utc": "2025-08-29T07:00:00+00:00",
+        "hour_offset": 7,
+        "price": 45.348,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1756339200000:0x1.6c0a017016fa6p+5:short"
+      },
+      "consumed_first_chronological_signal": {
+        "at_ms": 1756450800000,
+        "utc": "2025-08-29T07:00:00+00:00",
+        "hour_offset": 7,
+        "price": 45.348,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1756339200000:0x1.6c0a017016fa6p+5:short"
+      },
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1756450800000,
+          "utc": "2025-08-29T07:00:00+00:00",
+          "hour_offset": 7,
+          "price": 45.348,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1756339200000:0x1.6c0a017016fa6p+5:short"
+        }
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1756450800000,
+          "utc": "2025-08-29T07:00:00+00:00",
+          "hour_offset": 7,
+          "price": 45.348,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1756339200000:0x1.6c0a017016fa6p+5:short"
+        }
+      },
+      "raw_signals": [
+        {
+          "at_ms": 1756450800000,
+          "utc": "2025-08-29T07:00:00+00:00",
+          "hour_offset": 7,
+          "price": 45.348,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1756339200000:0x1.6c0a017016fa6p+5:short"
+        }
+      ],
+      "consumed_signals": [
+        {
+          "at_ms": 1756450800000,
+          "utc": "2025-08-29T07:00:00+00:00",
+          "hour_offset": 7,
+          "price": 45.348,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1756339200000:0x1.6c0a017016fa6p+5:short"
+        }
+      ],
+      "reason_counts": {
+        "learned_wait": 4,
+        "incoming_extended_approach_or_chop_not_released": 2,
+        "joint_model_entry_readiness": 1,
+        "closed_full_H1_ended_chop": 1,
+        "causal_full_bar_beyond_level": 22,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "same_direction_signal_after_label_point",
+      "first_same_direction_offset_from_label_hours": 1.0,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Дневное поджатие сверху и закрытие на рабочей линии, далее выход вниз.",
+        "hourly_entry": "После дневки часовые бары прилипают к линии; вход после полного бара ниже либо 1 часового ATR вниз.",
+        "annotations": [
+          "Автор: поджатие сверху, закрытие на уровне; пробой в шорт.",
+          "Час: поджатие сверху, прилипание к уровню."
+        ],
+        "ambiguity": [
+          "1 ATR не проверен."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_98.jpg": "e5b2e972eeeec5430f543e9321709cba5854cee2ad5342c0f80abd00f2ae1322",
+        "images/1H_98.jpg": "ecbdf2d7a56f7503881bba830018cc601e672429916bf7271602f6e94396d5ef"
+      }
+    },
+    {
+      "scenario_id": 150,
+      "symbol": "ZECUSDT",
+      "split": "train",
+      "level": 34.5566580060214,
+      "label": "long",
+      "label_cutoff_ms": 1742904000000,
+      "label_cutoff_utc": "2025-03-25T12:00:00+00:00",
+      "signal_daily_open_ms": 1742774400000,
+      "original_start_ms": 1742860800000,
+      "original_deadline_ms": 1742968800000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1742904000000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 150,
+        "reviewed": true,
+        "decision_bar_x": 506,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": 328,
+        "daily_close_verified": true,
+        "usable_for_entry_training": true,
+        "approximate_decision": true,
+        "reference_level_y": 215,
+        "reason": "Daily-close up-arrow x328. Later TVX arrow x508 uses either above-level close or1HATR. Preserve pre-hour state because earliest condition may occur intrabar.",
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "input_ohlc_policy": "strictly_before_entry_hour",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_150.jpg",
+        "source_sha256": "81746fc0a7849f90249efce09c5fe4984104fd21b559d91941c18ddb09c17f4d",
+        "image_width": 793,
+        "image_height": 480,
+        "coordinate_refinement": {
+          "decision_bar_x": {
+            "manual_visual_x": 508,
+            "nearest_bar_stem_x": 506
+          }
+        },
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": false,
+        "entry_anchor_verification_method": "independent_author_entry_arrow_and_caption",
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1742904000000,
+        "end_ms_exclusive": 1742907600000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": {
+        "at_ms": 1742907600000,
+        "utc": "2025-03-25T13:00:00+00:00",
+        "hour_offset": 13,
+        "price": 35.04,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "long",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1742774400000:0x1.1474091cd7591p+5:long"
+      },
+      "consumed_first_chronological_signal": {
+        "at_ms": 1742907600000,
+        "utc": "2025-03-25T13:00:00+00:00",
+        "hour_offset": 13,
+        "price": 35.04,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "long",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1742774400000:0x1.1474091cd7591p+5:long"
+      },
+      "first_raw_signal_per_side": {
+        "long": {
+          "at_ms": 1742907600000,
+          "utc": "2025-03-25T13:00:00+00:00",
+          "hour_offset": 13,
+          "price": 35.04,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1742774400000:0x1.1474091cd7591p+5:long"
+        },
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": {
+          "at_ms": 1742907600000,
+          "utc": "2025-03-25T13:00:00+00:00",
+          "hour_offset": 13,
+          "price": 35.04,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1742774400000:0x1.1474091cd7591p+5:long"
+        },
+        "short": null
+      },
+      "raw_signals": [
+        {
+          "at_ms": 1742907600000,
+          "utc": "2025-03-25T13:00:00+00:00",
+          "hour_offset": 13,
+          "price": 35.04,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1742774400000:0x1.1474091cd7591p+5:long"
+        }
+      ],
+      "consumed_signals": [
+        {
+          "at_ms": 1742907600000,
+          "utc": "2025-03-25T13:00:00+00:00",
+          "hour_offset": 13,
+          "price": 35.04,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1742774400000:0x1.1474091cd7591p+5:long"
+        }
+      ],
+      "reason_counts": {
+        "joint_model_entry_readiness": 7,
+        "learned_wait": 5,
+        "incoming_extended_approach_or_chop_not_released": 1,
+        "closed_full_H1_ended_chop": 1,
+        "causal_full_bar_beyond_level": 16,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "same_direction_signal_after_label_point",
+      "first_same_direction_offset_from_label_hours": 1.0,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Поджатие снизу к верхнему уровню после восстановления от нижней линии.",
+        "hourly_entry": "После роста без отката и прилипания к линии ждать закрепления бара выше либо прохождения 1 часового ATR.",
+        "annotations": [
+          "Автор: после роста нет отката, прилипание к уровню.",
+          "Стрелка ТВХ выше линии после небольшой серии баров у неё."
+        ],
+        "ambiguity": [
+          "1 ATR без исходных данных не подтверждается."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_150.jpg": "2290911a8c3e0d6b1ee2e77eb14fd804d9f3103f459091421e129f88f93aa23a",
+        "images/1H_150.jpg": "81746fc0a7849f90249efce09c5fe4984104fd21b559d91941c18ddb09c17f4d"
+      }
+    },
+    {
+      "scenario_id": 166,
+      "symbol": "WLDUSDT",
+      "split": "test",
+      "level": 0.4723006021024479,
+      "label": "long",
+      "label_cutoff_ms": 1769634000000,
+      "label_cutoff_utc": "2026-01-28T21:00:00+00:00",
+      "signal_daily_open_ms": 1769472000000,
+      "original_start_ms": 1769558400000,
+      "original_deadline_ms": 1769666400000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1769634000000,
+      "approximate_decision": null,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 166,
+        "reviewed": true,
+        "decision_bar_x": 647,
+        "decision_timing": "before_bar_open",
+        "usable_for_entry_training": true,
+        "reason": "x410 — дневное закрытие внутри накопления. Условие ТВХ: 1 ATR после пробоя; единственный последующий импульс через уровень — большой зелёный час x647. Используется часовой интервал до его открытия без итогового импульса; точная цена исполнения не определена."
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1769634000000,
+        "end_ms_exclusive": 1769637600000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "incoming_extended_approach_or_chop_not_released": 2,
+        "joint_model_entry_readiness": 13,
+        "learned_wait": 7,
+        "extended_first_breakout_just_closed": 1,
+        "causal_full_bar_beyond_level": 7,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Закрытие у нижней линии после небольшого поджатия снизу.",
+        "hourly_entry": "Длительное накопление под уровнем; вход на резком пробое после прохождения заявленного 1 часового ATR.",
+        "annotations": [
+          "Автор: долгое накопление возле уровня.",
+          "Автор: ТВХ после пробоя уровня и 1 ATR на часовике."
+        ],
+        "ambiguity": [
+          "ATR не показан; вход и размер импульса численно не проверяются."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_166.jpg": "dac489e609fe6ca3465eaf66a78aca3dd2385276d5cb8856be876a8b8cb0cee0",
+        "images/1H_166.jpg": "d2b65a6469e59d4e2f4f0bfaa1c51279ae78e71409460c78be42eec54c78ea7a"
+      }
+    },
+    {
+      "scenario_id": 218,
+      "symbol": "1000PEPEUSDT",
+      "split": "validation",
+      "level": 0.003951076930719508,
+      "label": "short",
+      "label_cutoff_ms": 1778850000000,
+      "label_cutoff_utc": "2026-05-15T13:00:00+00:00",
+      "signal_daily_open_ms": 1778716800000,
+      "original_start_ms": 1778803200000,
+      "original_deadline_ms": 1778911200000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1778850000000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 218,
+        "reviewed": true,
+        "decision_bar_x": 520,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": 373,
+        "usable_for_entry_training": true,
+        "approximate_decision": true,
+        "reference_level_y": 308,
+        "daily_close_verified": true,
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "source_sha256": "4adbf17d5143d99f723e4229f4a7fb3fe988ba4f76db876f350ee00fb7a81213",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_218.jpg",
+        "image_width": 1028,
+        "image_height": 494,
+        "input_ohlc_policy": "strictly_before_marked_entry_hour",
+        "reason": "Daily-close arrow x373; horizontal TVX intersects breakdown hour x520 after 1 ATR progression. Intrahour entry is represented conservatively by strictly preceding closed bars; execution-hour final OHLC is excluded.",
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": false,
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false,
+        "wait_interval_review_reason": "1 ATR/alternative confirmation condition requires historical ATR and earliest-condition validation before earlier states can be called waits.",
+        "wait_interval_requires_market_condition_check": true
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1778850000000,
+        "end_ms_exclusive": 1778853600000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "learned_wait": 13,
+        "incoming_extended_approach_or_chop_not_released": 1,
+        "extended_first_breakout_just_closed": 1,
+        "causal_full_bar_beyond_level": 15,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Возврат от верхнего синего уровня к среднему; отмеченная небольшая дневная свеча остаётся над средним уровнем перед пробоем вниз.",
+        "hourly_entry": "После закрытия дневки постепенное снижение и красный проход под уровень; авторская ТВХ после 1 ATR на H1.",
+        "annotations": [
+          "Автор: «поджатие сверху»",
+          "Автор: «закрытие возле уровня»",
+          "H1: условие прохождения 1 ATR на часовике"
+        ],
+        "ambiguity": [
+          "Значение ATR не показано; условие количественно не проверено."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_218.jpg": "6dde7fdd8f8a5ac39580eb02d4e44c8ee01f05cb8dd1de5024d75df8b0303c84",
+        "images/1H_218.jpg": "4adbf17d5143d99f723e4229f4a7fb3fe988ba4f76db876f350ee00fb7a81213"
+      }
+    },
+    {
+      "scenario_id": 230,
+      "symbol": "NEARUSDT",
+      "split": "train",
+      "level": 1.8224005928845717,
+      "label": "short",
+      "label_cutoff_ms": 1764543600000,
+      "label_cutoff_utc": "2025-11-30T23:00:00+00:00",
+      "signal_daily_open_ms": 1764374400000,
+      "original_start_ms": 1764460800000,
+      "original_deadline_ms": 1764568800000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1764543600000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 230,
+        "reviewed": true,
+        "decision_bar_x": 503,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": 240,
+        "usable_for_entry_training": true,
+        "approximate_decision": true,
+        "reason": "H1: x240 отмечает закрытие D1, отдельная горизонтальная стрелка ТВХ у красного пробойного часа x503. Автор задаёт вход после прохождения 1 ATR H1. Бар достоверно указан, внутрибарный момент и цена не восстановлены: before_bar_open здесь означает только состояние ДО часа x503, а не утверждение об исполнении на его открытии. Итоговый OHLC x503 запрещён.",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_230.jpg",
+        "source_sha256": "d886ed465a908c8978d9c339eeb4612729d61d26d3b0c7f7c2477437d388db4e",
+        "image_width": 688,
+        "image_height": 720,
+        "daily_close_verified": true,
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "input_ohlc_policy": "strictly_before_entry_bar"
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1764543600000,
+        "end_ms_exclusive": 1764547200000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": {
+        "at_ms": 1764550800000,
+        "utc": "2025-12-01T01:00:00+00:00",
+        "hour_offset": 25,
+        "price": 1.699,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1764374400000:0x1.d288d862a6768p+0:short"
+      },
+      "consumed_first_chronological_signal": {
+        "at_ms": 1764550800000,
+        "utc": "2025-12-01T01:00:00+00:00",
+        "hour_offset": 25,
+        "price": 1.699,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1764374400000:0x1.d288d862a6768p+0:short"
+      },
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1764550800000,
+          "utc": "2025-12-01T01:00:00+00:00",
+          "hour_offset": 25,
+          "price": 1.699,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1764374400000:0x1.d288d862a6768p+0:short"
+        }
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1764550800000,
+          "utc": "2025-12-01T01:00:00+00:00",
+          "hour_offset": 25,
+          "price": 1.699,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1764374400000:0x1.d288d862a6768p+0:short"
+        }
+      },
+      "raw_signals": [
+        {
+          "at_ms": 1764550800000,
+          "utc": "2025-12-01T01:00:00+00:00",
+          "hour_offset": 25,
+          "price": 1.699,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1764374400000:0x1.d288d862a6768p+0:short"
+        }
+      ],
+      "consumed_signals": [
+        {
+          "at_ms": 1764550800000,
+          "utc": "2025-12-01T01:00:00+00:00",
+          "hour_offset": 25,
+          "price": 1.699,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1764374400000:0x1.d288d862a6768p+0:short"
+        }
+      ],
+      "reason_counts": {
+        "learned_wait": 24,
+        "joint_model_entry_readiness": 1,
+        "closed_full_H1_ended_chop": 1,
+        "causal_full_bar_beyond_level": 4,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "same_direction_signal_after_label_point",
+      "first_same_direction_offset_from_label_hours": 2.0,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "После колебаний над нижним синим уровнем отмеченный красный бар закрывается близко к нему, далее пробой вниз.",
+        "hourly_entry": "После закрытия дневки продолжительная база над линией; ТВХ при пробое вниз после прохождения 1 ATR на H1.",
+        "annotations": [
+          "Автор: «поджатие сверху», «закрытие возле уровня», «итог: пробой в шорт»",
+          "H1: «ТВХ: после того как будет пройден 1 атр на часовике»"
+        ],
+        "ambiguity": [
+          "Значение ATR отсутствует."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_230.jpg": "fee270e3b763054f4a9487abf404aee47a5226dbb58a79ec7996f0b25132f5b5",
+        "images/1H_230.jpg": "d886ed465a908c8978d9c339eeb4612729d61d26d3b0c7f7c2477437d388db4e"
+      }
+    },
+    {
+      "scenario_id": 239,
+      "symbol": "ENAUSDT",
+      "split": "validation",
+      "level": 0.07881978016842392,
+      "label": "short",
+      "label_cutoff_ms": 1781082000000,
+      "label_cutoff_utc": "2026-06-10T09:00:00+00:00",
+      "signal_daily_open_ms": 1780963200000,
+      "original_start_ms": 1781049600000,
+      "original_deadline_ms": 1781157600000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1781082000000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 239,
+        "reviewed": true,
+        "decision_bar_x": 345,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": 237,
+        "usable_for_entry_training": true,
+        "approximate_decision": true,
+        "reference_level_y": 295,
+        "daily_close_verified": true,
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "source_sha256": "c00e0164f4b9ef51c22a225c46a98bf9908619e2eabaa0aaf9fba0e7bfc2d1b9",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_239.jpg",
+        "image_width": 483,
+        "image_height": 613,
+        "input_ohlc_policy": "strictly_before_marked_entry_hour",
+        "reason": "Daily-close arrow x237; TVX points lower wick x345. Caption requires 1 ATR progression below line after failed LP reaction. Intrahour entry is represented conservatively by strictly preceding closed bars; execution-hour final OHLC is excluded.",
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": false,
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false,
+        "wait_interval_review_reason": "A later preferred entry arrow does not by itself label every preceding post-D1 hour as an invalid entry. Use positive demonstration only."
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1781082000000,
+        "end_ms_exclusive": 1781085600000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": {
+        "at_ms": 1781092800000,
+        "utc": "2026-06-10T12:00:00+00:00",
+        "hour_offset": 12,
+        "price": 0.07717,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+      },
+      "consumed_first_chronological_signal": {
+        "at_ms": 1781092800000,
+        "utc": "2026-06-10T12:00:00+00:00",
+        "hour_offset": 12,
+        "price": 0.07717,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+      },
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1781092800000,
+          "utc": "2026-06-10T12:00:00+00:00",
+          "hour_offset": 12,
+          "price": 0.07717,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        }
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1781092800000,
+          "utc": "2026-06-10T12:00:00+00:00",
+          "hour_offset": 12,
+          "price": 0.07717,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        }
+      },
+      "raw_signals": [
+        {
+          "at_ms": 1781092800000,
+          "utc": "2026-06-10T12:00:00+00:00",
+          "hour_offset": 12,
+          "price": 0.07717,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        },
+        {
+          "at_ms": 1781096400000,
+          "utc": "2026-06-10T13:00:00+00:00",
+          "hour_offset": 13,
+          "price": 0.0786,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "full_bar_confirmation",
+          "reason": "causal_full_bar_beyond_level",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        },
+        {
+          "at_ms": 1781110800000,
+          "utc": "2026-06-10T17:00:00+00:00",
+          "hour_offset": 17,
+          "price": 0.07638,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        },
+        {
+          "at_ms": 1781114400000,
+          "utc": "2026-06-10T18:00:00+00:00",
+          "hour_offset": 18,
+          "price": 0.07532,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "automatic_tied_D1_chop_ATR",
+          "reason": "observed_one_H1_ATR_after_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        },
+        {
+          "at_ms": 1781118000000,
+          "utc": "2026-06-10T19:00:00+00:00",
+          "hour_offset": 19,
+          "price": 0.07476,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "automatic_tied_D1_chop_ATR",
+          "reason": "observed_one_H1_ATR_after_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        },
+        {
+          "at_ms": 1781121600000,
+          "utc": "2026-06-10T20:00:00+00:00",
+          "hour_offset": 20,
+          "price": 0.07231,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "automatic_tied_D1_chop_ATR",
+          "reason": "observed_one_H1_ATR_after_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        },
+        {
+          "at_ms": 1781125200000,
+          "utc": "2026-06-10T21:00:00+00:00",
+          "hour_offset": 21,
+          "price": 0.07185,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "automatic_tied_D1_chop_ATR",
+          "reason": "observed_one_H1_ATR_after_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        },
+        {
+          "at_ms": 1781128800000,
+          "utc": "2026-06-10T22:00:00+00:00",
+          "hour_offset": 22,
+          "price": 0.07069,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "automatic_tied_D1_chop_ATR",
+          "reason": "observed_one_H1_ATR_after_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        },
+        {
+          "at_ms": 1781132400000,
+          "utc": "2026-06-10T23:00:00+00:00",
+          "hour_offset": 23,
+          "price": 0.07156,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "automatic_tied_D1_chop_ATR",
+          "reason": "observed_one_H1_ATR_after_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        },
+        {
+          "at_ms": 1781136000000,
+          "utc": "2026-06-11T00:00:00+00:00",
+          "hour_offset": 24,
+          "price": 0.07191,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "automatic_tied_D1_chop_ATR",
+          "reason": "observed_one_H1_ATR_after_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        },
+        {
+          "at_ms": 1781139600000,
+          "utc": "2026-06-11T01:00:00+00:00",
+          "hour_offset": 25,
+          "price": 0.07209,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "automatic_tied_D1_chop_ATR",
+          "reason": "observed_one_H1_ATR_after_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        },
+        {
+          "at_ms": 1781143200000,
+          "utc": "2026-06-11T02:00:00+00:00",
+          "hour_offset": 26,
+          "price": 0.07309,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "automatic_tied_D1_chop_ATR",
+          "reason": "observed_one_H1_ATR_after_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        },
+        {
+          "at_ms": 1781146800000,
+          "utc": "2026-06-11T03:00:00+00:00",
+          "hour_offset": 27,
+          "price": 0.07296,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "automatic_tied_D1_chop_ATR",
+          "reason": "observed_one_H1_ATR_after_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        },
+        {
+          "at_ms": 1781150400000,
+          "utc": "2026-06-11T04:00:00+00:00",
+          "hour_offset": 28,
+          "price": 0.07647,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "automatic_tied_D1_chop_ATR",
+          "reason": "observed_one_H1_ATR_after_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        }
+      ],
+      "consumed_signals": [
+        {
+          "at_ms": 1781092800000,
+          "utc": "2026-06-10T12:00:00+00:00",
+          "hour_offset": 12,
+          "price": 0.07717,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1780963200000:0x1.42d887a19ee26p-4:short"
+        }
+      ],
+      "reason_counts": {
+        "daily_LP_waiting_for_level_proximity": 9,
+        "learned_wait": 6,
+        "closed_full_H1_ended_chop": 2,
+        "causal_full_bar_beyond_level": 1,
+        "joint_model_entry_readiness": 1,
+        "observed_one_H1_ATR_after_chop": 11,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "same_direction_signal_after_label_point",
+      "first_same_direction_offset_from_label_hours": 3.0,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Красный дневной бар подходит к нижнему синему уровню, прокалывая его и закрываясь немного выше; автор ждёт продолжение при отсутствии отскока.",
+        "hourly_entry": "После закрытия дневки цена остаётся у линии и многократно пересекает её; ТВХ обозначена на одном из снижений, с условием 1 ATR H1.",
+        "annotations": [
+          "Автор: «поджатие сверху», «закрытие близко к уровню»",
+          "Автор: «если завтра не будет реакции на ЛП, то берем в шорт»",
+          "H1: «отсутствие реакции на ЛП после закрытия дневки», «прилипание к уровню»",
+          "H1: ТВХ после прохождения 1 ATR"
+        ],
+        "ambiguity": [
+          "ATR отсутствует.",
+          "На H1 видны повторные самостоятельные пересечения/проколы: распил, а не один двухбарный ЛП.",
+          "Стрелка ТВХ стоит до последнего резкого снижения; точный момент исполнения не восстановить."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_239.jpg": "337d5ee95f8614f485d0fdf4907b358235307815119ef26f100a9a4c07a35dc7",
+        "images/1H_239.jpg": "c00e0164f4b9ef51c22a225c46a98bf9908619e2eabaa0aaf9fba0e7bfc2d1b9"
+      }
+    },
+    {
+      "scenario_id": 247,
+      "symbol": "ENAUSDT",
+      "split": "validation",
+      "level": 0.2969449616681231,
+      "label": "long",
+      "label_cutoff_ms": 1752163200000,
+      "label_cutoff_utc": "2025-07-10T16:00:00+00:00",
+      "signal_daily_open_ms": 1752019200000,
+      "original_start_ms": 1752105600000,
+      "original_deadline_ms": 1752213600000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1752163200000,
+      "approximate_decision": true,
+      "decision_timing": "pre_hour_proxy_not_exact_intrabar_entry",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": false,
+      "annotation_anchor_review": {
+        "scenario_id": 247,
+        "entry_override": {
+          "timing": "one_hourly_ATR_from_level_after_daily_close",
+          "atr_method_source": "training/h1_atr_method.json",
+          "source": "training/author_final_entry_corrections_20260929.json"
+        },
+        "decision_timing": "pre_hour_proxy_not_exact_intrabar_entry",
+        "source_kind": "author_entry_override_resolved_against_market_history",
+        "approximate_decision": true
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1752163200000,
+        "end_ms_exclusive": 1752166800000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": {
+        "at_ms": 1752170400000,
+        "utc": "2025-07-10T18:00:00+00:00",
+        "hour_offset": 18,
+        "price": 0.3058,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "long",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1752019200000:0x1.3012570c4e666p-2:long"
+      },
+      "consumed_first_chronological_signal": {
+        "at_ms": 1752170400000,
+        "utc": "2025-07-10T18:00:00+00:00",
+        "hour_offset": 18,
+        "price": 0.3058,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "long",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1752019200000:0x1.3012570c4e666p-2:long"
+      },
+      "first_raw_signal_per_side": {
+        "long": {
+          "at_ms": 1752170400000,
+          "utc": "2025-07-10T18:00:00+00:00",
+          "hour_offset": 18,
+          "price": 0.3058,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1752019200000:0x1.3012570c4e666p-2:long"
+        },
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": {
+          "at_ms": 1752170400000,
+          "utc": "2025-07-10T18:00:00+00:00",
+          "hour_offset": 18,
+          "price": 0.3058,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1752019200000:0x1.3012570c4e666p-2:long"
+        },
+        "short": null
+      },
+      "raw_signals": [
+        {
+          "at_ms": 1752170400000,
+          "utc": "2025-07-10T18:00:00+00:00",
+          "hour_offset": 18,
+          "price": 0.3058,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1752019200000:0x1.3012570c4e666p-2:long"
+        }
+      ],
+      "consumed_signals": [
+        {
+          "at_ms": 1752170400000,
+          "utc": "2025-07-10T18:00:00+00:00",
+          "hour_offset": 18,
+          "price": 0.3058,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "long",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1752019200000:0x1.3012570c4e666p-2:long"
+        }
+      ],
+      "reason_counts": {
+        "incoming_extended_approach_or_chop_not_released": 2,
+        "joint_model_entry_readiness": 5,
+        "learned_wait": 11,
+        "closed_full_H1_ended_chop": 1,
+        "causal_full_bar_beyond_level": 11,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "same_direction_signal_after_label_point",
+      "first_same_direction_offset_from_label_hours": 2.0,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Зелёный дневной бар из длительной базы поднимается и закрывается чуть ниже синего уровня, следующий проходит вверх.",
+        "hourly_entry": "На H1 прямоугольником выделено накопление под уровнем после закрытия дневки; затем пробой вверх. Отдельной ТВХ нет.",
+        "annotations": [
+          "Автор: «закрытие возле уровня», «поджатие снизу»",
+          "H1: «накопление возле уровня (очень хороший сигнал на пробой)»",
+          "H1: прямоугольник вокруг узкого диапазона под линией"
+        ],
+        "ambiguity": [
+          "Конкретный бар входа и дополнительное условие исполнения не отмечены."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_247.jpg": "41f5ae4dcd3d33600f7a08d18f46dc8f1592ddc6d8e104d54e7401a2bf15bd8e",
+        "images/1H_247.jpg": "a17b833a643657be46267f1007302354a0f0ac2ad059cc3d6afdfaf6e5fe9055"
+      }
+    },
+    {
+      "scenario_id": 290,
+      "symbol": "ONDOUSDT",
+      "split": "test",
+      "level": 0.2730243178111195,
+      "label": "short",
+      "label_cutoff_ms": 1777258800000,
+      "label_cutoff_utc": "2026-04-27T03:00:00+00:00",
+      "signal_daily_open_ms": 1777161600000,
+      "original_start_ms": 1777248000000,
+      "original_deadline_ms": 1777356000000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1777258800000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 290,
+        "reviewed": true,
+        "decision_bar_x": 236,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": 191,
+        "usable_for_entry_training": true,
+        "approximate_decision": true,
+        "reference_level_y": 100,
+        "daily_close_verified": true,
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "source_sha256": "7747b02fe706e4b0e4a8941ecfe08e86576e2db178fd081723fe89c1a96c2f3f",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_290.jpg",
+        "image_width": 622,
+        "image_height": 355,
+        "input_ohlc_policy": "strictly_before_marked_entry_hour",
+        "reason": "Daily-close arrow x191; TVX upper wick x236 near resistance. Intrahour entry is represented conservatively by strictly preceding closed bars; execution-hour final OHLC is excluded.",
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": false,
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false,
+        "wait_interval_review_reason": "A later preferred entry arrow does not by itself label every preceding post-D1 hour as an invalid entry. Use positive demonstration only."
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1777258800000,
+        "end_ms_exclusive": 1777262400000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "daily_LP_waiting_for_level_proximity": 2,
+        "learned_wait": 14,
+        "causal_full_bar_beyond_level": 12,
+        "joint_model_entry_readiness": 2,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Зелёный дневной бар внутри диапазона слегка прокалывает верхнюю синюю линию и закрывается под ней.",
+        "hourly_entry": "После закрытия дневки возврат к верхнему уровню; ТВХ на красном баре у линии после короткого выхода выше.",
+        "annotations": [
+          "Автор: «ложный пробой»",
+          "H1: ТВХ на повторном тесте синей линии"
+        ],
+        "ambiguity": [
+          "Глубина дневного прокола минимальна.",
+          "D1 позже пробивает вверх; локальный H1 шорт не означает успех без известного выхода."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_290.jpg": "7650be29aaf04e895d713761aefe26ec28f6e68058cfd2cfb0bf03cd9f1d4a73",
+        "images/1H_290.jpg": "7747b02fe706e4b0e4a8941ecfe08e86576e2db178fd081723fe89c1a96c2f3f"
+      }
+    },
+    {
+      "scenario_id": 346,
+      "symbol": "LTCUSDT",
+      "split": "train",
+      "level": 52.81797762464653,
+      "label": "short",
+      "label_cutoff_ms": 1771459200000,
+      "label_cutoff_utc": "2026-02-19T00:00:00+00:00",
+      "signal_daily_open_ms": 1771372800000,
+      "original_start_ms": 1771459200000,
+      "original_deadline_ms": 1771567200000,
+      "entry_resolution": "closed_hourly_bar",
+      "case_decision_time_ms": 1771459200000,
+      "approximate_decision": null,
+      "decision_timing": "after_bar_close",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 346,
+        "reviewed": true,
+        "decision_bar_x": 370,
+        "decision_timing": "after_bar_close",
+        "usable_for_entry_training": true,
+        "reason": "Подпись явно задаёт ТВХ сразу после закрытия дневки; стрелка у соответствующего часового бара. Модель использует только бары по это закрытие."
+      },
+      "tentative_annotation_hour": null,
+      "raw_first_chronological_signal": {
+        "at_ms": 1771506000000,
+        "utc": "2026-02-19T13:00:00+00:00",
+        "hour_offset": 13,
+        "price": 52.31,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1771372800000:0x1.a68b37da55bbap+5:short"
+      },
+      "consumed_first_chronological_signal": {
+        "at_ms": 1771506000000,
+        "utc": "2026-02-19T13:00:00+00:00",
+        "hour_offset": 13,
+        "price": 52.31,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1771372800000:0x1.a68b37da55bbap+5:short"
+      },
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1771506000000,
+          "utc": "2026-02-19T13:00:00+00:00",
+          "hour_offset": 13,
+          "price": 52.31,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1771372800000:0x1.a68b37da55bbap+5:short"
+        }
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1771506000000,
+          "utc": "2026-02-19T13:00:00+00:00",
+          "hour_offset": 13,
+          "price": 52.31,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1771372800000:0x1.a68b37da55bbap+5:short"
+        }
+      },
+      "raw_signals": [
+        {
+          "at_ms": 1771506000000,
+          "utc": "2026-02-19T13:00:00+00:00",
+          "hour_offset": 13,
+          "price": 52.31,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1771372800000:0x1.a68b37da55bbap+5:short"
+        },
+        {
+          "at_ms": 1771545600000,
+          "utc": "2026-02-20T00:00:00+00:00",
+          "hour_offset": 24,
+          "price": 52.66,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "full_bar_confirmation",
+          "reason": "causal_full_bar_beyond_level",
+          "setup_cycle": "1771372800000:0x1.a68b37da55bbap+5:short"
+        }
+      ],
+      "consumed_signals": [
+        {
+          "at_ms": 1771506000000,
+          "utc": "2026-02-19T13:00:00+00:00",
+          "hour_offset": 13,
+          "price": 52.31,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1771372800000:0x1.a68b37da55bbap+5:short"
+        }
+      ],
+      "reason_counts": {
+        "learned_wait": 10,
+        "extended_first_breakout_just_closed": 1,
+        "joint_model_entry_readiness": 3,
+        "closed_full_H1_ended_chop": 1,
+        "causal_full_bar_beyond_level": 14,
+        "entry_direction_opposes_prerequisite_majority": 1,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "same_direction_signal_after_label_point",
+      "first_same_direction_offset_from_label_hours": 13.0,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Поджатие сверху и закрытие близко к нижней линии.",
+        "hourly_entry": "Сразу после закрытия дневки после выхода из накопления, ещё до окончательного пробоя поддержки.",
+        "annotations": [
+          "поджатие сверху",
+          "закрытие близко к уровню",
+          "накопление",
+          "ТВХ: сразу после закрытия дневки"
+        ],
+        "ambiguity": [
+          "Авторский ранний вход отличается от ожидания 1 ATR в соседнем примере345."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_346.jpg": "ef771286bfe50df7f28bd7f854d1fe812e448d14bcfb7f745370c5a1d401352f",
+        "images/1H_346.jpg": "9dd9cfc9ca7dd76d84057bacaa765cb43a90cdda469ea4252ec7de89954a70ac"
+      }
+    },
+    {
+      "scenario_id": 351,
+      "symbol": "LTCUSDT",
+      "split": "train",
+      "level": 89.30297806975216,
+      "label": "long",
+      "label_cutoff_ms": 1752087600000,
+      "label_cutoff_utc": "2025-07-09T19:00:00+00:00",
+      "signal_daily_open_ms": 1751932800000,
+      "original_start_ms": 1752019200000,
+      "original_deadline_ms": 1752127200000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1752087600000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 351,
+        "reviewed": true,
+        "decision_bar_x": 558,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": 196,
+        "usable_for_entry_training": true,
+        "approximate_decision": true,
+        "reference_level_y": 333,
+        "daily_close_verified": true,
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "source_sha256": "d755d3a958e9e5e7acaa0ee150684d3b83b718291ce46ce314773d357f3eba4c",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_351.jpg",
+        "image_width": 1223,
+        "image_height": 544,
+        "input_ohlc_policy": "strictly_before_marked_entry_hour",
+        "reason": "Daily-close arrow x196; horizontal TVX intersects breakout hour x558 after accumulation. Intrahour entry is represented conservatively by strictly preceding closed bars; execution-hour final OHLC is excluded.",
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": false,
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false,
+        "wait_interval_review_reason": "A later preferred entry arrow does not by itself label every preceding post-D1 hour as an invalid entry. Use positive demonstration only."
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1752087600000,
+        "end_ms_exclusive": 1752091200000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "joint_model_entry_readiness": 8,
+        "learned_wait": 12,
+        "extended_first_breakout_just_closed": 1,
+        "causal_full_bar_beyond_level": 9,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Ближний ретест сопротивления через предыдущий ЛП (подписан дугой).",
+        "hourly_entry": "Плавный подход после дневного закрытия, накопление под линией, ТВХ на выходе вверх.",
+        "annotations": [
+          "ближний ретест через лп",
+          "накопление возле уровня",
+          "ТВХ"
+        ],
+        "ambiguity": [
+          "В H1 подписи фраза «после закрытия уровня»; вероятный смысл — закрытие дневки, но сохранён как неоднозначность."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_351.jpg": "87c78583e4bccc549b70a31c8d37dd6d0ba884bcb818e23d6644e3e0a3980338",
+        "images/1H_351.jpg": "d755d3a958e9e5e7acaa0ee150684d3b83b718291ce46ce314773d357f3eba4c"
+      }
+    },
+    {
+      "scenario_id": 363,
+      "symbol": "LDOUSDT",
+      "split": "validation",
+      "level": 0.3331356682807574,
+      "label": "short",
+      "label_cutoff_ms": 1771437600000,
+      "label_cutoff_utc": "2026-02-18T18:00:00+00:00",
+      "signal_daily_open_ms": 1771286400000,
+      "original_start_ms": 1771372800000,
+      "original_deadline_ms": 1771480800000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1771437600000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 363,
+        "reviewed": true,
+        "decision_bar_x": 448,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": 110,
+        "usable_for_entry_training": true,
+        "approximate_decision": true,
+        "reference_level_y": 309,
+        "daily_close_verified": true,
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "source_sha256": "1b34752b12a48b64cebcdd8a6649204e2587455fb9e5c98aaac1ca2a667fb72a",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_363.jpg",
+        "image_width": 963,
+        "image_height": 577,
+        "input_ohlc_policy": "strictly_before_marked_entry_hour",
+        "reason": "Daily-close arrow x110; horizontal TVX intersects red breakdown hour x448 after 1 ATR. Intrahour entry is represented conservatively by strictly preceding closed bars; execution-hour final OHLC is excluded.",
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": false,
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false,
+        "wait_interval_review_reason": "1 ATR/alternative confirmation condition requires historical ATR and earliest-condition validation before earlier states can be called waits.",
+        "wait_interval_requires_market_condition_check": true
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1771437600000,
+        "end_ms_exclusive": 1771441200000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": {
+        "at_ms": 1771444800000,
+        "utc": "2026-02-18T20:00:00+00:00",
+        "hour_offset": 20,
+        "price": 0.3288,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1771286400000:0x1.55218441967c1p-2:short"
+      },
+      "consumed_first_chronological_signal": {
+        "at_ms": 1771444800000,
+        "utc": "2026-02-18T20:00:00+00:00",
+        "hour_offset": 20,
+        "price": 0.3288,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1771286400000:0x1.55218441967c1p-2:short"
+      },
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1771444800000,
+          "utc": "2026-02-18T20:00:00+00:00",
+          "hour_offset": 20,
+          "price": 0.3288,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1771286400000:0x1.55218441967c1p-2:short"
+        }
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1771444800000,
+          "utc": "2026-02-18T20:00:00+00:00",
+          "hour_offset": 20,
+          "price": 0.3288,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1771286400000:0x1.55218441967c1p-2:short"
+        }
+      },
+      "raw_signals": [
+        {
+          "at_ms": 1771444800000,
+          "utc": "2026-02-18T20:00:00+00:00",
+          "hour_offset": 20,
+          "price": 0.3288,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1771286400000:0x1.55218441967c1p-2:short"
+        }
+      ],
+      "consumed_signals": [
+        {
+          "at_ms": 1771444800000,
+          "utc": "2026-02-18T20:00:00+00:00",
+          "hour_offset": 20,
+          "price": 0.3288,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1771286400000:0x1.55218441967c1p-2:short"
+        }
+      ],
+      "reason_counts": {
+        "joint_model_entry_readiness": 2,
+        "incoming_extended_approach_or_chop_not_released": 2,
+        "learned_wait": 15,
+        "extended_first_breakout_just_closed": 1,
+        "closed_full_H1_ended_chop": 1,
+        "causal_full_bar_beyond_level": 9,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "same_direction_signal_after_label_point",
+      "first_same_direction_offset_from_label_hours": 2.0,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Ближний ретест через ЛП; отсутствует реакция на прежний ЛП, ждут нового подхода.",
+        "hourly_entry": "После дневного закрытия дождаться пробоя поддержки и прохождения 1 ATR на H1.",
+        "annotations": [
+          "образование ближнего ретеста через лп",
+          "отсутствие реакции на лп",
+          "на следующий день при приближении к уровню ищем ТВХ",
+          "ТВХ после 1 ATR на часовике"
+        ],
+        "ambiguity": [
+          "На дневке две стрелки обозначают подготовку и следующий бар; привязку времени входа надо уточнить по OHLC."
+        ]
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_363.jpg": "63828cd8998a7805d9c9e8ddad03b15b00be68cfc2f9d74de712fb75a7571330",
+        "images/1H_363.jpg": "1b34752b12a48b64cebcdd8a6649204e2587455fb9e5c98aaac1ca2a667fb72a"
+      }
+    },
+    {
+      "scenario_id": 380,
+      "symbol": "XLMUSDT",
+      "split": "validation",
+      "level": 0.24299120967674065,
+      "label": "short",
+      "label_cutoff_ms": 1764547200000,
+      "label_cutoff_utc": "2025-12-01T00:00:00+00:00",
+      "signal_daily_open_ms": 1764460800000,
+      "original_start_ms": 1764547200000,
+      "original_deadline_ms": 1764655200000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1764547200000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 380,
+        "reviewed": true,
+        "decision_bar_x": 526,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": 514,
+        "usable_for_entry_training": true,
+        "approximate_decision": true,
+        "reference_level_y": 261,
+        "daily_close_verified": true,
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "source_sha256": "b583af3d262d6c45a1c7b59a8041cafdca3c6102510c90f59b401c01ab2b2d4f",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_380.jpg",
+        "image_width": 908,
+        "image_height": 492,
+        "input_ohlc_policy": "strictly_before_marked_entry_hour",
+        "reason": "Daily-close arrow x514. Caption specifies 1 ATR below level after breakout; next red x526 is the only crossing hour and travels several prior-hour ranges below line. Marked execution hour derived from that explicit condition; exact threshold price still needs market ATR. Intrahour entry is represented conservatively by strictly preceding closed bars; execution-hour final OHLC is excluded.",
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": false,
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false,
+        "wait_interval_review_reason": "1 ATR/alternative confirmation condition requires historical ATR and earliest-condition validation before earlier states can be called waits.",
+        "wait_interval_requires_market_condition_check": true
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1764547200000,
+        "end_ms_exclusive": 1764550800000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "learned_wait": 1,
+        "extended_first_breakout_just_closed": 1,
+        "causal_full_bar_beyond_level": 28,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Закрытие рядом с поддержкой, на лоях, почти без нижнего хвоста; автор пишет закрепление сверху.",
+        "hourly_entry": "После пробития линии пройти1ATR на H1, затем ТВХ.",
+        "annotations": [
+          "закрепление сверху",
+          "закрытие рядом с уровнем",
+          "закрытие на лоях",
+          "практически отсутствует хвост снизу",
+          "ТВХ после1ATR на часовике после пробития уровня"
+        ],
+        "ambiguity": []
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_380.jpg": "b35dfbab19bb3612caab9ad771e73bd9338bc8b5aa560be5f729e5e1942ffe53",
+        "images/1H_380.jpg": "b583af3d262d6c45a1c7b59a8041cafdca3c6102510c90f59b401c01ab2b2d4f"
+      }
+    },
+    {
+      "scenario_id": 388,
+      "symbol": "XLMUSDT",
+      "split": "validation",
+      "level": 0.24298364278842907,
+      "label": "long",
+      "label_cutoff_ms": 1745301600000,
+      "label_cutoff_utc": "2025-04-22T06:00:00+00:00",
+      "signal_daily_open_ms": 1745193600000,
+      "original_start_ms": 1745280000000,
+      "original_deadline_ms": 1745388000000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1745301600000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 388,
+        "reviewed": true,
+        "decision_bar_x": 810,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": 694,
+        "usable_for_entry_training": true,
+        "approximate_decision": true,
+        "reference_level_y": 523,
+        "daily_close_verified": true,
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "source_sha256": "4acf05c65e0c132e096ef8eb5bc0291258041daabb8d0caf6b849833fa9762f0",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_388.jpg",
+        "image_width": 1243,
+        "image_height": 645,
+        "input_ohlc_policy": "strictly_before_marked_entry_hour",
+        "reason": "Daily-close arrow x694; TVX lower wick x810 near support. Intrahour entry is represented conservatively by strictly preceding closed bars; execution-hour final OHLC is excluded.",
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": false,
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false,
+        "wait_interval_review_reason": "A later preferred entry arrow does not by itself label every preceding post-D1 hour as an invalid entry. Use positive demonstration only."
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1745301600000,
+        "end_ms_exclusive": 1745305200000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "incoming_extended_approach_or_chop_not_released": 1,
+        "learned_wait": 26,
+        "joint_model_entry_readiness": 3,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Окончание распила: бар закрепился над линией без нижнего хвоста; предшествующие3 бара прилипали к уровню.",
+        "hourly_entry": "После закрытия дневки дождаться отката к синей линии; ТВХ на отскоке.",
+        "annotations": [
+          "закончился распил уровня",
+          "бар жёстко закрепился над уровнем (нету хвоста снизу)",
+          "последние3 бара — прилипание к уровню",
+          "ТВХ"
+        ],
+        "ambiguity": []
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_388.jpg": "09b704bb3790ac494ed58108a0dd7ae2227a9f9fdd355aab3d84e8dc9585605a",
+        "images/1H_388.jpg": "4acf05c65e0c132e096ef8eb5bc0291258041daabb8d0caf6b849833fa9762f0"
+      }
+    },
+    {
+      "scenario_id": 389,
+      "symbol": "XLMUSDT",
+      "split": "validation",
+      "level": 0.24294655399913376,
+      "label": "short",
+      "label_cutoff_ms": 1743962400000,
+      "label_cutoff_utc": "2025-04-06T18:00:00+00:00",
+      "signal_daily_open_ms": 1743811200000,
+      "original_start_ms": 1743897600000,
+      "original_deadline_ms": 1744005600000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1743962400000,
+      "approximate_decision": true,
+      "decision_timing": "before_bar_open",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 389,
+        "reviewed": true,
+        "decision_bar_x": 329,
+        "decision_timing": "before_bar_open",
+        "daily_close_bar_x": 132,
+        "usable_for_entry_training": true,
+        "approximate_decision": true,
+        "reference_level_y": 204,
+        "daily_close_verified": true,
+        "review_method": "manual_visual_h1_author_annotations",
+        "review_date": "2026-09-27",
+        "source_sha256": "e8a49d503909fb90a0b8eec4cc137d852638bc4898e87bdfbc1e9e7443ecff8d",
+        "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_389.jpg",
+        "image_width": 841,
+        "image_height": 639,
+        "input_ohlc_policy": "strictly_before_marked_entry_hour",
+        "reason": "Daily-close arrow x132; horizontal TVX intersects red breakdown hour x329. Intrahour entry is represented conservatively by strictly preceding closed bars; execution-hour final OHLC is excluded.",
+        "explicit_entry_anchor_verified": true,
+        "missing_daily_close_only": false,
+        "wait_interval_verified": false,
+        "no_other_valid_entries_in_wait_interval": false,
+        "wait_interval_review_reason": "A later preferred entry arrow does not by itself label every preceding post-D1 hour as an invalid entry. Use positive demonstration only."
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1743962400000,
+        "end_ms_exclusive": 1743966000000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "learned_wait": 18,
+        "incoming_extended_approach_or_chop_not_released": 1,
+        "extended_first_breakout_just_closed": 1,
+        "causal_full_bar_beyond_level": 10,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Поджатие сверху, близкое закрытие и общий фон в шорт.",
+        "hourly_entry": "После закрытия дневки ТВХ при часовом пробое поддержки вниз.",
+        "annotations": [
+          "поджатие сверху",
+          "закрытие близко к уровню",
+          "общий фон шорт",
+          "ТВХ"
+        ],
+        "ambiguity": []
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_389.jpg": "fdda8e5c46582b4ba1f9894411cd40bb153cdf7113beb37eee105fc42eb8bd2e",
+        "images/1H_389.jpg": "e8a49d503909fb90a0b8eec4cc137d852638bc4898e87bdfbc1e9e7443ecff8d"
+      }
+    },
+    {
+      "scenario_id": 407,
+      "symbol": "VIRTUALUSDT",
+      "split": "train",
+      "level": 1.768017404439417,
+      "label": "short",
+      "label_cutoff_ms": 1747440000000,
+      "label_cutoff_utc": "2025-05-17T00:00:00+00:00",
+      "signal_daily_open_ms": 1747353600000,
+      "original_start_ms": 1747440000000,
+      "original_deadline_ms": 1747548000000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1747440000000,
+      "approximate_decision": null,
+      "decision_timing": "ambiguous",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 407,
+        "reviewed": true,
+        "decision_bar_x": 330,
+        "decision_timing": "ambiguous",
+        "usable_for_entry_training": false,
+        "reason": "ТВХ горизонтальной стрелкой после прохождения 1ATR на следующем баре, а автоматический x317 это закрытие дневки. Точная частичная свеча в момент достижения 1ATR не восстановлена."
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1747440000000,
+        "end_ms_exclusive": 1747443600000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": null,
+      "consumed_first_chronological_signal": null,
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": null
+      },
+      "raw_signals": [],
+      "consumed_signals": [],
+      "reason_counts": {
+        "learned_wait": 1,
+        "extended_first_breakout_just_closed": 1,
+        "causal_full_bar_beyond_level": 28,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "no_same_direction_signal_on_closed_H1_grid",
+      "first_same_direction_offset_from_label_hours": null,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "После ПН бара нет отката, закрытие рядом с поддержкой, продажный бар.",
+        "hourly_entry": "После дневного закрытия пробой вниз; ТВХ после прохождения1ATR на H1.",
+        "annotations": [
+          "после пн бара нету отката",
+          "закрытие рядом с уровнем",
+          "продажный бар",
+          "ТВХ после1ATR на часовике"
+        ],
+        "ambiguity": []
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_407.jpg": "e708888cbc3d70bb0d8b407930e81701c39cfa035b35a17c7fcd0632514c6e08",
+        "images/1H_407.jpg": "059fb54add94bfa12163437b2a49b62ed720df0b81d8c120820ffcd19c6fdbf1"
+      }
+    },
+    {
+      "scenario_id": 408,
+      "symbol": "VIRTUALUSDT",
+      "split": "train",
+      "level": 0.6724010076350982,
+      "label": "short",
+      "label_cutoff_ms": 1741532400000,
+      "label_cutoff_utc": "2025-03-09T15:00:00+00:00",
+      "signal_daily_open_ms": 1741392000000,
+      "original_start_ms": 1741478400000,
+      "original_deadline_ms": 1741586400000,
+      "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+      "case_decision_time_ms": 1741532400000,
+      "approximate_decision": null,
+      "decision_timing": "ambiguous",
+      "entry_variant": null,
+      "author_exact_execution_hour_verified": null,
+      "annotation_anchor_review": {
+        "scenario_id": 408,
+        "reviewed": true,
+        "decision_bar_x": 615,
+        "decision_timing": "ambiguous",
+        "usable_for_entry_training": false,
+        "reason": "ТВХ после 1ATR при позднем пробое x≈615; x432 только закрытие дня. По полному бару нельзя восстановить признаки в момент внутрибара."
+      },
+      "tentative_annotation_hour": {
+        "start_ms": 1741532400000,
+        "end_ms_exclusive": 1741536000000,
+        "convention": "pre_hour_proxy window only; not a verified exact execution interval"
+      },
+      "raw_first_chronological_signal": {
+        "at_ms": 1741543200000,
+        "utc": "2025-03-09T18:00:00+00:00",
+        "hour_offset": 18,
+        "price": 0.6373,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1741392000000:0x1.5844f1e32e2ddp-1:short"
+      },
+      "consumed_first_chronological_signal": {
+        "at_ms": 1741543200000,
+        "utc": "2025-03-09T18:00:00+00:00",
+        "hour_offset": 18,
+        "price": 0.6373,
+        "quote_kind": "actual_closed_H1_close",
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "setup_cycle": "1741392000000:0x1.5844f1e32e2ddp-1:short"
+      },
+      "first_raw_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1741543200000,
+          "utc": "2025-03-09T18:00:00+00:00",
+          "hour_offset": 18,
+          "price": 0.6373,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1741392000000:0x1.5844f1e32e2ddp-1:short"
+        }
+      },
+      "first_consumed_signal_per_side": {
+        "long": null,
+        "short": {
+          "at_ms": 1741543200000,
+          "utc": "2025-03-09T18:00:00+00:00",
+          "hour_offset": 18,
+          "price": 0.6373,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1741392000000:0x1.5844f1e32e2ddp-1:short"
+        }
+      },
+      "raw_signals": [
+        {
+          "at_ms": 1741543200000,
+          "utc": "2025-03-09T18:00:00+00:00",
+          "hour_offset": 18,
+          "price": 0.6373,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1741392000000:0x1.5844f1e32e2ddp-1:short"
+        }
+      ],
+      "consumed_signals": [
+        {
+          "at_ms": 1741543200000,
+          "utc": "2025-03-09T18:00:00+00:00",
+          "hour_offset": 18,
+          "price": 0.6373,
+          "quote_kind": "actual_closed_H1_close",
+          "action": "short",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_cycle": "1741392000000:0x1.5844f1e32e2ddp-1:short"
+        }
+      ],
+      "reason_counts": {
+        "learned_wait": 16,
+        "joint_model_entry_readiness": 2,
+        "closed_full_H1_ended_chop": 1,
+        "causal_full_bar_beyond_level": 11,
+        "scenario_expired_after_30h": 1
+      },
+      "first_same_direction_relation": "same_direction_signal_after_label_point",
+      "first_same_direction_offset_from_label_hours": 3.0,
+      "sparse_scan_proves_missed_trade": false,
+      "opposite_signals_require_source_context_review": true,
+      "source_caption_transcription": {
+        "daily_pattern": "Закрытие близко к поддержке, фон шорт; верхний хвост трактуется как отбитый откат вверх.",
+        "hourly_entry": "После закрытия дневки дождаться пробоя вниз и1ATR на H1.",
+        "annotations": [
+          "закрытие близко к уровню",
+          "общий фон шорт",
+          "хвост сверху — откат в лонг и возвращение обратно в шорт",
+          "ТВХ после прохождения1ATR на часовике"
+        ],
+        "ambiguity": []
+      },
+      "caption_source_kind": "stored_assistant_visual_transcription; candidate original images require fresh inspection",
+      "source_images_sha256": {
+        "images/1D_408.jpg": "a7feb3b6b89dfbdfd832c4f4bfd87a8cc2634943244a5f3f61cf001ece8db439",
+        "images/1H_408.jpg": "231e823a39e5cdc5604a8bb2f94a64f3063aa6c418ea883a8bb9aa5d0725e52b"
+      }
+    }
+  ],
+  "elapsed_seconds": 79.80914760008454,
+  "limitations": [
+    "No same-direction H1-close signal does not prove an intrabar missed entry.",
+    "Earlier valid entry is not automatically premature relative to an approximate annotation/repeat-entry proxy.",
+    "First chronological event and first event per side are reported separately; consume_once suppresses same-side cycle repeats.",
+    "No model, label, historical artifact, rule or order was modified. Profitability not evaluated."
+  ]
+}

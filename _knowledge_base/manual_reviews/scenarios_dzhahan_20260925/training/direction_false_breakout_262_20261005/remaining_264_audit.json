@@ -1,0 +1,124 @@
+{
+  "scenario_id": 264,
+  "problem": "SHORT proximity entry survives incomplete D1 majority after near-close vote exclusion",
+  "current_counts": {
+    "long": 0,
+    "short": 1
+  },
+  "author_long_setup": "No reaction to D1 false breakout; H1 adhesion to level and 1H1ATR trigger",
+  "entry_boundary_utc": "2026-04-22T02:00:00Z",
+  "level": 633.5660896752925,
+  "do_not_use_future_02_03_H1_for_02_00_decision": true,
+  "next_task": "Causal absence-of-reaction and H1 family routing; do not restore excluded near-close vote or invent another D1 vote.",
+  "candidate_promoted": false,
+  "affected_rows": [
+    {
+      "scenario_id": 264,
+      "split": "train",
+      "cutoff_ms": 1776823200000,
+      "label": "long",
+      "previous_action": "short",
+      "candidate_action": "short",
+      "previous_direction": "short",
+      "chosen_direction": "short",
+      "prerequisite_counts": {
+        "long": 0,
+        "short": 1
+      },
+      "guard": {
+        "schema": "prerequisite_majority_direction_guard_v1",
+        "blocked_existing_signal": false,
+        "original_action": "short",
+        "original_reason": "daily_LP_near_level_entry",
+        "original_predicted_direction": "short",
+        "original_execution_signal": true,
+        "original_execution_condition": {
+          "applies": true,
+          "direction": "short",
+          "daily_close_time_ms": 1776816000000,
+          "decision_time_ms": 1776823200000,
+          "predicts_entry_window_readiness": true,
+          "execution_signal": true,
+          "exact_fill_assumed": false,
+          "experimental_pn_widen": false,
+          "pn_timeframe": "D1",
+          "near_close_fraction": 0.003,
+          "research_only": true,
+          "automatic_order_execution_allowed": false,
+          "daily_signal_bar": {
+            "open_time_ms": 1776729600000,
+            "close_time_ms": 1776816000000,
+            "open_time": "2026-04-21T00:00:00Z",
+            "close_time": "2026-04-22T00:00:00Z",
+            "open": 629.0,
+            "high": 640.4,
+            "low": 624.2,
+            "close": 631.3,
+            "volume": 42045.18,
+            "turnover": 26562019.082
+          },
+          "daily_lp_evidence": [
+            {
+              "code": "false_breakout",
+              "text": "Ложный пробой сверху одним закрытым баром: возврат и закрытие ниже уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false
+            },
+            {
+              "code": "close_on_direction_side",
+              "text": "Последний закрытый бар закрылся ниже уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "distance_tr": 0.11899945781731101
+            },
+            {
+              "code": "three_closes_hold_side",
+              "text": "Три последних закрытия удерживаются ниже уровня.",
+              "bar_indices": [
+                77,
+                78,
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true
+            }
+          ],
+          "initial_close_distance_fraction": 0.003576721848314035,
+          "daily_body_prior_ATR": 0.12078019504875995,
+          "pn_daily": false,
+          "pn_hourly": false,
+          "widened": false,
+          "widening_wait_one_closed_H1_is_experimental_convention": true,
+          "prior_H1_range_may_have_visited_base_zone": true,
+          "entry_zone": {
+            "lower": 631.6653914062666,
+            "upper": 632.2989574959419
+          },
+          "current_h1_atr": 2.9399999999999635,
+          "one_atr_price": 630.6260896752925,
+          "observed_price": 632.1,
+          "observed_at_ms": 1776823200000,
+          "cancellation_is_research_convention": true,
+          "status": "daily_LP_near_level_entry",
+          "trigger": "observed_level_proximity"
+        },
+        "correct_side_family_routing_needed": false,
+        "opposite_trigger_reused_for_entry": false,
+        "setup_cycle_changed": false,
+        "expiry_clock_reset": false
+      },
+      "candidate_reason": "daily_LP_near_level_entry",
+      "cycle_preserved": true,
+      "expiry_preserved": true,
+      "daily_tie_H1_review": null,
+      "daily_tie_H1_confirmation": null
+    }
+  ]
+}

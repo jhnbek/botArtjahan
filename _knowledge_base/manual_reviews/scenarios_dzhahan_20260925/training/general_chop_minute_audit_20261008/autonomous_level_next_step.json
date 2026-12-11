@@ -1,0 +1,2791 @@
+{
+  "schema_version": "autonomous_level_next_step_v1",
+  "status": "source_bound_read_only_recommendation",
+  "task": {
+    "priority": 6,
+    "id": "connect_autonomous_levels",
+    "status": "offline_level_entry_connection_evaluated_research_only",
+    "task": "Connect available level detection/selection in the project to the trained entry pipeline.",
+    "requirements": [
+      "Current training supplies author blue levels.",
+      "Evaluate level choice independently, then evaluate the combined pipeline offline.",
+      "Do not activate automatic order execution as part of a research model revision.",
+      "Before modifying an author-corrected level or scenario, retrieve the correction and rationale from author_correction_kb_alignment_20261007/context_index.json, read its primary KB context, respect later overrides and case/global scope, then verify the implementation. Do not replace the author request with a general lecture-driven algorithm rewrite."
+    ],
+    "report": "portfolio_aug_sep_2026/report.json",
+    "latest_extended_scope_audit": "extended_confirmation_scope_20261002.json",
+    "author_correction_context_index": "author_correction_kb_alignment_20261007/context_index.json",
+    "next_ATR_step": "Port the author ATR and exact0.03percent piercing rule to the separately versioned autonomous level-discovery path and verify historical level corrections."
+  },
+  "scope": "Next bounded implementation after the current minute audit. No runtime, model, old artifact, threshold, or state changed by this report.",
+  "conclusion": "Do not build a second level finder or reuse the historical monthly entry pipeline as current. First version the existing D1 discovery scale/piercing policy under the mandatory author ATR and exact 0.03% boundary, with all nested calculations receiving that policy; then connect frozen pre-signal snapshots to predict_active_scenario in a new offline shadow adapter.",
+  "current_gap": [
+    {
+      "path": "knowledge_bot/active_scenario_model.py",
+      "finding": "predict_active_scenario still requires caller-supplied level/bounds; it does not discover them."
+    },
+    {
+      "path": "knowledge_bot/prepare_market_training.py",
+      "finding": "selected_level chooses screenshot author blue-line price/calibration or review overrides. Corpus entry agreement is conditional on this supplied level."
+    },
+    {
+      "path": "knowledge_bot/scenario_level_band.py",
+      "finding": "Band is the pixel support of a supplied author line. It is neither autonomous detection nor transferable uncertainty for a new OHLC-derived candidate."
+    },
+    {
+      "path": "knowledge_bot/research_monthly_entries.py",
+      "finding": "discover_day genuinely derives OHLC levels before the signal D1 opens. scan_symbol subsequently uses historical unified_setup_candidate/model.json and old execution/prior-ATR APIs; H1 loop is 24h. Its candidate_quote whitelist cannot stand in for the current 30h author pipeline."
+    },
+    {
+      "path": "knowledge_bot/level_discovery.py",
+      "finding": "atr_at and atr_series are still legacy prior-TR14. structure_params does not forward a scale policy or wick classifier; replacing just the top-level ATR leaves nested legacy calculations."
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "finding": "wick_is_piercing already has an injectable classifier hook; discover_strong_levels internally recomputes atr_series. Other functions accept optional ATR arrays but default to legacy."
+    },
+    {
+      "path": "knowledge_bot/level_selection.py",
+      "finding": "Selection recomputes atr_series and interaction_chopping creates a fresh StructureParams, requiring explicit policy propagation in a versioned author route."
+    },
+    {
+      "path": "knowledge_bot/level_history.py",
+      "finding": "18-month slicing does not itself enforce closed candles. Causal outer filtering must precede geometry, ATR and pivot/reaction confirmation."
+    }
+  ],
+  "proposed_next_bounded_implementation": {
+    "name": "versioned_author_D1_level_snapshot",
+    "suggested_api": "discover_author_daily_levels(daily, as_of_ms, *, params=frozen_current_selection_params) -> snapshot",
+    "inputs_excluded": [
+      "scenario_id",
+      "teacher direction/action",
+      "author blue price or pixel bounds",
+      "manual target-price proximity filter",
+      "manual chart mode price additions/deletions"
+    ],
+    "measurement_scope": "Only closed D1 OHLC available at as_of_ms, then existing 18-calendar-month history scope. Preserve prior/exclude-subject D1 normalization; use the shared supplied author ATR implementation. Mark absent warmup as unavailable rather than silently substituting current ATR for historical BSU ATR.",
+    "policy_propagation": [
+      "level_discovery atr_at/atr_series call sites in autonomous path",
+      "structure_params -> level_structure optional ATR/classifier",
+      "discover_strong_levels internal ATR",
+      "level_origin_context explicit ATR input",
+      "level_selection working quality and interaction_chopping"
+    ],
+    "unchanged_semantics": [
+      "actual observed wick prices, no averaging",
+      "PN body >=1.6 ATR and working spacing >=1.5%",
+      "LP cannot create/move BSU or add structural-strength contact credit",
+      "existing selection/reaction/spacing filters and context-scoped author supersessions",
+      "0.03% classifies crossings, not underreach proximity, clustering radius or merge tolerance"
+    ],
+    "implementation_constraint": "Use explicit policy/context propagation, not process-wide monkeypatching; preserve historical APIs/artifacts. Do not optimize heuristic thresholds against the 404 taught scenarios or old19-price matching counts.",
+    "snapshot_fields": [
+      "as_of_ms",
+      "closed_input_sha256",
+      "formula/config/code_sha256",
+      "history_start/end",
+      "level_price",
+      "BSU price/time",
+      "contact/confirmation known_at",
+      "ATR values/source cutoffs",
+      "candidate/status/rejection reasons",
+      "measurement unknown reasons"
+    ],
+    "minimal_acceptance_checks": [
+      "Instrument the author path: no legacy TR14 calls and exact shared author ATR values/slots.",
+      "Mirror 0.026% luft /0.039% piercing and inclusive0.03% boundary; separately test LP return conditions.",
+      "Future OHLC poison and appended future candles must leave historical snapshots unchanged; confirmation cannot precede its close.",
+      "Preserve exact1.6-body threshold; long wicks alone are not PN bodies. LP repetitions cannot inflate BSU/touch/strength.",
+      "Historical mode stays byte/semantic stable; compare formula-only, classifier-only and combined outcomes using frozen selection parameters.",
+      "Check current author resolutions via385-row/31-stage registry; explain all correction-specific changes, without acceptance targets such as13/19."
+    ]
+  },
+  "following_shadow_bridge_not_part_of_first_patch": {
+    "input_time": "Freeze the level snapshot before signal D1 opens (permission minus one day), preserving the existing research convention. This is a conservative research choice, not a newly discovered universal author rule.",
+    "api": "For each causally selected pass-level call current predict_active_scenario through its public API; do not reuse old candidate_quote whitelist/model.",
+    "level_bounds": "Do not borrow screenshot bands. Use a separately explicit native OHLC price/bounds convention. Exact observed-wick point bounds are a narrow engineering convention requiring documented sensitivity, not a claim that the true level has zero uncertainty.",
+    "entry_scope": "All original30h, latest author ATR model and runtime families, per-level consumption, source-time and final D1 direction guard. No automatic orders.",
+    "evaluation_separation": "First measure level selection/formation provenance independently; then entry conditional on each autonomous level. Different-level signals are not automatically errors against arrows drawn for a different supplied blue level.",
+    "anti_overfit": "Freeze implementation/config before outcomes; no nearest-teacher-level candidate selection, no teacher-based target pruning, no fitting400/404 scenarios. Historical manual-level lane is only a conditional-entry control. Aug/Sep2026 has already informed methodology and is not blind validation. Use predeclared untouched temporal/symbol folds for any eventual blind claim.",
+    "already_available_data": "Five-symbol historical Aug/Sep daily discovery cache and older raw snapshot19-price/9-anchor/10-channel comparison can supply deterministic regression diagnostics. Their old scores are not current quality targets or evidence of profitability.",
+    "model_training": "No automatic retraining simply because a new level was supplied. Measure distribution/behavior changes first; any later training needs separately declared splits and labels."
+  },
+  "author_correction_context": {
+    "registry_rows": 385,
+    "review_stage_count": 31,
+    "selected_records": [
+      {
+        "id": "LEVEL-J0097",
+        "target": {
+          "price": 107432.6,
+          "bsu": {
+            "index": 110,
+            "time": "2025-08-29T00:00:00+00:00"
+          },
+          "side": "mirror",
+          "review_mode": "inflection",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "exchange": "bybit",
+          "action": "hide_robot_level",
+          "record_id": null
+        },
+        "source_kind": "journal_event",
+        "author_source": {
+          "path": "_knowledge_base/user_level_feedback.jsonl",
+          "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+          "line": 97,
+          "line_scope": "exact_text_or_record"
+        },
+        "author_sources": [
+          {
+            "path": "_knowledge_base/user_level_feedback.jsonl",
+            "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+            "line": 97,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "_knowledge_base/manual_reviews/channel_review_20260922/feedback.jsonl",
+            "sha256": "327f75ffd1327e218a6914130555a165774db5234ddb86db6dc2bf9e35abb066",
+            "line": 97,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "_knowledge_base/manual_reviews/strong_levels_review_20260923/feedback_after.jsonl",
+            "sha256": "517828436500457796788fe2b004119eebe0f38cd40f6fb33b0f930413aa3dcf",
+            "line": 97,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "_knowledge_base/manual_reviews/strong_levels_review_20260923/feedback_before.jsonl",
+            "sha256": "09f2bf06735e5bc12e5a4b702e26c52cc3a7c1e16d337acb72b1d5cc801e3b01",
+            "line": 97,
+            "line_scope": "exact_text_or_record"
+          }
+        ],
+        "author_text": {
+          "source_kind": "journal_event",
+          "saved_fields": {
+            "note": "это откат от уровня (не хватило силы коснуться уровня и откатились в лонг)",
+            "reason_labels": [
+              "Другая причина"
+            ]
+          },
+          "saved_wording": {
+            "note": "это откат от уровня (не хватило силы коснуться уровня и откатились в лонг)",
+            "reason_labels": [
+              "Другая причина"
+            ],
+            "reason_label": "Другая причина"
+          },
+          "verified_verbatim_chat": false,
+          "provenance_note": "Точно сохранён текст поля журнала. Часть update/restore записана ассистентом по объяснению; без исходного сообщения не выдаётся за дословную речь автора."
+        },
+        "primary_sources": [
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-a3f1b9e785cd626bb795f98e7358e1ba01dccb033cfe808bd79edc5dd449007a",
+            "line_start": 31,
+            "line_end": 36,
+            "excerpt": "<a id=\"e-a3f1b9e785cd626bb795f98e7358e1ba01dccb033cfe808bd79edc5dd449007a\"></a>\n\n## 01:26:22.350 - 01:26:44.350\n\nЕсть просто факторы, усиливающие уровень, они характерны, эти факторы усиливают любой уровень, а есть некоторые моменты, которые усиливают определенный уровень, то есть это характерно только определенному виду уровню, как зеркальный уровень, это второй вид уровня, зеркальный уровень\\.\n",
+            "line": 31,
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-b86997b885e672ef1b99a47d30befde117c506e98622c76eccde3e476f3cfd4e",
+            "line_start": 53,
+            "line_end": 60,
+            "excerpt": "<a id=\"e-b86997b885e672ef1b99a47d30befde117c506e98622c76eccde3e476f3cfd4e\"></a>\n\n## 01:27:51.230 - 01:28:16.750\n\nпробили и затем подтвердили эту же цену снизу, ударив в ту же цену, и начинается там какое\\-то движение\\. То это уже зеркальный уровень\\. При наличии два касания в одну и ту же цену, как, например, вот это касание сверху ударили, и вот это касание вот этим баром снизу ударили, то наличие два касания в одну и ту же цену – это зеркальный уровень\\. Это тоже из сильных уровней\\.\n\n[Открыть кадр](../../../blobs/ad/ad6783aff0f0828032a687ecc31caf3cb38e65fbe77b57dcddd963b435e88ef8)\n",
+            "line": 53,
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-63cb8d31df0c3dbf5ee16d43ccb1e92e6ba492746871225ce03efe9b442885d6",
+            "line_start": 37,
+            "line_end": 46,
+            "excerpt": "<a id=\"e-63cb8d31df0c3dbf5ee16d43ccb1e92e6ba492746871225ce03efe9b442885d6\"></a>\n\n## 01:26:50.570 - 01:27:21.280\n\nИ сейчас рассмотрим его на графике\\. Но что такое зеркальный уровень? Для того, чтобы сказать, что есть зеркальный уровень, достаточно два касания в ту же цену\\. Может быть незначительное расхождение в цене\\. Не будет копейка в копейку прямо\\. А об этом расхождении потом поговорим\\. Потому что это расхождение называется люфт\\. А что такое люфт? Для этого нужно поговорить про стопы\\. Поэтому пока\\.\\.\\.\n\n[Открыть кадр](../../../blobs/2d/2da21c0bc5e3e742b68fca2c464de90e1c8fbf1cec7f5a9a40e5fc97dd904a81)\n\n[Открыть кадр](../../../blobs/aa/aa5bef96e3fcbcce0f5478ca8810dc29ad2cd60570c20724e2bc9c3c4c044469)\n",
+            "line": 37,
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-e9ddf2e22c44305b1876fed9550fa89fec7fa8e747838cd51ce39ade81a37996",
+            "line_start": 61,
+            "line_end": 66,
+            "excerpt": "<a id=\"e-e9ddf2e22c44305b1876fed9550fa89fec7fa8e747838cd51ce39ade81a37996\"></a>\n\n## 01:28:17.580 - 01:28:41.620\n\nНо самый сильный – это уровень излома\\. Дальше остальные уровни\\. Не будет такого, что мы идем от сильного к слабому\\. Но самый сильный уровень – важно понимать, что это излом\\. Потом идет зеркальный, а потом остальные\\. Остальные тоже сильные\\. Мы про них поговорим, но важно понимать, что излом – это самый сильный\\.\n",
+            "line": 61,
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-ffaff6379ec31f05186d887eea760dce004f19b44afb8648ed1cc32ec2f45fd0",
+            "line_start": 47,
+            "line_end": 52,
+            "excerpt": "<a id=\"e-ffaff6379ec31f05186d887eea760dce004f19b44afb8648ed1cc32ec2f45fd0\"></a>\n\n## 01:27:21.110 - 01:27:49.070\n\nотложим именно расхождение, насколько может быть это расхождение, чуть\\-чуть на позже, но важно понимать, что зеркальный уровень это там, где было касание в ту же цену, может быть незначительное, сейчас я покажу примерно сколько это, как это выглядит на графике, но может быть незначительное расхождение, это когда ударились в одну цену сверху, потом, например, что\\-то произошло,\n",
+            "line": 47,
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-c2a3f6af02956653d9a93a70cbf69d043ecc5e575f29ac4c5e7ade065ec01bf9",
+            "line_start": 23,
+            "line_end": 30,
+            "excerpt": "<a id=\"e-c2a3f6af02956653d9a93a70cbf69d043ecc5e575f29ac4c5e7ade065ec01bf9\"></a>\n\n## 01:26:08.590 - 01:26:21.570\n\nКак бы именно усиливающие факторы, они характерны только данному виду уровню, как, например, если говорить про зеркальный уровень, который сейчас будет следующим\\.\n\n[Открыть кадр](../../../blobs/6c/6c4138d49a58ac3db7d4e459698d7dfbeb963b1b437779d703c966e098b69de3)\n",
+            "line": 23,
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+            "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+            "line": 491,
+            "line_scope": "exact_text_or_record",
+            "line_end": 496,
+            "anchor": "e-c2ced961377c1d7ed2c2cc0409662d336c7da1f0b2cf81c0442818583e596f0a",
+            "excerpt": "<a id=\"e-c2ced961377c1d7ed2c2cc0409662d336c7da1f0b2cf81c0442818583e596f0a\"></a>\n\n## 00:31:53.570 - 00:32:13.550\n\nВы, как для подстраховки, возможно, закроетесь чуть\\-чуть раньше уровня, потому что вдруг не добьет до уровня, вдруг не дойдет до уровня\\. И многие так сделают, начнут закрываться чуть\\-чуть перед уровнем\\. И поэтому бывают, происходят такие недобои до уровня\\. То есть не добивает до уровня, но вот впритык, ну, не добили чуть\\-чуть\\.\n",
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+            "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+            "line": 497,
+            "line_scope": "exact_text_or_record",
+            "line_end": 502,
+            "anchor": "e-3a813b2a6de759f0d64d4a449a81db3ec01b9ee4a81422dceb4ad41d997e9978",
+            "excerpt": "<a id=\"e-3a813b2a6de759f0d64d4a449a81db3ec01b9ee4a81422dceb4ad41d997e9978\"></a>\n\n## 00:32:13.950 - 00:32:33.430\n\nто эти недобои подтверждают уровень и усиливают уровень\\. И почему они усиливают уровень? Потому что это подтверждение тому, что все этот уровень видят, и там начались активные действия перед уровнем\\. То есть люди начали скидывать, закрывать свои сделки, боясь, что вдруг\\.\\.\\.\n",
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          }
+        ],
+        "themes": [
+          "near_touch"
+        ],
+        "interpretation": "Раннее отклонение 29 августа как отката заменено поздним явным указанием взять этот БСУ; не оставлять оба решения одновременно текущими.",
+        "interpretation_boundaries": [
+          "Отклоняется связь конкретный бар—уровень, а не вся свеча или вся линия. Допустимый малый недоход и подтверждённые прежние контакты сохраняются."
+        ],
+        "status": "superseded_in_specified_scope",
+        "source_status": "superseded_by_J0246",
+        "supersedes": [],
+        "superseded_by": [
+          "LEVEL-J0246"
+        ],
+        "implementation": [
+          {
+            "path": "knowledge_bot/level_structure.py",
+            "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+            "line": 178,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_structure.py",
+            "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+            "line": 71,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_structure.py",
+            "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+            "line": 136,
+            "line_scope": "exact_text_or_record"
+          }
+        ],
+        "implementation_assessment": "Relevant current code is linked; this semantic alignment alone does not assert that every original market case is reproduced.",
+        "evidence_scope": "Primary KB explains the preserved corrective intent; it is not independent confirmation of this price, date, algorithmic threshold or a profitability claim.",
+        "required_runtime_change": null,
+        "next_action": "Сохранять смысл и область исправления. Не менять порог по одному совпадению цены.",
+        "amendment_reason": [
+          "Позднее явное принятие БСУ 29 августа заменяет раннее отрицание."
+        ],
+        "latest_resolution": [
+          "LEVEL-J0246"
+        ],
+        "primary_context_ids": [
+          "near_touch"
+        ]
+      },
+      {
+        "id": "LEVEL-J0246",
+        "target": {
+          "price": 107433.76267693672,
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "exchange": "bybit",
+          "action": "add_manual_level",
+          "record_id": null
+        },
+        "source_kind": "journal_event",
+        "author_source": {
+          "path": "_knowledge_base/user_level_feedback.jsonl",
+          "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+          "line": 246,
+          "line_scope": "exact_text_or_record"
+        },
+        "author_sources": [
+          {
+            "path": "_knowledge_base/user_level_feedback.jsonl",
+            "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+            "line": 246,
+            "line_scope": "exact_text_or_record"
+          }
+        ],
+        "author_text": {
+          "source_kind": "journal_event",
+          "saved_fields": {
+            "note": "взять БСУ 29 августа 2025 - это уровень излома тренда и уровень паранормального бара.",
+            "reason_labels": [
+              "Есть сильная реакция от уровня",
+              "Уровень излома тренда",
+              "Уровень паранормального бара",
+              "Лимитный уровень",
+              "Зеркальный уровень"
+            ]
+          },
+          "saved_wording": {
+            "note": "взять БСУ 29 августа 2025 - это уровень излома тренда и уровень паранормального бара.",
+            "reason_labels": [
+              "Есть сильная реакция от уровня",
+              "Уровень излома тренда",
+              "Уровень паранормального бара",
+              "Лимитный уровень",
+              "Зеркальный уровень"
+            ],
+            "reason_label": "Есть сильная реакция от уровня; Уровень излома тренда; Уровень паранормального бара; Лимитный уровень; Зеркальный уровень"
+          },
+          "verified_verbatim_chat": false,
+          "provenance_note": "Точно сохранён текст поля журнала. Часть update/restore записана ассистентом по объяснению; без исходного сообщения не выдаётся за дословную речь автора."
+        },
+        "primary_sources": [
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "line": 467,
+            "line_scope": "exact_text_or_record",
+            "line_end": 474,
+            "anchor": "e-a396d87c560ebd85771012a2ba2e41f19d8d1ca1aa2e08611e71ab8dd0f7e22b",
+            "excerpt": "<a id=\"e-a396d87c560ebd85771012a2ba2e41f19d8d1ca1aa2e08611e71ab8dd0f7e22b\"></a>\n\n## 00:30:21.030 - 00:30:48.780\n\nПочему именно здесь остановились? Вот это надо себе задать вопрос\\. А мы не знаем, почему именно здесь стало интересно кому\\-то останавливать движение\\. Но именно эта точка, в которой произошло это историческое событие, и не пошли ниже\\. Именно там мы остановили это сильное падение после накопления\\. То эта точка, она и есть уровень\\. Это остановка сильного падения, паранормальный бар\\. И после этого встали в накопление\\.\n\n[Открыть кадр](../../../blobs/83/8392e2d5682abe657da69d109832a3074ab845d4d2db273fc5ac793da24bd363)\n",
+            "context_id": "weak_reaction",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-66fd7f06a94566a4151156253aa9c6a7a6dfa1b444512a67742596f4d9954fcf",
+            "line_start": 215,
+            "line_end": 222,
+            "excerpt": "<a id=\"e-66fd7f06a94566a4151156253aa9c6a7a6dfa1b444512a67742596f4d9954fcf\"></a>\n\n## 01:01:33.190 - 01:01:54.310\n\nУровень проводим слева направо\\. И давайте вот так напишем\\. И смотрим, чтобы справа подтверждался\\. Подтверждался\\. Это один момент\\. Вот так сделаем пунктами\\.\n\n[Открыть кадр](../../../blobs/7b/7b74e1c16411f30a1955078aede23ca0491827be9c3678aeaace401a68305a6d)\n",
+            "line": 215,
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "bytes": 77641,
+            "anchor": "e-62d1bc3b208fe342c3d12d13a0156a87011a2d9f6352d764fa86543ee2dc6fce",
+            "line_start": 515,
+            "line_end": 522,
+            "excerpt": "<a id=\"e-62d1bc3b208fe342c3d12d13a0156a87011a2d9f6352d764fa86543ee2dc6fce\"></a>\n\n## 00:33:28.110 - 00:34:00.400\n\nИ смотрим потом, чтобы он подтверждался\\. Вот если вы посмотрите, наверху тоже был уровень, с которого сорвались в итоге и улетели\\. И образовался новый уровень\\. Но сейчас не о верхнем уровне, а у нас нижний уровень\\. И нам важно, чтобы уровень, который взят с левой стороны, то есть с левой стороны графика, то есть у нас всегда при открытии графика мы можем видеть,\n\n[Открыть кадр](../../../blobs/9b/9bff326b849cbe0a8a55e3e0a7053eb6ae796130c6857d397a3f3529eaff812e)\n",
+            "line": 515,
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "bytes": 77641,
+            "anchor": "e-888eae903c4d4cd5203744d236c564a0e6ca9d1b86588254ada67c55951cb801",
+            "line_start": 487,
+            "line_end": 492,
+            "excerpt": "<a id=\"e-888eae903c4d4cd5203744d236c564a0e6ca9d1b86588254ada67c55951cb801\"></a>\n\n## 00:31:33.390 - 00:32:01.470\n\nМы взяли его low за основу уровня\\. И все, мы провели линию, которая просто проходит через весь график\\. То есть на правую сторону она проходит\\. И мы смотрим, ага, после этого здесь еще был ложный пробой\\. Усилили уровень\\. И было касание в эту же цену\\. И потом отскочили\\. То есть уровень отрабатывает\\. Мы видим, что этот уровень мы можем торговать\\. Почему? Не просто\\.\\.\\.\n",
+            "line": 487,
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "bytes": 77641,
+            "anchor": "e-a8709ea8f017c316de41b25390fd8901da021ea8a0ef882aeb61e47e56e17b98",
+            "line_start": 481,
+            "line_end": 486,
+            "excerpt": "<a id=\"e-a8709ea8f017c316de41b25390fd8901da021ea8a0ef882aeb61e47e56e17b98\"></a>\n\n## 00:31:14.900 - 00:31:32.900\n\nИ когда видим ложный пробой у уровня, мы говорим, что да, уровень там есть, мы можем его торговать\\. Плюс еще ложный пробой, он усиливает уровень\\. Но первым делом, что мы делаем, мы проводим слева направо, то есть взяли точку, одну точку, это вот этот бар, его лаи\\.\n",
+            "line": 481,
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "bytes": 77641,
+            "anchor": "e-6dd64dd995764b55a8bfda5e471a88eb793064ec453dfa9311ae8a7b1e7657df",
+            "line_start": 475,
+            "line_end": 480,
+            "excerpt": "<a id=\"e-6dd64dd995764b55a8bfda5e471a88eb793064ec453dfa9311ae8a7b1e7657df\"></a>\n\n## 00:30:49.060 - 00:31:14.480\n\nТо есть мы всегда проводим уровень слева и смотрим на подтверждение уровню справа\\. Бывает такое, что уровень не подтверждается в текущий момент, но в какой\\-то момент, когда он уже подтверждается, мы имеем право его торговать\\. В данном случае, то этот уровень, он подтверждается, и даже вчера его подтвердили ложным пробоем\\. Ложный пробой – это тоже подтверждение уровня\\.\n",
+            "line": 475,
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "bytes": 77641,
+            "anchor": "e-dc493976188d02357850d81daa84b1953853135211d34d959360f7125827c93c",
+            "line_start": 507,
+            "line_end": 514,
+            "excerpt": "<a id=\"e-dc493976188d02357850d81daa84b1953853135211d34d959360f7125827c93c\"></a>\n\n## 00:32:54.780 - 00:33:27.080\n\nМы смотрим просто подтверждение, то есть сначала мы берем одну точку, даже не глядя на правую сторону графика, мы всегда вот смотрим, где произошло\\. Давайте я сделаю эту штуку красным, вот так и вот так\\. Там, где я мышкой вожу, это красное такое перекрестие, а вот внизу у нас вот этот черный уровень, если я сейчас сделаю его потолще, вот так\\. То есть даже если не смотреть на правую сторону, мы всегда проводим уровень слева,\n\n[Открыть кадр](../../../blobs/c6/c6cf11149e5ca56311a5a3050d7c20762182eac74213e5aa26d1bc2537fbe074)\n",
+            "line": 507,
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "line": 461,
+            "line_scope": "exact_text_or_record",
+            "line_end": 466,
+            "anchor": "e-83efd26f36202b22434e2ba2c54f0ed40f54855b771426539018c381799ba55a",
+            "excerpt": "<a id=\"e-83efd26f36202b22434e2ba2c54f0ed40f54855b771426539018c381799ba55a\"></a>\n\n## 00:29:50.090 - 00:30:20.120\n\nМы не берем уровень ближайший правый бар\\. Нет, нам не интересно\\. Нам нужна точка, в которой произошло историческое событие\\. А почему паранормальный бар? Не просто потому, что это в теории, что паранормальный бар – это уровень\\. Нет, что здесь произошло? Тут было накопление, и отсюда вышло вот это накопление, и полетели\\.\n",
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/70ed711006c5d8f5a994be9450227b5e47ba37417760d0a24e7be5c841b35777/source_unit-0001.md",
+            "sha256": "c6afd415778007ef0b2320908b9584e9f5a854b2ad31ffd2bec6595a62b77655",
+            "bytes": 77275,
+            "anchor": "e-f985dd86902e8206ac2765224fa2b08c8080e73f3561df1ea3ac3d4c1fe9573f",
+            "line_start": 119,
+            "line_end": 126,
+            "excerpt": "<a id=\"e-f985dd86902e8206ac2765224fa2b08c8080e73f3561df1ea3ac3d4c1fe9573f\"></a>\n\n## 00:07:25.490 - 00:07:51.510\n\nчетко в уровень и подтвердит его, но сильнее, когда появляется лимит\\. А лимит – это минимум 2 бара\\. Если помните, уровень лимита, из чего он состоит, это минимум 2 бара\\. Два касания в одну и ту же цену\\. То здесь уже сверху закрепились, то есть ударили в 5\\.75 сверху уже\\. И этот бар 5\\.75\\.\n\n[Открыть кадр](../../../blobs/ba/bafa01fa0ebde3b4a81a7a1ef8a93cb1c16cde6bc17fa8ead8709d33eee92206)\n",
+            "line": 119,
+            "context_id": "limit_density",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/70ed711006c5d8f5a994be9450227b5e47ba37417760d0a24e7be5c841b35777/source_unit-0001.md",
+            "sha256": "c6afd415778007ef0b2320908b9584e9f5a854b2ad31ffd2bec6595a62b77655",
+            "bytes": 77275,
+            "anchor": "e-481bcdc9e085f60e02f6ff9932b20479f8b960d7c54a7a27f1980ddbdb5450f7",
+            "line_start": 141,
+            "line_end": 146,
+            "excerpt": "<a id=\"e-481bcdc9e085f60e02f6ff9932b20479f8b960d7c54a7a27f1980ddbdb5450f7\"></a>\n\n## 00:08:43.860 - 00:09:12.580\n\nесть проторговка, это борьба за уровень, и бары просто начинают насквозь прошивать уровень\\. Сильнее всего это когда появляется лимит\\. В данном случае лимит из трех баров на этом графике, но для того, чтобы мы сказали, что появился лимит, и этот уровень торговать можно, достаточно, даже два бара это уже лимит\\. Любые два касания в ту же цену, это лимит\\. В данном случае это еще сильнее\\.\n",
+            "line": 141,
+            "context_id": "limit_density",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/70ed711006c5d8f5a994be9450227b5e47ba37417760d0a24e7be5c841b35777/source_unit-0001.md",
+            "sha256": "c6afd415778007ef0b2320908b9584e9f5a854b2ad31ffd2bec6595a62b77655",
+            "bytes": 77275,
+            "anchor": "e-ff8a3d19cacd92fcd281ebbe8f42b9a75bb3ab93dae2ebcfe3752daaa61a5a24",
+            "line_start": 65,
+            "line_end": 70,
+            "excerpt": "<a id=\"e-ff8a3d19cacd92fcd281ebbe8f42b9a75bb3ab93dae2ebcfe3752daaa61a5a24\"></a>\n\n## 00:03:45.150 - 00:04:21.460\n\nдостаточно два бара, которые бьют в одну и ту же цену, чтобы сказать, что этот уровень уже лимит\\. То есть чаще всего уровень проторговки, который не встречался раньше, а может и встречался раньше, он переходит в лимит\\. После этого мы по вот этим двум барам последним можем определить уровень\\. Сейчас я покажу пример\\. Даже вот здесь это сегодня было\\. Это пятиминутка, но\\.\\.\\.\n",
+            "line": 65,
+            "context_id": "limit_density",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+            "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+            "bytes": 77709,
+            "anchor": "e-4e06b87a7cd4f11a9e5119bd990949d17c43028d17240fd34145067fb0003e1a",
+            "line_start": 49,
+            "line_end": 54,
+            "excerpt": "<a id=\"e-4e06b87a7cd4f11a9e5119bd990949d17c43028d17240fd34145067fb0003e1a\"></a>\n\n## 00:02:46.700 - 00:03:14.960\n\nтем сильнее лимит\\. Или чем больше этих ударов, тем сильнее лимит\\. И чем меньше баров между каждым из ударов в одну точку, тем сильнее лимит\\. Но это присуще именно только этому уровню\\. Например, как паранормальный бар\\. Когда более трех АТАров, это усиливает данный уровень\\. Но есть факторы, которые усиливают абсолютно любой уровень, который мы раньше обсуждали\\.\n",
+            "line": 49,
+            "context_id": "body_strength",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+            "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+            "bytes": 77709,
+            "anchor": "e-ac151f6a6f1df556899973cc79236043d7b08b9eee00aaf1f3c850b513b62e5c",
+            "line_start": 43,
+            "line_end": 48,
+            "excerpt": "<a id=\"e-ac151f6a6f1df556899973cc79236043d7b08b9eee00aaf1f3c850b513b62e5c\"></a>\n\n## 00:02:31.850 - 00:02:46.310\n\nТо есть это именно то, что усиливает данный уровень, то есть это подходит к зеркальному уровню\\. Например, то, что усиливает лимитный уровень, это когда то, что мы обсуждали, чем четче бьет цена\\.\n",
+            "line": 43,
+            "context_id": "body_strength",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-a3f1b9e785cd626bb795f98e7358e1ba01dccb033cfe808bd79edc5dd449007a",
+            "line_start": 31,
+            "line_end": 36,
+            "excerpt": "<a id=\"e-a3f1b9e785cd626bb795f98e7358e1ba01dccb033cfe808bd79edc5dd449007a\"></a>\n\n## 01:26:22.350 - 01:26:44.350\n\nЕсть просто факторы, усиливающие уровень, они характерны, эти факторы усиливают любой уровень, а есть некоторые моменты, которые усиливают определенный уровень, то есть это характерно только определенному виду уровню, как зеркальный уровень, это второй вид уровня, зеркальный уровень\\.\n",
+            "line": 31,
+            "context_id": "mirror",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-b86997b885e672ef1b99a47d30befde117c506e98622c76eccde3e476f3cfd4e",
+            "line_start": 53,
+            "line_end": 60,
+            "excerpt": "<a id=\"e-b86997b885e672ef1b99a47d30befde117c506e98622c76eccde3e476f3cfd4e\"></a>\n\n## 01:27:51.230 - 01:28:16.750\n\nпробили и затем подтвердили эту же цену снизу, ударив в ту же цену, и начинается там какое\\-то движение\\. То это уже зеркальный уровень\\. При наличии два касания в одну и ту же цену, как, например, вот это касание сверху ударили, и вот это касание вот этим баром снизу ударили, то наличие два касания в одну и ту же цену – это зеркальный уровень\\. Это тоже из сильных уровней\\.\n\n[Открыть кадр](../../../blobs/ad/ad6783aff0f0828032a687ecc31caf3cb38e65fbe77b57dcddd963b435e88ef8)\n",
+            "line": 53,
+            "context_id": "mirror",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-63cb8d31df0c3dbf5ee16d43ccb1e92e6ba492746871225ce03efe9b442885d6",
+            "line_start": 37,
+            "line_end": 46,
+            "excerpt": "<a id=\"e-63cb8d31df0c3dbf5ee16d43ccb1e92e6ba492746871225ce03efe9b442885d6\"></a>\n\n## 01:26:50.570 - 01:27:21.280\n\nИ сейчас рассмотрим его на графике\\. Но что такое зеркальный уровень? Для того, чтобы сказать, что есть зеркальный уровень, достаточно два касания в ту же цену\\. Может быть незначительное расхождение в цене\\. Не будет копейка в копейку прямо\\. А об этом расхождении потом поговорим\\. Потому что это расхождение называется люфт\\. А что такое люфт? Для этого нужно поговорить про стопы\\. Поэтому пока\\.\\.\\.\n\n[Открыть кадр](../../../blobs/2d/2da21c0bc5e3e742b68fca2c464de90e1c8fbf1cec7f5a9a40e5fc97dd904a81)\n\n[Открыть кадр](../../../blobs/aa/aa5bef96e3fcbcce0f5478ca8810dc29ad2cd60570c20724e2bc9c3c4c044469)\n",
+            "line": 37,
+            "context_id": "mirror",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-e9ddf2e22c44305b1876fed9550fa89fec7fa8e747838cd51ce39ade81a37996",
+            "line_start": 61,
+            "line_end": 66,
+            "excerpt": "<a id=\"e-e9ddf2e22c44305b1876fed9550fa89fec7fa8e747838cd51ce39ade81a37996\"></a>\n\n## 01:28:17.580 - 01:28:41.620\n\nНо самый сильный – это уровень излома\\. Дальше остальные уровни\\. Не будет такого, что мы идем от сильного к слабому\\. Но самый сильный уровень – важно понимать, что это излом\\. Потом идет зеркальный, а потом остальные\\. Остальные тоже сильные\\. Мы про них поговорим, но важно понимать, что излом – это самый сильный\\.\n",
+            "line": 61,
+            "context_id": "mirror",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-ffaff6379ec31f05186d887eea760dce004f19b44afb8648ed1cc32ec2f45fd0",
+            "line_start": 47,
+            "line_end": 52,
+            "excerpt": "<a id=\"e-ffaff6379ec31f05186d887eea760dce004f19b44afb8648ed1cc32ec2f45fd0\"></a>\n\n## 01:27:21.110 - 01:27:49.070\n\nотложим именно расхождение, насколько может быть это расхождение, чуть\\-чуть на позже, но важно понимать, что зеркальный уровень это там, где было касание в ту же цену, может быть незначительное, сейчас я покажу примерно сколько это, как это выглядит на графике, но может быть незначительное расхождение, это когда ударились в одну цену сверху, потом, например, что\\-то произошло,\n",
+            "line": 47,
+            "context_id": "mirror",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-c2a3f6af02956653d9a93a70cbf69d043ecc5e575f29ac4c5e7ade065ec01bf9",
+            "line_start": 23,
+            "line_end": 30,
+            "excerpt": "<a id=\"e-c2a3f6af02956653d9a93a70cbf69d043ecc5e575f29ac4c5e7ade065ec01bf9\"></a>\n\n## 01:26:08.590 - 01:26:21.570\n\nКак бы именно усиливающие факторы, они характерны только данному виду уровню, как, например, если говорить про зеркальный уровень, который сейчас будет следующим\\.\n\n[Открыть кадр](../../../blobs/6c/6c4138d49a58ac3db7d4e459698d7dfbeb963b1b437779d703c966e098b69de3)\n",
+            "line": 23,
+            "context_id": "mirror",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          }
+        ],
+        "themes": [
+          "weak_reaction",
+          "origin_type",
+          "limit_density",
+          "mirror",
+          "body_strength"
+        ],
+        "interpretation": "Последнее решение: БСУ 29 августа 2025 принят пользователем. Это заменяет раннюю оценку как отката; указание типа ПН сверяется отдельно с поздним телом 1,6 ATR, не отменяет выбор БСУ.",
+        "interpretation_boundaries": [
+          "Не превращать слова «сильная реакция» в авторскую константу 2 ATR за 10 баров; не отрицать постепенный отход от чистой группы.",
+          "Отрицание типа «излом» не означает запрета зеркального/лимитного уровня в той же области. Позднее подтверждение не известно раньше его закрытия.",
+          "Не суммировать ЛП как обычные касания. Три бара и последовательная пара дают особый приоритет, но общий минимум лимита остаётся два.",
+          "Один двухбарный ЛП не заменяет два независимых обычных подтверждения; допустимый люфт не означает любой прокол.",
+          "ПН-классификация не определяется хвостами. Формула плавного веса — реализация смысла, не продиктованная автором формула."
+        ],
+        "status": "preserved_author_decision_read_with_later_amendments",
+        "source_status": "latest_author_origin_decision",
+        "supersedes": [
+          "LEVEL-J0097",
+          "LEVEL-J0036",
+          "LEVEL-S0006"
+        ],
+        "superseded_by": [],
+        "implementation": [
+          {
+            "path": "knowledge_bot/level_selection.py",
+            "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+            "line": 68,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_selection.py",
+            "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+            "line": 142,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_evidence_strength.py",
+            "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+            "line": 90,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_origin_context.py",
+            "sha256": "445c7f141a312a48c28ebc522bb2b2dd84156c2832f142d304359e5743085cd7",
+            "line": 11,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_discovery.py",
+            "sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+            "line": 141,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/chart_level_modes.py",
+            "sha256": "49517071c69917043da05119a69d0c407a327e68a2e460bfd422c238da083e8a",
+            "line": 208,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_structure.py",
+            "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+            "line": 341,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_evidence_strength.py",
+            "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+            "line": 56,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_structure.py",
+            "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+            "line": 410,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_evidence_strength.py",
+            "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+            "line": 10,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/detector_prototype.py",
+            "sha256": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+            "line": 37,
+            "line_scope": "exact_text_or_record"
+          }
+        ],
+        "implementation_assessment": "Relevant current code is linked; this semantic alignment alone does not assert that every original market case is reproduced.",
+        "evidence_scope": "Primary KB explains the preserved corrective intent; it is not independent confirmation of this price, date, algorithmic threshold or a profitability claim.",
+        "required_runtime_change": null,
+        "next_action": "Сохранять смысл и область исправления. Не менять порог по одному совпадению цены.",
+        "latest_resolution": [
+          "LEVEL-J0246"
+        ],
+        "primary_context_ids": [
+          "weak_reaction",
+          "origin_type",
+          "limit_density",
+          "mirror",
+          "body_strength"
+        ]
+      },
+      {
+        "id": "LEVEL-S0076",
+        "target": {
+          "field": "daily_lifetime_months",
+          "action": "saved_review_interpretation",
+          "price": null,
+          "record_id": null
+        },
+        "source_kind": "preserved_review_summary",
+        "author_source": {
+          "path": "_knowledge_base/manual_reviews/price_consensus_20260923/review.json",
+          "sha256": "411b366c1ff62bf1796c25569363a1200ee2b9d09cd6b95765af674e6b9c7c53",
+          "line": 1,
+          "line_scope": "whole_file_with_json_pointer",
+          "json_pointer": "/daily_lifetime_months"
+        },
+        "author_sources": [
+          {
+            "path": "_knowledge_base/manual_reviews/price_consensus_20260923/review.json",
+            "sha256": "411b366c1ff62bf1796c25569363a1200ee2b9d09cd6b95765af674e6b9c7c53",
+            "line": 1,
+            "line_scope": "whole_file_with_json_pointer",
+            "json_pointer": "/daily_lifetime_months"
+          },
+          {
+            "path": "_knowledge_base/manual_reviews/user_corrections_20260924/review.json",
+            "sha256": "45f2ccddd0f72f9cd3e5e7d7ef7a583b9364bb879de57c93e908a5aaf659050c",
+            "line": 1,
+            "line_scope": "whole_file_with_json_pointer",
+            "json_pointer": "/daily_lifetime_months"
+          },
+          {
+            "path": "_knowledge_base/manual_reviews/spacing_and_rejections_20260924/review.json",
+            "sha256": "2dfd852ac819a07980be0d781985b7bfbb2fed6bab0f30eee890d7d05843aa16",
+            "line": 1,
+            "line_scope": "whole_file_with_json_pointer",
+            "json_pointer": "/daily_lifetime_months"
+          }
+        ],
+        "author_text": {
+          "source_kind": "preserved_review_summary",
+          "saved_fields": {
+            "statement": 18
+          },
+          "saved_wording": [],
+          "verified_verbatim_chat": false,
+          "provenance_note": "Это точная сохранённая формулировка структурированного разбора; исходное сообщение автора здесь не сохранено дословно."
+        },
+        "primary_sources": [
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-66fd7f06a94566a4151156253aa9c6a7a6dfa1b444512a67742596f4d9954fcf",
+            "line_start": 215,
+            "line_end": 222,
+            "excerpt": "<a id=\"e-66fd7f06a94566a4151156253aa9c6a7a6dfa1b444512a67742596f4d9954fcf\"></a>\n\n## 01:01:33.190 - 01:01:54.310\n\nУровень проводим слева направо\\. И давайте вот так напишем\\. И смотрим, чтобы справа подтверждался\\. Подтверждался\\. Это один момент\\. Вот так сделаем пунктами\\.\n\n[Открыть кадр](../../../blobs/7b/7b74e1c16411f30a1955078aede23ca0491827be9c3678aeaace401a68305a6d)\n",
+            "line": 215,
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "bytes": 77641,
+            "anchor": "e-62d1bc3b208fe342c3d12d13a0156a87011a2d9f6352d764fa86543ee2dc6fce",
+            "line_start": 515,
+            "line_end": 522,
+            "excerpt": "<a id=\"e-62d1bc3b208fe342c3d12d13a0156a87011a2d9f6352d764fa86543ee2dc6fce\"></a>\n\n## 00:33:28.110 - 00:34:00.400\n\nИ смотрим потом, чтобы он подтверждался\\. Вот если вы посмотрите, наверху тоже был уровень, с которого сорвались в итоге и улетели\\. И образовался новый уровень\\. Но сейчас не о верхнем уровне, а у нас нижний уровень\\. И нам важно, чтобы уровень, который взят с левой стороны, то есть с левой стороны графика, то есть у нас всегда при открытии графика мы можем видеть,\n\n[Открыть кадр](../../../blobs/9b/9bff326b849cbe0a8a55e3e0a7053eb6ae796130c6857d397a3f3529eaff812e)\n",
+            "line": 515,
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "bytes": 77641,
+            "anchor": "e-888eae903c4d4cd5203744d236c564a0e6ca9d1b86588254ada67c55951cb801",
+            "line_start": 487,
+            "line_end": 492,
+            "excerpt": "<a id=\"e-888eae903c4d4cd5203744d236c564a0e6ca9d1b86588254ada67c55951cb801\"></a>\n\n## 00:31:33.390 - 00:32:01.470\n\nМы взяли его low за основу уровня\\. И все, мы провели линию, которая просто проходит через весь график\\. То есть на правую сторону она проходит\\. И мы смотрим, ага, после этого здесь еще был ложный пробой\\. Усилили уровень\\. И было касание в эту же цену\\. И потом отскочили\\. То есть уровень отрабатывает\\. Мы видим, что этот уровень мы можем торговать\\. Почему? Не просто\\.\\.\\.\n",
+            "line": 487,
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "bytes": 77641,
+            "anchor": "e-a8709ea8f017c316de41b25390fd8901da021ea8a0ef882aeb61e47e56e17b98",
+            "line_start": 481,
+            "line_end": 486,
+            "excerpt": "<a id=\"e-a8709ea8f017c316de41b25390fd8901da021ea8a0ef882aeb61e47e56e17b98\"></a>\n\n## 00:31:14.900 - 00:31:32.900\n\nИ когда видим ложный пробой у уровня, мы говорим, что да, уровень там есть, мы можем его торговать\\. Плюс еще ложный пробой, он усиливает уровень\\. Но первым делом, что мы делаем, мы проводим слева направо, то есть взяли точку, одну точку, это вот этот бар, его лаи\\.\n",
+            "line": 481,
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "bytes": 77641,
+            "anchor": "e-6dd64dd995764b55a8bfda5e471a88eb793064ec453dfa9311ae8a7b1e7657df",
+            "line_start": 475,
+            "line_end": 480,
+            "excerpt": "<a id=\"e-6dd64dd995764b55a8bfda5e471a88eb793064ec453dfa9311ae8a7b1e7657df\"></a>\n\n## 00:30:49.060 - 00:31:14.480\n\nТо есть мы всегда проводим уровень слева и смотрим на подтверждение уровню справа\\. Бывает такое, что уровень не подтверждается в текущий момент, но в какой\\-то момент, когда он уже подтверждается, мы имеем право его торговать\\. В данном случае, то этот уровень, он подтверждается, и даже вчера его подтвердили ложным пробоем\\. Ложный пробой – это тоже подтверждение уровня\\.\n",
+            "line": 475,
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "bytes": 77641,
+            "anchor": "e-dc493976188d02357850d81daa84b1953853135211d34d959360f7125827c93c",
+            "line_start": 507,
+            "line_end": 514,
+            "excerpt": "<a id=\"e-dc493976188d02357850d81daa84b1953853135211d34d959360f7125827c93c\"></a>\n\n## 00:32:54.780 - 00:33:27.080\n\nМы смотрим просто подтверждение, то есть сначала мы берем одну точку, даже не глядя на правую сторону графика, мы всегда вот смотрим, где произошло\\. Давайте я сделаю эту штуку красным, вот так и вот так\\. Там, где я мышкой вожу, это красное такое перекрестие, а вот внизу у нас вот этот черный уровень, если я сейчас сделаю его потолще, вот так\\. То есть даже если не смотреть на правую сторону, мы всегда проводим уровень слева,\n\n[Открыть кадр](../../../blobs/c6/c6cf11149e5ca56311a5a3050d7c20762182eac74213e5aa26d1bc2537fbe074)\n",
+            "line": 507,
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "line": 461,
+            "line_scope": "exact_text_or_record",
+            "line_end": 466,
+            "anchor": "e-83efd26f36202b22434e2ba2c54f0ed40f54855b771426539018c381799ba55a",
+            "excerpt": "<a id=\"e-83efd26f36202b22434e2ba2c54f0ed40f54855b771426539018c381799ba55a\"></a>\n\n## 00:29:50.090 - 00:30:20.120\n\nМы не берем уровень ближайший правый бар\\. Нет, нам не интересно\\. Нам нужна точка, в которой произошло историческое событие\\. А почему паранормальный бар? Не просто потому, что это в теории, что паранормальный бар – это уровень\\. Нет, что здесь произошло? Тут было накопление, и отсюда вышло вот это накопление, и полетели\\.\n",
+            "context_id": "origin_type",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          }
+        ],
+        "themes": [
+          "annotation_scope",
+          "origin_type"
+        ],
+        "interpretation": "Авторское окно дневной истории — 18 календарных месяцев. Оно ограничивает доступные опоры и подтверждения; не включает отменённые возрастные веса 0,8/0,7.",
+        "interpretation_boundaries": [
+          "Не превращать удаление маркера в удаление уровня; восстановление/отмена не создаёт автоматического одобрения неизвестных будущих результатов.",
+          "Отрицание типа «излом» не означает запрета зеркального/лимитного уровня в той же области. Позднее подтверждение не известно раньше его закрытия."
+        ],
+        "status": "preserved_author_decision_read_with_later_amendments",
+        "source_status": "read_with_later_author_amendments",
+        "supersedes": [],
+        "superseded_by": [],
+        "implementation": [
+          {
+            "path": "knowledge_bot/chart_level_modes.py",
+            "sha256": "49517071c69917043da05119a69d0c407a327e68a2e460bfd422c238da083e8a",
+            "line": 242,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/chart_level_modes.py",
+            "sha256": "49517071c69917043da05119a69d0c407a327e68a2e460bfd422c238da083e8a",
+            "line": 226,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_origin_context.py",
+            "sha256": "445c7f141a312a48c28ebc522bb2b2dd84156c2832f142d304359e5743085cd7",
+            "line": 11,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_discovery.py",
+            "sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+            "line": 141,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/chart_level_modes.py",
+            "sha256": "49517071c69917043da05119a69d0c407a327e68a2e460bfd422c238da083e8a",
+            "line": 208,
+            "line_scope": "exact_text_or_record"
+          }
+        ],
+        "implementation_assessment": "Relevant current code is linked; this semantic alignment alone does not assert that every original market case is reproduced.",
+        "evidence_scope": "Primary KB explains the preserved corrective intent; it is not independent confirmation of this price, date, algorithmic threshold or a profitability claim.",
+        "required_runtime_change": null,
+        "next_action": "Сверить по существу, не считать численные настройки в пересказе новым требованием автора.",
+        "preserved_structured_record": {
+          "statement": 18,
+          "field": "daily_lifetime_months"
+        },
+        "latest_resolution": [
+          "LEVEL-S0076"
+        ],
+        "primary_context_ids": [
+          "annotation_scope",
+          "origin_type"
+        ]
+      },
+      {
+        "id": "LEVEL-S0087",
+        "target": {
+          "price_approx": 73768,
+          "explicit_types": [
+            "limit_level",
+            "mirror_level"
+          ],
+          "touches": [
+            {
+              "date": "2026-03-13",
+              "role": "large_tail_luft_exception"
+            },
+            {
+              "date": "2026-04-11",
+              "role": "limit_or_mirror_touch"
+            },
+            {
+              "date": "2026-04-14",
+              "role": "limit_or_mirror_touch"
+            }
+          ],
+          "action": "saved_review_interpretation",
+          "price": 73768,
+          "record_id": "L06"
+        },
+        "source_kind": "preserved_review_summary",
+        "author_source": {
+          "path": "_knowledge_base/manual_reviews/spacing_and_rejections_20260924/review.json",
+          "sha256": "2dfd852ac819a07980be0d781985b7bfbb2fed6bab0f30eee890d7d05843aa16",
+          "line": 759,
+          "line_scope": "exact_text_or_record",
+          "json_pointer": "/retired_levels/0"
+        },
+        "author_sources": [
+          {
+            "path": "_knowledge_base/manual_reviews/spacing_and_rejections_20260924/review.json",
+            "sha256": "2dfd852ac819a07980be0d781985b7bfbb2fed6bab0f30eee890d7d05843aa16",
+            "line": 759,
+            "line_scope": "exact_text_or_record",
+            "json_pointer": "/retired_levels/0"
+          }
+        ],
+        "author_text": {
+          "source_kind": "preserved_review_summary",
+          "saved_fields": {
+            "statement": "13 марта очень большой люфт, но бар учитывается из-за большого хвоста. Также учитываются 11 и 14 апреля. Исключение не означает общий широкий допуск для любых свечей.",
+            "reason": {
+              "removed_reference_id": "L06",
+              "removed_price_approx": 73768,
+              "removed_manual_price": 73767.74198594979,
+              "preferred_reference_id": "L07",
+              "preferred_price_approx": 74900,
+              "preferred_manual_price": 74900.1854123812,
+              "distance": 1132,
+              "gap_percent_relative_to_lower_price": 1.5345407222643965,
+              "explanation": "Близость уровней около 1,5% оставляет мало пространства для входа: один бар может пересечь оба. Пользователь предпочитает более сильный 74 900.",
+              "meaning": "selection_for_trade_space_not_denial_of_historical_level",
+              "universal_percent_cutoff": null
+            }
+          },
+          "saved_wording": [
+            "13 марта очень большой люфт, но бар учитывается из-за большого хвоста. Также учитываются 11 и 14 апреля. Исключение не означает общий широкий допуск для любых свечей.",
+            "Близость уровней около 1,5% оставляет мало пространства для входа: один бар может пересечь оба. Пользователь предпочитает более сильный 74 900."
+          ],
+          "verified_verbatim_chat": false,
+          "provenance_note": "Это точная сохранённая формулировка структурированного разбора; исходное сообщение автора здесь не сохранено дословно."
+        },
+        "primary_sources": [
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-a3f1b9e785cd626bb795f98e7358e1ba01dccb033cfe808bd79edc5dd449007a",
+            "line_start": 31,
+            "line_end": 36,
+            "excerpt": "<a id=\"e-a3f1b9e785cd626bb795f98e7358e1ba01dccb033cfe808bd79edc5dd449007a\"></a>\n\n## 01:26:22.350 - 01:26:44.350\n\nЕсть просто факторы, усиливающие уровень, они характерны, эти факторы усиливают любой уровень, а есть некоторые моменты, которые усиливают определенный уровень, то есть это характерно только определенному виду уровню, как зеркальный уровень, это второй вид уровня, зеркальный уровень\\.\n",
+            "line": 31,
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-b86997b885e672ef1b99a47d30befde117c506e98622c76eccde3e476f3cfd4e",
+            "line_start": 53,
+            "line_end": 60,
+            "excerpt": "<a id=\"e-b86997b885e672ef1b99a47d30befde117c506e98622c76eccde3e476f3cfd4e\"></a>\n\n## 01:27:51.230 - 01:28:16.750\n\nпробили и затем подтвердили эту же цену снизу, ударив в ту же цену, и начинается там какое\\-то движение\\. То это уже зеркальный уровень\\. При наличии два касания в одну и ту же цену, как, например, вот это касание сверху ударили, и вот это касание вот этим баром снизу ударили, то наличие два касания в одну и ту же цену – это зеркальный уровень\\. Это тоже из сильных уровней\\.\n\n[Открыть кадр](../../../blobs/ad/ad6783aff0f0828032a687ecc31caf3cb38e65fbe77b57dcddd963b435e88ef8)\n",
+            "line": 53,
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-63cb8d31df0c3dbf5ee16d43ccb1e92e6ba492746871225ce03efe9b442885d6",
+            "line_start": 37,
+            "line_end": 46,
+            "excerpt": "<a id=\"e-63cb8d31df0c3dbf5ee16d43ccb1e92e6ba492746871225ce03efe9b442885d6\"></a>\n\n## 01:26:50.570 - 01:27:21.280\n\nИ сейчас рассмотрим его на графике\\. Но что такое зеркальный уровень? Для того, чтобы сказать, что есть зеркальный уровень, достаточно два касания в ту же цену\\. Может быть незначительное расхождение в цене\\. Не будет копейка в копейку прямо\\. А об этом расхождении потом поговорим\\. Потому что это расхождение называется люфт\\. А что такое люфт? Для этого нужно поговорить про стопы\\. Поэтому пока\\.\\.\\.\n\n[Открыть кадр](../../../blobs/2d/2da21c0bc5e3e742b68fca2c464de90e1c8fbf1cec7f5a9a40e5fc97dd904a81)\n\n[Открыть кадр](../../../blobs/aa/aa5bef96e3fcbcce0f5478ca8810dc29ad2cd60570c20724e2bc9c3c4c044469)\n",
+            "line": 37,
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-e9ddf2e22c44305b1876fed9550fa89fec7fa8e747838cd51ce39ade81a37996",
+            "line_start": 61,
+            "line_end": 66,
+            "excerpt": "<a id=\"e-e9ddf2e22c44305b1876fed9550fa89fec7fa8e747838cd51ce39ade81a37996\"></a>\n\n## 01:28:17.580 - 01:28:41.620\n\nНо самый сильный – это уровень излома\\. Дальше остальные уровни\\. Не будет такого, что мы идем от сильного к слабому\\. Но самый сильный уровень – важно понимать, что это излом\\. Потом идет зеркальный, а потом остальные\\. Остальные тоже сильные\\. Мы про них поговорим, но важно понимать, что излом – это самый сильный\\.\n",
+            "line": 61,
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-ffaff6379ec31f05186d887eea760dce004f19b44afb8648ed1cc32ec2f45fd0",
+            "line_start": 47,
+            "line_end": 52,
+            "excerpt": "<a id=\"e-ffaff6379ec31f05186d887eea760dce004f19b44afb8648ed1cc32ec2f45fd0\"></a>\n\n## 01:27:21.110 - 01:27:49.070\n\nотложим именно расхождение, насколько может быть это расхождение, чуть\\-чуть на позже, но важно понимать, что зеркальный уровень это там, где было касание в ту же цену, может быть незначительное, сейчас я покажу примерно сколько это, как это выглядит на графике, но может быть незначительное расхождение, это когда ударились в одну цену сверху, потом, например, что\\-то произошло,\n",
+            "line": 47,
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+            "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+            "bytes": 37590,
+            "anchor": "e-c2a3f6af02956653d9a93a70cbf69d043ecc5e575f29ac4c5e7ade065ec01bf9",
+            "line_start": 23,
+            "line_end": 30,
+            "excerpt": "<a id=\"e-c2a3f6af02956653d9a93a70cbf69d043ecc5e575f29ac4c5e7ade065ec01bf9\"></a>\n\n## 01:26:08.590 - 01:26:21.570\n\nКак бы именно усиливающие факторы, они характерны только данному виду уровню, как, например, если говорить про зеркальный уровень, который сейчас будет следующим\\.\n\n[Открыть кадр](../../../blobs/6c/6c4138d49a58ac3db7d4e459698d7dfbeb963b1b437779d703c966e098b69de3)\n",
+            "line": 23,
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+            "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+            "line": 491,
+            "line_scope": "exact_text_or_record",
+            "line_end": 496,
+            "anchor": "e-c2ced961377c1d7ed2c2cc0409662d336c7da1f0b2cf81c0442818583e596f0a",
+            "excerpt": "<a id=\"e-c2ced961377c1d7ed2c2cc0409662d336c7da1f0b2cf81c0442818583e596f0a\"></a>\n\n## 00:31:53.570 - 00:32:13.550\n\nВы, как для подстраховки, возможно, закроетесь чуть\\-чуть раньше уровня, потому что вдруг не добьет до уровня, вдруг не дойдет до уровня\\. И многие так сделают, начнут закрываться чуть\\-чуть перед уровнем\\. И поэтому бывают, происходят такие недобои до уровня\\. То есть не добивает до уровня, но вот впритык, ну, не добили чуть\\-чуть\\.\n",
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+            "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+            "line": 497,
+            "line_scope": "exact_text_or_record",
+            "line_end": 502,
+            "anchor": "e-3a813b2a6de759f0d64d4a449a81db3ec01b9ee4a81422dceb4ad41d997e9978",
+            "excerpt": "<a id=\"e-3a813b2a6de759f0d64d4a449a81db3ec01b9ee4a81422dceb4ad41d997e9978\"></a>\n\n## 00:32:13.950 - 00:32:33.430\n\nто эти недобои подтверждают уровень и усиливают уровень\\. И почему они усиливают уровень? Потому что это подтверждение тому, что все этот уровень видят, и там начались активные действия перед уровнем\\. То есть люди начали скидывать, закрывать свои сделки, боясь, что вдруг\\.\\.\\.\n",
+            "context_id": "near_touch",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "line": 461,
+            "line_scope": "exact_text_or_record",
+            "line_end": 466,
+            "anchor": "e-83efd26f36202b22434e2ba2c54f0ed40f54855b771426539018c381799ba55a",
+            "excerpt": "<a id=\"e-83efd26f36202b22434e2ba2c54f0ed40f54855b771426539018c381799ba55a\"></a>\n\n## 00:29:50.090 - 00:30:20.120\n\nМы не берем уровень ближайший правый бар\\. Нет, нам не интересно\\. Нам нужна точка, в которой произошло историческое событие\\. А почему паранормальный бар? Не просто потому, что это в теории, что паранормальный бар – это уровень\\. Нет, что здесь произошло? Тут было накопление, и отсюда вышло вот это накопление, и полетели\\.\n",
+            "context_id": "spacing",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          }
+        ],
+        "themes": [
+          "near_touch",
+          "spacing"
+        ],
+        "interpretation": "Различать микроскопический недоход/допустимый люфт и далёкий бар. Сам длинный хвост не делает далёкую свечу подтверждением конкретной цены. Автор предпочитает более сильный соседний уровень, оставляющий место для входа; позже прямо задан общий минимум 1,5%.",
+        "interpretation_boundaries": [
+          "Отклоняется связь конкретный бар—уровень, а не вся свеча или вся линия. Допустимый малый недоход и подтверждённые прежние контакты сохраняются.",
+          "Первое конкретное предпочтение 74 900 вместо 73 768 не надо выдавать за универсальную формулу без последующего уточнения. Не оптимизировать количество линий."
+        ],
+        "status": "preserved_author_decision_read_with_later_amendments",
+        "source_status": "read_with_later_author_amendments",
+        "supersedes": [
+          "LEVEL-S0028"
+        ],
+        "superseded_by": [],
+        "implementation": [
+          {
+            "path": "knowledge_bot/level_structure.py",
+            "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+            "line": 178,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_structure.py",
+            "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+            "line": 71,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_structure.py",
+            "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+            "line": 136,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_selection.py",
+            "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+            "line": 39,
+            "line_scope": "exact_text_or_record"
+          }
+        ],
+        "implementation_assessment": "Relevant current code is linked; this semantic alignment alone does not assert that every original market case is reproduced.",
+        "evidence_scope": "Primary KB explains the preserved corrective intent; it is not independent confirmation of this price, date, algorithmic threshold or a profitability claim.",
+        "required_runtime_change": null,
+        "next_action": "Сверить по существу, не считать численные настройки в пересказе новым требованием автора.",
+        "preserved_structured_record": {
+          "id": "L06",
+          "user_item": 6,
+          "price_approx": 73768,
+          "explicit_types": [
+            "limit_level",
+            "mirror_level"
+          ],
+          "touches": [
+            {
+              "date": "2026-03-13",
+              "role": "large_tail_luft_exception"
+            },
+            {
+              "date": "2026-04-11",
+              "role": "limit_or_mirror_touch"
+            },
+            {
+              "date": "2026-04-14",
+              "role": "limit_or_mirror_touch"
+            }
+          ],
+          "statement": "13 марта очень большой люфт, но бар учитывается из-за большого хвоста. Также учитываются 11 и 14 апреля. Исключение не означает общий широкий допуск для любых свечей.",
+          "status": "retired_by_user",
+          "reason": {
+            "removed_reference_id": "L06",
+            "removed_price_approx": 73768,
+            "removed_manual_price": 73767.74198594979,
+            "preferred_reference_id": "L07",
+            "preferred_price_approx": 74900,
+            "preferred_manual_price": 74900.1854123812,
+            "distance": 1132,
+            "gap_percent_relative_to_lower_price": 1.5345407222643965,
+            "explanation": "Близость уровней около 1,5% оставляет мало пространства для входа: один бар может пересечь оба. Пользователь предпочитает более сильный 74 900.",
+            "meaning": "selection_for_trade_space_not_denial_of_historical_level",
+            "universal_percent_cutoff": null
+          },
+          "recorded_at": "2026-09-24T11:13:38.991378+00:00"
+        },
+        "latest_resolution": [
+          "LEVEL-S0087"
+        ],
+        "primary_context_ids": [
+          "near_touch",
+          "spacing"
+        ]
+      },
+      {
+        "id": "LEVEL-S0103",
+        "target": {
+          "action": "saved_review_interpretation",
+          "price": null,
+          "record_id": null
+        },
+        "source_kind": "preserved_review_summary",
+        "author_source": {
+          "path": "_knowledge_base/manual_reviews/anchor_size_review_20260925/review.json",
+          "sha256": "9f118893afb08628ac0def3422fd4507ce4800b80735c27c983d16ee7b0287c7",
+          "line": 24,
+          "line_scope": "exact_text_or_record",
+          "json_pointer": "/principles/5"
+        },
+        "author_sources": [
+          {
+            "path": "_knowledge_base/manual_reviews/anchor_size_review_20260925/review.json",
+            "sha256": "9f118893afb08628ac0def3422fd4507ce4800b80735c27c983d16ee7b0287c7",
+            "line": 24,
+            "line_scope": "exact_text_or_record",
+            "json_pointer": "/principles/5"
+          }
+        ],
+        "author_text": {
+          "source_kind": "preserved_review_summary",
+          "saved_fields": {
+            "statement": "Паранормальное тело остается >=1.6 ATR; минимальный интервал между рабочими уровнями остается1.5%."
+          },
+          "saved_wording": [
+            "Паранормальное тело остается >=1.6 ATR; минимальный интервал между рабочими уровнями остается1.5%."
+          ],
+          "verified_verbatim_chat": false,
+          "provenance_note": "Это точная сохранённая формулировка структурированного разбора; исходное сообщение автора здесь не сохранено дословно."
+        },
+        "primary_sources": [
+          {
+            "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+            "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+            "bytes": 77709,
+            "anchor": "e-4e06b87a7cd4f11a9e5119bd990949d17c43028d17240fd34145067fb0003e1a",
+            "line_start": 49,
+            "line_end": 54,
+            "excerpt": "<a id=\"e-4e06b87a7cd4f11a9e5119bd990949d17c43028d17240fd34145067fb0003e1a\"></a>\n\n## 00:02:46.700 - 00:03:14.960\n\nтем сильнее лимит\\. Или чем больше этих ударов, тем сильнее лимит\\. И чем меньше баров между каждым из ударов в одну точку, тем сильнее лимит\\. Но это присуще именно только этому уровню\\. Например, как паранормальный бар\\. Когда более трех АТАров, это усиливает данный уровень\\. Но есть факторы, которые усиливают абсолютно любой уровень, который мы раньше обсуждали\\.\n",
+            "line": 49,
+            "context_id": "body_strength",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+            "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+            "bytes": 77709,
+            "anchor": "e-ac151f6a6f1df556899973cc79236043d7b08b9eee00aaf1f3c850b513b62e5c",
+            "line_start": 43,
+            "line_end": 48,
+            "excerpt": "<a id=\"e-ac151f6a6f1df556899973cc79236043d7b08b9eee00aaf1f3c850b513b62e5c\"></a>\n\n## 00:02:31.850 - 00:02:46.310\n\nТо есть это именно то, что усиливает данный уровень, то есть это подходит к зеркальному уровню\\. Например, то, что усиливает лимитный уровень, это когда то, что мы обсуждали, чем четче бьет цена\\.\n",
+            "line": 43,
+            "context_id": "body_strength",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+            "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+            "line": 461,
+            "line_scope": "exact_text_or_record",
+            "line_end": 466,
+            "anchor": "e-83efd26f36202b22434e2ba2c54f0ed40f54855b771426539018c381799ba55a",
+            "excerpt": "<a id=\"e-83efd26f36202b22434e2ba2c54f0ed40f54855b771426539018c381799ba55a\"></a>\n\n## 00:29:50.090 - 00:30:20.120\n\nМы не берем уровень ближайший правый бар\\. Нет, нам не интересно\\. Нам нужна точка, в которой произошло историческое событие\\. А почему паранормальный бар? Не просто потому, что это в теории, что паранормальный бар – это уровень\\. Нет, что здесь произошло? Тут было накопление, и отсюда вышло вот это накопление, и полетели\\.\n",
+            "context_id": "spacing",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          }
+        ],
+        "themes": [
+          "body_strength",
+          "spacing"
+        ],
+        "interpretation": "Размер тела и сила остановленного движения учитываются раздельно. Автор уточнил ПН по телу от 1,6 ATR; тело 1,35 ATR может усиливать уровень без названия ПН. Автор предпочитает более сильный соседний уровень, оставляющий место для входа; позже прямо задан общий минимум 1,5%.",
+        "interpretation_boundaries": [
+          "ПН-классификация не определяется хвостами. Формула плавного веса — реализация смысла, не продиктованная автором формула.",
+          "Первое конкретное предпочтение 74 900 вместо 73 768 не надо выдавать за универсальную формулу без последующего уточнения. Не оптимизировать количество линий."
+        ],
+        "status": "preserved_author_decision_read_with_later_amendments",
+        "source_status": "read_with_later_author_amendments",
+        "supersedes": [],
+        "superseded_by": [],
+        "implementation": [
+          {
+            "path": "knowledge_bot/level_evidence_strength.py",
+            "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+            "line": 10,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/detector_prototype.py",
+            "sha256": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+            "line": 37,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_selection.py",
+            "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+            "line": 39,
+            "line_scope": "exact_text_or_record"
+          }
+        ],
+        "implementation_assessment": "Relevant current code is linked; this semantic alignment alone does not assert that every original market case is reproduced.",
+        "evidence_scope": "Primary KB explains the preserved corrective intent; it is not independent confirmation of this price, date, algorithmic threshold or a profitability claim.",
+        "required_runtime_change": null,
+        "next_action": "Сверить по существу, не считать численные настройки в пересказе новым требованием автора.",
+        "preserved_structured_record": {
+          "statement": "Паранормальное тело остается >=1.6 ATR; минимальный интервал между рабочими уровнями остается1.5%."
+        },
+        "latest_resolution": [
+          "LEVEL-S0103"
+        ],
+        "primary_context_ids": [
+          "body_strength",
+          "spacing"
+        ]
+      },
+      {
+        "id": "LEVEL-STAGE-bar_rules_20260925",
+        "target": {
+          "stage": "bar_rules_20260925",
+          "scope": "stage_methodology_or_archive",
+          "price": null
+        },
+        "source_kind": "preserved_stage_summary_not_original_user_quote",
+        "author_source": {
+          "path": "_knowledge_base/manual_reviews/bar_rules_20260925/README.md",
+          "sha256": "ba9ab8122f24aa427329a48e8fd16557563da25cbcf3f9e0ee88c922f65de7d8",
+          "line": 1,
+          "line_scope": "exact_text_or_record",
+          "line_end": 106
+        },
+        "author_sources": [
+          {
+            "path": "_knowledge_base/manual_reviews/bar_rules_20260925/README.md",
+            "sha256": "ba9ab8122f24aa427329a48e8fd16557563da25cbcf3f9e0ee88c922f65de7d8",
+            "line": 1,
+            "line_scope": "exact_text_or_record",
+            "line_end": 106
+          }
+        ],
+        "author_text": {
+          "source_kind": "preserved_stage_summary_not_original_user_quote",
+          "saved_wording": "# Уточнения типов баров и уровней — 25 сентября 2026\n\n**Последующая поправка:** порог тела 2,5 ATR в этом историческом разборе\nзаменён пользователем на **1,6 ATR включительно**.\n[Действующее правило](../paranormal_body_1_6_20260925/README.md).\n\nРазобраны 10 новых удалений из режима `manual_candidates`. Исходные записи\nс причинами сохранены в [review.json](review.json); журнал не переписывался.\n18 ручных линий и 20 исключений БСУ сохранены. Приоритет дальнейшего разбора —\nслучай 57 755,8 и уровни ниже 67 000. Остальные уровни выше 67 000 пользователь\nещё не проверил: отсутствие удаления не является одобрением. Уже записанные\nявные удаления выше этой границы остаются в журнале.\n\n## Бар 1 июля 2026\n\nПо сохранённым свечам Bybit BTCUSDT, 1d:\n\n| Показатель | Значение |\n|---|---:|\n| Open | 58 603,5 |\n| High | 61 325,3 |\n| Low | 57 755,8 |\n| Close | 60 000 |\n| Размер тела | 1 396,5 |\n| ATR по предыдущим 14 барам | 2 220,0643 |\n| Тело / ATR | 0,629036 |\n\nСуществующий уровень проходит по Low БСУ 25 июня — **58 042,6**.\nБар 1 июля открылся выше, проколол его вниз хвостом и закрылся выше:\nэто однобарный ложный пробой. Он не переносит БСУ на 57 755,8, не подтверждает\nсилу уровня и не является новым изломом тренда. На рисунке пользователя\nпоказана симметричная ситуация у сопротивления: прокол вверх с возвратом вниз.\n\nПроверка исходного кода и записи удаления показала: `inflection_check` у\n57 755,8 пуст, тега `inflection` нет. Ошибочен был тег паранормального бара,\nа общий кружок «БСУ» в режиме всех кандидатов создавал путаницу. Действующий\nдетектор излома уже сохранял БСУ 25 июня; его подтверждение фиксируется после\nзакрытия 5 июля. Бар 1 июля у этой линии остаётся крестиком ЛП, а не касанием.\nЭто поведение закреплено регрессионной проверкой без подстановки цен в код.\n\n## Новое правило паранормального бара\n\nПользователь явно определил **`abs(Close − Open) >= 2.5 × ATR`**.\nУчитывается тело без хвостов. Ровно 2,5 ATR допустимо. ATR считается прежним\nспособом: среднее 14 предыдущих True Range, текущая свеча в знаменатель не\nвключается. Гэп может входить в True Range как часть расчёта волатильности,\nно не создаёт отдельный тип уровня.\n\nУдалено старое условие по High − Low, 0,8 ATR и сравнению со средним размахом.\nОдин общий предикат применяется в поиске уровней, структурных подтверждениях,\nконтексте подхода, детекторе ЛП и обоих SCN-002 бэктестах. Переданный старый\nфлаг `paranormal_bar_to_level=True` не обходит проверку OHLC. Параметр бэктеста\nможет требовать больше 2,5 ATR, но не меньше.\n\n1 июля не является паранормальным баром: 0,629 ATR меньше 2,5.\nПорог тела для него — 5 550,16. В полном списке сырых кандидатов он может иметь\nдругое основание (`strong_movement_stop`), но не паранормальность и не излом.\nПользователь уже удалил эту цену из режима разбора; удаление сохраняется.\n\nУточнение действует глобально для типа бара. Оно также отменяет старую\nпаранормальную классификацию 22 апреля 2025: тело 5 928,9 при ATR 3 270,64,\nто есть 1,81277 ATR. Поэтому прежний приоритет круглого паранормального\nоснования 94 000 не гарантируется. Сам факт круглой цены и обычные касания\nне удаляются. Старые таблицы и среднее отклонение 0,01080% — исторические\nрезультаты прежних правил; повторная метрика по новой версии не заявлялась.\n\n## Исключённые основания уровней\n\nГЭП, проторговка и уровень от ложного пробоя не используются как основания\nрабочего уровня. В автоматическом поиске ГЭП и проторговка уже не были\nактивными структурными типами. Теперь явно запрещены и входные теги этих\nтипов: сами по себе они не создают уровень, а рядом с действующим основанием\nне добавляют силу. Список разрешённых структурных оснований сохраняется.\n\nИз формы добавления/изменения ручной линии убраны «Уровень проторговки» и\n«Уровень, образованный ложным пробоем»; типа ГЭП в этой форме не было.\nЭти причины также не преобразуются в ожидаемые типы алгоритма при построении\nтекущей статистики. Старые комментарии в журнале и справочная база сохранены.\n\nОдно- и двухбарные ложные пробои остаются событиями для будущего поиска входа,\nс датами/OHLC и крестиками. Консолидация как описание подхода к уже найденному\nуровню сохраняется; отдельный уровень проторговки не строится.\n\n## Остальные новые комментарии\n\n- 61 777,6, 62 505,1 и 62 846,8 отвергнуты в пользу области 62 240;\n  пользователь указал плотные отбои 18–19 июня, 14 июля, 1 и 3 августа 2026.\n- 65 573,5 и 65 666 — локальные движения внутри канала, слабее области 65 770.\n- Явные записи по 66 937,7 и 67 679 сохранены с предпочтением области 67 293.\n- Явные записи по 72 460,7 и 71 343,9 сохранены с предпочтением области 71 805.\n\nЭти записи остаются ручными оценками в своём режиме. Параметры силы и выбора\nсоседних уровней по ним автоматически не переобучались. Для кандидатов теперь\nвиден тип в подписи; у неподтверждённого основания кружок называется\n«Бар-кандидат», а не «БСУ», и указано «излом не подтверждён».\n\n## Проверки\n\n`python -m unittest discover -s tests`: **257 тестов прошли**. Проверены:\nсимметрия лонг/шорт, точная граница 2,5 ATR, длинные хвосты с малым телом,\nвсе пути классификации, запрет устаревших типов уровня, сохранение ЛП для\nвхода, сохранение БСУ 25 июня и фактический бар 1 июля. Изменённые старые\nожидания тестов явно отражают новое определение паранормального бара.\n\nФайлы проверки: `tests/test_paranormal_body.py`, `tests/test_manual_candidates.py`,\n`tests/test_level_structure.py`. Свечи для разбора сохранены в `candles.json`.\n",
+          "verified_verbatim_chat": false
+        },
+        "primary_sources": [
+          {
+            "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+            "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+            "bytes": 77709,
+            "anchor": "e-4e06b87a7cd4f11a9e5119bd990949d17c43028d17240fd34145067fb0003e1a",
+            "line_start": 49,
+            "line_end": 54,
+            "excerpt": "<a id=\"e-4e06b87a7cd4f11a9e5119bd990949d17c43028d17240fd34145067fb0003e1a\"></a>\n\n## 00:02:46.700 - 00:03:14.960\n\nтем сильнее лимит\\. Или чем больше этих ударов, тем сильнее лимит\\. И чем меньше баров между каждым из ударов в одну точку, тем сильнее лимит\\. Но это присуще именно только этому уровню\\. Например, как паранормальный бар\\. Когда более трех АТАров, это усиливает данный уровень\\. Но есть факторы, которые усиливают абсолютно любой уровень, который мы раньше обсуждали\\.\n",
+            "line": 49,
+            "context_id": "body_strength",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+            "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+            "bytes": 77709,
+            "anchor": "e-ac151f6a6f1df556899973cc79236043d7b08b9eee00aaf1f3c850b513b62e5c",
+            "line_start": 43,
+            "line_end": 48,
+            "excerpt": "<a id=\"e-ac151f6a6f1df556899973cc79236043d7b08b9eee00aaf1f3c850b513b62e5c\"></a>\n\n## 00:02:31.850 - 00:02:46.310\n\nТо есть это именно то, что усиливает данный уровень, то есть это подходит к зеркальному уровню\\. Например, то, что усиливает лимитный уровень, это когда то, что мы обсуждали, чем четче бьет цена\\.\n",
+            "line": 43,
+            "context_id": "body_strength",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/c84e0bcc0af70a25ae5673f33d150a4f6560b22269e46b36a14a1460832fde56/source_unit-0001.md",
+            "sha256": "c65ae8ea73f1c71cd6b6f4f2542c7d9e70bf64dffd22a94503eedaebfe60185f",
+            "bytes": 74787,
+            "anchor": "e-ea1b2d0d1e63cf28705f0aba0b1707c035155984d4e61c0ae40d493c3c1a12f2",
+            "line_start": 491,
+            "line_end": 496,
+            "excerpt": "<a id=\"e-ea1b2d0d1e63cf28705f0aba0b1707c035155984d4e61c0ae40d493c3c1a12f2\"></a>\n\n## 00:33:19.900 - 00:33:55.470\n\nТогда будут понятны другие моменты, которые мы будем изучать в теме уровней\\. Потому что один из видов уровней – это уровень, образован ложным пробоем\\. Но рассмотрим виды ложного пробоя\\. Всего есть три вида ложного пробоя\\. Разделим вот так на три\\. Есть самый простой ложный пробой\\. Это когда у нас ранее был уровень\\.\n",
+            "line": 491,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/c84e0bcc0af70a25ae5673f33d150a4f6560b22269e46b36a14a1460832fde56/source_unit-0001.md",
+            "sha256": "c65ae8ea73f1c71cd6b6f4f2542c7d9e70bf64dffd22a94503eedaebfe60185f",
+            "bytes": 74787,
+            "anchor": "e-bf3f06520ac9cf6b5fd87b65f7c9653ac9c416b211b3cdeea2161703fa0f0d71",
+            "line_start": 505,
+            "line_end": 510,
+            "excerpt": "<a id=\"e-bf3f06520ac9cf6b5fd87b65f7c9653ac9c416b211b3cdeea2161703fa0f0d71\"></a>\n\n## 00:34:28.880 - 00:34:58.310\n\nДавайте вот такую ситуацию\\. Это простой ложный пробой, это ложный пробой одним баром, когда день открылся и идет к уровню, пробивает уровень\\. В данном случае цена находится в лонговой зоне, но ложный пробой одним баром – это пробой уровня и возврат тем же баром под уровень, и закрытие ниже уровня\\. То вот это событие – это ложный пробой одним баром\\.\n",
+            "line": 505,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/c84e0bcc0af70a25ae5673f33d150a4f6560b22269e46b36a14a1460832fde56/source_unit-0001.md",
+            "sha256": "c65ae8ea73f1c71cd6b6f4f2542c7d9e70bf64dffd22a94503eedaebfe60185f",
+            "bytes": 74787,
+            "anchor": "e-013e32eec5fff6ff25203597f7826a48b6afba0f8c670b681d048d7e80a72dec",
+            "line_start": 511,
+            "line_end": 518,
+            "excerpt": "<a id=\"e-013e32eec5fff6ff25203597f7826a48b6afba0f8c670b681d048d7e80a72dec\"></a>\n\n## 00:34:58.770 - 00:35:16.910\n\nи всегда ложный пробой, это значит, там был уровень, то это ложный пробой одним баром\\. Есть другой вид ложного пробоя, ложный пробой двумя барами\\. И важно помнить, что ложный пробой это\\.\\.\\.\n\n[Открыть кадр](../../../blobs/85/85239f2eea6a60b8da0a5d53c39683337c64cc87865aa104194d67f34bab7ab2)\n",
+            "line": 511,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-d700e0098fb78a33732f6ff12aba4a3e1a4620af6ef3d10bb78695db5ab68461",
+            "line_start": 145,
+            "line_end": 154,
+            "excerpt": "<a id=\"e-d700e0098fb78a33732f6ff12aba4a3e1a4620af6ef3d10bb78695db5ab68461\"></a>\n\n## 00:56:57.430 - 00:57:31.320\n\nЭто ложный пробой двумя барами\\. То есть, когда мы говорим одним баром ложный пробой, это да, это пробой и закрытие под уровнем\\. Но когда ложный пробой два бара, это пробой, закрытие и в следующий день идет возврат\\. Это ложный пробой двумя барами\\. Что произошло здесь? И зачем вообще этот ложный пробой и что вообще происходит здесь? Мы же говорим, что зашли в лонговую зону\\.\n\n[Открыть кадр](../../../blobs/1f/1f397501c1ed1c99c356a83d37ad342dcd8b23878d7a9768a268ac2367122bec)\n\n[Открыть кадр](../../../blobs/c5/c56b0e7423b9b0e559966d1c76b475ef45b366d9f2ae44f4ddead2507d8b338a)\n",
+            "line": 145,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-e527a900a4902f4003034600042ace623d159350c1b6f30006a379b87c62c542",
+            "line_start": 93,
+            "line_end": 100,
+            "excerpt": "<a id=\"e-e527a900a4902f4003034600042ace623d159350c1b6f30006a379b87c62c542\"></a>\n\n## 00:53:30.450 - 00:54:00.360\n\nЯ понял вопрос\\. У нас есть просто ложный пробой, в котором происходит пробой и закрытие ниже уровня\\. Потому что если закрылись выше уровня, это не ложный пробой\\. А ложный пробой это закрытие ниже уровня\\. Но когда появляется такая ситуация, что уровень у нас есть, это мы уже, давай посмотрим такую ситуацию, отрежем\\.\n\n[Открыть кадр](../../../blobs/6c/6c5af5929399c2afc91f676f64c457811ae972c69302037e125834ffe122d4d0)\n",
+            "line": 93,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-ea8ce70c6aa9c4ef2d246a56834d27b70c16e0412b944a5db48612f43e62de25",
+            "line_start": 123,
+            "line_end": 130,
+            "excerpt": "<a id=\"e-ea8ce70c6aa9c4ef2d246a56834d27b70c16e0412b944a5db48612f43e62de25\"></a>\n\n## 00:55:27.150 - 00:55:57.120\n\nТо есть один из баров, который пробил уровень, закрывается выше уровня\\. Это один из видов ложного пробоя\\. Закрытие выше уровня, и следующий день идет возврат обратно под уровень\\. Это ложный пробой двумя барами\\. Это то же самое, что произошло сегодня у нижнего уровня\\. То есть уровень у нас изначально из истории слева взят\\. Почему именно эта цена взята за уровень?\n\n[Открыть кадр](../../../blobs/08/08da3e5c3eedbb93fc20dafa2d1955d96bb5ca88d08701966c7621f8bb9403c9)\n",
+            "line": 123,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-e5335608259dde5b4a42d57c9fcee80f08fa3808cf575c60ebc5d5260aa51010",
+            "line_start": 85,
+            "line_end": 92,
+            "excerpt": "<a id=\"e-e5335608259dde5b4a42d57c9fcee80f08fa3808cf575c60ebc5d5260aa51010\"></a>\n\n## 00:52:56.570 - 00:53:29.180\n\nА ты можешь, пожалуйста, открыть вот обратно тонну эту монету? Да\\. Сейчас, секунду\\. Брат, и вот самая высокая точка есть, вот где ты сказал, два ложных пробоя\\. Ложный пробой двумя барами, вот это\\. Брат, а вот этот ложный пробой, он может, да, закрываться выше, чем был вот этот паранормальный бар? Да, ложный пробой два бара, есть ложный пробой одним баром, сейчас расскажу\\.\n\n[Открыть кадр](../../../blobs/b0/b0b3b8fd667012d476cdb71da41d7351348e224336ddbc72dab4a6721f715e95)\n",
+            "line": 85,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-21271ea0d93ad42159958ecfa9675113a86b0b740ac6fad79de3a6b3580ec665",
+            "line_start": 117,
+            "line_end": 122,
+            "excerpt": "<a id=\"e-21271ea0d93ad42159958ecfa9675113a86b0b740ac6fad79de3a6b3580ec665\"></a>\n\n## 00:55:07.540 - 00:55:26.170\n\nУровень пробили, пробили, зашли в лонговую зону, зашли\\. Хорошо, что может произойти дальше? Тут два варианта\\. Зашли в лонговую зону и может быть продолжение\\. Хорошо, а какой второй вариант? Это ложный пробой двумя барами\\.\n",
+            "line": 117,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-92ec36aaef23268362efebf2c46ef904b5b50f5e07cad759be7072c9993dd9a5",
+            "line_start": 137,
+            "line_end": 144,
+            "excerpt": "<a id=\"e-92ec36aaef23268362efebf2c46ef904b5b50f5e07cad759be7072c9993dd9a5\"></a>\n\n## 00:56:30.250 - 00:56:57.040\n\nДаже вот рассмотрим вот этот момент, на днях было\\. И пробой уровня, закрытие ниже уровня, и на следующий день идет возврат\\. Это ложный пробой двумя барами, это то же самое, что произошло наверху\\. Это пробой уровня, закрытие, и на следующий день возврат под уровень\\. Это ложный пробой двумя барами\\. То ложный пробой двумя барами, это закрытие выше уровня, и затем возврат обратно под уровень на следующий день\\.\n\n[Открыть кадр](../../../blobs/2c/2c43e152138ae97dff1d08c8d5bd7d4230ac20253554dedf1fdc8a6e223e56d0)\n",
+            "line": 137,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-671d9e8b437fa1b4e9fd68b3a15bb8c47947b3f87570177927dea365512fa7a5",
+            "line_start": 109,
+            "line_end": 116,
+            "excerpt": "<a id=\"e-671d9e8b437fa1b4e9fd68b3a15bb8c47947b3f87570177927dea365512fa7a5\"></a>\n\n## 00:54:38.290 - 00:55:06.510\n\nХорошо, потом попытались его продать, вернулись еще раз и опять здесь остановились\\. И этот день, который подошел еще раз к этому же уровню, его опять продали половину\\. То есть мы видим, что там есть, что мешает ему идти наверх\\. Хорошо, это один момент\\. Значит, мы проводим здесь уровень по паранормальному бару и подтвержден еще раз через день\\. Хорошо, у нас уровень уже есть, мы не знаем, что будет дальше\\.\n\n[Открыть кадр](../../../blobs/bc/bc122822db927f11604b5181c4e82e537d9a162176c107e4c7296ad6846a9421)\n",
+            "line": 109,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-939effe0daa750194424cf7da1e9aef0d6077099f31302086d52e1e089c22165",
+            "line_start": 101,
+            "line_end": 108,
+            "excerpt": "<a id=\"e-939effe0daa750194424cf7da1e9aef0d6077099f31302086d52e1e089c22165\"></a>\n\n## 00:54:01.930 - 00:54:37.800\n\nОтрежем вот так\\. И посмотрим просто на эту ситуацию\\. Было движение\\. Несколько дней\\. Такое неплохое движение\\. И в этой точке остановилось это движение\\. Вот здесь\\. То есть здесь шли просто наверх, наверх, наверх\\. И вот здесь паранормальный бар, который является сам по себе уровень\\. И в этой точке остановилось это движение\\. То есть остановился этот рост\\.\n\n[Открыть кадр](../../../blobs/ed/ed8f06eefea73caf6f5bd7954c4a01a96ff2b489bfe0c9bb084e711f97fce18d)\n",
+            "line": 101,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-431ae353ca0b41235502fa4a0ee6a134543ec605980810f986a6eed2b3c1f43a",
+            "line_start": 131,
+            "line_end": 136,
+            "excerpt": "<a id=\"e-431ae353ca0b41235502fa4a0ee6a134543ec605980810f986a6eed2b3c1f43a\"></a>\n\n## 00:55:57.470 - 00:56:27.920\n\nУ нас, во\\-первых, паранормальный бар, вот этот, он отличается от других баров, которые были до него\\. И плюс еще мы видим, что это не случайно\\. Касание в ту же цену два раза\\. То есть этот бар и вот этот бар, они ударили в ту же цену\\. У нас есть уровень уже слева\\. Даже мы не смотрим на правую сторону, что произошло\\. У нас есть вот уровень доллар 98\\. Хорошо\\. И вот это событие, вот это\\.\n",
+            "line": 131,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-ab4eced935dd5e58c4bb54bf215b3c37fdb3450242fa2da0296ff76cfcbc28d9",
+            "line_start": 317,
+            "line_end": 324,
+            "excerpt": "<a id=\"e-ab4eced935dd5e58c4bb54bf215b3c37fdb3450242fa2da0296ff76cfcbc28d9\"></a>\n\n## 01:56:30.130 - 01:56:57.790\n\nИ даже вот эти остановки здесь, он может сделать еще одно вот такое движение\\. Или еще что\\-то может произойти\\. Но факт того, что цена крутится постоянно возле уровня, это подтверждение уровня\\. Но это не значит, что его там нету\\. Но мы его торговать не можем, когда вот такой идет распил\\. Можем зайти, если помните, из таймфреймов, которые нам нужны для того, чтобы посмотреть, насколько сильный уровень\\.\n\n[Открыть кадр](../../../blobs/7f/7fd3714b5fdbca7d134e992541b2a87c2ee2fa1345739924adf4e5503fdd9ed7)\n",
+            "line": 317,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-d25efcd4a6736d5e5e40b11b16187ebdbe95fbfa50730176a36d93b350ef78a1",
+            "line_start": 275,
+            "line_end": 282,
+            "excerpt": "<a id=\"e-d25efcd4a6736d5e5e40b11b16187ebdbe95fbfa50730176a36d93b350ef78a1\"></a>\n\n## 01:54:05.290 - 01:54:35.720\n\nНе так важно\\. Но есть моменты, которые подтверждают уровень, я сейчас покажу\\. Не обязательно всегда четкое касание, даже вот такой момент, например, вот у нас проведен уровень, сейчас я возьму, вот бар, например, мы провели уровень по нему\\. Теперь моменты, которые могут подтвердить уровень, это не обязательно четкое касание\\.\n\n[Открыть кадр](../../../blobs/6e/6e888103a976f2d4bf7d74e31c65a7af62b7375b0f140b0e43f01e6c62828407)\n",
+            "line": 275,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-6b20329d4079b8b73041d84f92d0af751bd1c74a209e8ef0d239b2b207d94ea4",
+            "line_start": 311,
+            "line_end": 316,
+            "excerpt": "<a id=\"e-6b20329d4079b8b73041d84f92d0af751bd1c74a209e8ef0d239b2b207d94ea4\"></a>\n\n## 01:56:19.690 - 01:56:29.750\n\nвот эти три бара распил уровня это не значит что уровня нету просто это значит что этот уровень мы торговать не можем но факт того что цена крутится вот здесь вот\n",
+            "line": 311,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-f01a7239b2968a9e238bc62ed9207b8c5b8d7f6a53fd430647d669c0aae0a601",
+            "line_start": 297,
+            "line_end": 302,
+            "excerpt": "<a id=\"e-f01a7239b2968a9e238bc62ed9207b8c5b8d7f6a53fd430647d669c0aae0a601\"></a>\n\n## 01:55:29.410 - 01:55:52.830\n\nЭто подтверждает, что там есть уровень, просто да, мы от него не зайдем, но это подтверждение тому, что тут проходит уровень\\. Просто нам нужно что дождаться? Нам нужно дождаться один из баров, который перестанет пробивать уровень, откроется и закроется в одной из сторон, или внизу, или наверху\\. И тогда мы имеем право уже торговать этот уровень, то есть он уже актуальный для нас\\.\n",
+            "line": 297,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-beae1ceadb0c4c0ac3526975b307dfad42f3c6a94b2764d4fabda5dbe7493f0a",
+            "line_start": 283,
+            "line_end": 288,
+            "excerpt": "<a id=\"e-beae1ceadb0c4c0ac3526975b307dfad42f3c6a94b2764d4fabda5dbe7493f0a\"></a>\n\n## 01:54:36.140 - 01:55:05.990\n\nЭто лучше\\. Когда четкое касание в ту же цену, это лучше\\. Когда есть ложный пробой, это лучше\\. То есть подтвердили ложным пробоем, усилили уровень\\. Там четкое касание, много четких касаний\\. Это все подтверждает уровень и усиливает уровень\\. А также даже не до бой до уровня\\. Не дошли чуть\\-чуть и там остановились\\. Не добили, оставили такой зазор\\. Это нормально\\. Также еще из подтверждения уровню, это когда\\.\\.\\.\n",
+            "line": 283,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-485b50d3e00b706a1ad6dd7d208c8e9628d2c526fa01d8fe0c5d0f662e9cb85e",
+            "line_start": 303,
+            "line_end": 310,
+            "excerpt": "<a id=\"e-485b50d3e00b706a1ad6dd7d208c8e9628d2c526fa01d8fe0c5d0f662e9cb85e\"></a>\n\n## 01:55:54.470 - 01:56:18.550\n\nЕсли нету бара, который бьет четко в уровень, а пилит его, это не значит, что там уровня нету\\. Так же, как на Сол\\. Вот так же, как на Сол сейчас\\. Вот, например, уровень паранормального бара\\. Он есть\\. То, что произошло вот это событие, три бара распил, это не значит, что уже уровня нету\\.\n\n[Открыть кадр](../../../blobs/96/9685af773e54d843dd5ad05e667ecce7dbe0f9c88ec208b2c1a07bbcfa9a38b0)\n",
+            "line": 303,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-ff90a0bc4b90bb762641b4ddabb54d58c8844da54635aaa8924fcca49028d04c",
+            "line_start": 289,
+            "line_end": 296,
+            "excerpt": "<a id=\"e-ff90a0bc4b90bb762641b4ddabb54d58c8844da54635aaa8924fcca49028d04c\"></a>\n\n## 01:55:06.130 - 01:55:28.990\n\nНапример, вот ушли, там какое\\-то движение произошло, и начинается возврат, и вот здесь вот цена крутится возле этого уровня\\. Даже вот уровень топилится, мы не сможем его торговать, но факт того, что цена здесь остановилась и началась проторговка у уровня\\.\n\n[Открыть кадр](../../../blobs/8c/8c7532651457998d044c82c0323e034fce986417bf4895aac90944cde44c503a)\n",
+            "line": 289,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          }
+        ],
+        "themes": [
+          "body_strength",
+          "lp_not_origin"
+        ],
+        "interpretation": "Первоначальный переход к телу, а не диапазону; ЛП не переносит старую БСУ, самостоятельные уровни ГЭПа/проторговки/ЛП отключены. Только число 2,5 ATR заменено позднее на 1,6; остальные части не отменены.",
+        "interpretation_boundaries": [
+          "ПН-классификация не определяется хвостами. Формула плавного веса — реализация смысла, не продиктованная автором формула.",
+          "В лекциях встречается более широкое «подтверждает наличие уровня». Это не отменяет последующее прямое авторское разделение силы уровня и сценария входа."
+        ],
+        "status": "superseded_in_specified_scope",
+        "supersedes": [],
+        "superseded_by": [
+          "LEVEL-STAGE-paranormal_body_1_6_20260925"
+        ],
+        "implementation": [
+          {
+            "path": "knowledge_bot/level_evidence_strength.py",
+            "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+            "line": 10,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/detector_prototype.py",
+            "sha256": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+            "line": 37,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_structure.py",
+            "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+            "line": 148,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_origin_context.py",
+            "sha256": "445c7f141a312a48c28ebc522bb2b2dd84156c2832f142d304359e5743085cd7",
+            "line": 119,
+            "line_scope": "exact_text_or_record"
+          }
+        ],
+        "required_runtime_change": null,
+        "linked_correction_ids": [
+          "LEVEL-J0214",
+          "LEVEL-J0215",
+          "LEVEL-J0216",
+          "LEVEL-J0217",
+          "LEVEL-J0218",
+          "LEVEL-J0219",
+          "LEVEL-J0220",
+          "LEVEL-J0221",
+          "LEVEL-J0222",
+          "LEVEL-J0223",
+          "LEVEL-S0105",
+          "LEVEL-S0106",
+          "LEVEL-S0107"
+        ],
+        "evidence_scope": "Saved stage description, not proof of a verbatim original author instruction or current numerical reproduction.",
+        "partial_supersession_scope": "Only PN threshold 2.5 ATR; LP-origin and disabled-type meanings remain active.",
+        "amendment_reason": [
+          "Явная сохранённая последующая замена; см. partial_supersession_scope для частичной замены."
+        ],
+        "latest_resolution": [
+          "LEVEL-STAGE-paranormal_body_1_6_20260925"
+        ],
+        "primary_context_ids": [
+          "body_strength",
+          "lp_not_origin"
+        ]
+      },
+      {
+        "id": "LEVEL-STAGE-paranormal_body_1_6_20260925",
+        "target": {
+          "stage": "paranormal_body_1_6_20260925",
+          "scope": "stage_methodology_or_archive",
+          "price": null
+        },
+        "source_kind": "preserved_stage_summary_not_original_user_quote",
+        "author_source": {
+          "path": "_knowledge_base/manual_reviews/paranormal_body_1_6_20260925/README.md",
+          "sha256": "655158166ff33e4fd2c0a0c5bb2b2cbf0261558ea2cce309ec157754a71e8dbc",
+          "line": 1,
+          "line_scope": "exact_text_or_record",
+          "line_end": 26
+        },
+        "author_sources": [
+          {
+            "path": "_knowledge_base/manual_reviews/paranormal_body_1_6_20260925/README.md",
+            "sha256": "655158166ff33e4fd2c0a0c5bb2b2cbf0261558ea2cce309ec157754a71e8dbc",
+            "line": 1,
+            "line_scope": "exact_text_or_record",
+            "line_end": 26
+          }
+        ],
+        "author_text": {
+          "source_kind": "preserved_stage_summary_not_original_user_quote",
+          "saved_wording": "# Паранормальный бар: тело от 1,6 ATR\n\nПоследняя поправка пользователя от 25 сентября 2026 заменяет порог 2,5 ATR:\n\n**`abs(Close − Open) >= 1.6 × ATR`**.\n\nРовно 1,6 ATR подходит. Учитывается тело без хвостов. ATR считается прежним\nспособом по 14 предыдущим True Range, без включения текущего бара.\nЕдиный порог применяется в поиске уровней, структурных подтверждениях,\nконтексте подхода, детекторе ложного пробоя и обоих SCN-002 бэктестах.\nПараметры движения и разворота для излома тренда не менялись.\n\n- 1 июля 2026: тело 1 396,5 / ATR 2 220,0643 = **0,629 ATR** — не паранормальный.\n  Относительно 58 042,6 остаётся ложным пробоем; прежний БСУ 25 июня сохраняется.\n- 22 апреля 2025: тело 5 928,9 / ATR 3 270,6357 = **1,813 ATR** — теперь\n  соответствует порогу. Основание проверяется по телу, а не по полному размаху.\n\nЗапрет уровней ГЭПа, проторговки и уровня от ЛП сохраняется. ЛП остаётся\nконтекстом входа. Ручные линии, комментарии и режим просмотра кандидатов ±1%\nне изменялись. Старые численные отчёты остаются историческими; новое среднее\nотклонение цен здесь не рассчитывалось.\n\nПроверки охватывают точную границу 1,6, значения ниже неё, оба направления\nсвечи, длинные хвосты при малом теле, общую классификацию во всех путях и\nисторические случаи 1 июля и 22 апреля. Итог полного запуска — в\n[active_methodology.json](active_methodology.json).\n",
+          "verified_verbatim_chat": false
+        },
+        "primary_sources": [
+          {
+            "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+            "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+            "bytes": 77709,
+            "anchor": "e-4e06b87a7cd4f11a9e5119bd990949d17c43028d17240fd34145067fb0003e1a",
+            "line_start": 49,
+            "line_end": 54,
+            "excerpt": "<a id=\"e-4e06b87a7cd4f11a9e5119bd990949d17c43028d17240fd34145067fb0003e1a\"></a>\n\n## 00:02:46.700 - 00:03:14.960\n\nтем сильнее лимит\\. Или чем больше этих ударов, тем сильнее лимит\\. И чем меньше баров между каждым из ударов в одну точку, тем сильнее лимит\\. Но это присуще именно только этому уровню\\. Например, как паранормальный бар\\. Когда более трех АТАров, это усиливает данный уровень\\. Но есть факторы, которые усиливают абсолютно любой уровень, который мы раньше обсуждали\\.\n",
+            "line": 49,
+            "context_id": "body_strength",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+            "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+            "bytes": 77709,
+            "anchor": "e-ac151f6a6f1df556899973cc79236043d7b08b9eee00aaf1f3c850b513b62e5c",
+            "line_start": 43,
+            "line_end": 48,
+            "excerpt": "<a id=\"e-ac151f6a6f1df556899973cc79236043d7b08b9eee00aaf1f3c850b513b62e5c\"></a>\n\n## 00:02:31.850 - 00:02:46.310\n\nТо есть это именно то, что усиливает данный уровень, то есть это подходит к зеркальному уровню\\. Например, то, что усиливает лимитный уровень, это когда то, что мы обсуждали, чем четче бьет цена\\.\n",
+            "line": 43,
+            "context_id": "body_strength",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/c84e0bcc0af70a25ae5673f33d150a4f6560b22269e46b36a14a1460832fde56/source_unit-0001.md",
+            "sha256": "c65ae8ea73f1c71cd6b6f4f2542c7d9e70bf64dffd22a94503eedaebfe60185f",
+            "bytes": 74787,
+            "anchor": "e-ea1b2d0d1e63cf28705f0aba0b1707c035155984d4e61c0ae40d493c3c1a12f2",
+            "line_start": 491,
+            "line_end": 496,
+            "excerpt": "<a id=\"e-ea1b2d0d1e63cf28705f0aba0b1707c035155984d4e61c0ae40d493c3c1a12f2\"></a>\n\n## 00:33:19.900 - 00:33:55.470\n\nТогда будут понятны другие моменты, которые мы будем изучать в теме уровней\\. Потому что один из видов уровней – это уровень, образован ложным пробоем\\. Но рассмотрим виды ложного пробоя\\. Всего есть три вида ложного пробоя\\. Разделим вот так на три\\. Есть самый простой ложный пробой\\. Это когда у нас ранее был уровень\\.\n",
+            "line": 491,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/c84e0bcc0af70a25ae5673f33d150a4f6560b22269e46b36a14a1460832fde56/source_unit-0001.md",
+            "sha256": "c65ae8ea73f1c71cd6b6f4f2542c7d9e70bf64dffd22a94503eedaebfe60185f",
+            "bytes": 74787,
+            "anchor": "e-bf3f06520ac9cf6b5fd87b65f7c9653ac9c416b211b3cdeea2161703fa0f0d71",
+            "line_start": 505,
+            "line_end": 510,
+            "excerpt": "<a id=\"e-bf3f06520ac9cf6b5fd87b65f7c9653ac9c416b211b3cdeea2161703fa0f0d71\"></a>\n\n## 00:34:28.880 - 00:34:58.310\n\nДавайте вот такую ситуацию\\. Это простой ложный пробой, это ложный пробой одним баром, когда день открылся и идет к уровню, пробивает уровень\\. В данном случае цена находится в лонговой зоне, но ложный пробой одним баром – это пробой уровня и возврат тем же баром под уровень, и закрытие ниже уровня\\. То вот это событие – это ложный пробой одним баром\\.\n",
+            "line": 505,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/c84e0bcc0af70a25ae5673f33d150a4f6560b22269e46b36a14a1460832fde56/source_unit-0001.md",
+            "sha256": "c65ae8ea73f1c71cd6b6f4f2542c7d9e70bf64dffd22a94503eedaebfe60185f",
+            "bytes": 74787,
+            "anchor": "e-013e32eec5fff6ff25203597f7826a48b6afba0f8c670b681d048d7e80a72dec",
+            "line_start": 511,
+            "line_end": 518,
+            "excerpt": "<a id=\"e-013e32eec5fff6ff25203597f7826a48b6afba0f8c670b681d048d7e80a72dec\"></a>\n\n## 00:34:58.770 - 00:35:16.910\n\nи всегда ложный пробой, это значит, там был уровень, то это ложный пробой одним баром\\. Есть другой вид ложного пробоя, ложный пробой двумя барами\\. И важно помнить, что ложный пробой это\\.\\.\\.\n\n[Открыть кадр](../../../blobs/85/85239f2eea6a60b8da0a5d53c39683337c64cc87865aa104194d67f34bab7ab2)\n",
+            "line": 511,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-d700e0098fb78a33732f6ff12aba4a3e1a4620af6ef3d10bb78695db5ab68461",
+            "line_start": 145,
+            "line_end": 154,
+            "excerpt": "<a id=\"e-d700e0098fb78a33732f6ff12aba4a3e1a4620af6ef3d10bb78695db5ab68461\"></a>\n\n## 00:56:57.430 - 00:57:31.320\n\nЭто ложный пробой двумя барами\\. То есть, когда мы говорим одним баром ложный пробой, это да, это пробой и закрытие под уровнем\\. Но когда ложный пробой два бара, это пробой, закрытие и в следующий день идет возврат\\. Это ложный пробой двумя барами\\. Что произошло здесь? И зачем вообще этот ложный пробой и что вообще происходит здесь? Мы же говорим, что зашли в лонговую зону\\.\n\n[Открыть кадр](../../../blobs/1f/1f397501c1ed1c99c356a83d37ad342dcd8b23878d7a9768a268ac2367122bec)\n\n[Открыть кадр](../../../blobs/c5/c56b0e7423b9b0e559966d1c76b475ef45b366d9f2ae44f4ddead2507d8b338a)\n",
+            "line": 145,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-e527a900a4902f4003034600042ace623d159350c1b6f30006a379b87c62c542",
+            "line_start": 93,
+            "line_end": 100,
+            "excerpt": "<a id=\"e-e527a900a4902f4003034600042ace623d159350c1b6f30006a379b87c62c542\"></a>\n\n## 00:53:30.450 - 00:54:00.360\n\nЯ понял вопрос\\. У нас есть просто ложный пробой, в котором происходит пробой и закрытие ниже уровня\\. Потому что если закрылись выше уровня, это не ложный пробой\\. А ложный пробой это закрытие ниже уровня\\. Но когда появляется такая ситуация, что уровень у нас есть, это мы уже, давай посмотрим такую ситуацию, отрежем\\.\n\n[Открыть кадр](../../../blobs/6c/6c5af5929399c2afc91f676f64c457811ae972c69302037e125834ffe122d4d0)\n",
+            "line": 93,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-ea8ce70c6aa9c4ef2d246a56834d27b70c16e0412b944a5db48612f43e62de25",
+            "line_start": 123,
+            "line_end": 130,
+            "excerpt": "<a id=\"e-ea8ce70c6aa9c4ef2d246a56834d27b70c16e0412b944a5db48612f43e62de25\"></a>\n\n## 00:55:27.150 - 00:55:57.120\n\nТо есть один из баров, который пробил уровень, закрывается выше уровня\\. Это один из видов ложного пробоя\\. Закрытие выше уровня, и следующий день идет возврат обратно под уровень\\. Это ложный пробой двумя барами\\. Это то же самое, что произошло сегодня у нижнего уровня\\. То есть уровень у нас изначально из истории слева взят\\. Почему именно эта цена взята за уровень?\n\n[Открыть кадр](../../../blobs/08/08da3e5c3eedbb93fc20dafa2d1955d96bb5ca88d08701966c7621f8bb9403c9)\n",
+            "line": 123,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-e5335608259dde5b4a42d57c9fcee80f08fa3808cf575c60ebc5d5260aa51010",
+            "line_start": 85,
+            "line_end": 92,
+            "excerpt": "<a id=\"e-e5335608259dde5b4a42d57c9fcee80f08fa3808cf575c60ebc5d5260aa51010\"></a>\n\n## 00:52:56.570 - 00:53:29.180\n\nА ты можешь, пожалуйста, открыть вот обратно тонну эту монету? Да\\. Сейчас, секунду\\. Брат, и вот самая высокая точка есть, вот где ты сказал, два ложных пробоя\\. Ложный пробой двумя барами, вот это\\. Брат, а вот этот ложный пробой, он может, да, закрываться выше, чем был вот этот паранормальный бар? Да, ложный пробой два бара, есть ложный пробой одним баром, сейчас расскажу\\.\n\n[Открыть кадр](../../../blobs/b0/b0b3b8fd667012d476cdb71da41d7351348e224336ddbc72dab4a6721f715e95)\n",
+            "line": 85,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-21271ea0d93ad42159958ecfa9675113a86b0b740ac6fad79de3a6b3580ec665",
+            "line_start": 117,
+            "line_end": 122,
+            "excerpt": "<a id=\"e-21271ea0d93ad42159958ecfa9675113a86b0b740ac6fad79de3a6b3580ec665\"></a>\n\n## 00:55:07.540 - 00:55:26.170\n\nУровень пробили, пробили, зашли в лонговую зону, зашли\\. Хорошо, что может произойти дальше? Тут два варианта\\. Зашли в лонговую зону и может быть продолжение\\. Хорошо, а какой второй вариант? Это ложный пробой двумя барами\\.\n",
+            "line": 117,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-92ec36aaef23268362efebf2c46ef904b5b50f5e07cad759be7072c9993dd9a5",
+            "line_start": 137,
+            "line_end": 144,
+            "excerpt": "<a id=\"e-92ec36aaef23268362efebf2c46ef904b5b50f5e07cad759be7072c9993dd9a5\"></a>\n\n## 00:56:30.250 - 00:56:57.040\n\nДаже вот рассмотрим вот этот момент, на днях было\\. И пробой уровня, закрытие ниже уровня, и на следующий день идет возврат\\. Это ложный пробой двумя барами, это то же самое, что произошло наверху\\. Это пробой уровня, закрытие, и на следующий день возврат под уровень\\. Это ложный пробой двумя барами\\. То ложный пробой двумя барами, это закрытие выше уровня, и затем возврат обратно под уровень на следующий день\\.\n\n[Открыть кадр](../../../blobs/2c/2c43e152138ae97dff1d08c8d5bd7d4230ac20253554dedf1fdc8a6e223e56d0)\n",
+            "line": 137,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-671d9e8b437fa1b4e9fd68b3a15bb8c47947b3f87570177927dea365512fa7a5",
+            "line_start": 109,
+            "line_end": 116,
+            "excerpt": "<a id=\"e-671d9e8b437fa1b4e9fd68b3a15bb8c47947b3f87570177927dea365512fa7a5\"></a>\n\n## 00:54:38.290 - 00:55:06.510\n\nХорошо, потом попытались его продать, вернулись еще раз и опять здесь остановились\\. И этот день, который подошел еще раз к этому же уровню, его опять продали половину\\. То есть мы видим, что там есть, что мешает ему идти наверх\\. Хорошо, это один момент\\. Значит, мы проводим здесь уровень по паранормальному бару и подтвержден еще раз через день\\. Хорошо, у нас уровень уже есть, мы не знаем, что будет дальше\\.\n\n[Открыть кадр](../../../blobs/bc/bc122822db927f11604b5181c4e82e537d9a162176c107e4c7296ad6846a9421)\n",
+            "line": 109,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-939effe0daa750194424cf7da1e9aef0d6077099f31302086d52e1e089c22165",
+            "line_start": 101,
+            "line_end": 108,
+            "excerpt": "<a id=\"e-939effe0daa750194424cf7da1e9aef0d6077099f31302086d52e1e089c22165\"></a>\n\n## 00:54:01.930 - 00:54:37.800\n\nОтрежем вот так\\. И посмотрим просто на эту ситуацию\\. Было движение\\. Несколько дней\\. Такое неплохое движение\\. И в этой точке остановилось это движение\\. Вот здесь\\. То есть здесь шли просто наверх, наверх, наверх\\. И вот здесь паранормальный бар, который является сам по себе уровень\\. И в этой точке остановилось это движение\\. То есть остановился этот рост\\.\n\n[Открыть кадр](../../../blobs/ed/ed8f06eefea73caf6f5bd7954c4a01a96ff2b489bfe0c9bb084e711f97fce18d)\n",
+            "line": 101,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+            "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+            "bytes": 76431,
+            "anchor": "e-431ae353ca0b41235502fa4a0ee6a134543ec605980810f986a6eed2b3c1f43a",
+            "line_start": 131,
+            "line_end": 136,
+            "excerpt": "<a id=\"e-431ae353ca0b41235502fa4a0ee6a134543ec605980810f986a6eed2b3c1f43a\"></a>\n\n## 00:55:57.470 - 00:56:27.920\n\nУ нас, во\\-первых, паранормальный бар, вот этот, он отличается от других баров, которые были до него\\. И плюс еще мы видим, что это не случайно\\. Касание в ту же цену два раза\\. То есть этот бар и вот этот бар, они ударили в ту же цену\\. У нас есть уровень уже слева\\. Даже мы не смотрим на правую сторону, что произошло\\. У нас есть вот уровень доллар 98\\. Хорошо\\. И вот это событие, вот это\\.\n",
+            "line": 131,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-ab4eced935dd5e58c4bb54bf215b3c37fdb3450242fa2da0296ff76cfcbc28d9",
+            "line_start": 317,
+            "line_end": 324,
+            "excerpt": "<a id=\"e-ab4eced935dd5e58c4bb54bf215b3c37fdb3450242fa2da0296ff76cfcbc28d9\"></a>\n\n## 01:56:30.130 - 01:56:57.790\n\nИ даже вот эти остановки здесь, он может сделать еще одно вот такое движение\\. Или еще что\\-то может произойти\\. Но факт того, что цена крутится постоянно возле уровня, это подтверждение уровня\\. Но это не значит, что его там нету\\. Но мы его торговать не можем, когда вот такой идет распил\\. Можем зайти, если помните, из таймфреймов, которые нам нужны для того, чтобы посмотреть, насколько сильный уровень\\.\n\n[Открыть кадр](../../../blobs/7f/7fd3714b5fdbca7d134e992541b2a87c2ee2fa1345739924adf4e5503fdd9ed7)\n",
+            "line": 317,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-d25efcd4a6736d5e5e40b11b16187ebdbe95fbfa50730176a36d93b350ef78a1",
+            "line_start": 275,
+            "line_end": 282,
+            "excerpt": "<a id=\"e-d25efcd4a6736d5e5e40b11b16187ebdbe95fbfa50730176a36d93b350ef78a1\"></a>\n\n## 01:54:05.290 - 01:54:35.720\n\nНе так важно\\. Но есть моменты, которые подтверждают уровень, я сейчас покажу\\. Не обязательно всегда четкое касание, даже вот такой момент, например, вот у нас проведен уровень, сейчас я возьму, вот бар, например, мы провели уровень по нему\\. Теперь моменты, которые могут подтвердить уровень, это не обязательно четкое касание\\.\n\n[Открыть кадр](../../../blobs/6e/6e888103a976f2d4bf7d74e31c65a7af62b7375b0f140b0e43f01e6c62828407)\n",
+            "line": 275,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-6b20329d4079b8b73041d84f92d0af751bd1c74a209e8ef0d239b2b207d94ea4",
+            "line_start": 311,
+            "line_end": 316,
+            "excerpt": "<a id=\"e-6b20329d4079b8b73041d84f92d0af751bd1c74a209e8ef0d239b2b207d94ea4\"></a>\n\n## 01:56:19.690 - 01:56:29.750\n\nвот эти три бара распил уровня это не значит что уровня нету просто это значит что этот уровень мы торговать не можем но факт того что цена крутится вот здесь вот\n",
+            "line": 311,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-f01a7239b2968a9e238bc62ed9207b8c5b8d7f6a53fd430647d669c0aae0a601",
+            "line_start": 297,
+            "line_end": 302,
+            "excerpt": "<a id=\"e-f01a7239b2968a9e238bc62ed9207b8c5b8d7f6a53fd430647d669c0aae0a601\"></a>\n\n## 01:55:29.410 - 01:55:52.830\n\nЭто подтверждает, что там есть уровень, просто да, мы от него не зайдем, но это подтверждение тому, что тут проходит уровень\\. Просто нам нужно что дождаться? Нам нужно дождаться один из баров, который перестанет пробивать уровень, откроется и закроется в одной из сторон, или внизу, или наверху\\. И тогда мы имеем право уже торговать этот уровень, то есть он уже актуальный для нас\\.\n",
+            "line": 297,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-beae1ceadb0c4c0ac3526975b307dfad42f3c6a94b2764d4fabda5dbe7493f0a",
+            "line_start": 283,
+            "line_end": 288,
+            "excerpt": "<a id=\"e-beae1ceadb0c4c0ac3526975b307dfad42f3c6a94b2764d4fabda5dbe7493f0a\"></a>\n\n## 01:54:36.140 - 01:55:05.990\n\nЭто лучше\\. Когда четкое касание в ту же цену, это лучше\\. Когда есть ложный пробой, это лучше\\. То есть подтвердили ложным пробоем, усилили уровень\\. Там четкое касание, много четких касаний\\. Это все подтверждает уровень и усиливает уровень\\. А также даже не до бой до уровня\\. Не дошли чуть\\-чуть и там остановились\\. Не добили, оставили такой зазор\\. Это нормально\\. Также еще из подтверждения уровню, это когда\\.\\.\\.\n",
+            "line": 283,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-485b50d3e00b706a1ad6dd7d208c8e9628d2c526fa01d8fe0c5d0f662e9cb85e",
+            "line_start": 303,
+            "line_end": 310,
+            "excerpt": "<a id=\"e-485b50d3e00b706a1ad6dd7d208c8e9628d2c526fa01d8fe0c5d0f662e9cb85e\"></a>\n\n## 01:55:54.470 - 01:56:18.550\n\nЕсли нету бара, который бьет четко в уровень, а пилит его, это не значит, что там уровня нету\\. Так же, как на Сол\\. Вот так же, как на Сол сейчас\\. Вот, например, уровень паранормального бара\\. Он есть\\. То, что произошло вот это событие, три бара распил, это не значит, что уже уровня нету\\.\n\n[Открыть кадр](../../../blobs/96/9685af773e54d843dd5ad05e667ecce7dbe0f9c88ec208b2c1a07bbcfa9a38b0)\n",
+            "line": 303,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          },
+          {
+            "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0003.md",
+            "sha256": "777d2acc0495e544ea26740dd61fc6f6c80aa4f845d789b5fa9c569c337d5a94",
+            "bytes": 69697,
+            "anchor": "e-ff90a0bc4b90bb762641b4ddabb54d58c8844da54635aaa8924fcca49028d04c",
+            "line_start": 289,
+            "line_end": 296,
+            "excerpt": "<a id=\"e-ff90a0bc4b90bb762641b4ddabb54d58c8844da54635aaa8924fcca49028d04c\"></a>\n\n## 01:55:06.130 - 01:55:28.990\n\nНапример, вот ушли, там какое\\-то движение произошло, и начинается возврат, и вот здесь вот цена крутится возле этого уровня\\. Даже вот уровень топилится, мы не сможем его торговать, но факт того, что цена здесь остановилась и началась проторговка у уровня\\.\n\n[Открыть кадр](../../../blobs/8c/8c7532651457998d044c82c0323e034fce986417bf4895aac90944cde44c503a)\n",
+            "line": 289,
+            "context_id": "lp_not_origin",
+            "support_scope": "context_for_understanding_author_not_new_mandatory_rule"
+          }
+        ],
+        "themes": [
+          "body_strength",
+          "lp_not_origin"
+        ],
+        "interpretation": "Последнее определение ПН: abs(Close−Open) >= 1,6 ATR, хвосты не считаются. Заменяет 2,5 по телу и старую классификацию по диапазону; не меняет самостоятельно правила излома или запрет опоры от ЛП.",
+        "interpretation_boundaries": [
+          "ПН-классификация не определяется хвостами. Формула плавного веса — реализация смысла, не продиктованная автором формула.",
+          "В лекциях встречается более широкое «подтверждает наличие уровня». Это не отменяет последующее прямое авторское разделение силы уровня и сценария входа."
+        ],
+        "status": "active_author_override",
+        "supersedes": [
+          "LEVEL-STAGE-bar_rules_20260925",
+          "LEVEL-S0105"
+        ],
+        "superseded_by": [],
+        "implementation": [
+          {
+            "path": "knowledge_bot/level_evidence_strength.py",
+            "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+            "line": 10,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/detector_prototype.py",
+            "sha256": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+            "line": 37,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_structure.py",
+            "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+            "line": 148,
+            "line_scope": "exact_text_or_record"
+          },
+          {
+            "path": "knowledge_bot/level_origin_context.py",
+            "sha256": "445c7f141a312a48c28ebc522bb2b2dd84156c2832f142d304359e5743085cd7",
+            "line": 119,
+            "line_scope": "exact_text_or_record"
+          }
+        ],
+        "required_runtime_change": null,
+        "linked_correction_ids": [],
+        "evidence_scope": "Saved stage description, not proof of a verbatim original author instruction or current numerical reproduction.",
+        "latest_resolution": [
+          "LEVEL-STAGE-paranormal_body_1_6_20260925"
+        ],
+        "primary_context_ids": [
+          "body_strength",
+          "lp_not_origin"
+        ]
+      }
+    ],
+    "primary_sources": [
+      {
+        "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+        "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+        "lines": [
+          23,
+          46
+        ],
+        "interpretation": "Mirror contacts allow a small luft; exact 0.03% is a later author clarification.",
+        "context_excerpt": "<a id=\"e-c2a3f6af02956653d9a93a70cbf69d043ecc5e575f29ac4c5e7ade065ec01bf9\"></a>\n\n## 01:26:08.590 - 01:26:21.570\n\nКак бы именно усиливающие факторы, они характерны только данному виду уровню, как, например, если говорить про зеркальный уровень, который сейчас будет следующим\\.\n\n[Открыть кадр](../../../blobs/6c/6c4138d49a58ac3db7d4e459698d7dfbeb963b1b437779d703c966e098b69de3)\n\n<a id=\"e-a3f1b9e785cd626bb795f98e7358e1ba01dccb033cfe808bd79edc5dd449007a\"></a>\n\n## 01:26:22.350 - 01:26:44.350\n\nЕсть просто факторы, усиливающие уровень, они характерны, эти факторы усиливают любой уровень, а есть некоторые моменты, которые усиливают определенный уровень, то есть это характерно только определенному виду уровню, как зеркальный уровень, это второй вид уровня, зеркальный уровень\\.\n\n<a id=\"e-63cb8d31df0c3dbf5ee16d43ccb1e92e6ba492746871225ce03efe9b442885d6\"></a>\n\n## 01:26:50.570 - 01:27:21.280\n\nИ сейчас рассмотрим его на графике\\. Но что такое зеркальный уровень? Для того, чтобы сказать, что есть зеркальный уровень, достаточно два касания в ту же цену\\. Может быть незначительное расхождение в цене\\. Не будет копейка в копейку прямо\\. А об этом расхождении потом поговорим\\. Потому что это расхождение называется люфт\\. А что такое люфт? Для этого нужно поговорить про стопы\\. Поэтому пока\\.\\.\\.\n\n[Открыть кадр](../../../blobs/2d/2da21c0bc5e3e742b68fca2c464de90e1c8fbf1cec7f5a9a40e5fc97dd904a81)\n\n[Открыть кадр](../../../blobs/aa/aa5bef96e3fcbcce0f5478ca8810dc29ad2cd60570c20724e2bc9c3c4c044469)\n"
+      },
+      {
+        "path": "knowledge/catalog/lectures/c7ad892004f41685886727618fae1b6c7de805fdee6b589bff89efeac594f2b7/source_unit-0001.md",
+        "sha256": "ba748f6ca75b64adeb84f5c9ec728885343bff1603433e85dd78e6cd07317c04",
+        "lines": [
+          121,
+          146
+        ],
+        "interpretation": "Choose the actual repeatedly shared price, not an arithmetic average of nearby wicks.",
+        "context_excerpt": "получилось 31\\.20, и вот тот бар, который тоже просвечивался, когда я просто навел мышкой, он тоже 31\\.20, то это неплохой уровень, и это уровень с месяца\\. И на самом деле это очень сильный уровень, это зеркальный уровень, который бьет в одну и ту же цену\\. 31\\.20 сверху ударили, и 31\\.20 ударили снизу\\.\n\n<a id=\"e-7e108c05bbd017673c8257ea02f8bdd2cc90ed6461b26bc2aa4bfc928da3c1c0\"></a>\n\n## 00:07:38.190 - 00:08:05.550\n\nЭто сильный уровень\\. И когда он сюда придет, вот здесь интересно, что будет\\. Если его не смогут утащить вниз, начнет закрепляться здесь, это та точка, где можно покупать\\. И теперь, что интересно? Интересно то, что есть еще другие бары, которые бьют рядом в ту же цену, но, может быть, не прямо точь\\-в\\-точь\\. Это как вот этот бар, там чуть\\-чуть не добивает, это является подтверждением уровня вот этот бар\\.\n\n<a id=\"e-04e3f5fa0087033a291b51bb8a6d2fe2586730a20fe7c45b16f68a4a5856a63f\"></a>\n\n## 00:08:05.980 - 00:08:34.130\n\nвот этот бар, они, может, имеют там чуть\\-чуть расхождения, то у нас несколько касаний в одну цену плюс\\-минус\\. То есть мы понимаем, что 31\\.60, 31\\.20, 31\\.40\\. Вокруг этой цифры крутится несколько баров\\. Но есть два бара, которые бьют в одну цену\\. То мы именно эту цену и берем\\. Это зеркальный уровень\\. А ну\\-ка посмотрим здесь сколько\\. 30\\.40, а вот здесь 31\\.86\\.\n\n[Открыть кадр](../../../blobs/62/62a795746685351f2e2bc06cdc35fd731ae088485af48f922c4c7b7bee5f0546)\n\n<a id=\"e-e5387a58aebdb2b79c69ba2ba5b0be37252356de491219d19cdbbd44a23aaed9\"></a>\n\n## 00:08:35.210 - 00:09:04.370\n\nДа, ну для месячного таймфрейма это небольшое расхождение, но 31\\.20 нам этого достаточно\\. Хорошо, теперь если перейдем на дневной таймфрейм и посмотрим этот уровень, который взят с месяца, как он отрабатывает на дневном таймфрейме\\. То есть, когда мы видим на дневном таймфрейме много касаний в ту же цену, тут мы видим, что уровень распилили, пока его не было, здесь он появился, уже подтвердили его\\.\n\n<a id=\"e-1cc560cc3c4a5787cbd481fd1c8a0851738af2bdd72f42066f0c8de4856c857f\"></a>\n\n## 00:09:04.970 - 00:09:34.200\n"
+      },
+      {
+        "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+        "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+        "lines": [
+          41,
+          64
+        ],
+        "interpretation": "Precision and repeated contacts strengthen levels; historical lecture PN number does not override later 1.6-body correction.",
+        "context_excerpt": "[Открыть кадр](../../../blobs/b0/b00f7e610c1283199a13cef0a7629cc17c6673d843f5f7ae842d221b33516d6f)\n\n<a id=\"e-ac151f6a6f1df556899973cc79236043d7b08b9eee00aaf1f3c850b513b62e5c\"></a>\n\n## 00:02:31.850 - 00:02:46.310\n\nТо есть это именно то, что усиливает данный уровень, то есть это подходит к зеркальному уровню\\. Например, то, что усиливает лимитный уровень, это когда то, что мы обсуждали, чем четче бьет цена\\.\n\n<a id=\"e-4e06b87a7cd4f11a9e5119bd990949d17c43028d17240fd34145067fb0003e1a\"></a>\n\n## 00:02:46.700 - 00:03:14.960\n\nтем сильнее лимит\\. Или чем больше этих ударов, тем сильнее лимит\\. И чем меньше баров между каждым из ударов в одну точку, тем сильнее лимит\\. Но это присуще именно только этому уровню\\. Например, как паранормальный бар\\. Когда более трех АТАров, это усиливает данный уровень\\. Но есть факторы, которые усиливают абсолютно любой уровень, который мы раньше обсуждали\\.\n\n<a id=\"e-1fc3304d795d9e0f69bda7da99bdb1291e31be0768faf4a856a1e4eb86b1549e\"></a>\n\n## 00:03:15.790 - 00:04:01.070\n\nАбсолютно любой уровень его усиливает, и напишем усиливающие факторы любого уровня\\. То есть вообще неважно, какой это уровень, его усиливает\\. Это если уровень встречался раньше\\. Такой вид уровня сам по себе есть, но если, к примеру, сейчас включу эту штуку, сам по себе такой уровень есть, это вид уровня встречался раньше\\.\n\n[Открыть кадр](../../../blobs/a2/a27a6156e0578de89f12f27f73be805249f70926b60a252da853caf1e93ba29d)\n\n<a id=\"e-66a6e242eadd428f2a2245d326bba248b0c6b2c71b52c14287f30201d942ff3f\"></a>\n"
+      },
+      {
+        "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0002.md",
+        "sha256": "365304227af6f33a3c722b336120d260ee7271e634353f29aca955285f519e74",
+        "lines": [
+          329,
+          406
+        ],
+        "interpretation": "Weak local internal levels between strong stopped-movement boundaries are contextually unhelpful; not a ban on every internal level.",
+        "context_excerpt": "<a id=\"e-081152f720edc93519d31dd8ee4e1454550f5cea9e76ed5a1f2e1bd60f9e07c3\"></a>\n\n## 01:12:22.390 - 01:12:55.040\n\nуровень по вот этому бару, где ниже ничего нету, не за что зацепиться, и просто относительно него мы берем движение в шорт\\. То есть мы берем просто минимум прошлого дня, это если было падение\\. Это вот так вот сделаем, вот таким цветом\\. Это когда уровня ближайшего нету, не за что зацепиться, просто в продолжение\\. И теперь про локальные уровни\\. Это тоже локальный уровень, который я сейчас показал\\.\n\n[Открыть кадр](../../../blobs/4e/4e1fee6186e88a1159f95494d1a26404cb5c590c184cbd828e1561a4f52a00bf)\n\n<a id=\"e-13adc7adb17b2a46992d150260be7a01fb80e43d36a12acb37c94e97ea6c42e7\"></a>\n\n## 01:12:55.440 - 01:13:33.220\n\nименно по прошлому дню\\. Это локальный уровень\\. Но есть еще другие моменты по локальному уровню\\. Давайте сейчас сначала нарисуем\\. Локальный уровень — это тот уровень, который зажат между двумя сильными уровнями\\. Например, вот здесь есть сильный уровень, с которого сделали сильное движение\\. Потом здесь была остановка этого сильного движения\\. Образовался еще один уровень\\.\n\n[Открыть кадр](../../../blobs/ce/ceb5caf495eafa7579168118a314c59f2268755bcd2cc2a39dc831d5c0dd6a67)\n\n<a id=\"e-8c7a29ef19dcfd4187a65c9f7998f95ae988b1c11d90f583c35b403415e5fed0\"></a>\n\n## 01:13:38.310 - 01:14:05.730\n\nА вот с этой точки, с этой точки, что произошло? Ну, произошел такой незначительный излом\\. Но смогли обновить вот эти цены? Нет\\. То есть вот здесь опять развернулись\\. И поэтому вот этот уровень, он зажат между вот этим уровнем, с которого было сделано хорошее движение, и между вот этим уровнем\\.\n\n[Открыть кадр](../../../blobs/94/94792d7dd859ed4a7aa493f9973f0c034b93a28035ebf52445c5ee0d4741e051)\n\n<a id=\"e-1db41f6d5eb90b541cb18945e8fd4e55c2df4f9c62c284075730ef0294c1e708\"></a>\n\n## 01:14:06.130 - 01:14:22.070\n\nкоторый остановил падение\\. То есть у нас есть два сильных уровня, которые оставили неплохой след на графике\\. То есть это один уровень, с которого сделали сильное движение вниз, второй уровень – это тот уровень, который остановил это падение и началась, например, проторговка\\.\n\n<a id=\"e-0fc80544fcd78970349bb6f9c9127c231ed9d5dfd6c3038befa8e947bb6e55bf\"></a>\n\n## 01:14:22.350 - 01:14:37.070\n\nто в данном случае это локальный уровень\\. То есть он особо этот уровень ничего не сделал, и поэтому, например, пробой вот этого уровня, он может как бы вот особо сильное движение с него не пойти и может вот так опять согнуться\\.\n\n<a id=\"e-f127f32b213f8d43919f91ab516b4ee234e51802bff5dde9c3595e36b273d76f\"></a>\n\n## 01:14:38.050 - 01:15:01.610\n\nЭто локальный уровень\\. Сильный уровень – это тот уровень, после которого мы говорим, что расположение сил поменялись\\. Это сильный уровень\\. Для чего нам нужен сильный уровень? Ложный пробой, например, торговать ложный пробой\\. Только у сильного уровня\\. Почему? Потому что локальные уровни\\.\\.\\.\n\n<a id=\"e-7fcfd618483c1591393ead798ed4e07f57b6e967d6067107a00cc4e43d3a7fd1\"></a>\n\n## 01:15:02.380 - 01:15:29.060\n\nТам часто будут выбивать по стопу\\. То есть вы будете заходить, ставить стоп\\-лосс, будут выбивать по стопу\\. Потому что локальные уровни, там часто может копиться позиция\\. Будут, получается, кто\\-то будет покупать за счет того, что вы выходите\\. А сильный уровень, там уже совсем другая игра\\. И здесь, если импульса нет, у сильного уровня начинается возврат\\.\n\n<a id=\"e-c12e494d326ad30e719968ed275acbdacac5e50472ecc0d901f1bfe476317e83\"></a>\n\n## 01:15:29.420 - 01:15:57.140\n\nТут больше участников рынка сосредоточены на этой точке, то есть может произойти более сильное движение от такого уровня\\. И тут бывает тяжело и крупняку удержать это движение, если он хочет все\\-таки опять идти пробивать, он может тоже не удержать это движение\\. Поэтому от сильных уровней можно ожидать более сильное движение\\. А локальный уровень – это уровень, который зажат между двумя сильными уровнями\\.\n\n<a id=\"e-9695bfb4d1e54ac0f88187a5d7b9eda4a9759b24647a568f1fcedb6f8294bbe2\"></a>\n\n## 01:15:57.740 - 01:16:06.060\n\nИ ложный пробой, например, можно торговать от вот этого верхнего уровня\\. Или если цена сюда вернется\\.\\.\\.\n\n<a id=\"e-6397953310f8a18752cc3e43f21194889e2917ee61a9bb29cb53bc063b5b38c6\"></a>\n\n## 01:16:06.510 - 01:16:35.070\n\nот вот этого сильного уровня\\. То есть сильный уровень, если там происходит ложный пробой, все это та точка, где должен был быть импульс, потому что это уровень сильный, и там участники рынка сосредоточены, как бы сосредоточено их внимание на этой цене, и тут или происходит паника, или кто\\-то удержал\\. Это сильный уровень\\. То есть и на сильном уровне не происходит эта паника, не происходит сильное движение вниз, то на этом уровне\\.\\.\\.\n\n<a id=\"e-6c1db1a4fe503efcc807ef2e6dad3987c93057a73f202665a4c958f56e8edaa4\"></a>\n\n## 01:16:35.100 - 01:17:01.240\n\nэто та точка, где можно ловить ложный пробой или ловить сильный импульс на пробой\\. То есть мы торгуем только сильные уровни, смотрим\\. Но бывают ситуации, когда сильных уровней особо так нет, которые бы нравились, и поэтому иногда приходится торговать в локальные уровни, это если говорить про криптовалюту\\. Ну, как, например, уровень\\.\\.\\.\n\n<a id=\"e-927473dc19413e72a7e853425cbdebef208381c02cb8a490617ec08741015c2a\"></a>\n\n## 01:17:02.260 - 01:17:35.970\n\nкоторый я показал в продолжении, просто брать хаи прошлого дня\\. Это тоже локальный уровень, но от него не так тяжело зайти\\. Сейчас я покажу локальный уровень, который\\.\\.\\. Сейчас найдем локальный уровень, который не стоит вообще трогать\\. На BNB там красивое накопление было, сейчас уберем\\. Где больше касаний, там и проведем\\.\n"
+      },
+      {
+        "path": "knowledge/catalog/lectures/c84e0bcc0af70a25ae5673f33d150a4f6560b22269e46b36a14a1460832fde56/source_unit-0001.md",
+        "sha256": "c65ae8ea73f1c71cd6b6f4f2542c7d9e70bf64dffd22a94503eedaebfe60185f",
+        "lines": [
+          486,
+          533
+        ],
+        "interpretation": "False breakout presupposes an existing prior level; later author instruction excludes its tail from new BSU and structural strength.",
+        "context_excerpt": "\nиногда может лучше дождаться возврата в лонговую зону, чтобы зайти в лонг\\. То есть в зависимости от ситуации, именно что произошло до того, как пробили уровень\\. То есть это очень важно\\. И давайте сейчас рассмотрим понятие ложных пробоев\\. Почему? Потому что, понимая, что такое ложный пробой,\n\n[Открыть кадр](../../../blobs/bb/bb59f8118e8894ccde4bacb3309c8178a6bce37e729eead581bbab024967ab6e)\n\n<a id=\"e-ea1b2d0d1e63cf28705f0aba0b1707c035155984d4e61c0ae40d493c3c1a12f2\"></a>\n\n## 00:33:19.900 - 00:33:55.470\n\nТогда будут понятны другие моменты, которые мы будем изучать в теме уровней\\. Потому что один из видов уровней – это уровень, образован ложным пробоем\\. Но рассмотрим виды ложного пробоя\\. Всего есть три вида ложного пробоя\\. Разделим вот так на три\\. Есть самый простой ложный пробой\\. Это когда у нас ранее был уровень\\.\n\n<a id=\"e-61bcd3f4f661c8863beb0a7bea799a75ef671d4f1bf8a929b07d4dfe7b7421df\"></a>\n\n## 00:33:59.470 - 00:34:26.340\n\nВажно понимать, что быстрое движение наверх и потом резкий возврат вниз, просто в воздухе, это не значит, что там произошел ложный пробой\\. Надо смотреть, был ли там уровень, а если там был уровень, то мы говорим, что ложный пробой уровня\\. Просто в воздухе не бывает ложный пробой, поэтому у нас всегда должен быть уровень, от которого мы отталкиваемся\\. И мы смотрим, например\\.\n\n[Открыть кадр](../../../blobs/b0/b09a03d7ca06d74b3bb12c6d05ecd515f64045fb285dc838a1c946dfa0630ee6)\n\n<a id=\"e-bf3f06520ac9cf6b5fd87b65f7c9653ac9c416b211b3cdeea2161703fa0f0d71\"></a>\n\n## 00:34:28.880 - 00:34:58.310\n\nДавайте вот такую ситуацию\\. Это простой ложный пробой, это ложный пробой одним баром, когда день открылся и идет к уровню, пробивает уровень\\. В данном случае цена находится в лонговой зоне, но ложный пробой одним баром – это пробой уровня и возврат тем же баром под уровень, и закрытие ниже уровня\\. То вот это событие – это ложный пробой одним баром\\.\n\n<a id=\"e-013e32eec5fff6ff25203597f7826a48b6afba0f8c670b681d048d7e80a72dec\"></a>\n\n## 00:34:58.770 - 00:35:16.910\n\nи всегда ложный пробой, это значит, там был уровень, то это ложный пробой одним баром\\. Есть другой вид ложного пробоя, ложный пробой двумя барами\\. И важно помнить, что ложный пробой это\\.\\.\\.\n\n[Открыть кадр](../../../blobs/85/85239f2eea6a60b8da0a5d53c39683337c64cc87865aa104194d67f34bab7ab2)\n\n<a id=\"e-126d86da6ef390f72ff7c75beab79467b179bc28a8f16f098f9f942b865c3b98\"></a>\n\n## 00:35:19.540 - 00:35:48.420\n\nкак бы признак того, что там есть крупный игрок, потому что такую манипуляцию сделать может только крупняк\\. То есть затащить всех наверх, снять стопы людей, которые сидели в противоположную сторону, в данном случае, если пробили уровень наверх, то здесь стопы шартистов\\. Снять их стопы и затащить обратно вниз может только крупняк\\. То есть удержать, несмотря на то, что одновременно там срабатывают заявки на покупку\\.\n\n<a id=\"e-6f9fc92ceb843586a8c41858ef14805182020681e88d3b93788fe6bdacb7062b\"></a>\n\n## 00:35:48.670 - 00:36:18.620\n\nто есть массово все, кто сидели в шортах, начинают закрываться по стопам, и, несмотря на это, цена не уходит дальше наверх\\. И чуть позже поговорим про признаки ложного пробоя, как понять, что ложный пробой\\. Но сейчас важно запомнить именно, что есть три вида ложного пробоя\\. Это ложный пробой одним баром, потом есть ложный пробой двумя барами\\. Это когда уровень\\.\\.\\. Сейчас\\.\n\n[Открыть кадр](../../../blobs/be/be2f8a8a43f501876b39101ea7343a746c38118895ee8b18e941e3078e940aec)\n\n<a id=\"e-7443466dab607ad88750e04989c1a6c09c12374998272cf34ff583f199856f5c\"></a>"
+      }
+    ],
+    "preserve_latest_resolution": "107432.6/Aug29 origin supersedes earlier nearby contact-origin rejection in its specified scope; explicit accepted anchor and recalculated PN tag are separate claims. Old2.5 PN and density experiments are superseded. Do not restore blanket internal-level deletion or discarded LP contact credit."
+  },
+  "source_files": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/source_checkpoint/AGENTS.md",
+      "sha256": "a91744c0cc5d4372f39b75cf18e0fae09c00229f172458182cb23f0ef55788dc"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/source_checkpoint/NEXT_MODEL_TASKS.json",
+      "sha256": "5423166e15f09934ba6a30661579fa667cd3bc8275d835e8a740f13279afcbe9"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/source_checkpoint/TRAINING_STATE.json",
+      "sha256": "dcb2c9cd6a06cbb3af048feefbb70a55a0b0cf4ac6c8c46c4e802f93c9638414"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/source_checkpoint/TRAINING_HANDOFF.md",
+      "sha256": "1af693671fb12b46940cbd3ba62ba0f1db6cd03fc680aeec599eb282fbc6c303"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/source_checkpoint/ACTIVE_SCENARIO_MODEL.json",
+      "sha256": "7eda54f04c0df2722835ef5ceab01fd41ea431d0c74885c46d32d7d811675cc9"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/correction_registry.json",
+      "sha256": "c52af122f9d81dfa7d79f1c4ed215ae968f58ee1c5ec5fceb683059b0b1e7476"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/stage_coverage.json",
+      "sha256": "814e6b0687fae5ed0d5bbbc39e7f27c653d30b08686ac28958fced37191e3d93"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/primary_contexts.json",
+      "sha256": "93a5739a84dc920eea8c63957324d498c2367cbdac73fa02c8ef3a2ffdde640d"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/comparison_current_vs_checkpoint.json",
+      "sha256": "d9e87b248bb601d3ce86643bc39ac2910e50a9ba44bfdb4e6bcd79e3eb310aa9"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/portfolio_aug_sep_2026/report.json",
+      "sha256": "deaa630e195cde9f6902de81829bd5a4cfad101b18b4585bb174618e115ce03b"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/extended_confirmation_scope_20261002.json",
+      "sha256": "0f2e25a003645d8bb9f4dc8997dda975f5e1c2ec0fad2b973b5fdf2dcfaec856"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/author_instruction.json",
+      "sha256": "bef746f40e47f07820faff984dae0cc8482a1fb58aa3c538c40f97e6fba1e921"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/author_instruction.json",
+      "sha256": "56ea5e76001dc868b369da9fe1e0e3ad3317a434cdbe84722e8ebf61870725f9"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+      "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/anchor_size_review_20260925/review.json",
+      "sha256": "9f118893afb08628ac0def3422fd4507ce4800b80735c27c983d16ee7b0287c7"
+    },
+    {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7"
+    }
+  ],
+  "implementation_sources": [
+    {
+      "path": "knowledge_bot/active_scenario_model.py",
+      "sha256": "58af0976ad072e4507758f2758cc17d50b3baa72cdc8dc2b38e7ea3d073df6d8",
+      "definitions": {
+        "_contained": [
+          29,
+          33
+        ],
+        "_json_object": [
+          36,
+          52
+        ],
+        "_load_active_bundle": [
+          55,
+          95
+        ],
+        "load_active_model": [
+          98,
+          101
+        ],
+        "predict_active_scenario": [
+          104,
+          131
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/prepare_market_training.py",
+      "sha256": "f13f4649560c1d63f1bd6312df447194f0e817b65148d725d8f8d6543c36c853",
+      "definitions": {
+        "closed_prefix": [
+          28,
+          39
+        ],
+        "load_matched_history": [
+          42,
+          55
+        ],
+        "choose_level": [
+          58,
+          73
+        ],
+        "user_daily_close_case": [
+          76,
+          172
+        ],
+        "build_dataset": [
+          175,
+          415
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/scenario_level_band.py",
+      "sha256": "1df4a24a073a43919e922004db164a4736d1ea0da24b3e5991e64c7fc8b2a33a",
+      "definitions": {
+        "_unavailable": [
+          21,
+          24
+        ],
+        "_finite_number": [
+          27,
+          29
+        ],
+        "level_band_from_alignment": [
+          32,
+          139
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/evaluate_market_scenario_pipeline.py",
+      "sha256": "564c3c06409974c5d6b31536d82398e1dec07ea212952cb377d3b88761e22b6c",
+      "definitions": {
+        "_contained": [
+          39,
+          43
+        ],
+        "load_case_history": [
+          46,
+          64
+        ],
+        "_scenario_ids": [
+          67,
+          72
+        ],
+        "validate_frozen_models": [
+          75,
+          126
+        ],
+        "_verified_waits": [
+          129,
+          137
+        ],
+        "evaluate_pipeline": [
+          140,
+          235
+        ],
+        "run": [
+          238,
+          267
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/research_monthly_entries.py",
+      "sha256": "2a2492de5ebcb271bde7dae691431e0488cca527493cc774d1ebb130139ff888",
+      "definitions": {
+        "digest": [
+          24,
+          25
+        ],
+        "write": [
+          28,
+          32
+        ],
+        "load_bars": [
+          35,
+          51
+        ],
+        "discover_day": [
+          54,
+          72
+        ],
+        "discover_all": [
+          75,
+          93
+        ],
+        "candidate_quote": [
+          96,
+          117
+        ],
+        "scan_symbol": [
+          120,
+          170
+        ],
+        "main": [
+          173,
+          181
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/level_discovery.py",
+      "sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+      "definitions": {
+        "DiscoveryParams": [
+          111,
+          153
+        ],
+        "structure_params": [
+          156,
+          160
+        ],
+        "Level": [
+          167,
+          205
+        ],
+        "bar_time": [
+          211,
+          212
+        ],
+        "swing_pivots": [
+          215,
+          226
+        ],
+        "avg_range": [
+          229,
+          234
+        ],
+        "is_paranormal": [
+          237,
+          238
+        ],
+        "strong_move_into": [
+          241,
+          253
+        ],
+        "strong_reversal_after": [
+          256,
+          268
+        ],
+        "historical_mirror_confirmation": [
+          271,
+          291
+        ],
+        "_two_bar_rejection": [
+          294,
+          311
+        ],
+        "inflection_anchors": [
+          314,
+          413
+        ],
+        "historical_boundary_confirmation": [
+          416,
+          464
+        ],
+        "inflection_context": [
+          467,
+          488
+        ],
+        "annotate_inflection_lifecycle": [
+          491,
+          552
+        ],
+        "apply_confirmed_inflections": [
+          555,
+          592
+        ],
+        "count_touches": [
+          595,
+          608
+        ],
+        "touch_quality_metrics": [
+          611,
+          625
+        ],
+        "close_side_metrics": [
+          628,
+          646
+        ],
+        "upper_tail": [
+          649,
+          650
+        ],
+        "lower_tail": [
+          653,
+          654
+        ],
+        "range_of": [
+          657,
+          658
+        ],
+        "false_breakout_events": [
+          661,
+          693
+        ],
+        "has_two_bar_limit": [
+          696,
+          703
+        ],
+        "has_post_chop_acceptance": [
+          706,
+          729
+        ],
+        "reaction_after_last_touch": [
+          732,
+          752
+        ],
+        "automation_confidence_for_level": [
+          755,
+          773
+        ],
+        "ordered_basis": [
+          776,
+          788
+        ],
+        "is_chopped": [
+          791,
+          803
+        ],
+        "round_number_step": [
+          806,
+          817
+        ],
+        "near_round_number": [
+          820,
+          824
+        ],
+        "entry_event_records": [
+          830,
+          844
+        ],
+        "discover_levels": [
+          847,
+          871
+        ],
+        "_discover_levels_in_window": [
+          874,
+          1146
+        ],
+        "build_drawn_level_candidate": [
+          1149,
+          1255
+        ],
+        "level_decision": [
+          1261,
+          1266
+        ],
+        "level_evidence": [
+          1269,
+          1307
+        ],
+        "level_rejections": [
+          1310,
+          1314
+        ],
+        "level_manual_review": [
+          1317,
+          1333
+        ],
+        "level_report": [
+          1336,
+          1382
+        ],
+        "build_report": [
+          1385,
+          1401
+        ],
+        "print_levels": [
+          1404,
+          1453
+        ],
+        "main": [
+          1456,
+          1488
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "sha256": "de8a8b41e17c9d7e800a5b7849e60949d979070b401ad44c7970840207e60d3d",
+      "definitions": {
+        "StructureParams": [
+          17,
+          41
+        ],
+        "time_of": [
+          44,
+          45
+        ],
+        "exact_price": [
+          48,
+          50
+        ],
+        "round_price_context": [
+          53,
+          62
+        ],
+        "atr_series": [
+          65,
+          68
+        ],
+        "penetration_limit": [
+          71,
+          93
+        ],
+        "reaction_after": [
+          96,
+          133
+        ],
+        "contact_is_excluded": [
+          136,
+          145
+        ],
+        "wick_is_piercing": [
+          148,
+          155
+        ],
+        "contextual_entry_events": [
+          158,
+          185
+        ],
+        "confirming_contact": [
+          188,
+          228
+        ],
+        "repeated_wick_sweeps": [
+          231,
+          248
+        ],
+        "level_events": [
+          251,
+          316
+        ],
+        "chopping_runs": [
+          319,
+          348
+        ],
+        "clean_limit_group": [
+          351,
+          378
+        ],
+        "paranormal_bar": [
+          381,
+          384
+        ],
+        "reinforced_round_origin": [
+          387,
+          407
+        ],
+        "level_profile": [
+          410,
+          490
+        ],
+        "discover_strong_levels": [
+          493,
+          538
+        ],
+        "same_price_zone": [
+          541,
+          550
+        ],
+        "profile_priority": [
+          553,
+          561
+        ],
+        "attach_channels": [
+          564,
+          637
+        ],
+        "channel_overlap": [
+          640,
+          642
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/level_selection.py",
+      "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+      "definitions": {
+        "level_type_confluence": [
+          12,
+          36
+        ],
+        "enforce_minimum_spacing": [
+          39,
+          65
+        ],
+        "stopping_contexts": [
+          68,
+          120
+        ],
+        "interaction_chopping": [
+          123,
+          139
+        ],
+        "ordinary_departures": [
+          142,
+          213
+        ],
+        "unresolved_chopping": [
+          216,
+          231
+        ],
+        "select_working_levels": [
+          234,
+          336
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/level_history.py",
+      "sha256": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d",
+      "definitions": {
+        "rebase_bar_indices": [
+          23,
+          34
+        ],
+        "subtract_calendar_months": [
+          37,
+          44
+        ],
+        "_open_time_ms": [
+          47,
+          54
+        ],
+        "_is_daily": [
+          57,
+          66
+        ],
+        "daily_level_history": [
+          69,
+          131
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/level_origin_context.py",
+      "sha256": "445c7f141a312a48c28ebc522bb2b2dd84156c2832f142d304359e5743085cd7",
+      "definitions": {
+        "pending_reversal_origins": [
+          11,
+          116
+        ],
+        "prior_origin_false_breakouts": [
+          119,
+          185
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/level_evidence_strength.py",
+      "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+      "definitions": {
+        "progressive_body_strength": [
+          10,
+          18
+        ],
+        "body_strength_evidence": [
+          21,
+          53
+        ],
+        "dense_stopping_group": [
+          56,
+          87
+        ],
+        "origin_evidence": [
+          90,
+          164
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/scn002_strict_kb_backtest.py",
+      "sha256": "964469e6c42e6a5bdaeb19c326349e3926e8a82a3bb58f7c3c2daebed1d26f9b",
+      "definitions": {
+        "Bar": [
+          53,
+          63
+        ],
+        "Trade": [
+          67,
+          78
+        ],
+        "month_range": [
+          84,
+          95
+        ],
+        "normalize_epoch_ms": [
+          98,
+          104
+        ],
+        "fetch_month": [
+          107,
+          137
+        ],
+        "load_history": [
+          140,
+          155
+        ],
+        "atr_at": [
+          161,
+          174
+        ],
+        "confirmed_pivots": [
+          177,
+          192
+        ],
+        "Params": [
+          199,
+          209
+        ],
+        "backtest_symbol": [
+          212,
+          237
+        ],
+        "_try_short": [
+          240,
+          269
+        ],
+        "_try_long": [
+          272,
+          297
+        ],
+        "_simulate": [
+          300,
+          320
+        ],
+        "_print_group_summary": [
+          326,
+          333
+        ],
+        "save_trade_log": [
+          336,
+          366
+        ],
+        "report": [
+          369,
+          406
+        ],
+        "parse_args": [
+          412,
+          425
+        ],
+        "main": [
+          428,
+          451
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/chart_level_modes.py",
+      "sha256": "49517071c69917043da05119a69d0c407a327e68a2e460bfd422c238da083e8a",
+      "definitions": {
+        "working_31_review_snapshot": [
+          23,
+          32
+        ],
+        "matched_review_snapshot": [
+          35,
+          73
+        ],
+        "active_bsu_rejections": [
+          88,
+          109
+        ],
+        "rejected_contact_constraints": [
+          112,
+          119
+        ],
+        "closed_candle_rows": [
+          122,
+          139
+        ],
+        "marker_tooltip": [
+          142,
+          155
+        ],
+        "feedback_applies_to_mode": [
+          158,
+          170
+        ],
+        "rejected_level_prices": [
+          173,
+          201
+        ],
+        "reviewed_level_rejections": [
+          208,
+          223
+        ],
+        "working_rejected_level_prices": [
+          226,
+          239
+        ],
+        "active_manual_prices": [
+          242,
+          262
+        ],
+        "manual_candidate_levels": [
+          265,
+          307
+        ],
+        "evidence_markers": [
+          310,
+          363
+        ],
+        "typed_review_levels": [
+          366,
+          405
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/scenario_author_atr.py",
+      "sha256": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f",
+      "definitions": {
+        "_integer_time": [
+          30,
+          31
+        ],
+        "_valid_price": [
+          34,
+          38
+        ],
+        "closed_author_atr": [
+          41,
+          118
+        ]
+      }
+    },
+    {
+      "path": "knowledge_bot/scenario_author_daily_geometry.py",
+      "sha256": "be2eb27af94c1bda00f14d1a7f8d42fce2e1f3b54a26968cae7b341d02abb782",
+      "definitions": {
+        "analyze_prerequisites_with_author_atr": [
+          14,
+          65
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "No level recalculation or profitability replay was run for this read-only recommendation.",
+    "Older19-price/9-anchor/10-channel report is referenced as archived diagnostic, not a freshly reproduced result.",
+    "Engineering weights/tolerances not made into author requirements merely by preservation."
+  ],
+  "question_needed_before_minimal_scale_migration": false
+}

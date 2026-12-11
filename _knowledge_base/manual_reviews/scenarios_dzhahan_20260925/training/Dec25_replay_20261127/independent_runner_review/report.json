@@ -1,0 +1,42 @@
+{
+  "schema": "Dec25_runner_static_review_v1",
+  "mode": "read_only_no_engine_or_heavy_pipeline_execution",
+  "blocking_runner_defect_found": false,
+  "findings": [
+    {
+      "id": "R1",
+      "scope": "review_outputs validation coverage",
+      "finding": "Set equality alone can hide duplicate selector entries; compare counts and unique identities, plus ordered raw-to-audit identities.",
+      "severity": "validation_gap"
+    },
+    {
+      "id": "R2",
+      "scope": "future clock assertion",
+      "finding": "Only three clock keys in snapshot traversed. Extend selected/raw/params and relevant metadata/closed proof clocks, or state narrowly scoped assertion. No future data leak observed in runner.",
+      "severity": "validation_scope"
+    },
+    {
+      "id": "R3",
+      "scope": "review report source binding",
+      "finding": "Bind all consumed manifests, selected outputs, capture bars and root invariant inventories in review source_hashes. Existing output manifests are checked but not all explicitly hashed in report.",
+      "severity": "reproducibility"
+    }
+  ],
+  "confirmed": [
+    "Exactly429 closed D1 and asof1766620800000 passed to frozen producer; actual bar field normalization is unchanged.",
+    "Baseline gates complete ordered raw, all46params and full selector context to independently captured inputs, then compares complete public snapshot to frozen reference.",
+    "Trial uses its actual candidate through full public API; the observer calls original selector with unchanged args and returns actual selected list.",
+    "Separate process/package names and actual module hashes expose helper resolution; no PN cache or substituted raw/params in full API path.",
+    "Current knowledge_bot imports provide explicit ATR/PN/piercing/progression functions; no future market or teacher preference input loading found in this bounded static review.",
+    "Historical import-resolution, all historical dates and profitability are explicitly not claimed."
+  ],
+  "limitations": [
+    "This is static runner review, not completed full-run acceptance.",
+    "Historical helper path resolution remains qualified even if exact baseline passes.",
+    "Observations R1-R3 were sent to root; source may be tightened after this review."
+  ],
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/Dec25_replay_20261127/review_outputs.py": "c8f1bd6ae343d70938d20a90b4a1ed49aee36b9695a48fe94eb735d9de7a8465",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/Dec25_replay_20261127/selection/run_public.py": "d5b99f272e2e4a365dfed20d4e35192e4a042f2d0f6725a00eeb1afe24e5372e"
+  }
+}

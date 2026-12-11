@@ -1,0 +1,175 @@
+{
+  "status": "candidate_not_promoted_condition_regressions_found",
+  "purpose": "Review actual closed-bar entry conditions, not just agreement with a positive H1 window",
+  "records": [
+    {
+      "scenario_id": 129,
+      "source_image": "images/1H_129.jpg",
+      "source_image_sha256": "be78bce44086e718697c5a30b4dfcc60efb944bf193aa83884d269f58f789a09",
+      "original_caption": "Т.К. ДО ЭТОГО У ЗЕЛЕНОГО БАРА БЫЛ ОЧЕНЬ ДЛИННЫЙ ХВОСТ СВЕРХУ, ТО СРАЗУ НЕ ЗАХОДИМ, ДОЖИДАЕМСЯ ПОКА БАР ЗАКРЕПИТСЯ НАД УРОВНЕМ",
+      "condition": "full_H1",
+      "candidate_cutoff_ms": 1778029200000,
+      "conclusion": "Additional early LONG on a verified WAIT; closed hourly LP is insufficient for this caption's condition",
+      "computed_from_closed_history": {
+        "split": "train",
+        "level": 509.4359414307814,
+        "level_bounds": [
+          509.1928366977064,
+          509.67916222973
+        ],
+        "closed_bar": {
+          "open_time_ms": 1778025600000,
+          "close_time_ms": 1778029200000,
+          "open_time": "2026-05-06T00:00:00Z",
+          "close_time": "2026-05-06T01:00:00Z",
+          "open": 516.7,
+          "high": 521.49,
+          "low": 503.6,
+          "close": 516.85,
+          "volume": 13406.12,
+          "turnover": 6866017.0246
+        },
+        "observed_price": 516.85,
+        "current_closed_H1_ATR": 32.970000000000006,
+        "one_ATR_target": 542.4059414307814,
+        "full_H1_condition_met": false,
+        "one_H1_ATR_condition_met": false,
+        "closed_H1_LP_condition_met": true,
+        "author_stated_condition_met": false,
+        "source_hourly_cache": "training/bybit_history/bybit_linear_ZECUSDT_1h_1776038400000_1780444800000.json",
+        "source_hourly_cache_sha256": "b1f276ee5c92decf2b7c0064201447e2e095cc51b18b7779d895ebb606957ad4",
+        "boundary_sequence": {
+          "candidate": [
+            {
+              "cutoff_ms": 1778029200000,
+              "action": "long",
+              "setup": "closed_hourly_false_breakout_after_D1",
+              "label": "wait"
+            }
+          ],
+          "baseline": [
+            {
+              "cutoff_ms": 1778032800000,
+              "action": "long",
+              "setup": "daily_breakout_continuation",
+              "label": "long"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": 145,
+      "source_image": "images/1H_145.jpg",
+      "source_image_sha256": "0c0baa7a26b6ed4f393e0726715574d2548596a4914ae14492280718f9575a4d",
+      "original_caption": "1) ТВХ НА СЛЕДУЮЩЕМ БАРЕ ПОСЛЕ ЗАКРЫТИЯ ДНЕВКИ, Т.Е. КОГДА ЗАКОНЧИТСЯ ЛОЖНЫЙ ПРОБОЙ",
+      "condition": "closed_H1_false_breakout",
+      "candidate_cutoff_ms": 1757206800000,
+      "conclusion": "Completed LP at01:00 confirms LONG, but the existing00:00 signal is explicitly forbidden by the author for distance and uninterrupted approach; first-entry execution is not fixed.",
+      "computed_from_closed_history": {
+        "split": "train",
+        "level": 46.08242374919186,
+        "level_bounds": [
+          46.06298301036914,
+          46.10187269291798
+        ],
+        "closed_bar": {
+          "open_time_ms": 1757203200000,
+          "close_time_ms": 1757206800000,
+          "open_time": "2025-09-07T00:00:00Z",
+          "close_time": "2025-09-07T01:00:00Z",
+          "open": 47.56,
+          "high": 48.09,
+          "low": 45.6,
+          "close": 46.33,
+          "volume": 13840.53,
+          "turnover": 643672.1578
+        },
+        "observed_price": 46.33,
+        "current_closed_H1_ATR": 1.3260000000000005,
+        "one_ATR_target": 47.40842374919186,
+        "full_H1_condition_met": false,
+        "one_H1_ATR_condition_met": false,
+        "closed_H1_LP_condition_met": true,
+        "author_stated_condition_met": true,
+        "source_hourly_cache": "training/bybit_history/bybit_linear_ZECUSDT_1h_1755302400000_1759104000000.json",
+        "source_hourly_cache_sha256": "eba0e96a0caa0e79c21ae4a2e708d74d38bd2fe106fdc33308f8bb13e87beff4",
+        "boundary_sequence": {
+          "baseline": [
+            {
+              "cutoff_ms": 1757203200000,
+              "action": "long",
+              "setup": "daily_breakout_continuation",
+              "label": "unlabelled"
+            }
+          ],
+          "candidate": [
+            {
+              "cutoff_ms": 1757203200000,
+              "action": "long",
+              "setup": "daily_breakout_continuation",
+              "label": "unlabelled"
+            }
+          ]
+        }
+      },
+      "latest_author_followup": "../author_entry_family_followup_20261001.json",
+      "initial_00_entry_explicitly_forbidden": true
+    },
+    {
+      "scenario_id": 312,
+      "source_image": "images/1H_312.jpg",
+      "source_image_sha256": "6b86a3bd892e78721a5381ab303c512e6dd0c9f4781d14ca85d4396c86985420",
+      "original_caption": "ТВХ: ПОСЛЕ ТОГО КАК БУДЕТ ПРОЙДЕН 1 АТР ПОД УРОВНЕМ",
+      "condition": "one_H1_ATR",
+      "candidate_cutoff_ms": 1741050000000,
+      "conclusion": "01:00 SHORT matches the positive H1 window but fails its ATR condition; it is not a successful exact entry",
+      "partition_role": "Test-only error audit, never used as a fitting target or runtime veto",
+      "computed_from_closed_history": {
+        "split": "test",
+        "level": 298.57570144908453,
+        "level_bounds": [
+          298.4008661298046,
+          298.7506392056974
+        ],
+        "closed_bar": {
+          "open_time_ms": 1741046400000,
+          "close_time_ms": 1741050000000,
+          "open_time": "2025-03-04T00:00:00Z",
+          "close_time": "2025-03-04T01:00:00Z",
+          "open": 295.04,
+          "high": 298.84,
+          "low": 292.03,
+          "close": 292.77,
+          "volume": 7931.592,
+          "turnover": 2341816.43009
+        },
+        "observed_price": 292.77,
+        "current_closed_H1_ATR": 9.651999999999987,
+        "one_ATR_target": 288.92370144908455,
+        "full_H1_condition_met": false,
+        "one_H1_ATR_condition_met": false,
+        "closed_H1_LP_condition_met": true,
+        "author_stated_condition_met": false,
+        "source_hourly_cache": "training/bybit_history/bybit_linear_TAOUSDT_1h_1739577600000_1743379200000.json",
+        "source_hourly_cache_sha256": "89e635fb8ff4568e0d974717df7a7a5bed47d85bf0ec97b19a888adb32a122f8",
+        "boundary_sequence": {
+          "candidate": [
+            {
+              "cutoff_ms": 1741050000000,
+              "action": "short",
+              "setup": "closed_hourly_false_breakout_after_D1",
+              "label": "short"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "source_labels_are_evaluation_only": true,
+  "runtime_reads_this_file": false,
+  "weights_retrained": false,
+  "profitability_evaluated": false,
+  "baseline_predictions_sha256": "20bca3a5f67de3bc4a42d4fbd7bd2fadd8767bbccf34f1618a9af51c1c63214d",
+  "candidate_predictions_sha256": "28f8afb210ccdce07da00490ce3f0684a5a0ddb8c0f4af3425eb8aa9db93f281"
+}

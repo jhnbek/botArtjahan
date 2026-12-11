@@ -1,0 +1,786 @@
+{
+  "schema": "J0233_active_public_policy_two_conditional_windows_v1",
+  "created_UTC": "2026-11-23T05:00:14.683300+00:00",
+  "scope": "Full current PUBLIC entry executor, conditional on supplied 87521.9 level and explicit dated D1 setup; two 30h H1 windows only, no downloads or outcome/portfolio replay.",
+  "API": "knowledge_bot.active_scenario_model.predict_active_scenario",
+  "entry_policy": "auto_prior_ATR_chop_zone",
+  "source_bindings": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/ACTIVE_SCENARIO_MODEL.json",
+      "sha256": "f0609e3e9c47a748c966068cf5f7bd83ab4852c054ca2eb7063fc6ffc1c3c005"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/LP_runtime_guard_20261014/model.json",
+      "sha256": "b431da902ade36d5cdc91ea830643487ee3720f6c0c4d447011dc5cad2e1586c"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+      "sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1762905600000_1767484800000.json",
+      "sha256": "40a2f90d6d668cc83fe213917093046b744a136239818993d36a76e688c20c2e"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90422_rejection_20261123/entry_quality_review/report.json",
+      "sha256": "b3051acb2b7872edfecb88bab38e54e9a5eaab4a2d3897dd1d4f2927d2e34a28"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90422_rejection_20261123/entry_policy_replay/replay.py",
+      "sha256": "836ad597bc3bbe20ea3f8ed9a655c9098e744ca4cdaf8b1ebfcab5e62d7624a8"
+    }
+  ],
+  "state_binding": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90422_rejection_20261123/entry_policy_replay/state_binding.json",
+    "sha256": "359b909f1fe242ba33e6d161159515c4cc0fa2265813966c3dbdf9a4314e8d61"
+  },
+  "imported_runtime_sources": [
+    {
+      "path": "knowledge_bot/__init__.py",
+      "sha256": "d1af89598a707c9f651fc873537dde100b1c6b8fdafee4f226a2b1019660b6ef"
+    },
+    {
+      "path": "knowledge_bot/active_scenario_model.py",
+      "sha256": "a5f10d5bf1574f3f64c62d3af8226ac5313596a0d7c1d6a4fbb0deced40e6505"
+    },
+    {
+      "path": "knowledge_bot/align_scenario_market.py",
+      "sha256": "617f40ac4252d01f82b928e06fa9e8a60b37926c39590e756177ea33246d9b3c"
+    },
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "sha256": "f10e3454558a405ca266c8868bf33ce50d95993b71c5311fd3ce97f244393859"
+    },
+    {
+      "path": "knowledge_bot/detector_prototype.py",
+      "sha256": "bf4a3ff2f68f3900d3b8827a7efcb1509005399596589449d329740ea80be2cd"
+    },
+    {
+      "path": "knowledge_bot/evaluate_market_scenario_pipeline.py",
+      "sha256": "564c3c06409974c5d6b31536d82398e1dec07ea212952cb377d3b88761e22b6c"
+    },
+    {
+      "path": "knowledge_bot/false_breakout_context.py",
+      "sha256": "1607b77c7b7279b38962e758c574404b745c4341ba46afa35bed0561f1ccf8bd"
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "sha256": "3b7361068e66d0e333c59cdf25ab7b71df8c419f9f7f63d06eaaf42d842a4869"
+    },
+    {
+      "path": "knowledge_bot/paranormal_scale.py",
+      "sha256": "0780c47a1c7ac74af7ff766504ec67194bf33874080f854a88528e293196abdd"
+    },
+    {
+      "path": "knowledge_bot/prepare_market_training.py",
+      "sha256": "f13f4649560c1d63f1bd6312df447194f0e817b65148d725d8f8d6543c36c853"
+    },
+    {
+      "path": "knowledge_bot/prepare_scenario_training.py",
+      "sha256": "f41a3afe6e07e876b732e7039aab48d839b0fa06f0288460f4d61495b3fc5041"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_atr.py",
+      "sha256": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_compression.py",
+      "sha256": "18e1f3ddc77c9bb511ee331b18ab9fc61187e1d71a16a7f026ffe9ba3e120109"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_daily_atr.py",
+      "sha256": "89f206055fbc3178c282cf2a3c9f2259cf4686bac54da34d3abde164d4215d2c"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_daily_geometry.py",
+      "sha256": "be2eb27af94c1bda00f14d1a7f8d42fce2e1f3b54a26968cae7b341d02abb782"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_direction_review.py",
+      "sha256": "5c04168c41fc30e9a78dc2378a051f1f1e95364bcf65b0943cde8b547ea20cf5"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_entry.py",
+      "sha256": "8239a022f58accd0a52a86d6b8c4909a884ba26d47dfa1959df85199e2081f76"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_model_features.py",
+      "sha256": "ea3fee9d97effcd56f0af85fa036ba4c57a1dae87f8884109efe43793f68d1cd"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_piercing.py",
+      "sha256": "0780608ef870fb23fef570736260249a47c61fb9a7455acd517fc88c63c91999"
+    },
+    {
+      "path": "knowledge_bot/scenario_automatic_chop_atr.py",
+      "sha256": "679440f79de1afe3fc4b704c40f49ce7136497343020216ff3b096568ffcb4db"
+    },
+    {
+      "path": "knowledge_bot/scenario_automatic_confirmation_zone.py",
+      "sha256": "5b959bfc7e98ed3cca28affc82835ae53d489bb49e82d3fc6b84909ee993a586"
+    },
+    {
+      "path": "knowledge_bot/scenario_breakout_approach.py",
+      "sha256": "68cea5018c281719e234e91c3826d27d02a79bb522edd89fdf02ce197320ee3d"
+    },
+    {
+      "path": "knowledge_bot/scenario_breakout_state.py",
+      "sha256": "5dabd90b3a84b66b2e63a6cd2e8d066300a3a9ac4396adff7517c8057e7dca38"
+    },
+    {
+      "path": "knowledge_bot/scenario_bybit_history.py",
+      "sha256": "1f098e37b8588e727282e5f66ca8b32b520931ba5ed70cf3c480afaea18ae132"
+    },
+    {
+      "path": "knowledge_bot/scenario_chart_geometry.py",
+      "sha256": "d7ff87102f1ff0948dafd41f0c0f8624ca82599db4e142379fa2447d0e1c6e0f"
+    },
+    {
+      "path": "knowledge_bot/scenario_close_at_extreme.py",
+      "sha256": "f443fab1f3d0fda6c83c0cc2c36cab6e5676a470df4898d6a208b81ba2e1503a"
+    },
+    {
+      "path": "knowledge_bot/scenario_compression_review.py",
+      "sha256": "84463ecd2bf4f07753b017b0bc14b05f24c6b1fd5262ff3033d306b49c6bda02"
+    },
+    {
+      "path": "knowledge_bot/scenario_confirmation_zone_policy.py",
+      "sha256": "4773a4a1e07c956bcedbaa1d1e7a10e81f8b9bc3d34d683870551d177a54742f"
+    },
+    {
+      "path": "knowledge_bot/scenario_corpus_scope.py",
+      "sha256": "1451decd625d1164efea12945a247b2f11aa73c5a2d255b717ba0d37296b197a"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_body_breakout.py",
+      "sha256": "ff7de4250e6f7ade95a8e9e8de615e7c12bb180ec86681f6fca22085235ebb6f"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_direction_guard.py",
+      "sha256": "e75b1bbdfd735d51d8baa67b0b7be137ce612c6350cb9370fcbd220661839e49"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "sha256": "9ad834b5748d16e7a100b0a15d09bc6f207b5e8937a744084804ec33298b6870"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_tie_confirmation.py",
+      "sha256": "d19aaf503cabf7d4804e2543fb7050aeef78e770ad7ce8485c4bb91cdade12fc"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_uninterrupted_approach.py",
+      "sha256": "4414817c88a0c9e762b11237c3382e4045b675cbf2fa82b90d677c4f9e21ce87"
+    },
+    {
+      "path": "knowledge_bot/scenario_direction_model.py",
+      "sha256": "65f1d38bcca4e05c853f017a268c4088330737650242cf1f7cf00e9b7b0ba666"
+    },
+    {
+      "path": "knowledge_bot/scenario_entry_execution.py",
+      "sha256": "2b9c71ae74954a8d73dee301a61c757e164fe8d224bae616ba0d0c0a44acc102"
+    },
+    {
+      "path": "knowledge_bot/scenario_entry_revision.py",
+      "sha256": "08720fd2c9767484aeccfe5288887a29a5b56a631a1974271fbddf4f38a9e7e0"
+    },
+    {
+      "path": "knowledge_bot/scenario_extended_confirmation_retest.py",
+      "sha256": "e7f2b19d2b25f67acf11a25e415b72696c5b9bfdc4cb1e905233681d6b9b69d3"
+    },
+    {
+      "path": "knowledge_bot/scenario_full_bar_confirmation.py",
+      "sha256": "a57d8124b86357727776b1f76a5afdea5d3ed1e2d9ec2a711f08761725b795b1"
+    },
+    {
+      "path": "knowledge_bot/scenario_full_h1_zone_tie.py",
+      "sha256": "c691964bce503a301304756b0459b09a331b64d5bd0f8d537d195f735e809faf"
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_atr.py",
+      "sha256": "bcdfa41daca51c4eb968ef13f2fe6a1f1b4a36ccb5bb1916228c1b31079fdb47"
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_direction_guard.py",
+      "sha256": "2c0eadffd8951d5b7710c84fda45353ddfc56b0d80b5ecebcae93e52f367efd6"
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_false_breakout.py",
+      "sha256": "663496927704080906d362c89412441be5d476ba91496dec1bf3e8f1efc508a8"
+    },
+    {
+      "path": "knowledge_bot/scenario_image_features.py",
+      "sha256": "0de84d215f09d9a518d7ffe4a6a6e0f4a702f576b520a7b9e78af088beb43120"
+    },
+    {
+      "path": "knowledge_bot/scenario_lp_response_trace.py",
+      "sha256": "eec9d346e215f745469dfd54989ede0f3995804e5def613314e141fa478b4208"
+    },
+    {
+      "path": "knowledge_bot/scenario_market_match.py",
+      "sha256": "8527bfe5b9c77ec4164347056381771671825b6f5c3c4d582d74aa59c10f0648"
+    },
+    {
+      "path": "knowledge_bot/scenario_model.py",
+      "sha256": "9b3c553e8ee0c88d718fc4921227b1af6a883d15974a795fb0254536c2840877"
+    },
+    {
+      "path": "knowledge_bot/scenario_no_reaction_breakout.py",
+      "sha256": "412cc96481e1b47bbc01e2cebf203ec0fd59161ad6c49b29bb61f3e0b334dd87"
+    },
+    {
+      "path": "knowledge_bot/scenario_no_reaction_review.py",
+      "sha256": "d2434f7a27cb8793c058805ee31d68ae8d205f4acd9066b40314d0687454f60e"
+    },
+    {
+      "path": "knowledge_bot/scenario_pre_daily_chop_confirmation.py",
+      "sha256": "74b664458cca43d4b2f152a8161e489ebc5144e6449b2f6bf5ce8afa3dde3a6b"
+    },
+    {
+      "path": "knowledge_bot/scenario_pre_daily_reclaim.py",
+      "sha256": "a05180e778d9afdf442873ef80b7010a0b49d27b78983e52ea64d4d17eed882b"
+    },
+    {
+      "path": "knowledge_bot/scenario_prerequisite_majority.py",
+      "sha256": "bb3dc6331220fdeae3c0874deac396f30a986ecd7dfa3a9570580b2d31b95d61"
+    },
+    {
+      "path": "knowledge_bot/scenario_prerequisites.py",
+      "sha256": "86cce76b3a6cf93ec1fb8de497d1d2b22e2b9b90039ba340ea0f7a8d4e4f9ae5"
+    },
+    {
+      "path": "knowledge_bot/scenario_prior_atr_chop.py",
+      "sha256": "0d6a5fa6b2a29de4400b1e0867247e276a50d60546a8201431e07a5ab4136ce9"
+    },
+    {
+      "path": "knowledge_bot/scenario_retained_chop_breakout.py",
+      "sha256": "6c06ea4f035fe73e840cb03928d6da01b672af308e19e7b8c9a3489c8074870a"
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_approach.py",
+      "sha256": "24064c46478e0fce0569b3f36f56f41c183fb3532aff8067eb0ad76d84b42f68"
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_chop_atr.py",
+      "sha256": "3e7e45ce228ef8dba409983ee706b8c3f86e0ecbc23c44abbac6dc699492d5da"
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_confirmation_zone.py",
+      "sha256": "d798004b09d3a05a0e4aaf492275675bb71196aba4a9820964c3174930d6611f"
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_entry_family.py",
+      "sha256": "b8d4e23489563b6fcc1113891493066c0d5ae8af561a5a03cfad4126127c55e4"
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_h1_lp_veto.py",
+      "sha256": "a53e7c516b10d2b0fdc53c0bb358452b3e28734dd5968f46afce254353bd56a9"
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+      "sha256": "9fac06f2bfe874c4b2070f308abc0e12536d20d2126bb278faa01c496b93ba29"
+    },
+    {
+      "path": "knowledge_bot/scenario_rounding_review.py",
+      "sha256": "6b37b866535d8503b9ef016ae66c182c8170e039a26c376fde40c96ad50216bc"
+    },
+    {
+      "path": "knowledge_bot/scenario_setup_expiry.py",
+      "sha256": "8d18b9233b777161828ac7fd84279255b492cf37d13a91d4e740fc6803947e4f"
+    },
+    {
+      "path": "knowledge_bot/scenario_training_rules.py",
+      "sha256": "746bc6ed3b39614e70034b7ac0f1bafc170d70650cabf5f36a8cc5970e917ed1"
+    },
+    {
+      "path": "knowledge_bot/train_market_context_direction.py",
+      "sha256": "15e5acfbaa36ea9a29c4fd20e33fea2a101f5692d5142c00b97f72329282b6e3"
+    },
+    {
+      "path": "knowledge_bot/train_market_scenario_models.py",
+      "sha256": "93e3c2bccd6c846833fea98096da191bdf40cf91c08b815b7d7d5deaafaccffd"
+    },
+    {
+      "path": "knowledge_bot/train_scenario_entry_model.py",
+      "sha256": "75e4c97f26a8f355c796954eb890e6f856d104e4b853679dd812604b8fa11800"
+    },
+    {
+      "path": "knowledge_bot/unified_setup_pipeline.py",
+      "sha256": "1f21951b6c700d7eb9970f81a1680d8531623eec194dca9b8cf0c4a1e11450c6"
+    },
+    {
+      "path": "knowledge_bot/whole_approach_pipeline.py",
+      "sha256": "e8a90d0c3b9b22930b69f014c1f0b16d72f82d6e1c8e159204209007316021c9"
+    }
+  ],
+  "optional_source_review_overrides": null,
+  "author_qualitative_features_invented": false,
+  "level": 87521.9,
+  "symbol": "BTCUSDT",
+  "category": "linear",
+  "windows": [
+    {
+      "signal_D1_index": 420,
+      "setup_known_UTC": "2025-12-17T00:00:00+00:00",
+      "deadline_exclusive_UTC": "2025-12-18T06:00:00+00:00",
+      "boundary_count": 31,
+      "conditional_signal_count": 0,
+      "conditional_signals": [],
+      "action_counts": {
+        "wait": 31
+      },
+      "reason_counts": {
+        "daily_LP_waiting_for_level_proximity": 1,
+        "joint_model_entry_readiness": 11,
+        "learned_wait": 2,
+        "entry_direction_opposes_prerequisite_majority": 2,
+        "causal_full_bar_beyond_level": 14,
+        "scenario_expired_after_30h": 1
+      },
+      "counts_at_formation": {
+        "long": 1,
+        "short": 0
+      },
+      "votes_at_formation": [
+        {
+          "id": "D1.false_breakout",
+          "direction": "long",
+          "known_at_ms": 1765929600000
+        }
+      ],
+      "approach_at_formation": {
+        "rule": "closed_D1_same_colour_origin_frozen_author_ATR2_into_LP_v1",
+        "fact": null,
+        "confirmed": false,
+        "known_at_ms": 1765929600000,
+        "market_symbol": "BTCUSDT",
+        "market_category": "linear",
+        "level": 87521.9,
+        "threshold_ATR": 2.0,
+        "comparison": "unrounded_greater_or_equal",
+        "minimum_bar_count_not_prescribed": true,
+        "intrabar_continuity_proven": false,
+        "entry_permission_granted": false,
+        "approach_direction": "long",
+        "supports_direction": "short",
+        "status": "no_current_opposite_false_breakout",
+        "candidate_status": "no_current_opposite_false_breakout",
+        "registry_vote_applied": false,
+        "registry_policy": "validated_author_review_agreement_only"
+      },
+      "expiry_at_deadline": {
+        "rule_version": "scenario_entry_expires_after_30h_v2",
+        "setup_cycle": "1765843200000:0x1.55e1e66666666p+16:short",
+        "setup_known_at_ms": 1765929600000,
+        "deadline_ms": 1766037600000,
+        "observed_at_ms": 1766037600000,
+        "lifetime_ms": 108000000,
+        "expired": true,
+        "active": false,
+        "remaining_ms": 0,
+        "confirmation_or_zone_resets_clock": false,
+        "existing_positions_closed": false
+      },
+      "signal_count_is_not_trade_count": true
+    },
+    {
+      "signal_D1_index": 428,
+      "setup_known_UTC": "2025-12-25T00:00:00+00:00",
+      "deadline_exclusive_UTC": "2025-12-26T06:00:00+00:00",
+      "boundary_count": 31,
+      "conditional_signal_count": 2,
+      "conditional_signals": [
+        {
+          "signal_D1_index": 428,
+          "hours_after_setup": 2,
+          "observed_UTC": "2025-12-25T02:00:00+00:00",
+          "action": "long",
+          "execution_signal": true,
+          "predicted_direction": "long",
+          "selected_setup": "daily_false_breakout",
+          "reason": "near_D1_full_H1_or_one_ATR",
+          "setup_ready": true,
+          "execution_supported": true,
+          "setup_cycle": "1766534400000:0x1.55e1e66666666p+16:long",
+          "strategy_family_selection_validated": false,
+          "majority_registry_complete": false,
+          "D1_prerequisite_counts": {
+            "long": 1,
+            "short": 0
+          },
+          "D1_vote_ids": [
+            {
+              "id": "D1.false_breakout",
+              "direction": "long",
+              "known_at_ms": 1766620800000
+            }
+          ],
+          "complete_author_checklist": false,
+          "ledger_limitations": [
+            "Only five source-defined concepts are implemented.",
+            "PN accumulation may use explicit per-D1 author supervision; the general H1 detector remains undefined and unknown adds no vote.",
+            "Long uninterrupted approach can use a source-bound author review; automatic D1 direction-vote detection is not established.",
+            "Counts from this subset are not the total author prerequisite count.",
+            "Market-relative strength, room to other levels and other contextual prerequisites are not supplied.",
+            "Author ATR formula on prior closed D1; freeze timing and near-close approach assignment remain project conventions."
+          ],
+          "unknown_prerequisites_are_not_false": true,
+          "automatic_D1_approach": {
+            "rule": "closed_D1_same_colour_origin_frozen_author_ATR2_into_LP_v1",
+            "fact": null,
+            "confirmed": false,
+            "known_at_ms": 1766620800000,
+            "market_symbol": "BTCUSDT",
+            "market_category": "linear",
+            "level": 87521.9,
+            "threshold_ATR": 2.0,
+            "comparison": "unrounded_greater_or_equal",
+            "minimum_bar_count_not_prescribed": true,
+            "intrabar_continuity_proven": false,
+            "entry_permission_granted": false,
+            "approach_direction": "long",
+            "supports_direction": "short",
+            "status": "no_current_opposite_false_breakout",
+            "candidate_status": "no_current_opposite_false_breakout",
+            "registry_vote_applied": false,
+            "registry_policy": "validated_author_review_agreement_only"
+          },
+          "model_readiness": {
+            "probabilities": {
+              "wait": 0.12417463695433967,
+              "short": 0.09135879882327982,
+              "long": 0.7844665642223806
+            },
+            "learned_action": "long",
+            "predicted_direction": "long",
+            "predicts_entry": true,
+            "predicts_entry_window_readiness": true,
+            "execution_signal": false,
+            "selected_setup": "learned_rejection_or_continuation_readiness",
+            "reason": "joint_model_entry_readiness",
+            "execution_trigger": null,
+            "decision_time_ms": 1766628000000,
+            "exact_fill_assumed": false,
+            "strategy_family_fully_identified": false,
+            "automatic_proximity_choice_is_research_convention": true,
+            "research_only": true,
+            "automatic_order_execution_allowed": false
+          },
+          "full_H1_known_at_ms": 1766628000000,
+          "execution_trigger": "full_closed_H1",
+          "daily_LP_status": "near_D1_full_H1_or_one_ATR",
+          "daily_LP_invalidated_at_ms": null,
+          "prior_ATR_chop": null,
+          "automatic_chop_ATR": {
+            "applies": false,
+            "status": "existing_execution_preserved",
+            "execution_signal": false,
+            "prerequisite_counts": {
+              "long": 1,
+              "short": 0
+            }
+          },
+          "automatic_confirmation_zone": {
+            "rule_version": "automatic_first_full_H1_distance_after_prior_ATR_chop_v1",
+            "requested_policy": "auto_prior_ATR_chop_zone",
+            "selected_policy": "at_confirmation",
+            "applies": false,
+            "policy_source": "author_approved_automatic_prior_ATR_chop_distance",
+            "original_D1_known_at_ms": 1766620800000,
+            "deadline_ms": 1766728800000,
+            "decision_time_ms": 1766628000000,
+            "observed_at_ms": 1766628000000,
+            "first_full_H1_known_at_ms": null,
+            "first_full_H1_close": null,
+            "first_full_H1_distance_fraction": null,
+            "level_bounds": [
+              87521.9,
+              87521.9
+            ],
+            "first_confirmation_latched": true,
+            "confirmation_or_zone_resets_clock": false,
+            "later_quote_selects_policy": false,
+            "automatic_order_execution_allowed": false,
+            "reason": "independent_execution_family_preserved"
+          },
+          "direction_guard_blocked": false,
+          "expiry": {
+            "rule_version": "scenario_entry_expires_after_30h_v2",
+            "setup_cycle": "1766534400000:0x1.55e1e66666666p+16:long",
+            "setup_known_at_ms": 1766620800000,
+            "deadline_ms": 1766728800000,
+            "observed_at_ms": 1766628000000,
+            "lifetime_ms": 108000000,
+            "expired": false,
+            "active": true,
+            "remaining_ms": 100800000,
+            "confirmation_or_zone_resets_clock": false,
+            "existing_positions_closed": false
+          },
+          "result_sha256": "508753aad23fd39ee425796c27391dfd1b966a1a0aafb791e83e3c522cd71f61"
+        },
+        {
+          "signal_D1_index": 428,
+          "hours_after_setup": 16,
+          "observed_UTC": "2025-12-25T16:00:00+00:00",
+          "action": "long",
+          "execution_signal": true,
+          "predicted_direction": "long",
+          "selected_setup": "post_chop_full_bar_confirmation",
+          "reason": "closed_full_H1_ended_chop",
+          "setup_ready": true,
+          "execution_supported": true,
+          "setup_cycle": "1766534400000:0x1.55e1e66666666p+16:long",
+          "strategy_family_selection_validated": false,
+          "majority_registry_complete": false,
+          "D1_prerequisite_counts": {
+            "long": 1,
+            "short": 0
+          },
+          "D1_vote_ids": [
+            {
+              "id": "D1.false_breakout",
+              "direction": "long",
+              "known_at_ms": 1766620800000
+            }
+          ],
+          "complete_author_checklist": false,
+          "ledger_limitations": [
+            "Only five source-defined concepts are implemented.",
+            "PN accumulation may use explicit per-D1 author supervision; the general H1 detector remains undefined and unknown adds no vote.",
+            "Long uninterrupted approach can use a source-bound author review; automatic D1 direction-vote detection is not established.",
+            "Counts from this subset are not the total author prerequisite count.",
+            "Market-relative strength, room to other levels and other contextual prerequisites are not supplied.",
+            "Author ATR formula on prior closed D1; freeze timing and near-close approach assignment remain project conventions."
+          ],
+          "unknown_prerequisites_are_not_false": true,
+          "automatic_D1_approach": {
+            "rule": "closed_D1_same_colour_origin_frozen_author_ATR2_into_LP_v1",
+            "fact": null,
+            "confirmed": false,
+            "known_at_ms": 1766620800000,
+            "market_symbol": "BTCUSDT",
+            "market_category": "linear",
+            "level": 87521.9,
+            "threshold_ATR": 2.0,
+            "comparison": "unrounded_greater_or_equal",
+            "minimum_bar_count_not_prescribed": true,
+            "intrabar_continuity_proven": false,
+            "entry_permission_granted": false,
+            "approach_direction": "long",
+            "supports_direction": "short",
+            "status": "no_current_opposite_false_breakout",
+            "candidate_status": "no_current_opposite_false_breakout",
+            "registry_vote_applied": false,
+            "registry_policy": "validated_author_review_agreement_only"
+          },
+          "model_readiness": {
+            "probabilities": {
+              "wait": 0.02227180195711411,
+              "short": 0.006620395815411615,
+              "long": 0.9711078022274742
+            },
+            "learned_action": "long",
+            "predicted_direction": "long",
+            "predicts_entry": true,
+            "predicts_entry_window_readiness": true,
+            "execution_signal": false,
+            "selected_setup": "full_bar_confirmation",
+            "reason": "causal_full_bar_beyond_level",
+            "execution_trigger": {
+              "trigger_met": false,
+              "setup_confirmed": true,
+              "status": "waiting_for_level_proximity",
+              "confirmation_known_at_ms": 1766678400000,
+              "observed_price": 88339.1,
+              "observed_at_ms": 1766678400000,
+              "observation_source": "confirmed_H1_close",
+              "entry_zone": {
+                "lower": 87696.9438,
+                "upper": 87784.46569999999,
+                "min_distance_fraction": 0.002,
+                "max_distance_fraction": 0.003
+              },
+              "policy": "wait_for_level_proximity",
+              "timeout_rule_specified": false,
+              "exact_fill_assumed": false,
+              "automatic_order_execution_allowed": false
+            },
+            "decision_time_ms": 1766678400000,
+            "exact_fill_assumed": false,
+            "strategy_family_fully_identified": true,
+            "automatic_proximity_choice_is_research_convention": true,
+            "research_only": true,
+            "automatic_order_execution_allowed": false,
+            "execution_policy": "wait_for_level_proximity"
+          },
+          "full_H1_known_at_ms": null,
+          "execution_trigger": "full_closed_H1_ending_chop",
+          "daily_LP_status": "daily_false_breakout_return_side_lost",
+          "daily_LP_invalidated_at_ms": 1766656800000,
+          "prior_ATR_chop": null,
+          "automatic_chop_ATR": {
+            "applies": false,
+            "status": "existing_execution_preserved",
+            "execution_signal": false,
+            "prerequisite_counts": {
+              "long": 1,
+              "short": 0
+            }
+          },
+          "automatic_confirmation_zone": {
+            "rule_version": "automatic_first_full_H1_distance_after_prior_ATR_chop_v1",
+            "requested_policy": "auto_prior_ATR_chop_zone",
+            "selected_policy": "at_confirmation",
+            "applies": false,
+            "policy_source": "author_approved_automatic_prior_ATR_chop_distance",
+            "original_D1_known_at_ms": 1766620800000,
+            "deadline_ms": 1766728800000,
+            "decision_time_ms": 1766678400000,
+            "observed_at_ms": 1766678400000,
+            "first_full_H1_known_at_ms": null,
+            "first_full_H1_close": null,
+            "first_full_H1_distance_fraction": null,
+            "level_bounds": [
+              87521.9,
+              87521.9
+            ],
+            "first_confirmation_latched": true,
+            "confirmation_or_zone_resets_clock": false,
+            "later_quote_selects_policy": false,
+            "automatic_order_execution_allowed": false,
+            "reason": "independent_execution_family_preserved"
+          },
+          "direction_guard_blocked": false,
+          "expiry": {
+            "rule_version": "scenario_entry_expires_after_30h_v2",
+            "setup_cycle": "1766534400000:0x1.55e1e66666666p+16:long",
+            "setup_known_at_ms": 1766620800000,
+            "deadline_ms": 1766728800000,
+            "observed_at_ms": 1766678400000,
+            "lifetime_ms": 108000000,
+            "expired": false,
+            "active": true,
+            "remaining_ms": 50400000,
+            "confirmation_or_zone_resets_clock": false,
+            "existing_positions_closed": false
+          },
+          "result_sha256": "426d440f046f024165d6d0bf79d09d25d3808af004ac8113508be3f475ad1d73"
+        }
+      ],
+      "action_counts": {
+        "wait": 29,
+        "long": 2
+      },
+      "reason_counts": {
+        "near_D1_full_H1_or_one_ATR": 10,
+        "joint_model_entry_readiness": 6,
+        "entry_direction_opposes_prerequisite_majority": 2,
+        "learned_wait": 3,
+        "closed_full_H1_ended_chop": 1,
+        "causal_full_bar_beyond_level": 8,
+        "scenario_expired_after_30h": 1
+      },
+      "counts_at_formation": {
+        "long": 1,
+        "short": 0
+      },
+      "votes_at_formation": [
+        {
+          "id": "D1.false_breakout",
+          "direction": "long",
+          "known_at_ms": 1766620800000
+        }
+      ],
+      "approach_at_formation": {
+        "rule": "closed_D1_same_colour_origin_frozen_author_ATR2_into_LP_v1",
+        "fact": null,
+        "confirmed": false,
+        "known_at_ms": 1766620800000,
+        "market_symbol": "BTCUSDT",
+        "market_category": "linear",
+        "level": 87521.9,
+        "threshold_ATR": 2.0,
+        "comparison": "unrounded_greater_or_equal",
+        "minimum_bar_count_not_prescribed": true,
+        "intrabar_continuity_proven": false,
+        "entry_permission_granted": false,
+        "approach_direction": "long",
+        "supports_direction": "short",
+        "status": "no_current_opposite_false_breakout",
+        "candidate_status": "no_current_opposite_false_breakout",
+        "registry_vote_applied": false,
+        "registry_policy": "validated_author_review_agreement_only"
+      },
+      "expiry_at_deadline": {
+        "rule_version": "scenario_entry_expires_after_30h_v2",
+        "setup_cycle": "1766534400000:0x1.55e1e66666666p+16:long",
+        "setup_known_at_ms": 1766620800000,
+        "deadline_ms": 1766728800000,
+        "observed_at_ms": 1766728800000,
+        "lifetime_ms": 108000000,
+        "expired": true,
+        "active": false,
+        "remaining_ms": 0,
+        "confirmation_or_zone_resets_clock": false,
+        "existing_positions_closed": false
+      },
+      "signal_count_is_not_trade_count": true
+    }
+  ],
+  "full_trace": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90422_rejection_20261123/entry_policy_replay/full_public_trace.jsonl",
+    "sha256": "cf3b9a2ee2d61c0c287b87ff97cd89d7dd122545fe54964cd8430b4bed310064"
+  },
+  "boundary_summary": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90422_rejection_20261123/entry_policy_replay/boundary_summary.json",
+    "sha256": "73cdcff2ac127b3e2ab635d7fad8baa70bcf9be9acc9c32fb4060e4ed8618042"
+  },
+  "prefix_invariance": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90422_rejection_20261123/entry_policy_replay/prefix_invariance.json",
+    "sha256": "6fc58cc2996f0c4348c7274acc55e6bc43b3c30905f3fe2d86105c125469d74d"
+  },
+  "runtime_source_bindings": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90422_rejection_20261123/entry_policy_replay/runtime_source_bindings.json",
+    "sha256": "7d757c5829672824fc4d92c896a74cc7e35005d3066a86539df6c2d7d8895afb"
+  },
+  "interpretation": [
+    "Every saved result was obtained through the strict manifest-bound public API, including its learned model, daily prerequisite direction, available automatic approach/chop policy, confirmation-zone selection, original expiry and final direction guards. No single D1-LP function substituted for the chain.",
+    "No optional scenario-specific reviewed context was supplied. The executor reports its D1 checklist/registry incomplete: absent automatic evidence is not proof that qualitative rounding/accumulation/adhesion/retest facts are absent.",
+    "This is conditional entry-policy inference at an externally supplied level. The public entry API does not discover or historically admit levels; earliest full historical working selection of this group remains unproved. Geometrically known 395H/418L mirror is not a historical final-selection certificate.",
+    "H1 boundary observations do not rule out an earlier within-hour execution. The first event has possible zone reachability before the first H1 closes, but no observed intrabar quote was fabricated for this replay.",
+    "Conditional signals are not actual orders or profitable trades. No slippage, stop/target outcome, repeated-entry portfolio state or win rate was calculated. A later signal from another family within the same original 30h window, if present, is retained in the trace rather than hidden.",
+    "Current level research rejects the original J0233 group. This replay cannot promote it or overturn the saved author refusal merely because a conditional entry exists."
+  ],
+  "specific_remaining_blockers": [
+    "No historical working-level selection snapshot/certificate has been reproduced for the two setup cutoffs.",
+    "The complete CURRENT implemented entry chain is replayed, but its own qualitative prerequisite registry is not complete; no new source-reviewed context exists for these two events.",
+    "No minute/tick execution observation used to resolve the first within-H1 zone crossing; H1 reachability alone is not an executed trade.",
+    "No established executed entry with specified stop/target and event ordering; profitability remains uncomputed."
+  ],
+  "runtime_modified": false,
+  "model_retrained": false,
+  "candidate_modified": false,
+  "historical_trade_eligibility_proved": false,
+  "actual_executed_trades": null,
+  "profitable_trades": null,
+  "author_question_needed_now": false,
+  "checks": {
+    "state_model_is_manifest_model": true,
+    "state_primary_model_matches": true,
+    "state_primary_api_matches": true,
+    "strict_loader_schema_hash_compatible": true,
+    "no_historical_fallback": true,
+    "author_ATR_formula_binding_matches": true,
+    "exactly_62_boundary_predictions": true,
+    "all_six_full_prefix_and_future_poison_comparisons_pass": true,
+    "expiry_denies_signal_at_both_30h_deadlines": true,
+    "original_setup_deadlines_not_reset": true,
+    "no_SHORT_against_observed_LONG_majority": true,
+    "input_OHLC_not_mutated": true,
+    "runtime_Python_sources_unchanged": true,
+    "active_model_hash_unchanged": true,
+    "active_manifest_unchanged": true,
+    "entry_STATE_view_unchanged": true
+  },
+  "all_checks_pass": true
+}

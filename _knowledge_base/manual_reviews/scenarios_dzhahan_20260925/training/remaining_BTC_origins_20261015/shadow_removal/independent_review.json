@@ -1,0 +1,1551 @@
+{
+  "schema": "independent_PN_parent_removal_shadow_review_v1",
+  "recorded_utc": "2026-10-15T11:24:06.778539+00:00",
+  "verdict": "rejected_for_promotion",
+  "reason_code": "incomplete_graph_and_explicit_author_selection_regression",
+  "scope": "Independent read-only recomputation from frozen641 candidate rows, rawOHLC,9 exact source preferences,75 legacy facts and file hashes. No fresh discovery/selector execution.",
+  "blocking_findings": [
+    {
+      "id": "P749_76200",
+      "problem": "Exact author-disfavored76200.9/Low8Apr2025 is selected together with74900/March16; baseline rejected76200.9.",
+      "preferred_score": 18.851550284717234,
+      "disfavored_score": 9.718419466805935,
+      "clarification": "The numeric ranking still favours74900; final selected set violates the explicit author choice."
+    },
+    {
+      "id": "incomplete_graph",
+      "problem": "Parent removal does not re-resolve descendants or retime parents that become valid later. Returned node metadata is baseline. This is an ablation, not a deployable causal provenance repair."
+    }
+  ],
+  "candidate_counts": {
+    "baseline": 546,
+    "shadow": 641,
+    "new_prices": 95,
+    "lost_prices": 0,
+    "selected_baseline": 24,
+    "selected_shadow": 27,
+    "selected_added": [
+      73653.6,
+      76200.9,
+      83774.3,
+      86099.0,
+      90599.9,
+      97963.2
+    ],
+    "selected_removed": [
+      84244.0,
+      86753.0,
+      90589.8
+    ]
+  },
+  "all_candidate_origin_binding_errors": [],
+  "nine_exact_preferences": [
+    {
+      "id": "P107_MAY19",
+      "relation_scope": "own_stop_and_sustained_reversal_over_continuing_neighbor",
+      "author_source_ids": [
+        "J246",
+        "A20261013",
+        "A20261014_OWN_STOP",
+        "A20261015_P107_NEXT_BAR_AND_LATER_RETURN",
+        "A20261015_GLOBAL_CLOSE_LOW_UPDATE_AND_AUG29_INFLECTION"
+      ],
+      "before": {
+        "preferred": {
+          "expected_price": 107432.6,
+          "expected_origin_UTC": "2025-08-29T00:00:00Z",
+          "expected_wick": "low",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-08-29T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 11.46271435194609,
+          "basis_tags": [
+            "limit_level",
+            "mirror_level"
+          ],
+          "confirmed_inflection_flag": true
+        },
+        "disfavored": {
+          "expected_price": 107134.3,
+          "expected_origin_UTC": "2025-05-19T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-05-19T00:00:00+00:00",
+          "decision": "rejected",
+          "selected_exact": false,
+          "score": 9.401423159509255,
+          "basis_tags": [
+            "limit_level",
+            "mirror_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": false
+        }
+      },
+      "after": {
+        "preferred": {
+          "expected_price": 107432.6,
+          "expected_origin_UTC": "2025-08-29T00:00:00Z",
+          "expected_wick": "low",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-08-29T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 11.46271435194609,
+          "basis_tags": [
+            "limit_level",
+            "mirror_level"
+          ],
+          "confirmed_inflection_flag": true
+        },
+        "disfavored": {
+          "expected_price": 107134.3,
+          "expected_origin_UTC": "2025-05-19T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-05-19T00:00:00+00:00",
+          "decision": "rejected",
+          "selected_exact": false,
+          "score": 9.401423159509255,
+          "basis_tags": [
+            "limit_level",
+            "mirror_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": false
+        }
+      },
+      "verdict": "represented_selection_consistent"
+    },
+    {
+      "id": "P940_APR27",
+      "relation_scope": "full_earlier_origin_over_weaker_neighbor",
+      "author_source_ids": [
+        "J146",
+        "J236",
+        "anchor_size_review_20260925_examples_5",
+        "user_corrections_20260924_levels_11"
+      ],
+      "before": {
+        "preferred": {
+          "expected_price": 94000.0,
+          "expected_origin_UTC": "2025-04-22T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-04-22T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 9.39800070191078,
+          "basis_tags": [
+            "limit_level",
+            "mirror_level",
+            "paranormal_bar",
+            "round_number"
+          ],
+          "confirmed_inflection_flag": false
+        },
+        "disfavored": {
+          "expected_price": 93538.4,
+          "expected_origin_UTC": "2025-04-27T00:00:00Z",
+          "expected_wick": "low",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": false,
+          "price_candidate_present": false,
+          "actual_origin_UTC": null,
+          "decision": null,
+          "selected_exact": false,
+          "score": null,
+          "basis_tags": null,
+          "confirmed_inflection_flag": null
+        }
+      },
+      "after": {
+        "preferred": {
+          "expected_price": 94000.0,
+          "expected_origin_UTC": "2025-04-22T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-04-22T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 9.39800070191078,
+          "basis_tags": [
+            "limit_level",
+            "mirror_level",
+            "paranormal_bar",
+            "round_number"
+          ],
+          "confirmed_inflection_flag": false
+        },
+        "disfavored": {
+          "expected_price": 93538.4,
+          "expected_origin_UTC": "2025-04-27T00:00:00Z",
+          "expected_wick": "low",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": false,
+          "price_candidate_present": false,
+          "actual_origin_UTC": null,
+          "decision": null,
+          "selected_exact": false,
+          "score": null,
+          "basis_tags": null,
+          "confirmed_inflection_flag": null
+        }
+      },
+      "verdict": "preferred_retained_other_endpoint_unrepresented"
+    },
+    {
+      "id": "P749_76200",
+      "relation_scope": "stronger_level_selection",
+      "author_source_ids": [
+        "J230",
+        "J211"
+      ],
+      "before": {
+        "preferred": {
+          "expected_price": 74900.0,
+          "expected_origin_UTC": "2026-03-16T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": false,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2026-04-29T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": false,
+          "score": 10.681335900478896,
+          "basis_tags": [
+            "limit_level",
+            "post_chop_acceptance",
+            "round_number"
+          ],
+          "confirmed_inflection_flag": false
+        },
+        "disfavored": {
+          "expected_price": 76200.9,
+          "expected_origin_UTC": "2025-04-08T00:00:00Z",
+          "expected_wick": "low",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-04-08T00:00:00+00:00",
+          "decision": "rejected",
+          "selected_exact": false,
+          "score": 1.2526315789473688,
+          "basis_tags": [
+            "limit_level",
+            "mirror_level"
+          ],
+          "confirmed_inflection_flag": false
+        }
+      },
+      "after": {
+        "preferred": {
+          "expected_price": 74900.0,
+          "expected_origin_UTC": "2026-03-16T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2026-03-16T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 18.851550284717234,
+          "basis_tags": [
+            "inflection",
+            "limit_level",
+            "mirror_level",
+            "round_number"
+          ],
+          "confirmed_inflection_flag": true
+        },
+        "disfavored": {
+          "expected_price": 76200.9,
+          "expected_origin_UTC": "2025-04-08T00:00:00Z",
+          "expected_wick": "low",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-04-08T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 9.718419466805935,
+          "basis_tags": [
+            "limit_level",
+            "mirror_level"
+          ],
+          "confirmed_inflection_flag": false
+        }
+      },
+      "interpretation": "Author selection conflict: both exact origins selected, although preferred score exceeds rejected score. Do not confuse this with inverted score ordering.",
+      "verdict": "violates_explicit_author_selection"
+    },
+    {
+      "id": "P580_59081",
+      "relation_scope": "comparative_strength_and_final_inflection",
+      "author_source_ids": [
+        "channel_review_20260922_cases_1",
+        "channel_review_20260922_cases_2"
+      ],
+      "before": {
+        "preferred": {
+          "expected_price": 58042.6,
+          "expected_origin_UTC": "2026-06-25T00:00:00Z",
+          "expected_wick": "low",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2026-06-25T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 6.179510309278348,
+          "basis_tags": [
+            "inflection",
+            "limit_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": true
+        },
+        "disfavored": {
+          "expected_price": 59081.4,
+          "expected_origin_UTC": "2026-06-05T00:00:00Z",
+          "expected_wick": "low",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": false,
+          "price_candidate_present": false,
+          "actual_origin_UTC": null,
+          "decision": null,
+          "selected_exact": false,
+          "score": null,
+          "basis_tags": null,
+          "confirmed_inflection_flag": null
+        }
+      },
+      "after": {
+        "preferred": {
+          "expected_price": 58042.6,
+          "expected_origin_UTC": "2026-06-25T00:00:00Z",
+          "expected_wick": "low",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2026-06-25T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 6.179510309278348,
+          "basis_tags": [
+            "inflection",
+            "limit_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": true
+        },
+        "disfavored": {
+          "expected_price": 59081.4,
+          "expected_origin_UTC": "2026-06-05T00:00:00Z",
+          "expected_wick": "low",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": false,
+          "price_candidate_present": false,
+          "actual_origin_UTC": null,
+          "decision": null,
+          "selected_exact": false,
+          "score": null,
+          "basis_tags": null,
+          "confirmed_inflection_flag": null
+        }
+      },
+      "verdict": "preferred_retained_other_endpoint_unrepresented",
+      "scope_caution": "59081.4 is the weaker but author-kept historical level; absent endpoint is unresolved coverage, not a negative or a successfully learned ranking."
+    },
+    {
+      "id": "P817_LP_REANCHOR",
+      "relation_scope": "retain_original_BSU_not_false_breakout_extreme",
+      "author_source_ids": [
+        "J106",
+        "user_corrections_20260924_levels_8"
+      ],
+      "before": {
+        "preferred": {
+          "expected_price": 81787.0,
+          "expected_origin_UTC": "2026-05-05T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2026-05-05T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 8.586126670918942,
+          "basis_tags": [
+            "inflection",
+            "limit_level"
+          ],
+          "confirmed_inflection_flag": true
+        },
+        "disfavored": {
+          "expected_price": 82450.0,
+          "expected_origin_UTC": "2026-05-10T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": false,
+          "price_candidate_present": false,
+          "actual_origin_UTC": null,
+          "decision": null,
+          "selected_exact": false,
+          "score": null,
+          "basis_tags": null,
+          "confirmed_inflection_flag": null
+        }
+      },
+      "after": {
+        "preferred": {
+          "expected_price": 81787.0,
+          "expected_origin_UTC": "2026-05-05T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2026-05-05T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 8.586126670918942,
+          "basis_tags": [
+            "inflection",
+            "limit_level"
+          ],
+          "confirmed_inflection_flag": true
+        },
+        "disfavored": {
+          "expected_price": 82450.0,
+          "expected_origin_UTC": "2026-05-10T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": false,
+          "price_candidate_present": false,
+          "actual_origin_UTC": null,
+          "decision": null,
+          "selected_exact": false,
+          "score": null,
+          "basis_tags": null,
+          "confirmed_inflection_flag": null
+        }
+      },
+      "verdict": "preferred_retained_other_endpoint_unrepresented"
+    },
+    {
+      "id": "P123_LP_REANCHOR",
+      "relation_scope": "retain_original_BSU_not_false_breakout_extreme",
+      "author_source_ids": [
+        "anchor_size_review_20260925_examples_8",
+        "A20261015_AUTHOR_CONFIRMS_AUG13_INFLECTION"
+      ],
+      "before": {
+        "preferred": {
+          "expected_price": 123742.2,
+          "expected_origin_UTC": "2025-08-13T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-08-13T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 8.721130732121804,
+          "basis_tags": [
+            "inflection",
+            "limit_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": true
+        },
+        "disfavored": {
+          "expected_price": 124571.2,
+          "expected_origin_UTC": "2025-08-14T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": false,
+          "price_candidate_present": false,
+          "actual_origin_UTC": null,
+          "decision": null,
+          "selected_exact": false,
+          "score": null,
+          "basis_tags": null,
+          "confirmed_inflection_flag": null
+        }
+      },
+      "after": {
+        "preferred": {
+          "expected_price": 123742.2,
+          "expected_origin_UTC": "2025-08-13T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-08-13T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 8.721130732121804,
+          "basis_tags": [
+            "inflection",
+            "limit_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": true
+        },
+        "disfavored": {
+          "expected_price": 124571.2,
+          "expected_origin_UTC": "2025-08-14T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": false,
+          "price_candidate_present": false,
+          "actual_origin_UTC": null,
+          "decision": null,
+          "selected_exact": false,
+          "score": null,
+          "basis_tags": null,
+          "confirmed_inflection_flag": null
+        }
+      },
+      "verdict": "preferred_retained_other_endpoint_unrepresented"
+    },
+    {
+      "id": "P117_AUG23",
+      "relation_scope": "historical_origin_over_later_lower_high_channel_noise",
+      "author_source_ids": [
+        "A20261014_AUG23_NO_STOP"
+      ],
+      "before": {
+        "preferred": {
+          "expected_price": 117896.7,
+          "expected_origin_UTC": "2025-07-10T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-07-10T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 5.2468305784109734,
+          "basis_tags": [
+            "limit_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": false
+        },
+        "disfavored": {
+          "expected_price": 116998.0,
+          "expected_origin_UTC": "2025-08-23T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-08-23T00:00:00+00:00",
+          "decision": "rejected",
+          "selected_exact": false,
+          "score": 2.076470588235294,
+          "basis_tags": [
+            "limit_level",
+            "mirror_level"
+          ],
+          "confirmed_inflection_flag": false
+        }
+      },
+      "after": {
+        "preferred": {
+          "expected_price": 117896.7,
+          "expected_origin_UTC": "2025-07-10T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-07-10T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 5.2468305784109734,
+          "basis_tags": [
+            "limit_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": false
+        },
+        "disfavored": {
+          "expected_price": 116998.0,
+          "expected_origin_UTC": "2025-08-23T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-08-23T00:00:00+00:00",
+          "decision": "rejected",
+          "selected_exact": false,
+          "score": 2.076470588235294,
+          "basis_tags": [
+            "limit_level",
+            "mirror_level"
+          ],
+          "confirmed_inflection_flag": false
+        }
+      },
+      "verdict": "represented_selection_consistent"
+    },
+    {
+      "id": "P117_AUG22",
+      "relation_scope": "historical_PN_origin_over_countertrend_impulse_in_existing_decline",
+      "author_source_ids": [
+        "A20261014_AUG22_COUNTERTREND"
+      ],
+      "before": {
+        "preferred": {
+          "expected_price": 117896.7,
+          "expected_origin_UTC": "2025-07-10T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-07-10T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 5.2468305784109734,
+          "basis_tags": [
+            "limit_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": false
+        },
+        "disfavored": {
+          "expected_price": 117374.5,
+          "expected_origin_UTC": "2025-08-22T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-08-22T00:00:00+00:00",
+          "decision": "rejected",
+          "selected_exact": false,
+          "score": 3.857973009105745,
+          "basis_tags": [
+            "limit_level",
+            "mirror_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": false
+        }
+      },
+      "after": {
+        "preferred": {
+          "expected_price": 117896.7,
+          "expected_origin_UTC": "2025-07-10T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-07-10T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 5.2468305784109734,
+          "basis_tags": [
+            "limit_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": false
+        },
+        "disfavored": {
+          "expected_price": 117374.5,
+          "expected_origin_UTC": "2025-08-22T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-08-22T00:00:00+00:00",
+          "decision": "rejected",
+          "selected_exact": false,
+          "score": 3.857973009105745,
+          "basis_tags": [
+            "limit_level",
+            "mirror_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": false
+        }
+      },
+      "verdict": "represented_selection_consistent"
+    },
+    {
+      "id": "P117_JUL28",
+      "relation_scope": "independent_PN_foundation_over_local_boundary_formed_in_subsequent_chop",
+      "author_source_ids": [
+        "A20261015_REMOVE119844",
+        "A20261015_PN_FOUNDATION_OVER_CHOP_EDGE",
+        "A20261015_JULY30_CHOP_EXIT_NOT_LOCAL_STRENGTH"
+      ],
+      "before": {
+        "preferred": {
+          "expected_price": 117896.7,
+          "expected_origin_UTC": "2025-07-10T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-07-10T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 5.2468305784109734,
+          "basis_tags": [
+            "limit_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": false
+        },
+        "disfavored": {
+          "expected_price": 119844.9,
+          "expected_origin_UTC": "2025-07-28T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-07-28T00:00:00+00:00",
+          "decision": "rejected",
+          "selected_exact": false,
+          "score": 4.403077969389182,
+          "basis_tags": [
+            "limit_level"
+          ],
+          "confirmed_inflection_flag": false
+        }
+      },
+      "after": {
+        "preferred": {
+          "expected_price": 117896.7,
+          "expected_origin_UTC": "2025-07-10T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-07-10T00:00:00+00:00",
+          "decision": "kept",
+          "selected_exact": true,
+          "score": 5.2468305784109734,
+          "basis_tags": [
+            "limit_level",
+            "paranormal_bar"
+          ],
+          "confirmed_inflection_flag": false
+        },
+        "disfavored": {
+          "expected_price": 119844.9,
+          "expected_origin_UTC": "2025-07-28T00:00:00Z",
+          "expected_wick": "high",
+          "raw_source_binding_valid": true,
+          "exact_candidate_present": true,
+          "price_candidate_present": true,
+          "actual_origin_UTC": "2025-07-28T00:00:00+00:00",
+          "decision": "rejected",
+          "selected_exact": false,
+          "score": 4.403077969389182,
+          "basis_tags": [
+            "limit_level"
+          ],
+          "confirmed_inflection_flag": false
+        }
+      },
+      "verdict": "represented_selection_consistent"
+    }
+  ],
+  "pair_summary": {
+    "represented_selection_consistent": 4,
+    "preferred_retained_other_endpoint_unrepresented": 4,
+    "violates_explicit_author_selection": 1
+  },
+  "pair_source_bindings": {
+    "J246": {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "expected_sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "actual_sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "valid": true,
+      "source_kind": "exact_preserved_journal_record_not_verified_chat_transcript",
+      "quote": "взять БСУ 29 августа 2025 - это уровень излома тренда и уровень паранормального бара.",
+      "not_a_verbatim_chat_claim": true
+    },
+    "A20261013": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/btc_historical_confirmations_20261013/author_instruction.json",
+      "expected_sha256": "5f52e0443c2f1e98ade95281bc0c470ac537f8f58a8ce8f0ef11c27adfce3ad8",
+      "actual_sha256": "5f52e0443c2f1e98ade95281bc0c470ac537f8f58a8ce8f0ef11c27adfce3ad8",
+      "valid": true,
+      "source_kind": "direct_user_message_preserved_verbatim",
+      "quote": "насчёт 29 августа, там есть подтверждение не только одним баром. но и другими барами ,наприме 7 июля 2025 .остановка бара 20 мая 2025 возде уровня и т.д.\nнасет 17 сентября почему я не выбрал это, потому что есть подтверждение другими хорошими барами, как например, крупным баром от 10 июлыя 2025 (он крупнее остальных по размеру, хотя возможно и не является пн), 9 августа 2025.",
+      "not_a_verbatim_chat_claim": null
+    },
+    "A20261014_OWN_STOP": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_origin_stop_20261014/author_instruction.json",
+      "expected_sha256": "12c5145336375ba59709c8a0d85b24acb64dd4355607d127141773e9c4fb2528",
+      "actual_sha256": "12c5145336375ba59709c8a0d85b24acb64dd4355607d127141773e9c4fb2528",
+      "valid": true,
+      "source_kind": "direct_user_reply_preserved_verbatim",
+      "quote": "дело в том что бар от 29 августа остановил падение, а бар от 19 мая не остановил движение и цена дальше пошла вверх, этто бар не заметен на фоне других. А бар от 29 августа развернул движение в другую сторону и лонговый фон продолжался вплоть до 18 сентября 2025 года",
+      "not_a_verbatim_chat_claim": null
+    },
+    "A20261015_P107_NEXT_BAR_AND_LATER_RETURN": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/origin_followthrough_20261015/author_instruction.json",
+      "expected_sha256": "a6a68f301341be427ecafab01095bc23eee39ffb85e068af10e7910f78e8f9d4",
+      "actual_sha256": "a6a68f301341be427ecafab01095bc23eee39ffb85e068af10e7910f78e8f9d4",
+      "valid": true,
+      "source_kind": "direct_user_message",
+      "quote": "объясняю: 19 мая бар не берется ,т.к. после него следует перехай (следующий бар закрывается выше  и хвост также выше). Это обычный бар, от которого не было сильной реакции т.д.\n\nМой бар от 29 августа - развернул движение в другую сторону, следующий юар 30 августа не смог обновить лои и ушел в откат (лонг) и цена вернулась к уровню лишь 10 октября",
+      "not_a_verbatim_chat_claim": null
+    },
+    "A20261015_GLOBAL_CLOSE_LOW_UPDATE_AND_AUG29_INFLECTION": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/close_based_inflection_20261015/author_rule.json",
+      "expected_sha256": "1d3ad45b48592c09e4dcb9ad914d32995e189dc2c1b4d267eae716f9e1d1d778",
+      "actual_sha256": "1d3ad45b48592c09e4dcb9ad914d32995e189dc2c1b4d267eae716f9e1d1d778",
+      "valid": true,
+      "source_kind": "two_direct_user_messages",
+      "quote": "по поводу вопроса насчёт 30 августа:обновить лои - это когда бар закрылся ниже предыдущего. В данном случае излом тренда произошел 29 августа, а бар 30 августа не смог обновить лои. В базе данных есть объяснение про \"излом тренда\".  29 авгусста - это уровень излоа тренда , мы же до этго уже разбирали уровни.\n\nНасчёт 1 сентября - это ложный пробой уровня",
+      "not_a_verbatim_chat_claim": null
+    },
+    "J146": {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "expected_sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "actual_sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "valid": true,
+      "source_kind": "exact_preserved_journal_record_not_verified_chat_transcript",
+      "quote": "БСУ 22 апреля 2025: круглая цена 94 000 и паранормальный бар. 24 апреля — лимитное подтверждение; 1 мая — зеркальное подтверждение с сильной реакцией вверх; 4 мая — последующее подтверждение.",
+      "not_a_verbatim_chat_claim": true
+    },
+    "J236": {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "expected_sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "actual_sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "valid": true,
+      "source_kind": "exact_preserved_journal_record_not_verified_chat_transcript",
+      "quote": "рядом соседний уровень более сильный, темболее там круглая цифра усиливает уровень и другие факторы тоже есть",
+      "not_a_verbatim_chat_claim": true
+    },
+    "anchor_size_review_20260925_examples_5": {
+      "path": "_knowledge_base/manual_reviews/anchor_size_review_20260925/review.json",
+      "expected_sha256": "9f118893afb08628ac0def3422fd4507ce4800b80735c27c983d16ee7b0287c7",
+      "actual_sha256": "9f118893afb08628ac0def3422fd4507ce4800b80735c27c983d16ee7b0287c7",
+      "valid": true,
+      "source_kind": "preserved_structured_author_review_summary_not_original_verbatim_chat",
+      "quote": "Короткий локальный бар слабее раннего круглого уровня от паранормального бара, впоследствии подтвержденного.",
+      "not_a_verbatim_chat_claim": true
+    },
+    "user_corrections_20260924_levels_11": {
+      "path": "_knowledge_base/manual_reviews/user_corrections_20260924/review.json",
+      "expected_sha256": "45f2ccddd0f72f9cd3e5e7d7ef7a583b9364bb879de57c93e908a5aaf659050c",
+      "actual_sha256": "45f2ccddd0f72f9cd3e5e7d7ef7a583b9364bb879de57c93e908a5aaf659050c",
+      "valid": true,
+      "source_kind": "preserved_structured_author_review_summary_not_original_verbatim_chat",
+      "quote": "БСУ 22 апреля 2025: круглая цена 94 000 и паранормальный бар. 24 апреля — лимитное подтверждение; 1 мая — зеркальное подтверждение с сильной реакцией вверх; 4 мая — последующее подтверждение.",
+      "not_a_verbatim_chat_claim": true
+    },
+    "J230": {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "expected_sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "actual_sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "valid": true,
+      "source_kind": "exact_preserved_journal_record_not_verified_chat_transcript",
+      "quote": "выбор сделан в пользу более сильнего 74 900",
+      "not_a_verbatim_chat_claim": true
+    },
+    "J211": {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "expected_sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "actual_sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "valid": true,
+      "source_kind": "exact_preserved_journal_record_not_verified_chat_transcript",
+      "quote": "Уровень 74 900 предпочтительнее близкого 73 768: расстояние около 1,5%, один бар может пересечь оба уровня; 73 768 удалён из активной разметки.",
+      "not_a_verbatim_chat_claim": true
+    },
+    "channel_review_20260922_cases_1": {
+      "path": "_knowledge_base/manual_reviews/channel_review_20260922/review.json",
+      "expected_sha256": "579af1158a76bd040d372157d1039a8f1c437b704872e595c19ff72b53362346",
+      "actual_sha256": "579af1158a76bd040d372157d1039a8f1c437b704872e595c19ff72b53362346",
+      "valid": true,
+      "source_kind": "preserved_structured_author_review_summary_not_original_verbatim_chat",
+      "quote": "Правильный излом. Бар 30 июня немного не дошёл до уровня и даёт лимитное подтверждение.",
+      "not_a_verbatim_chat_claim": true
+    },
+    "channel_review_20260922_cases_2": {
+      "path": "_knowledge_base/manual_reviews/channel_review_20260922/review.json",
+      "expected_sha256": "579af1158a76bd040d372157d1039a8f1c437b704872e595c19ff72b53362346",
+      "actual_sha256": "579af1158a76bd040d372157d1039a8f1c437b704872e595c19ff72b53362346",
+      "valid": true,
+      "source_kind": "preserved_structured_author_review_summary_not_original_verbatim_chat",
+      "quote": "Уровень полезен и оставлен пользователем. 24 июня подтверждает его как лимитный; 30 июня закрывается ниже хвоста БСУ 5 июня. Окончательный разворот связан с более низкой областью 58 042.",
+      "not_a_verbatim_chat_claim": true
+    },
+    "J106": {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "expected_sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "actual_sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "valid": true,
+      "source_kind": "exact_preserved_journal_record_not_verified_chat_transcript",
+      "quote": "Лимитный уровень и излом с БСУ 5 мая. Более высокие бары 10–11 мая — ложный пробой двумя барами, а не основание переносить БСУ.",
+      "not_a_verbatim_chat_claim": true
+    },
+    "user_corrections_20260924_levels_8": {
+      "path": "_knowledge_base/manual_reviews/user_corrections_20260924/review.json",
+      "expected_sha256": "45f2ccddd0f72f9cd3e5e7d7ef7a583b9364bb879de57c93e908a5aaf659050c",
+      "actual_sha256": "45f2ccddd0f72f9cd3e5e7d7ef7a583b9364bb879de57c93e908a5aaf659050c",
+      "valid": true,
+      "source_kind": "preserved_structured_author_review_summary_not_original_verbatim_chat",
+      "quote": "Лимитный уровень и излом с БСУ 5 мая. Более высокие бары 10–11 мая — ложный пробой двумя барами, а не основание переносить БСУ.",
+      "not_a_verbatim_chat_claim": true
+    },
+    "anchor_size_review_20260925_examples_8": {
+      "path": "_knowledge_base/manual_reviews/anchor_size_review_20260925/review.json",
+      "expected_sha256": "9f118893afb08628ac0def3422fd4507ce4800b80735c27c983d16ee7b0287c7",
+      "actual_sha256": "9f118893afb08628ac0def3422fd4507ce4800b80735c27c983d16ee7b0287c7",
+      "valid": true,
+      "source_kind": "preserved_structured_author_review_summary_not_original_verbatim_chat",
+      "quote": "Самостоятельный излом тренда; ЛП следующего дня не переносит БСУ на свой хвост и не дает подтверждения.",
+      "not_a_verbatim_chat_claim": true
+    },
+    "A20261015_AUTHOR_CONFIRMS_AUG13_INFLECTION": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/author_Aug13_confirmation.json",
+      "expected_sha256": "479f30cabe86e404175f5937addd765abaa02a885a17a71f4efddf5a65f872d9",
+      "actual_sha256": "479f30cabe86e404175f5937addd765abaa02a885a17a71f4efddf5a65f872d9",
+      "valid": true,
+      "source_kind": "direct_user_message_during_current_work",
+      "quote": "да, 13 августа это тоже уровень излома тренда. Ты верно нашел это",
+      "not_a_verbatim_chat_claim": null
+    },
+    "A20261014_AUG23_NO_STOP": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/prior_wick_stop_20261014/author_instruction.json",
+      "expected_sha256": "7e0b2e77c9a07ba264ac18e2782eaf502bbd1a45d57b14a933581dd4269405f4",
+      "actual_sha256": "7e0b2e77c9a07ba264ac18e2782eaf502bbd1a45d57b14a933581dd4269405f4",
+      "valid": true,
+      "source_kind": "direct_user_message",
+      "quote": "я не вижу оснований выбирать уровень от 23 августа 2025, т.к этот бар не дает никакой информации. (какую информацию ты видишь?). Темболее до него бар 22 августа перебил хаи хвостом , т.е. 23 августа не выступает баром, который остановил движение. Я вобще не понимаю почему ты выбираешь этот бар от 23 августа. Это обычный бар внутри канального шума.\n\nбар от 23 августа:\n1) не заадает направление тренда, т..к за день до этого бар был выше его",
+      "not_a_verbatim_chat_claim": null
+    },
+    "A20261014_AUG22_COUNTERTREND": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/countertrend_origin_20261014/author_instruction.json",
+      "expected_sha256": "439cd6487b02d3471c6c34935baf2dab68aeb3ab462ced9bffd73ce0fb25fa4b",
+      "actual_sha256": "439cd6487b02d3471c6c34935baf2dab68aeb3ab462ced9bffd73ce0fb25fa4b",
+      "valid": true,
+      "source_kind": "direct_user_message",
+      "quote": "линия от 22 августа не может быть баром, который остановил движение. Причина - падение началось еще раньше, а бар от 22 августа сделал только краткострчоное движение вверх (задёрг). По поводу бара от 10 июля - это бар пн (или как минимум выше пн) и после его хвоста мы увидели небольшую попытку пойти вверх, но основное движение до 30 июля - это распил.\n\nВажно - не каждый разворот мы считаем за уровень, иногда общее движение может идти в шорт и будут кракосрочные импульсы против движения. Появление таких импульсов не значит, что там начался разворот",
+      "not_a_verbatim_chat_claim": null
+    },
+    "A20261015_REMOVE119844": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/neighbor_spacing_20261015/author_question_resolution.json",
+      "expected_sha256": "6d81658c11b1b8b269ecc9c4986612b29226606314e487c49e316898b0ccd7e6",
+      "actual_sha256": "6d81658c11b1b8b269ecc9c4986612b29226606314e487c49e316898b0ccd7e6",
+      "valid": true,
+      "source_kind": "direct_user_reply",
+      "quote": null,
+      "not_a_verbatim_chat_claim": null
+    },
+    "A20261015_PN_FOUNDATION_OVER_CHOP_EDGE": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/origin_channel_role_20261015/author_instruction.json",
+      "expected_sha256": "3b314f85a40011e2627cd9238471c68b5974e62f3723846ac5e0e6428cb35eca",
+      "actual_sha256": "3b314f85a40011e2627cd9238471c68b5974e62f3723846ac5e0e6428cb35eca",
+      "valid": true,
+      "source_kind": "direct_user_message",
+      "quote": "уровень 119 844.9 не может иметь выше балл, чем уровень от 10 июля. Причина: уровень образовался пн баром и после этого начался распил от от этого уровня и в этого цена не шла в лонг вплоть до 10 августа. А уровень 119 844 - это локалбный уровень, он определял границу распила канала, этот уровень был виден только на распиле",
+      "not_a_verbatim_chat_claim": null
+    },
+    "A20261015_JULY30_CHOP_EXIT_NOT_LOCAL_STRENGTH": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/author_followup.json",
+      "expected_sha256": "6d520950010ef0c9dfca874301645cd1f77ef1945fb16d104c58d0e18e14e0ad",
+      "actual_sha256": "6d520950010ef0c9dfca874301645cd1f77ef1945fb16d104c58d0e18e14e0ad",
+      "valid": true,
+      "source_kind": "direct_user_message",
+      "quote": "то что от уровня 118 844 было движенеи на 3 атр это мало что значит, т.к. там есть уровень от 10 июля, был распил уровня и ууже после 30 июля цена пошла вниз",
+      "not_a_verbatim_chat_claim": null
+    }
+  },
+  "legacy75_metrics": {
+    "baseline": {
+      "selected_count": 24,
+      "selected_positive": 6,
+      "selected_negative": 2,
+      "selected_unlabelled": 16,
+      "matched_positive": 6,
+      "matched_negative": 39,
+      "selected_positive_identities": [
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 94000.0,
+          "origin_date": "2025-04-22",
+          "wick_kind": "H"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 123742.2,
+          "origin_date": "2025-08-13",
+          "wick_kind": "H"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 107432.6,
+          "origin_date": "2025-08-29",
+          "wick_kind": "L"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 125849.7,
+          "origin_date": "2025-10-05",
+          "wick_kind": "H"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 81787.0,
+          "origin_date": "2026-05-05",
+          "wick_kind": "H"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 58042.6,
+          "origin_date": "2026-06-25",
+          "wick_kind": "L"
+        }
+      ],
+      "selected_negative_identities": [
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 95700.1,
+          "origin_date": "2025-05-03",
+          "wick_kind": "L"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 86753.0,
+          "origin_date": "2025-12-29",
+          "wick_kind": "L"
+        }
+      ]
+    },
+    "shadow": {
+      "selected_count": 27,
+      "selected_positive": 8,
+      "selected_negative": 2,
+      "selected_unlabelled": 17,
+      "matched_positive": 8,
+      "matched_negative": 45,
+      "selected_positive_identities": [
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 94000.0,
+          "origin_date": "2025-04-22",
+          "wick_kind": "H"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 123742.2,
+          "origin_date": "2025-08-13",
+          "wick_kind": "H"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 107432.6,
+          "origin_date": "2025-08-29",
+          "wick_kind": "L"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 125849.7,
+          "origin_date": "2025-10-05",
+          "wick_kind": "H"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 97963.2,
+          "origin_date": "2026-01-14",
+          "wick_kind": "H"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 74900.0,
+          "origin_date": "2026-03-16",
+          "wick_kind": "H"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 81787.0,
+          "origin_date": "2026-05-05",
+          "wick_kind": "H"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 58042.6,
+          "origin_date": "2026-06-25",
+          "wick_kind": "L"
+        }
+      ],
+      "selected_negative_identities": [
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 76200.9,
+          "origin_date": "2025-04-08",
+          "wick_kind": "L"
+        },
+        {
+          "exchange": "bybit",
+          "category": "linear",
+          "symbol": "BTCUSDT",
+          "interval": "1d",
+          "wick_price": 95700.1,
+          "origin_date": "2025-05-03",
+          "wick_kind": "L"
+        }
+      ]
+    }
+  },
+  "legacy_metric_limits": [
+    "6/9->8/9 positive exact origins and2/66->2/66 selected negatives do not establish overall improvement.",
+    "Negative identity changes:86753/Dec29 is removed while explicitly rejected76200.9/Apr8 is added;95700.1/May3 remains. Equal negative counts conceal this regression.",
+    "75 facts are an incomplete legacy target set, not all current author corrections or type obligations.",
+    "Unknown selected lines16->17 are unlabelled, not confirmed good or bad.",
+    "A candidate count increase546->641 is additional exposure, not proof of better correctness.",
+    "Jan14 price-origin matches its positive fact while its required native inflection remains unresolved."
+  ],
+  "restored_origin_cautions": {
+    "March16_74900": {
+      "restored_exact_origin": true,
+      "own_native_March16_inflection_claimed": false,
+      "actual_inflection_price": 74919.6,
+      "actual_reinforcing_bsu": {
+        "index": 541,
+        "time": "2026-09-15T00:00:00+00:00",
+        "price": 74919.6,
+        "established_level_price": 74900.0
+      },
+      "actual_inflection_confirmation_bar": "2026-09-18T00:00:00+00:00",
+      "actual_inflection_available_after_close_UTC": "2026-09-19T00:00:00+00:00",
+      "historical_original_context": {
+        "index": 358,
+        "kind": "H",
+        "price": 74900.0,
+        "time": "2026-03-16T00:00:00+00:00",
+        "range_extreme": true,
+        "confirmation_index": 363,
+        "confirmation_time": "2026-03-21T00:00:00+00:00"
+      },
+      "explanation": "Native confirmed_inflection belongs to Sep15/74919.6 and is attached to the older exact price. Historical-boundary context citesMarch16 andMar21, but that is not an ownMarch16 inflection anchor."
+    },
+    "Jan14_97963_2": {
+      "restored_exact_origin": true,
+      "basis_tags": [
+        "mirror_level",
+        "paranormal_bar"
+      ],
+      "native_inflection": false
+    }
+  },
+  "protected_seven": [
+    {
+      "price": 107432.6,
+      "selected": true,
+      "origin_date_preserved": true,
+      "origin_index_preserved": true,
+      "basis_tags_preserved": true,
+      "native_inflection_flag_preserved": true,
+      "native_inflection_evidence_preserved": true,
+      "own_current_leg_evidence_preserved": false
+    },
+    {
+      "price": 123742.2,
+      "selected": true,
+      "origin_date_preserved": true,
+      "origin_index_preserved": true,
+      "basis_tags_preserved": true,
+      "native_inflection_flag_preserved": true,
+      "native_inflection_evidence_preserved": true,
+      "own_current_leg_evidence_preserved": true
+    },
+    {
+      "price": 125849.7,
+      "selected": true,
+      "origin_date_preserved": true,
+      "origin_index_preserved": true,
+      "basis_tags_preserved": true,
+      "native_inflection_flag_preserved": true,
+      "native_inflection_evidence_preserved": true,
+      "own_current_leg_evidence_preserved": true
+    },
+    {
+      "price": 94000.0,
+      "selected": true,
+      "origin_date_preserved": true,
+      "origin_index_preserved": true,
+      "basis_tags_preserved": true,
+      "native_inflection_flag_preserved": true,
+      "native_inflection_evidence_preserved": true,
+      "own_current_leg_evidence_preserved": true
+    },
+    {
+      "price": 81787.0,
+      "selected": true,
+      "origin_date_preserved": true,
+      "origin_index_preserved": true,
+      "basis_tags_preserved": true,
+      "native_inflection_flag_preserved": true,
+      "native_inflection_evidence_preserved": true,
+      "own_current_leg_evidence_preserved": true
+    },
+    {
+      "price": 117896.7,
+      "selected": true,
+      "origin_date_preserved": true,
+      "origin_index_preserved": true,
+      "basis_tags_preserved": true,
+      "native_inflection_flag_preserved": true,
+      "native_inflection_evidence_preserved": true,
+      "own_current_leg_evidence_preserved": true
+    },
+    {
+      "price": 58042.6,
+      "selected": true,
+      "origin_date_preserved": true,
+      "origin_index_preserved": true,
+      "basis_tags_preserved": true,
+      "native_inflection_flag_preserved": true,
+      "native_inflection_evidence_preserved": true,
+      "own_current_leg_evidence_preserved": true
+    }
+  ],
+  "Aug29_evidence_change": {
+    "confirmation_index_before": 324,
+    "confirmation_index_after": 324,
+    "known_at_ms": 1757635200000,
+    "ordinary_reaction_ATR": 1.8329300514532092,
+    "excluded_LP_gain": 1417.199999999997,
+    "context_event_count_before": 53,
+    "context_event_count_after": 37,
+    "meaning": "Own proof dates and numeric reaction retained; context inventory changed53to37 after parent removal, so evidence dictionaries are not byte-identical."
+  },
+  "runtime_verification": {
+    "files_checked": 191,
+    "mismatches": [],
+    "unchanged": true
+  },
+  "causal_scope": {
+    "removed_parents": 11,
+    "later_valid_admissions_not_retimed": true,
+    "unknown_lateblocks_kept_baseline": true,
+    "new_old_history_veto_imported": false,
+    "working_window_changed": false,
+    "no_claim_of_complete_streaming_replay": true
+  },
+  "checks": [
+    {
+      "name": "unique546_baseline",
+      "passed": true
+    },
+    {
+      "name": "unique641_shadow",
+      "passed": true
+    },
+    {
+      "name": "samecutoff_and_closed_history",
+      "passed": true
+    },
+    {
+      "name": "preselection_count_and_keys",
+      "passed": true
+    },
+    {
+      "name": "selected24to27",
+      "passed": true
+    },
+    {
+      "name": "selecteddiff_matches_root",
+      "passed": true
+    },
+    {
+      "name": "all641_exact_origin_wick_date_index_bindings",
+      "passed": true
+    },
+    {
+      "name": "P107_MAY19_preferred_binding",
+      "passed": true
+    },
+    {
+      "name": "P107_MAY19_disfavored_binding",
+      "passed": true
+    },
+    {
+      "name": "P940_APR27_preferred_binding",
+      "passed": true
+    },
+    {
+      "name": "P940_APR27_disfavored_binding",
+      "passed": true
+    },
+    {
+      "name": "P749_76200_preferred_binding",
+      "passed": true
+    },
+    {
+      "name": "P749_76200_disfavored_binding",
+      "passed": true
+    },
+    {
+      "name": "P580_59081_preferred_binding",
+      "passed": true
+    },
+    {
+      "name": "P580_59081_disfavored_binding",
+      "passed": true
+    },
+    {
+      "name": "P817_LP_REANCHOR_preferred_binding",
+      "passed": true
+    },
+    {
+      "name": "P817_LP_REANCHOR_disfavored_binding",
+      "passed": true
+    },
+    {
+      "name": "P123_LP_REANCHOR_preferred_binding",
+      "passed": true
+    },
+    {
+      "name": "P123_LP_REANCHOR_disfavored_binding",
+      "passed": true
+    },
+    {
+      "name": "P117_AUG23_preferred_binding",
+      "passed": true
+    },
+    {
+      "name": "P117_AUG23_disfavored_binding",
+      "passed": true
+    },
+    {
+      "name": "P117_AUG22_preferred_binding",
+      "passed": true
+    },
+    {
+      "name": "P117_AUG22_disfavored_binding",
+      "passed": true
+    },
+    {
+      "name": "P117_JUL28_preferred_binding",
+      "passed": true
+    },
+    {
+      "name": "P117_JUL28_disfavored_binding",
+      "passed": true
+    },
+    {
+      "name": "all9_pair_ids_evaluated",
+      "passed": true
+    },
+    {
+      "name": "all_pair_author_sources_match",
+      "passed": true
+    },
+    {
+      "name": "pair_outcomes_4consistent_4missing_1violation",
+      "passed": true
+    },
+    {
+      "name": "legacy75_9positive66negative",
+      "passed": true
+    },
+    {
+      "name": "baseline_independent_legacy_metrics_match",
+      "passed": true
+    },
+    {
+      "name": "shadow_independent_legacy_metrics_match",
+      "passed": true
+    },
+    {
+      "name": "protected_exact_origin_type_107432.6",
+      "passed": true
+    },
+    {
+      "name": "protected_exact_origin_type_123742.2",
+      "passed": true
+    },
+    {
+      "name": "protected_exact_origin_type_125849.7",
+      "passed": true
+    },
+    {
+      "name": "protected_exact_origin_type_94000.0",
+      "passed": true
+    },
+    {
+      "name": "protected_exact_origin_type_81787.0",
+      "passed": true
+    },
+    {
+      "name": "protected_exact_origin_type_117896.7",
+      "passed": true
+    },
+    {
+      "name": "protected_exact_origin_type_58042.6",
+      "passed": true
+    },
+    {
+      "name": "Aug29_own_confirmation_time_preserved",
+      "passed": true
+    },
+    {
+      "name": "Aug29_own_reaction_and_excludedLP_unchanged",
+      "passed": true
+    },
+    {
+      "name": "March16_is_exact_restored_BSU",
+      "passed": true
+    },
+    {
+      "name": "74900_inflection_is_Sep15_reinforcement",
+      "passed": true
+    },
+    {
+      "name": "Jan14_has_no_native_inflection",
+      "passed": true
+    },
+    {
+      "name": "explicit_76200_regression_detected",
+      "passed": true
+    },
+    {
+      "name": "runtime_hashes_unchanged",
+      "passed": true
+    },
+    {
+      "name": "38parents_11removed_27remaining",
+      "passed": true
+    },
+    {
+      "name": "removed_parent_prefixes_are_causal_and_unblocked",
+      "passed": true
+    },
+    {
+      "name": "no_unknown_parent_removal",
+      "passed": true
+    },
+    {
+      "name": "scope_explicitly_incomplete",
+      "passed": true
+    }
+  ],
+  "passed_checks": 49,
+  "failed_checks": [],
+  "source_bindings": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_BTC_origins_20261015/shadow_removal/result.json",
+      "sha256": "bf69f00b69e13291142672e6ddaf5c4447d303832cf9a1e1003b6ea42fd64bf3"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_BTC_origins_20261015/shadow_removal/snapshot.json",
+      "sha256": "e79d02e3530904e6e2d3af06fe02a19645350b416f7bdad214aeedd63f261080"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_BTC_origins_20261015/shadow_removal/preselection.json",
+      "sha256": "414dd21ba60bdd128553ca5cc39cf832e2d60af04612ed4e80fcb929054b13b2"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_BTC_origins_20261015/shadow_removal/frozen_fact_metrics.json",
+      "sha256": "9300f177bc01728c76c8ab6ca50155d94f66ed6d6aea5fe0700dd6d075a7bb9a"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/own_origin/snapshot.json",
+      "sha256": "a1b89172229c4c4566ff119e432a9fe0cfa03110efd2958e9200723c61f4faf9"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/own_origin/preselection.json",
+      "sha256": "03dd23a697cb28e7a0be3e35443f57133ed7f4b02adaa2abe4e2b305af13671e"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/source_preferences_v11.json",
+      "sha256": "08df77cce1231f1aa837ba4daba1f0f1143bb3fa1a1b95ada840cba2940f8fbb"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_origin_learning_20261014/label_eligibility.json",
+      "sha256": "f96c00db3bb23f86c395ff28c8714a63149b8400dce28c94b76b52e75c8f23b9"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+      "sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_BTC_origins_20261015/runtime_before.json",
+      "sha256": "06a6368fda23cbb30c4c370f0e54f093e2d2f03581a8bb5276a14d663194d4d4"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_BTC_origins_20261015/parent_admission_audit.json",
+      "sha256": "10a14e0c9f6b1a890c79a057dff0f01b429ac770dad638c95f820d23ecbfd141"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_BTC_origins_20261015/shadow_parent_removal.py",
+      "sha256": "3ca47275aff5efb7a9cea9f675c71bf8957aa814d1a98efc4fd0fe61213e802b"
+    }
+  ],
+  "implementation_modified": false,
+  "runtime_modified": false,
+  "full_discovery_run_by_reviewer": false,
+  "production_promotion_allowed": false
+}

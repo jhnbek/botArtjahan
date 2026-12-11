@@ -254,7 +254,14 @@ class ReviewedContextTests(unittest.TestCase):
     def test_secondary_limit_preserves_bsu_and_june24_confirmation(self):
         level=next(l for l in self.levels if l.bsu_time[:10]=='2026-06-05')
         self.assertNotIn('inflection',level.basis_tags)
-        self.assertIn('limit_level',level.basis_tags)
+        # Existence and historical confirmation are separate from the final
+        # neighbouring-price selection, which no longer borrows the July3
+        # reaction across the June30–July1 chop as if it were a clean LP2.
+        from level_structure import level_profile
+        profile=level_profile(self.bars,59081.4,self.indices['2026-06-05'],'L')
+        self.assertIn('limit_level',profile['basis_tags'])
+        june24=next(e for e in profile['events'] if e['time'].startswith('2026-06-24'))
+        self.assertIsNone(june24['reaction_confirmed_index'])
         self.assertAlmostEqual(level.price,59081.4)
         check=level.inflection_check
         self.assertTrue(check['retained_secondary'])

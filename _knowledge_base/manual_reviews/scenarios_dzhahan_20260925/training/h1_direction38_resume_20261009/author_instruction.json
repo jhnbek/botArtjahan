@@ -1,0 +1,24 @@
+{
+  "schema": "author_case38_H1_direction_context_resolution_v1",
+  "scenario_id": 38,
+  "question_context": "В №38 ранний шорт в 03:00 уже убран. Позже, 10 июля в 10:08 UTC, цена опускается до 2773,21 — это больше 1 H1 ATR ниже уровня 2789,09. Прежнее правило «распил + 1 ATR» снова разрешает шорт. Этот шорт тоже запрещаем, потому что прилипание после дневки уже определило лонговое направление, или такое движение вниз разрешает сменить направление?",
+  "author_answer_exact": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+  "interpretation": {
+    "H1_direction": "long",
+    "H1_prerequisites": [
+      "Прилипание к уровню после закрытия дневки",
+      "Отсутствие хорошей реакции на часовой ложный пробой",
+      "Ближний ретест через ложный пробой"
+    ],
+    "D1_counts_remain": {"long": 2, "short": 2},
+    "rejects_1008_SHORT_in_reviewed_context": true,
+    "a_quote_crossing_one_ATR_is_not_a_new_direction_prerequisite": true,
+    "H1_prerequisites_do_not_create_immediate_LONG_entry": true,
+    "do_not_reask_whether_the_same_1008_SHORT_is_allowed": true,
+    "general_numeric_reaction_threshold_not_supplied": true,
+    "general_maximum_bars_for_near_retest_not_supplied": true,
+    "general_H1_context_invalidation_threshold_not_supplied": true
+  },
+  "supersedes_open_question": "entry_family_resume_20261009/pending_author_38_later_direction.json",
+  "preserves_earlier_source": "entry_family_resume_20261009/author_38_adhesion_resolution.json"
+}

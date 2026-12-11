@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "status": "passed_no_observed_false_negatives",
+  "created_utc": "2026-10-01T11:46:40.506158+00:00",
+  "read_only_market_data": true,
+  "source_sha256": {
+    "knowledge_bot\\research_monthly_entries.py": "e4fcea1166af49a60c43444f9dc7835cd6cda0a37494eb1fb6979919d94e9f21",
+    "knowledge_bot\\scenario_entry_execution.py": "9fab996aeeaa13a1f20d34b307fec9ba767183c029c2d84e19b7c8bd9ebadaf8",
+    "knowledge_bot\\scenario_prior_atr_chop.py": "41977ddec3edd2d38e03c416c16452cb1d35540b3e0359a3f848b124f4efedc0",
+    "knowledge_bot\\unified_setup_pipeline.py": "7b126306a47df0d4de183aa5be992fdaa5ae307261af729f3277c3858fcb7313",
+    "knowledge_bot\\daily_false_breakout_pipeline.py": "63021ef448cc8cfa41cb61c353284e6e74501447546d105eb3b29cae47a2d2c7",
+    "knowledge_bot\\scenario_full_bar_confirmation.py": "a57d8124b86357727776b1f76a5afdea5d3ed1e2d9ec2a711f08761725b795b1",
+    "knowledge_bot\\scenario_breakout_state.py": "5dabd90b3a84b66b2e63a6cd2e8d066300a3a9ac4396adff7517c8057e7dca38",
+    "knowledge_bot\\scenario_hourly_atr.py": "bcdfa41daca51c4eb968ef13f2fe6a1f1b4a36ccb5bb1916228c1b31079fdb47"
+  },
+  "research_monthly_entries_sha256": "e4fcea1166af49a60c43444f9dc7835cd6cda0a37494eb1fb6979919d94e9f21",
+  "data_manifest_sha256": "6b2c3ac3b4ac45bbcec45700b6952a49d0d9d3ac70e3dc494fe87e724686ab32",
+  "level_run_sources_sha256": "a35a45de1ae1ae7f55248fc70c385b72450bcacaf39ff35112353f25b972d072",
+  "model_sha256": "519fe364caf607d4803540511b3f7afced20e41d925aeeb10cc3e16dc32013bd",
+  "BTC_signal_file_sha256": "715d77e609b0e7caccb19cf52f82bdbd6438b224c9e09897df60c482f33b9704",
+  "zone_equivalence_audit": {
+    "scope": "All 5 symbols, all 61 days, all pass levels, all minute opens, both sides; independent of selected setup",
+    "formula_old": "0.002 <= sign * (price / level - 1) <= 0.003",
+    "formula_reference": "min(level*(1+sign*.002),level*(1+sign*.003)) <= price <= max(level*(1+sign*.002),level*(1+sign*.003))",
+    "quote_side_comparisons": 1157760,
+    "actual_price_zone_quotes": 6055,
+    "false_negatives": 0,
+    "by_symbol": [
+      {
+        "symbol": "BTCUSDT",
+        "pass_level_daily_instances": 95,
+        "quote_side_comparisons": 273600,
+        "actual_price_zone_quotes": 704,
+        "false_negatives": 0,
+        "by_side": {},
+        "by_date": {}
+      },
+      {
+        "symbol": "ETHUSDT",
+        "pass_level_daily_instances": 94,
+        "quote_side_comparisons": 270720,
+        "actual_price_zone_quotes": 1394,
+        "false_negatives": 0,
+        "by_side": {},
+        "by_date": {}
+      },
+      {
+        "symbol": "SOLUSDT",
+        "pass_level_daily_instances": 65,
+        "quote_side_comparisons": 187200,
+        "actual_price_zone_quotes": 578,
+        "false_negatives": 0,
+        "by_side": {},
+        "by_date": {}
+      },
+      {
+        "symbol": "BNBUSDT",
+        "pass_level_daily_instances": 91,
+        "quote_side_comparisons": 262080,
+        "actual_price_zone_quotes": 2521,
+        "false_negatives": 0,
+        "by_side": {},
+        "by_date": {}
+      },
+      {
+        "symbol": "XRPUSDT",
+        "pass_level_daily_instances": 57,
+        "quote_side_comparisons": 164160,
+        "actual_price_zone_quotes": 858,
+        "false_negatives": 0,
+        "by_side": {},
+        "by_date": {}
+      }
+    ],
+    "misses": []
+  },
+  "full_api_quote_audit": {
+    "scope": "BTC first pass levels Aug 1/3 and Sep 1/2 at daily permission plus the hourly states of all 8 emitted BTC signals; 60 actual minute-open quotes per state; closed context built once per state; full execution API plus prior-ATR rule evaluated on every quote",
+    "hourly_states": 14,
+    "quotes": 840,
+    "api_positive_quotes": 367,
+    "by_selected_setup": {
+      "learned_rejection_or_continuation_readiness": 180,
+      "wait": 180,
+      "daily_breakout_continuation": 240,
+      "post_chop_retouch": 60,
+      "post_chop_full_bar_confirmation": 120,
+      "breakout_after_half_ATR_body": 60
+    },
+    "false_negatives": 0,
+    "states": [
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1785542400000,
+        "level": 67679.0,
+        "cutoff_ms": 1785542400000,
+        "cutoff_utc": "2026-08-01T00:00:00+00:00",
+        "base_setup": "learned_rejection_or_continuation_readiness",
+        "quotes_checked": 60,
+        "api_positive_quotes": 0
+      },
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1785715200000,
+        "level": 60711.1,
+        "cutoff_ms": 1785715200000,
+        "cutoff_utc": "2026-08-03T00:00:00+00:00",
+        "base_setup": "wait",
+        "quotes_checked": 60,
+        "api_positive_quotes": 0
+      },
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1787184000000,
+        "level": 67679.0,
+        "cutoff_ms": 1787184000000,
+        "cutoff_utc": "2026-08-20T00:00:00+00:00",
+        "base_setup": "daily_breakout_continuation",
+        "quotes_checked": 60,
+        "api_positive_quotes": 60
+      },
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1787270400000,
+        "level": 71805.2,
+        "cutoff_ms": 1787270400000,
+        "cutoff_utc": "2026-08-21T00:00:00+00:00",
+        "base_setup": "daily_breakout_continuation",
+        "quotes_checked": 60,
+        "api_positive_quotes": 60
+      },
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1787356800000,
+        "level": 74900.0,
+        "cutoff_ms": 1787356800000,
+        "cutoff_utc": "2026-08-22T00:00:00+00:00",
+        "base_setup": "daily_breakout_continuation",
+        "quotes_checked": 60,
+        "api_positive_quotes": 60
+      },
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1788220800000,
+        "level": 74900.0,
+        "cutoff_ms": 1788220800000,
+        "cutoff_utc": "2026-09-01T00:00:00+00:00",
+        "base_setup": "wait",
+        "quotes_checked": 60,
+        "api_positive_quotes": 0
+      },
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1788220800000,
+        "level": 81787.0,
+        "cutoff_ms": 1788220800000,
+        "cutoff_utc": "2026-09-01T00:00:00+00:00",
+        "base_setup": "learned_rejection_or_continuation_readiness",
+        "quotes_checked": 60,
+        "api_positive_quotes": 0
+      },
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1788307200000,
+        "level": 74900.0,
+        "cutoff_ms": 1788307200000,
+        "cutoff_utc": "2026-09-02T00:00:00+00:00",
+        "base_setup": "wait",
+        "quotes_checked": 60,
+        "api_positive_quotes": 0
+      },
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1788307200000,
+        "level": 81787.0,
+        "cutoff_ms": 1788307200000,
+        "cutoff_utc": "2026-09-02T00:00:00+00:00",
+        "base_setup": "learned_rejection_or_continuation_readiness",
+        "quotes_checked": 60,
+        "api_positive_quotes": 0
+      },
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1789948800000,
+        "level": 81787.0,
+        "cutoff_ms": 1789970400000,
+        "cutoff_utc": "2026-09-21T06:00:00+00:00",
+        "base_setup": "post_chop_retouch",
+        "quotes_checked": 60,
+        "api_positive_quotes": 4
+      },
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1790035200000,
+        "level": 81787.0,
+        "cutoff_ms": 1790035200000,
+        "cutoff_utc": "2026-09-22T00:00:00+00:00",
+        "base_setup": "daily_breakout_continuation",
+        "quotes_checked": 60,
+        "api_positive_quotes": 60
+      },
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1790121600000,
+        "level": 84288.0,
+        "cutoff_ms": 1790204400000,
+        "cutoff_utc": "2026-09-23T23:00:00+00:00",
+        "base_setup": "post_chop_full_bar_confirmation",
+        "quotes_checked": 60,
+        "api_positive_quotes": 60
+      },
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1790208000000,
+        "level": 84288.0,
+        "cutoff_ms": 1790218800000,
+        "cutoff_utc": "2026-09-24T03:00:00+00:00",
+        "base_setup": "breakout_after_half_ATR_body",
+        "quotes_checked": 60,
+        "api_positive_quotes": 3
+      },
+      {
+        "symbol": "BTCUSDT",
+        "permission_ms": 1790294400000,
+        "level": 84288.0,
+        "cutoff_ms": 1790312400000,
+        "cutoff_utc": "2026-09-25T05:00:00+00:00",
+        "base_setup": "post_chop_full_bar_confirmation",
+        "quotes_checked": 60,
+        "api_positive_quotes": 60
+      }
+    ],
+    "misses": []
+  },
+  "known_synthetic_boundary": {
+    "direction": "short",
+    "level": 1000,
+    "price": 997,
+    "float_distance": 0.0030000000000000027,
+    "reference_zone_inclusive": true,
+    "old_distance_predicate": false
+  },
+  "limits": [
+    "Actual data equivalence does not prove equality on all possible prices; use the exact API price-zone comparison for future runs.",
+    "Full API equivalence is a sampled BTC audit, not an exhaustive full-API check of every waiting state for every symbol.",
+    "Minute-open sampling cannot reveal missed intraminute touches."
+  ]
+}

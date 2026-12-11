@@ -1,0 +1,340 @@
+{
+  "inputs": {
+    "initial_equity": 10000,
+    "fixed_risk_money": 100,
+    "target_r": 3,
+    "fee_rate": 0.00055,
+    "slippage_fraction": 0.0001,
+    "max_gross_leverage": 3
+  },
+  "comparison": "Separate hypothetical accounts for each fixed price and stop, with the historical fee and slippage assumptions. Continuous quantity; funding and exchange lot limits omitted. Evaluates capacity and exits only.",
+  "input_hashes": {
+    "XAUT275_successful_entries.json": "e4e7892cb3cdce02b6d2714d09d080b819cd7619dd2241ef84caa00310faa26b",
+    "bybit_linear_XAUTUSDT_1m_1753055940000_1753833600000.json": "103495d581976ae1f19bbfdfc3f0b6e6e17a076f768d9e1db3648e9e4a82ea44",
+    "request.json": "5d3541a82ef47a152335b6368bc1f964f6938486b33b297dfda029bd6545060f",
+    "research_portfolio.py": "3b59f00b6d13d0946c67375f2b9c87ead59445c999972d35afa6efb32a24c8f4",
+    "xaut275_fixed_risk.py": "f444763f5ba62691ef031bcea026b55fc49a8cba0a1cab1f86c54e13da0793fe"
+  },
+  "results": {
+    "3344.29": {
+      "last_level_interaction": {
+        "requested": {
+          "2025-07-26T02:00:00+00:00_long": {
+            "entry": 3345.5,
+            "stop": 3344.1,
+            "quoted_notional_without_slippage": 238964.2857142702,
+            "requested_notional": 192874.2325098588,
+            "fixed_price_outcome": "stop"
+          }
+        },
+        "missing_stop": [],
+        "rejected": [
+          {
+            "signal_id": "2025-07-26T02:00:00+00:00_long",
+            "symbol": "XAUTUSDT",
+            "observed_at_ms": 1753495200000,
+            "reason": "fixed_risk_exceeds_available_gross_cap",
+            "requested_quantity": 57.65184053500487,
+            "available_quantity": 8.949815848822647
+          }
+        ],
+        "trades": []
+      },
+      "confirmation_or_last_H1": {
+        "requested": {
+          "2025-07-26T02:00:00+00:00_long": {
+            "entry": 3345.5,
+            "stop": 3345.48,
+            "quoted_notional_without_slippage": 16727500.000015214,
+            "requested_notional": 943590.4667888408,
+            "fixed_price_outcome": "target"
+          }
+        },
+        "missing_stop": [],
+        "rejected": [
+          {
+            "signal_id": "2025-07-26T02:00:00+00:00_long",
+            "symbol": "XAUTUSDT",
+            "observed_at_ms": 1753495200000,
+            "reason": "fixed_risk_exceeds_available_gross_cap",
+            "requested_quantity": 282.0476660555495,
+            "available_quantity": 8.949815848822647
+          }
+        ],
+        "trades": []
+      }
+    },
+    "3375.26": {
+      "last_level_interaction": {
+        "requested": {
+          "2025-07-22T01:13:00+00:00_long": {
+            "entry": 3384.71,
+            "stop": 3369.26,
+            "quoted_notional_without_slippage": 21907.508090615145,
+            "requested_notional": 21437.85804211208,
+            "fixed_price_outcome": "stop"
+          },
+          "2025-07-25T00:00:00+00:00_short": {
+            "entry": 3366.61,
+            "stop": 3375.71,
+            "quoted_notional_without_slippage": 36995.714285714654,
+            "requested_notional": 35675.860349334325,
+            "fixed_price_outcome": "target"
+          }
+        },
+        "missing_stop": [],
+        "rejected": [
+          {
+            "signal_id": "2025-07-25T00:00:00+00:00_short",
+            "symbol": "XAUTUSDT",
+            "observed_at_ms": 1753401600000,
+            "reason": "fixed_risk_exceeds_available_gross_cap",
+            "requested_quantity": 10.596968567590046,
+            "available_quantity": 8.781939971454111
+          }
+        ],
+        "trades": [
+          {
+            "signal_id": "2025-07-22T01:13:00+00:00_long",
+            "exit_reason": "stop",
+            "entry": 3385.048471,
+            "stop": 3369.26,
+            "target": 3432.4138839999996,
+            "quantity": 6.33373554665306,
+            "entry_time_ms": 1753146780000,
+            "exit_time_ms": 1753338600000
+          }
+        ]
+      },
+      "confirmation_or_last_H1": {
+        "requested": {
+          "2025-07-25T00:00:00+00:00_short": {
+            "entry": 3366.61,
+            "stop": 3369.33,
+            "quoted_notional_without_slippage": 123772.42647059735,
+            "requested_notional": 110140.11694461429,
+            "fixed_price_outcome": "stop"
+          }
+        },
+        "missing_stop": [
+          "2025-07-22T01:13:00+00:00_long"
+        ],
+        "rejected": [
+          {
+            "signal_id": "2025-07-25T00:00:00+00:00_short",
+            "symbol": "XAUTUSDT",
+            "observed_at_ms": 1753401600000,
+            "reason": "fixed_risk_exceeds_available_gross_cap",
+            "requested_quantity": 32.71543687704079,
+            "available_quantity": 8.893699829721534
+          }
+        ],
+        "trades": []
+      }
+    },
+    "3376.0": {
+      "last_level_interaction": {
+        "requested": {
+          "2025-07-22T01:13:00+00:00_long": {
+            "entry": 3384.71,
+            "stop": 3369.26,
+            "quoted_notional_without_slippage": 21907.508090615145,
+            "requested_notional": 21437.85804211208,
+            "fixed_price_outcome": "stop"
+          },
+          "2025-07-25T00:00:00+00:00_short": {
+            "entry": 3366.61,
+            "stop": 3377.34,
+            "quoted_notional_without_slippage": 31375.675675675622,
+            "requested_notional": 30421.19027591112,
+            "fixed_price_outcome": "target"
+          }
+        },
+        "missing_stop": [],
+        "rejected": [
+          {
+            "signal_id": "2025-07-25T00:00:00+00:00_short",
+            "symbol": "XAUTUSDT",
+            "observed_at_ms": 1753401600000,
+            "reason": "fixed_risk_exceeds_available_gross_cap",
+            "requested_quantity": 9.036149205257253,
+            "available_quantity": 8.781939971454111
+          }
+        ],
+        "trades": [
+          {
+            "signal_id": "2025-07-22T01:13:00+00:00_long",
+            "exit_reason": "stop",
+            "entry": 3385.048471,
+            "stop": 3369.26,
+            "target": 3432.4138839999996,
+            "quantity": 6.33373554665306,
+            "entry_time_ms": 1753146780000,
+            "exit_time_ms": 1753338600000
+          }
+        ]
+      },
+      "confirmation_or_last_H1": {
+        "requested": {
+          "2025-07-25T00:00:00+00:00_short": {
+            "entry": 3366.61,
+            "stop": 3369.33,
+            "quoted_notional_without_slippage": 123772.42647059735,
+            "requested_notional": 110140.11694461429,
+            "fixed_price_outcome": "stop"
+          }
+        },
+        "missing_stop": [
+          "2025-07-22T01:13:00+00:00_long"
+        ],
+        "rejected": [
+          {
+            "signal_id": "2025-07-25T00:00:00+00:00_short",
+            "symbol": "XAUTUSDT",
+            "observed_at_ms": 1753401600000,
+            "reason": "fixed_risk_exceeds_available_gross_cap",
+            "requested_quantity": 32.71543687704079,
+            "available_quantity": 8.893699829721534
+          }
+        ],
+        "trades": []
+      }
+    },
+    "3375.18": {
+      "last_level_interaction": {
+        "requested": {
+          "2025-07-22T01:13:00+00:00_long": {
+            "entry": 3384.71,
+            "stop": 3369.26,
+            "quoted_notional_without_slippage": 21907.508090615145,
+            "requested_notional": 21437.85804211208,
+            "fixed_price_outcome": "stop"
+          },
+          "2025-07-25T00:00:00+00:00_short": {
+            "entry": 3366.61,
+            "stop": 3375.71,
+            "quoted_notional_without_slippage": 36995.714285714654,
+            "requested_notional": 35675.860349334325,
+            "fixed_price_outcome": "target"
+          }
+        },
+        "missing_stop": [],
+        "rejected": [
+          {
+            "signal_id": "2025-07-25T00:00:00+00:00_short",
+            "symbol": "XAUTUSDT",
+            "observed_at_ms": 1753401600000,
+            "reason": "fixed_risk_exceeds_available_gross_cap",
+            "requested_quantity": 10.596968567590046,
+            "available_quantity": 8.781939971454111
+          }
+        ],
+        "trades": [
+          {
+            "signal_id": "2025-07-22T01:13:00+00:00_long",
+            "exit_reason": "stop",
+            "entry": 3385.048471,
+            "stop": 3369.26,
+            "target": 3432.4138839999996,
+            "quantity": 6.33373554665306,
+            "entry_time_ms": 1753146780000,
+            "exit_time_ms": 1753338600000
+          }
+        ]
+      },
+      "confirmation_or_last_H1": {
+        "requested": {
+          "2025-07-25T00:00:00+00:00_short": {
+            "entry": 3366.61,
+            "stop": 3369.33,
+            "quoted_notional_without_slippage": 123772.42647059735,
+            "requested_notional": 110140.11694461429,
+            "fixed_price_outcome": "stop"
+          }
+        },
+        "missing_stop": [
+          "2025-07-22T01:13:00+00:00_long"
+        ],
+        "rejected": [
+          {
+            "signal_id": "2025-07-25T00:00:00+00:00_short",
+            "symbol": "XAUTUSDT",
+            "observed_at_ms": 1753401600000,
+            "reason": "fixed_risk_exceeds_available_gross_cap",
+            "requested_quantity": 32.71543687704079,
+            "available_quantity": 8.893699829721534
+          }
+        ],
+        "trades": []
+      }
+    },
+    "3376.61": {
+      "last_level_interaction": {
+        "requested": {
+          "2025-07-22T01:13:00+00:00_long": {
+            "entry": 3384.71,
+            "stop": 3369.26,
+            "quoted_notional_without_slippage": 21907.508090615145,
+            "requested_notional": 21437.85804211208,
+            "fixed_price_outcome": "stop"
+          },
+          "2025-07-25T00:00:00+00:00_short": {
+            "entry": 3366.61,
+            "stop": 3377.34,
+            "quoted_notional_without_slippage": 31375.675675675622,
+            "requested_notional": 30421.19027591112,
+            "fixed_price_outcome": "target"
+          }
+        },
+        "missing_stop": [],
+        "rejected": [
+          {
+            "signal_id": "2025-07-25T00:00:00+00:00_short",
+            "symbol": "XAUTUSDT",
+            "observed_at_ms": 1753401600000,
+            "reason": "fixed_risk_exceeds_available_gross_cap",
+            "requested_quantity": 9.036149205257253,
+            "available_quantity": 8.781939971454111
+          }
+        ],
+        "trades": [
+          {
+            "signal_id": "2025-07-22T01:13:00+00:00_long",
+            "exit_reason": "stop",
+            "entry": 3385.048471,
+            "stop": 3369.26,
+            "target": 3432.4138839999996,
+            "quantity": 6.33373554665306,
+            "entry_time_ms": 1753146780000,
+            "exit_time_ms": 1753338600000
+          }
+        ]
+      },
+      "confirmation_or_last_H1": {
+        "requested": {
+          "2025-07-25T00:00:00+00:00_short": {
+            "entry": 3366.61,
+            "stop": 3369.33,
+            "quoted_notional_without_slippage": 123772.42647059735,
+            "requested_notional": 110140.11694461429,
+            "fixed_price_outcome": "stop"
+          }
+        },
+        "missing_stop": [
+          "2025-07-22T01:13:00+00:00_long"
+        ],
+        "rejected": [
+          {
+            "signal_id": "2025-07-25T00:00:00+00:00_short",
+            "symbol": "XAUTUSDT",
+            "observed_at_ms": 1753401600000,
+            "reason": "fixed_risk_exceeds_available_gross_cap",
+            "requested_quantity": 32.71543687704079,
+            "available_quantity": 8.893699829721534
+          }
+        ],
+        "trades": []
+      }
+    }
+  }
+}

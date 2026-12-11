@@ -1,0 +1,1083 @@
+{
+  "schema": "bounded_collateral_origin_salience_source_audit_v1",
+  "scope": {
+    "read_only": true,
+    "engine_imported_or_executed": false,
+    "selector_replay": false,
+    "author_labels_changed": false,
+    "code_changed": false,
+    "all_repository_author_sources_exhausted": false,
+    "charts": "omitted_after_parent_requested_compact_source_audit"
+  },
+  "conclusion": "Do not promote the monotonic result: a previously accepted manual region has no working representative, while current exact-origin-only checks do not test this coverage. This is not an exact positive label for 67307.3.",
+  "promotion_allowed": false,
+  "counts": {
+    "raw": 598,
+    "baseline_working": 22,
+    "trial_working": 18
+  },
+  "removed": [
+    64137.1,
+    67307.3,
+    83774.3,
+    88539.9
+  ],
+  "added": [],
+  "working_region_diagnostic": {
+    "range": [
+      67000,
+      68000
+    ],
+    "range_is_reporting_only_not_detector_or_tolerance": true,
+    "baseline_prices": [
+      67307.3
+    ],
+    "trial_prices": []
+  },
+  "manual_source": {
+    "journal_record_one_based": 104,
+    "direct_manual_price": 67276.00066598372,
+    "approximate_reference": 67293,
+    "label": "human_accepted",
+    "note": "Лимитные и зеркальные касания: 15 июня, 4, 22, 28 марта, 7 и 16 февраля 2026. Конкретная роль каждого касания отдельно не задана.",
+    "manual_review_L05": {
+      "id": "L05",
+      "user_item": 5,
+      "price_approx": 67293,
+      "explicit_types": [
+        "limit_level",
+        "mirror_level"
+      ],
+      "touches": [
+        {
+          "date": "2026-06-15",
+          "role": "limit_or_mirror_touch"
+        },
+        {
+          "date": "2026-03-04",
+          "role": "limit_or_mirror_touch"
+        },
+        {
+          "date": "2026-03-22",
+          "role": "limit_or_mirror_touch"
+        },
+        {
+          "date": "2026-03-28",
+          "role": "limit_or_mirror_touch"
+        },
+        {
+          "date": "2026-02-07",
+          "role": "limit_or_mirror_touch"
+        },
+        {
+          "date": "2026-02-16",
+          "role": "limit_or_mirror_touch"
+        }
+      ],
+      "statement": "Лимитные и зеркальные касания: 15 июня, 4, 22, 28 марта, 7 и 16 февраля 2026. Конкретная роль каждого касания отдельно не задана."
+    },
+    "preference": {
+      "id": "P67293_67679",
+      "status": "explicit",
+      "preferred": {
+        "reference_price": 67293.0,
+        "manual_line_price": null,
+        "author_explicitly_assigned_this_BSU": false,
+        "role": "author_manual_region_no_exact_wick_bound",
+        "exchange": "bybit",
+        "market": "linear",
+        "symbol": "BTCUSDT",
+        "interval": "1d",
+        "observed_OHLC_identity": null,
+        "other_author_observed_bars": [
+          {
+            "date": "2026-02-07",
+            "source_pointer": "/bars/473",
+            "OHLC": {
+              "open": 70532.3,
+              "high": 71653.2,
+              "low": 67307.3,
+              "close": 69248.2
+            }
+          },
+          {
+            "date": "2026-03-04",
+            "source_pointer": "/bars/498",
+            "OHLC": {
+              "open": 68299.5,
+              "high": 74021.8,
+              "low": 67348.4,
+              "close": 72640.4
+            }
+          },
+          {
+            "date": "2026-03-22",
+            "source_pointer": "/bars/516",
+            "OHLC": {
+              "open": 68870.5,
+              "high": 69557.3,
+              "low": 67300.1,
+              "close": 67828.1
+            }
+          },
+          {
+            "date": "2026-03-23",
+            "source_pointer": "/bars/517",
+            "OHLC": {
+              "open": 67828.1,
+              "high": 71788.0,
+              "low": 67412.7,
+              "close": 70865.0
+            }
+          }
+        ]
+      },
+      "disfavored": {
+        "reference_price": 67679.0,
+        "manual_line_price": null,
+        "author_explicitly_assigned_this_BSU": false,
+        "role": "candidate_origin",
+        "exchange": "bybit",
+        "market": "linear",
+        "symbol": "BTCUSDT",
+        "interval": "1d",
+        "observed_OHLC_identity": {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/532",
+          "open_time_ms": 1775520000000,
+          "bar_open_UTC": "2026-04-07T00:00:00Z",
+          "actual_close_time_ms": 1775606400000,
+          "OHLC": {
+            "open": 68807.5,
+            "high": 72766.4,
+            "low": 67679.0,
+            "close": 71894.6
+          },
+          "wick": "low",
+          "observed_wick_price": 67679.0,
+          "price_identity_exact": true
+        },
+        "other_author_observed_bars": []
+      },
+      "relation_scope": "better_stopping_history_neighbor",
+      "author_source_ids": [
+        "anchor_size_review_20260925_examples_3"
+      ],
+      "primary_context_ids": [
+        "origin_quality",
+        "history"
+      ],
+      "interpretation": "A stronger manual neighbour with these contact dates is explicitly preferred over67679. The preserved case does not quote its price;67293 comes from the separate manual region, so strict raw-origin pair remains unready.",
+      "strict_pairwise_training_eligible": false,
+      "exact_origin_learning_eligible": false,
+      "supersession": [],
+      "constraints": [
+        "Do not silently snap67293 to a nearby wick.",
+        "The association to67293 is inferred from the listed contacts and manual review, not directly stated in the comparative case."
+      ],
+      "pairwise_label": null
+    },
+    "comparison_case": {
+      "robot_price": 67679.0,
+      "decision": "weaker_neighbor",
+      "preferred_contact_dates": [
+        "2026-02-07",
+        "2026-03-04",
+        "2026-03-22",
+        "2026-03-23"
+      ],
+      "reason": "Соседний ручной уровень останавливал более крупные движения."
+    },
+    "exact_origin_assignment_authorized": false
+  },
+  "cases": [
+    {
+      "price": 67307.3,
+      "origin": {
+        "index": 473,
+        "date": "2026-02-07",
+        "open": 70532.3,
+        "high": 71653.2,
+        "low": 67307.3,
+        "close": 69248.2,
+        "actual_close_ms": 1770508800000
+      },
+      "kind": "L",
+      "local_to_global_offset": 152,
+      "prior_author_ATR": 7837.74,
+      "origin_range_ATR": 0.5544838180393831,
+      "current_score": 6.282185238657564,
+      "ordinary_contacts": [
+        {
+          "kind": "L",
+          "role": "touch",
+          "price": 67307.3,
+          "atr": 7837.74,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 473,
+          "known_index": 473,
+          "known_after_close_of_bar_date_UTC": "2026-02-07",
+          "known_at_ms": 1770508800000
+        },
+        {
+          "kind": "H",
+          "role": "touch",
+          "price": 67307.9,
+          "atr": 2779.3799999999987,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 485,
+          "known_index": 485,
+          "known_after_close_of_bar_date_UTC": "2026-02-19",
+          "known_at_ms": 1771545600000
+        },
+        {
+          "kind": "L",
+          "role": "near_touch",
+          "price": 67348.4,
+          "atr": 3693.019999999998,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 498,
+          "known_index": 498,
+          "known_after_close_of_bar_date_UTC": "2026-03-04",
+          "known_at_ms": 1772668800000
+        },
+        {
+          "kind": "H",
+          "role": "touch",
+          "price": 67287.8,
+          "atr": 2454.4600000000005,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 522,
+          "known_index": 522,
+          "known_after_close_of_bar_date_UTC": "2026-03-28",
+          "known_at_ms": 1774742400000
+        },
+        {
+          "kind": "H",
+          "role": "near_touch",
+          "price": 67276.0,
+          "atr": 2077.5600000000004,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 601,
+          "known_index": 601,
+          "known_after_close_of_bar_date_UTC": "2026-06-15",
+          "known_at_ms": 1781568000000
+        }
+      ],
+      "reaction_episodes": [
+        {
+          "index": 601,
+          "end_index": 611,
+          "best": {
+            "index": 601,
+            "known_index": 611,
+            "kind": "H",
+            "distance_atr": 3.6292573981016183,
+            "efficiency": 0.6476327904899328,
+            "quality": 2.350426096138784,
+            "stopping_context": {
+              "basis": "rejection_tail",
+              "tail_atr": 0.4759429330560863,
+              "arrival_atr": 1.0410770326729437,
+              "hold_indices": [],
+              "known_index": 601,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        }
+      ],
+      "reaction_bars": [
+        {
+          "index": 601,
+          "date": "2026-06-15",
+          "open": 65710.0,
+          "high": 67276.0,
+          "low": 65317.0,
+          "close": 66287.2,
+          "actual_close_ms": 1781568000000
+        }
+      ],
+      "own_mirror_witness": {
+        "schema": "research_own_ordinary_mirror_witness_v1",
+        "origin_index": 473,
+        "origin_kind": "L",
+        "price": 67307.3,
+        "origin_is_participant": true,
+        "indices": [
+          473,
+          485
+        ],
+        "contacts": [
+          {
+            "index": 473,
+            "kind": "L",
+            "price": 67307.3,
+            "role": "touch",
+            "known_index": 473,
+            "contact_rule": "close_wick",
+            "atr": 7837.74,
+            "gap_atr": 0.0,
+            "distance_limit_atr": 0.08,
+            "distance_limit_price_fraction": 0.0015
+          },
+          {
+            "index": 485,
+            "kind": "H",
+            "price": 67307.9,
+            "role": "touch",
+            "known_index": 485,
+            "contact_rule": "close_wick",
+            "atr": 2779.3799999999987,
+            "gap_atr": 0.00021587548301825194,
+            "distance_limit_atr": 0.08,
+            "distance_limit_price_fraction": 0.0015
+          }
+        ],
+        "ordinary_close_cross": {
+          "index": 477,
+          "close": 67044.5,
+          "wick_side": "L",
+          "known_at_ms": 1770854400000
+        },
+        "known_index": 485,
+        "known_at_ms": 1771545600000,
+        "precision_tag": true,
+        "prefix_checks": [
+          {
+            "closed_count": 334,
+            "known_at_ms": 1771545600000,
+            "contacts_confirmed": true
+          }
+        ],
+        "fresh_prefix_validated": true,
+        "earliest_availability_claimed": false,
+        "future_aggregate_strength_used": false,
+        "LP_positive_strength_contribution": false,
+        "own_reaction_fabricated": false,
+        "research_admission_evidence_only": true,
+        "score_change_authorized": false,
+        "selected_origin_reassigned": false,
+        "global_origin_exclusion_authorized": false,
+        "production_promoted": false,
+        "source_binding": {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_causal_lineage_20261014/source_107432_origin.json",
+          "sha256": "00e2fcede77c0d7f522375ebed78a8784d609296efb0c85d592144785aff08b7",
+          "scope": "ordinary own-participating mirror; research admission evidence only"
+        }
+      },
+      "original_foundation_valid": false,
+      "confirmed_PN_research_route": false,
+      "confirmed_inflection": false,
+      "clean_limit_group": null,
+      "independent_held_limit_basis": null,
+      "stopping_contacts": [
+        {
+          "index": 473,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 0.24763516013544648,
+          "arrival_atr": 0.33147310321597806,
+          "hold_indices": [],
+          "known_index": 473,
+          "formation_chop": []
+        },
+        {
+          "index": 485,
+          "kind": "H",
+          "basis": null,
+          "tail_atr": 0.1172203872806124,
+          "arrival_atr": -0.8771020875159222,
+          "hold_indices": [],
+          "known_index": 485,
+          "formation_chop": [
+            {
+              "indices": [
+                482,
+                483
+              ],
+              "kind": "L",
+              "role": "repeated_wick_sweeps"
+            }
+          ]
+        },
+        {
+          "index": 498,
+          "kind": "L",
+          "basis": null,
+          "tail_atr": 0.2575398995943716,
+          "arrival_atr": -0.6911958234723904,
+          "hold_indices": [],
+          "known_index": 498,
+          "formation_chop": [
+            {
+              "indices": [
+                494,
+                495
+              ],
+              "kind": "H",
+              "role": "repeated_wick_sweeps"
+            }
+          ]
+        },
+        {
+          "index": 522,
+          "kind": "H",
+          "basis": null,
+          "tail_atr": 0.3720166553946716,
+          "arrival_atr": -2.0084254785166613,
+          "hold_indices": [],
+          "known_index": 522,
+          "formation_chop": [],
+          "continuation_context": {
+            "reason": "ordinary_body_breakout_then_continuation",
+            "prior_index": 521,
+            "known_index": 522,
+            "removed_basis": "rejection_tail"
+          }
+        },
+        {
+          "index": 601,
+          "kind": "H",
+          "basis": "rejection_tail",
+          "tail_atr": 0.4759429330560863,
+          "arrival_atr": 1.0410770326729437,
+          "hold_indices": [],
+          "known_index": 601,
+          "formation_chop": []
+        }
+      ],
+      "same_kind_ordinary_pairs_within_existing_hold_gap_3": []
+    },
+    {
+      "price": 64137.1,
+      "origin": {
+        "index": 653,
+        "date": "2026-08-06",
+        "open": 64627.3,
+        "high": 64980.0,
+        "low": 64137.1,
+        "close": 64288.4,
+        "actual_close_ms": 1786060800000
+      },
+      "kind": "L",
+      "local_to_global_offset": 152,
+      "prior_author_ATR": 1151.860000000002,
+      "origin_range_ATR": 0.7317729585192645,
+      "current_score": 7.425634505586157,
+      "ordinary_contacts": [
+        {
+          "kind": "L",
+          "role": "near_touch",
+          "price": 64224.3,
+          "atr": 1296.6800000000032,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 635,
+          "known_index": 635,
+          "known_after_close_of_bar_date_UTC": "2026-07-19",
+          "known_at_ms": 1784505600000
+        },
+        {
+          "kind": "H",
+          "role": "near_touch",
+          "price": 64087.5,
+          "atr": 1518.5199999999954,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 644,
+          "known_index": 644,
+          "known_after_close_of_bar_date_UTC": "2026-07-28",
+          "known_at_ms": 1785283200000
+        },
+        {
+          "kind": "L",
+          "role": "touch",
+          "price": 64137.1,
+          "atr": 1151.860000000002,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 653,
+          "known_index": 653,
+          "known_after_close_of_bar_date_UTC": "2026-08-06",
+          "known_at_ms": 1786060800000
+        },
+        {
+          "kind": "L",
+          "role": "touch",
+          "price": 64136.0,
+          "atr": 1009.0799999999988,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 666,
+          "known_index": 666,
+          "known_after_close_of_bar_date_UTC": "2026-08-19",
+          "known_at_ms": 1787184000000
+        }
+      ],
+      "reaction_episodes": [
+        {
+          "index": 666,
+          "end_index": 666,
+          "best": {
+            "index": 666,
+            "known_index": 666,
+            "kind": "L",
+            "distance_atr": 5.121397708804067,
+            "efficiency": 1.0,
+            "quality": 4.0,
+            "stopping_context": {
+              "basis": "rejection_tail",
+              "tail_atr": 0.5521861497601753,
+              "arrival_atr": -1.803623102231738,
+              "hold_indices": [],
+              "known_index": 666,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        }
+      ],
+      "reaction_bars": [
+        {
+          "index": 666,
+          "date": "2026-08-19",
+          "open": 64693.2,
+          "high": 70052.6,
+          "low": 64136.0,
+          "close": 69305.0,
+          "actual_close_ms": 1787184000000
+        }
+      ],
+      "own_mirror_witness": {
+        "schema": "research_own_ordinary_mirror_witness_v1",
+        "origin_index": 653,
+        "origin_kind": "L",
+        "price": 64137.1,
+        "origin_is_participant": true,
+        "indices": [
+          644,
+          653
+        ],
+        "contacts": [
+          {
+            "index": 644,
+            "kind": "H",
+            "price": 64087.5,
+            "role": "near_touch",
+            "known_index": 644,
+            "contact_rule": "close_wick",
+            "atr": 1518.5199999999954,
+            "gap_atr": 0.03266338276743059,
+            "distance_limit_atr": 0.08,
+            "distance_limit_price_fraction": 0.0015
+          },
+          {
+            "index": 653,
+            "kind": "L",
+            "price": 64137.1,
+            "role": "touch",
+            "known_index": 653,
+            "contact_rule": "close_wick",
+            "atr": 1151.860000000002,
+            "gap_atr": 0.0,
+            "distance_limit_atr": 0.08,
+            "distance_limit_price_fraction": 0.0015
+          }
+        ],
+        "ordinary_close_cross": {
+          "index": 653,
+          "close": 64288.4,
+          "wick_side": "H",
+          "known_at_ms": 1786060800000
+        },
+        "known_index": 653,
+        "known_at_ms": 1786060800000,
+        "precision_tag": false,
+        "prefix_checks": [
+          {
+            "closed_count": 502,
+            "known_at_ms": 1786060800000,
+            "contacts_confirmed": true
+          }
+        ],
+        "fresh_prefix_validated": true,
+        "earliest_availability_claimed": false,
+        "future_aggregate_strength_used": false,
+        "LP_positive_strength_contribution": false,
+        "own_reaction_fabricated": false,
+        "research_admission_evidence_only": true,
+        "score_change_authorized": false,
+        "selected_origin_reassigned": false,
+        "global_origin_exclusion_authorized": false,
+        "production_promoted": false,
+        "source_binding": {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_causal_lineage_20261014/source_107432_origin.json",
+          "sha256": "00e2fcede77c0d7f522375ebed78a8784d609296efb0c85d592144785aff08b7",
+          "scope": "ordinary own-participating mirror; research admission evidence only"
+        }
+      },
+      "original_foundation_valid": false,
+      "confirmed_PN_research_route": false,
+      "confirmed_inflection": false,
+      "clean_limit_group": null,
+      "independent_held_limit_basis": null,
+      "stopping_contacts": [
+        {
+          "index": 635,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 0.3654718203411736,
+          "arrival_atr": -0.7794521393096173,
+          "hold_indices": [],
+          "known_index": 635,
+          "formation_chop": []
+        },
+        {
+          "index": 644,
+          "kind": "H",
+          "basis": null,
+          "tail_atr": 0.12235597818929185,
+          "arrival_atr": -0.4021020467297108,
+          "hold_indices": [],
+          "known_index": 644,
+          "formation_chop": []
+        },
+        {
+          "index": 653,
+          "kind": "L",
+          "basis": null,
+          "tail_atr": 0.1313527685656266,
+          "arrival_atr": -0.9752053200909842,
+          "hold_indices": [],
+          "known_index": 653,
+          "formation_chop": []
+        },
+        {
+          "index": 666,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 0.5521861497601753,
+          "arrival_atr": -1.803623102231738,
+          "hold_indices": [],
+          "known_index": 666,
+          "formation_chop": []
+        }
+      ],
+      "same_kind_ordinary_pairs_within_existing_hold_gap_3": []
+    }
+  ],
+  "author_dates_native_projection": [
+    {
+      "OHLC": {
+        "index": 473,
+        "date": "2026-02-07",
+        "open": 70532.3,
+        "high": 71653.2,
+        "low": 67307.3,
+        "close": 69248.2,
+        "actual_close_ms": 1770508800000
+      },
+      "native_events": [
+        {
+          "kind": "L",
+          "role": "touch",
+          "price": 67307.3,
+          "atr": 7837.74,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 473,
+          "known_index": 473,
+          "known_after_close_of_bar_date_UTC": "2026-02-07",
+          "known_at_ms": 1770508800000
+        }
+      ],
+      "signed_L_distance_from_67307_3": 0.0,
+      "signed_H_distance_from_67307_3": 4345.899999999994
+    },
+    {
+      "OHLC": {
+        "index": 482,
+        "date": "2026-02-16",
+        "open": 68800.0,
+        "high": 70099.1,
+        "low": 67243.6,
+        "close": 68863.8,
+        "actual_close_ms": 1771286400000
+      },
+      "native_events": [
+        {
+          "kind": "L",
+          "role": "chop",
+          "price": 67243.6,
+          "atr": 3003.1600000000008,
+          "confirms_level": false,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 482,
+          "known_index": 483,
+          "known_after_close_of_bar_date_UTC": "2026-02-17",
+          "known_at_ms": 1771372800000
+        }
+      ],
+      "signed_L_distance_from_67307_3": -63.69999999999709,
+      "signed_H_distance_from_67307_3": 2791.800000000003
+    },
+    {
+      "OHLC": {
+        "index": 485,
+        "date": "2026-02-19",
+        "open": 66426.0,
+        "high": 67307.9,
+        "low": 65573.5,
+        "close": 66982.1,
+        "actual_close_ms": 1771545600000
+      },
+      "native_events": [
+        {
+          "kind": "H",
+          "role": "touch",
+          "price": 67307.9,
+          "atr": 2779.3799999999987,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 485,
+          "known_index": 485,
+          "known_after_close_of_bar_date_UTC": "2026-02-19",
+          "known_at_ms": 1771545600000
+        }
+      ],
+      "signed_L_distance_from_67307_3": -1733.800000000003,
+      "signed_H_distance_from_67307_3": 0.5999999999912689
+    },
+    {
+      "OHLC": {
+        "index": 498,
+        "date": "2026-03-04",
+        "open": 68299.5,
+        "high": 74021.8,
+        "low": 67348.4,
+        "close": 72640.4,
+        "actual_close_ms": 1772668800000
+      },
+      "native_events": [
+        {
+          "kind": "L",
+          "role": "near_touch",
+          "price": 67348.4,
+          "atr": 3693.019999999998,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 498,
+          "known_index": 498,
+          "known_after_close_of_bar_date_UTC": "2026-03-04",
+          "known_at_ms": 1772668800000
+        }
+      ],
+      "signed_L_distance_from_67307_3": 41.09999999999127,
+      "signed_H_distance_from_67307_3": 6714.5
+    },
+    {
+      "OHLC": {
+        "index": 516,
+        "date": "2026-03-22",
+        "open": 68870.5,
+        "high": 69557.3,
+        "low": 67300.1,
+        "close": 67828.1,
+        "actual_close_ms": 1774224000000
+      },
+      "native_events": [
+        {
+          "kind": "L",
+          "role": "false_breakout",
+          "price": 67300.1,
+          "atr": 2617.199999999997,
+          "confirms_level": false,
+          "entry_context_only": true,
+          "context_source": "research_causally_retained_PN_subset",
+          "origin_price": 67652.2,
+          "index": 516,
+          "known_index": 516,
+          "known_after_close_of_bar_date_UTC": "2026-03-22",
+          "known_at_ms": 1774224000000
+        },
+        {
+          "kind": "L",
+          "role": "false_breakout",
+          "price": 67300.1,
+          "atr": 2617.199999999997,
+          "confirms_level": false,
+          "entry_context_only": true,
+          "context_source": "research_causally_retained_PN_subset",
+          "origin_price": 67739.5,
+          "index": 516,
+          "known_index": 516,
+          "known_after_close_of_bar_date_UTC": "2026-03-22",
+          "known_at_ms": 1774224000000
+        }
+      ],
+      "signed_L_distance_from_67307_3": -7.19999999999709,
+      "signed_H_distance_from_67307_3": 2250.0
+    },
+    {
+      "OHLC": {
+        "index": 517,
+        "date": "2026-03-23",
+        "open": 67828.1,
+        "high": 71788.0,
+        "low": 67412.7,
+        "close": 70865.0,
+        "actual_close_ms": 1774310400000
+      },
+      "native_events": [
+        {
+          "kind": "L",
+          "role": "chop",
+          "price": 67412.7,
+          "atr": 2596.0599999999977,
+          "confirms_level": false,
+          "entry_context_only": false,
+          "context_source": "research_causally_retained_PN_subset",
+          "origin_price": 67652.2,
+          "index": 517,
+          "known_index": 517,
+          "known_after_close_of_bar_date_UTC": "2026-03-23",
+          "known_at_ms": 1774310400000
+        },
+        {
+          "kind": "L",
+          "role": "chop",
+          "price": 67412.7,
+          "atr": 2596.0599999999977,
+          "confirms_level": false,
+          "entry_context_only": false,
+          "context_source": "research_causally_retained_PN_subset",
+          "origin_price": 67739.5,
+          "index": 517,
+          "known_index": 517,
+          "known_after_close_of_bar_date_UTC": "2026-03-23",
+          "known_at_ms": 1774310400000
+        }
+      ],
+      "signed_L_distance_from_67307_3": 105.39999999999418,
+      "signed_H_distance_from_67307_3": 4480.699999999997
+    },
+    {
+      "OHLC": {
+        "index": 522,
+        "date": "2026-03-28",
+        "open": 66374.7,
+        "high": 67287.8,
+        "low": 65880.7,
+        "close": 66345.4,
+        "actual_close_ms": 1774742400000
+      },
+      "native_events": [
+        {
+          "kind": "H",
+          "role": "touch",
+          "price": 67287.8,
+          "atr": 2454.4600000000005,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 522,
+          "known_index": 522,
+          "known_after_close_of_bar_date_UTC": "2026-03-28",
+          "known_at_ms": 1774742400000
+        }
+      ],
+      "signed_L_distance_from_67307_3": -1426.6000000000058,
+      "signed_H_distance_from_67307_3": -19.5
+    },
+    {
+      "OHLC": {
+        "index": 601,
+        "date": "2026-06-15",
+        "open": 65710.0,
+        "high": 67276.0,
+        "low": 65317.0,
+        "close": 66287.2,
+        "actual_close_ms": 1781568000000
+      },
+      "native_events": [
+        {
+          "kind": "H",
+          "role": "near_touch",
+          "price": 67276.0,
+          "atr": 2077.5600000000004,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "context_source": null,
+          "origin_price": null,
+          "index": 601,
+          "known_index": 601,
+          "known_after_close_of_bar_date_UTC": "2026-06-15",
+          "known_at_ms": 1781568000000
+        }
+      ],
+      "signed_L_distance_from_67307_3": -1990.300000000003,
+      "signed_H_distance_from_67307_3": -31.30000000000291
+    }
+  ],
+  "foreign_role_provenance": [
+    {
+      "event_index": 516,
+      "role": "false_breakout",
+      "event_known_index": 516,
+      "kind": "L",
+      "parent_price": 67652.2,
+      "parent_origin_index": 489,
+      "parent_known_index": 501,
+      "parent_known_at_ms": 1772928000000,
+      "scope": "locally_verified_PN_subset_not_global_level_proof",
+      "scope_complete_for_all_foundation_types": false
+    },
+    {
+      "event_index": 516,
+      "role": "false_breakout",
+      "event_known_index": 516,
+      "kind": "L",
+      "parent_price": 67739.5,
+      "parent_origin_index": 494,
+      "parent_known_index": 501,
+      "parent_known_at_ms": 1772928000000,
+      "scope": "locally_verified_PN_subset_not_global_level_proof",
+      "scope_complete_for_all_foundation_types": false
+    },
+    {
+      "event_index": 517,
+      "role": "chop",
+      "event_known_index": 517,
+      "kind": "L",
+      "parent_price": 67652.2,
+      "parent_origin_index": 489,
+      "parent_known_index": 501,
+      "parent_known_at_ms": 1772928000000,
+      "scope": "locally_verified_PN_subset_not_global_level_proof",
+      "scope_complete_for_all_foundation_types": false
+    },
+    {
+      "event_index": 517,
+      "role": "chop",
+      "event_known_index": 517,
+      "kind": "L",
+      "parent_price": 67739.5,
+      "parent_origin_index": 494,
+      "parent_known_index": 501,
+      "parent_known_at_ms": 1772928000000,
+      "scope": "locally_verified_PN_subset_not_global_level_proof",
+      "scope_complete_for_all_foundation_types": false
+    }
+  ],
+  "native_hold_scope": {
+    "current_paths": [
+      "level_selection.stopping_contexts: ordinary same-kind contacts within existing gap3, held-side bodies, no entry context; validated held_contact_support can bypass proximity",
+      "level_structure.clean_limit_group: at least3 confirming same-kind contacts, exact earliest price, adjacent pair, separate confirmed reaction",
+      "level_selection.independent_held_limit_basis: validated support or clean group plus ordinary departure"
+    ],
+    "finding": "No existing native held certificate was ignored by the postfilter. Its absence is not proof against the author-defined distributed limit/mirror group.",
+    "specific_losses": "Feb16 is native own chop; Mar22 own near-exact low is projected to foreign LP1; Mar23 is foreign chop and its Low is 105.4 above67307.3 (0.156595% > existing0.15% close-wick cap). Mar28 ordinary contact remains but its stopping basis was removed as continuation. Jun15 remains the scored ordinary reaction.",
+    "causal_limit": "The foreign parents are retained structural PN subset objects, not author working-level choices. They were known before March22; no future-role error was found. Do not erase these roles or treat all listed manual dates as exact automatic contacts.",
+    "next_step": "Preserve the accepted manual-region coverage separately from exact-origin targets; trace the distributed same-line group and own/foreign role scopes using existing geometry before making a general salience postfilter mandatory. Do not select67307.3 by manual price and do not loosen contact tolerances."
+  },
+  "case64137_scope": {
+    "correct_identity": "Low6Aug2026, not High; High64980.0",
+    "finding": "No missing native PN/inflection/held certificate found. Its score is principally Aug19 same-bar bullish movement, not the Aug6 body. Primary mirror examples prevent declaring this line weak solely because its origin was ordinary.",
+    "prior_rejection_not_transferred": "The author rejection of68839/Aug20 continuation does not supply an exact label for64137.1/Aug19.",
+    "label": "unknown",
+    "question_sent": false,
+    "optional_single_question": "Вы бы оставили рабочую линию64137,1 от минимума6августа2026, которую19августа повторил минимум64136? Большой рост19августа здесь подтверждает опору или относится к уже начавшемуся движению?",
+    "question_deferred": "No new question is needed to resolve the already accepted67276/67293 region; the64137 question would require its own OHLC chart before sending."
+  },
+  "primary_contexts": [
+    {
+      "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+      "lines": [
+        77,
+        91
+      ],
+      "text": "Почему? Потому что появились в нем факторы, которые усилили этот уровень в разы\\. И про силу уровня потом поговорим, что такое усилили уровень, когда поговорим про факторы, усиливающие уровень\\. Зеркальный уровень даже есть на биткоине\\. Сейчас посмотрим график\\. То есть ранее был просто бар\\. Ранее был просто бар\\. И все\\. Ранее был уровень чуть\\-чуть в другом месте\\.\n\n[Открыть кадр](../../../blobs/25/257cac1fc7f41e6f50e9262e109ad534d881179aa78ec64698a0a272573546d1)\n\n<a id=\"e-456d2529297c0582140987d6269626e9dcf363116dbb233f0ae96eceeee51bfa\"></a>\n\n## 01:29:42.860 - 01:30:04.380\n\nА это был просто хвост\\. Но появилось касание в ту же цену, с другой стороны, с обратной\\. То есть ударили в ту же цену, что и вот этот бар\\. И тем самым появился зеркальный уровень\\. Это сильный уровень\\. То внимание будет именно, и наше внимание будет именно у этой цены, когда цена\\.\\.\\.\n\n<a id=\"e-e9071f5960c6a96c53bbee0a181569b5097c1bdbe2a26223c6c1fe47c74ebf43\"></a>\n\n## 01:30:04.710 - 01:30:30.740\n\nКогда подойдет сюда движение, там закроется, будем уже рассматривать, брать его, не брать, именно относительно вот этого уровня\\. Или если сдалека начнет, например, выстреливать большими барами отсюда, мы понимаем, что отсюда можно торговать ложный пробой, возврат\\. То есть здесь открыть сделку шорт\\. То есть это уровень, который мы можем в будущем торговать\\. Это зеркальный уровень\\."
+    },
+    {
+      "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+      "lines": [
+        225,
+        239
+      ],
+      "text": "Пока цена находится выше 60, психологически вам легко высиживать\\. Вы думаете, она там походит еще чуть\\-чуть, может еще пойдет наверх\\. А если начнет пробивать уровень 60 ровно и начнет уходить уже ниже 60, то психологически участники рынка видят, что\\-то сломалось, просто ушли ниже круглые цифры\\. Это как минимум тоже влияет\\.\n\n[Открыть кадр](../../../blobs/30/3091a593027ca95c3736383e456f205facb5a2bceb19c02fecf2992ca5275a83)\n\n<a id=\"e-3a4cc7e86802dc47559d3a59615eebd99a059fa29e1494bceb15204045d6990a\"></a>\n\n## 00:14:56.000 - 00:15:22.360\n\nНо само по себе круглое число, просто из\\-за того, что оно круглое число, оно не может быть уровнем\\. Но если уровень изначально, бар, который сделал какое\\-то значимое движение или оставил след значимый на графике, как, например, остановка сильного падения или излом тренда, или еще другой любой вид уровня, если он проходит по круглому числу, это усиливает уровень\\.\n\n<a id=\"e-ec7afa6287d6dc23d200e3ac8c1d60f6be1f3b671f352a611e0be56f4ad3de1d\"></a>\n\n## 00:15:23.000 - 00:15:50.430\n\nЭто один из моментов, почему уровень усиливается\\. Но другой момент – это опционы\\. Опционы, мы до них тоже дойдем, потом, возможно, кто\\-то захочет торговать опционы\\. Опционы – это на самом деле очень интересная тема\\. Это не бинарные опционы, не то, что крутится на YouTube, где там рассказывает, у меня экран включен, запись включена, все включено\\."
+    }
+  ],
+  "source_rule_boundary": "A salient foundation can be PN or a distributed limit group, but the primary lecture also explicitly allows a former ordinary wick to become a strong mirror. Neither all ordinary bars nor all mirrors are author negatives.",
+  "checks": {
+    "raw_count_598": true,
+    "closed_bars_701": true,
+    "base22_trial18": true,
+    "both_collateral_origins_were_selected_and_are_removed": true,
+    "trial_empty_67000_68000_region": true,
+    "working_file_matches_kept_audit": true,
+    "both_exact_low_origins_and_offset152": true,
+    "origins_not_PN_by_saved_author_ATR": true,
+    "no_saved_native_independent_hold_or_inflection": true,
+    "no_same_kind_ordinary_pair_within_existing_hold_gap": true,
+    "J104_explicit_accepted_manual_L05": true,
+    "manual_review_matches_direct_journal_dates": true,
+    "P67293_no_exact_BSU_not_silently_promoted": true,
+    "four_foreign_roles_causal_before_event": true,
+    "all_bound_sources_unchanged_at_end": true
+  },
+  "all_checks_passed": true,
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/result/snapshot.json": "fa9482631b58c19b191af2b0c8faea515448bbd1fa22f140f82e9b498ded4f46",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/result/preselection.json": "420ae9d578b42fb5dfc602609300c7f6f0d34e7a7ada3d6bf318625561358eeb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/result/working_selection.json": "27b7d9475337f8c64212e95faa2a7c9a5c057a43f969c84b43aceb2f1f1cbc90",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_origin_salience_20261022/result_monotonic/working_selection.json": "2971014d5e2195c48dfa69adafa5fa5796b2242fb090de48b22d51c6d3874c0e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_origin_salience_20261022/result_monotonic/snapshot.json": "5606a783a69b034cc22a00d699d957fb0e37d21284641c45819f63745ead8180",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_origin_salience_20261022/source_preferences_v29.json": "4f2c21d9de6f1f8ad1fe8ece16f92c3f81790d732282eff24c47ec2ac8a4251d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_origin_salience_20261022/author_reply.json": "5dbc263fc21f40cc6d1b48ca83c0a1565ed48e2af9dfd2b1e73d886ce2833925",
+    "_knowledge_base/manual_reviews/strong_levels_review_20260923/review.json": "7e4116085adecc408881ae3adac8baea31b22e22ade06b6c499557193543096e",
+    "_knowledge_base/manual_reviews/anchor_size_review_20260925/review.json": "9f118893afb08628ac0def3422fd4507ce4800b80735c27c983d16ee7b0287c7",
+    "_knowledge_base/user_level_feedback.jsonl": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/level_selection.py": "09bdd825618d2f0f9b45e7db72c6eb759788995b714aea6d9518c4156aeb04b7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/level_structure.py": "dbe306af6ff3c11c9ce4519b7d39ec2d9146880b3d8a8f356ce1f78f56e3acf8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/level_discovery.py": "7613a7fe6d60e0734bcfb94a55154fba264204b3c129e8f8e2f89c8b40b969bd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_origin_salience_20261022/candidate_monotonic/engine/origin_salience.py": "03b7bddba1f2c142431eb07356a912fd46ce65d48b5d6e72b64f14029e5044a5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_origin_salience_20261022/collateral_review/review.py": "8acea8f8de6e6708098d3b2a31c39ff61a3372cff268cc5ed7d53dad431a2776",
+    "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+    "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9"
+  }
+}

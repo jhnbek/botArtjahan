@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "source": "Explicit author teaching in the current conversation, 2026-10-02",
+  "author_text_verbatim": "смотри, что бы выбрать правильное направление мы смотрим на предпосылки, если предпосылок в лонг больше чем в шорт, то открываем в лонг и т.д.\n\nнапример  у нас на графике 10 предпосылок и 7 из них указывают на лонг ,а 3 на шорт. Соответственно в лонг больше предпосылок и поэтому мы выбираем в лонг. Теперь обясню про поджатие снизу. Поджтие снизу - это когда нижние хвосты баров выше предыдущих, но если у одного из баров хвост опустился ниже предыдущего бара, но этот бар закрылся выше предыдущего бара, то поджатие сохраняется .  В данном случае мы видим поджатие 4 бара подряд (послединй бар - это бар с ложным пробоем), 5-й бар не считаем т.к. там мы уже входим в сделку",
+  "mirror_confirmation_verbatim": "то же самое поджатие работает и в шорт, только зеркально",
+  "direction_rule": {
+    "method": "compare_counts_of_distinct_confirmed_directional_prerequisites",
+    "long_when": "long_count > short_count",
+    "short_when": "short_count > long_count",
+    "example_7_vs_3_is_not_a_fixed_threshold": true,
+    "model_probability_is_not_a_prerequisite_count": true,
+    "one_prerequisite_not_duplicated_by_multiple_derived_features": true,
+    "direction_selection_does_not_replace_entry_trigger_or_30h_lifetime": true
+  },
+  "compression_rule": {
+    "long_normal_pair": "current.low > previous.low",
+    "long_lower_wick_exception": "current.low < previous.low and current.close > previous.close",
+    "short_normal_pair": "current.high < previous.high",
+    "short_higher_wick_exception": "current.high > previous.high and current.close < previous.close",
+    "closed_bars_only": true,
+    "equal_extreme_not_explicitly_resolved": true,
+    "maximum_number_of_exception_pairs_not_specified": true
+  },
+  "scenario_260": {
+    "timeframe": "D1",
+    "closed_context_bar_count": 4,
+    "last_context_bar": "closed_daily_false_breakout_bar",
+    "fifth_bar_is_entry_day_and_excluded_from_direction_inputs": true,
+    "four_is_not_declared_a_universal_minimum_for_every_compression": true,
+    "runtime_scenario_id_override_allowed": false
+  },
+  "automatic_order_execution_allowed": false
+}

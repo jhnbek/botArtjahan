@@ -1,0 +1,84 @@
+{
+  "job": {
+    "key": "BTC_101333_2025-06-21_long",
+    "clock": "BTCUSDT_2025-06-21",
+    "methods": [
+      "rejected_counterfactual"
+    ],
+    "role": "rejected_counterfactual",
+    "market": "BTCUSDT",
+    "level": 101333.0,
+    "side": "long",
+    "local": true,
+    "day": "2025-06-21",
+    "scenario_ids": [],
+    "start": 1750550400000,
+    "permission": 1750550400000,
+    "end": 1750658400000,
+    "daily": "training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+    "daily_digest": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f",
+    "daily_evidence": [
+      {
+        "code": "false_breakout",
+        "dates": [
+          "2025-06-21"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "minutes": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/independent_level_checks_20261204/market/bybit_linear_BTCUSDT_1m_1750550340000_1750658400000.json",
+      "sha256": "b342044c707cb909a922322fb397cae3fee3df1070d777e54406c5e0a94a7eb2"
+    },
+    "hourly": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1748995200000_1752278400000.json",
+      "sha256": "111d77ca68de9e0f1f5fec980995fdf303b0dea455abcf3726d96b364eb95a66"
+    },
+    "daily": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+      "sha256": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+    }
+  },
+  "checked_minute_opens": 1800,
+  "public_checks": 60,
+  "prerequisite_counts": {
+    "long": 1,
+    "short": 1
+  },
+  "original_cycle_deadline_utc": "2025-06-23T06:00:00+00:00",
+  "first_signal": null,
+  "first_same_side": null,
+  "first_observed_prices_in_cap": [
+    {
+      "utc": "2025-06-22T13:26:00+00:00",
+      "price": 101533.1,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "daily_LP_waiting_for_level_proximity"
+    },
+    {
+      "utc": "2025-06-22T13:27:00+00:00",
+      "price": 101364.0,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "daily_LP_waiting_for_level_proximity"
+    },
+    {
+      "utc": "2025-06-23T00:49:00+00:00",
+      "price": 101528.0,
+      "action": "wait",
+      "setup": "full_bar_confirmation",
+      "reason": "causal_full_bar_beyond_level"
+    }
+  ],
+  "in_cap_prices_on_original_side": 46,
+  "wait_reasons": {
+    "daily_LP_waiting_for_level_proximity": 840,
+    "extended_first_breakout_just_closed": 60,
+    "causal_full_bar_beyond_level": 822,
+    "no_strict_prerequisite_majority": 74,
+    "await_full_D1_after_daily_chop": 4
+  },
+  "stops": {}
+}

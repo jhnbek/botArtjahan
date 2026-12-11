@@ -1,0 +1,144 @@
+{
+  "schema": "replay_harness_and_index_namespace_review_v1",
+  "replays_executed": false,
+  "check_scripts_executed": false,
+  "validator_executed": false,
+  "checks": {
+    "replay.py_syntax": true,
+    "replay_current_cached.py_syntax": true,
+    "validate_replays.py_syntax": true,
+    "check_clock.py_syntax": true,
+    "check_clock.py_exact_copy": true,
+    "check_chop_end.py_syntax": true,
+    "check_chop_end.py_exact_copy": true,
+    "check_preference.py_syntax": true,
+    "check_preference.py_exact_copy": true,
+    "replay.py_only_new_top_level_field_ignored": true,
+    "replay.py_legacy_nested_change_detected": true,
+    "replay.py_unrelated_new_field_detected": true,
+    "replay.py_same_name_nested_field_not_ignored": true,
+    "replay.py_comparison_does_not_mutate": true,
+    "replay.py_baseline_changed": true,
+    "replay_current_cached.py_only_new_top_level_field_ignored": true,
+    "replay_current_cached.py_legacy_nested_change_detected": true,
+    "replay_current_cached.py_unrelated_new_field_detected": true,
+    "replay_current_cached.py_same_name_nested_field_not_ignored": true,
+    "replay_current_cached.py_comparison_does_not_mutate": true,
+    "replay_current_cached.py_baseline_changed": true,
+    "validate_replays.py_only_new_top_level_field_ignored": true,
+    "validate_replays.py_legacy_nested_change_detected": true,
+    "validate_replays.py_unrelated_new_field_detected": true,
+    "validate_replays.py_same_name_nested_field_not_ignored": true,
+    "validate_replays.py_comparison_does_not_mutate": true,
+    "validate_replays.py_baseline_changed": true,
+    "source_basis_indices_rebased": true,
+    "nested_known_indices_rebased": true,
+    "times_counts_unchanged": true,
+    "rebase_input_unchanged": true,
+    "zero_offset_unchanged": true
+  },
+  "all_checks_passed": true,
+  "files_copied": [
+    "replay.py",
+    "replay_current_cached.py",
+    "validate_replays.py",
+    "check_clock.py",
+    "check_chop_end.py",
+    "check_preference.py"
+  ],
+  "baseline": "same_area_evidence_20261124",
+  "legacy_comparison": {
+    "name": "legacy_own_fields_unchanged",
+    "excluded_path": "independent_strength.chop_reinforcement_evidence",
+    "other_fields_and_nested_data_checked": true
+  },
+  "check_preference_fixture_note": "Original author_chop_end controls retained byte-for-byte; only replay/validator comparison baseline was changed.",
+  "index_fixture_before": {
+    "independent_strength": {
+      "chop_reinforcement_evidence": {
+        "source_basis_indices": [
+          10,
+          241,
+          247
+        ],
+        "confirmations": [
+          {
+            "index": 305,
+            "known_index": 305,
+            "source_basis_indices": [
+              10,
+              241
+            ],
+            "known_at_ms": 1769126400000
+          },
+          {
+            "index": 306,
+            "known_index": 306,
+            "source_basis_indices": [
+              10,
+              241
+            ],
+            "known_at_ms": 1769212800000
+          }
+        ],
+        "count": 2
+      }
+    },
+    "kind": "L"
+  },
+  "index_fixture_after_offset152": {
+    "independent_strength": {
+      "chop_reinforcement_evidence": {
+        "source_basis_indices": [
+          162,
+          393,
+          399
+        ],
+        "confirmations": [
+          {
+            "index": 457,
+            "known_index": 457,
+            "source_basis_indices": [
+              162,
+              393
+            ],
+            "known_at_ms": 1769126400000
+          },
+          {
+            "index": 458,
+            "known_index": 458,
+            "source_basis_indices": [
+              162,
+              393
+            ],
+            "known_at_ms": 1769212800000
+          }
+        ],
+        "count": 2
+      }
+    },
+    "kind": "L"
+  },
+  "index_recommendations": [
+    "Emit source_basis_indices as a list of local integer bar indices. The helper rebases lists named *_indices recursively. Tuples are not recognized.",
+    "Emit known_index and every other *_index as local bar coordinates. Existing replay rebases once; do not pre-add working_offset.",
+    "known_at_ms/observed_closed_at_ms/counts remain unchanged. Use bar.open_time+DAY for availability.",
+    "Use None, not a negative sentinel, for missing bar indices; any integer *_index is shifted. Never use *_index for journal lines or other non-bar counters.",
+    "Current offset152 yields source bases10/241/247?162/393/399 and Jan22/23 known305/306?457/458. Jan offset0 remains unchanged."
+  ],
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/chop_contact_reinforcement_20261124/replay.py": "38c97b7472e99928b1507539e432aa152a08777c334018293396936ae7a36fef",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/chop_contact_reinforcement_20261124/replay_current_cached.py": "e56c2b25bd6ca05e55909f483d9261a732f95fa93d169d09cad026eb1496a5e2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/chop_contact_reinforcement_20261124/validate_replays.py": "4244f8884b6e051a5f20eabc09c918bb5712e09611bbcfbdbcee9282e832ca99",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/chop_contact_reinforcement_20261124/check_clock.py": "d319d35bcc4cc4337c5b5ddd655247b750bc712e3ba95b3c1a3fa2b6fa82fca9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/chop_contact_reinforcement_20261124/check_chop_end.py": "004c98cb78af77dd6a8e6e365dcc98e080911ac623a91e1ebe8f7405101b3b67",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/chop_contact_reinforcement_20261124/check_preference.py": "1decbbe405d61be4531513033651df19a7f4996383ef9903445e04e530eb8f0e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_area_evidence_20261124/replay.py": "ef776f75c8ca13e91d3ceb676fb54e4606a0006a03019f9aa99bfb386b0c2cca",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_area_evidence_20261124/replay_current_cached.py": "8f18a467f259ad72a597d62bbc0fb07c114e428a9eb37091452f55944681bcb0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_area_evidence_20261124/validate_replays.py": "acfdc4d9a0a0cf30dd14d262e79786b93292ded137a3d811ca2e5605986c88b8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_area_evidence_20261124/check_clock.py": "d319d35bcc4cc4337c5b5ddd655247b750bc712e3ba95b3c1a3fa2b6fa82fca9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_area_evidence_20261124/check_chop_end.py": "004c98cb78af77dd6a8e6e365dcc98e080911ac623a91e1ebe8f7405101b3b67",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_area_evidence_20261124/check_preference.py": "1decbbe405d61be4531513033651df19a7f4996383ef9903445e04e530eb8f0e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_area_evidence_20261124/candidate/engine/level_history.py": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d"
+  }
+}

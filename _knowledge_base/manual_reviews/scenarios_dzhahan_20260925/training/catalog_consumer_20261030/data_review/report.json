@@ -1,0 +1,76 @@
+{
+  "schema": "catalog_display_data_loader_review_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "18_unittest_tests_passed": true,
+    "actual_20_display_rows_19_working_plus_one_formation": true,
+    "actual_701_closed_bars": true,
+    "actual_3_pending_candidates_not_relabelled_as_proved": true,
+    "exact_readiness_source_copy": true,
+    "manifest_snapshot_hash_exact": true,
+    "manifest_market_hash_exact": true,
+    "manifest_scope_exact": true,
+    "manifest_asof_exact": true
+  },
+  "source_hashes": {
+    "tests/test_catalog_data.py": "64ccaf2dbb3eac5d9acfcad52045afb8ba3e8df84a1dac7511f85c4a7042a80d",
+    "knowledge_bot/catalog_data.py": "ca0dcd68b5f2dac0b7c997254e59e09c317cb95042788211e658b9d84afa5d50",
+    "knowledge_bot/catalog_readiness.py": "0ff41ed828d5a4c1c5eae7e7772bcbf504eda046beda7dc688376d0a022149ca",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/catalog_consumer_20261030/entry_review/readiness.py": "0ff41ed828d5a4c1c5eae7e7772bcbf504eda046beda7dc688376d0a022149ca",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/catalog_consumer_20261030/entry_review/report.json": "330a0ed547e8f283278319e6e81c93785575bff048f6660bb334c08fe3e149e9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/catalog_consumer_20261030/display_manifest.json": "269593cd719f0856d1fd1fe63cdfd5e89403452e8289d87bbfca85588eeb3827",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/formation_catalog_20261029/result/snapshot.json": "b39e05edce508d506a3fb862678b901acf551a81cee473ad0003224068f38ca2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45"
+  },
+  "test_run": {
+    "command": "python -X utf8 -B -m unittest discover -s tests -p test_catalog_data.py -v",
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "unittest_elapsed_seconds": 0.773
+  },
+  "negative_controls": [
+    "snapshot and market hash mismatch",
+    "relative traversal and absolute/outside manifest paths",
+    "incomplete or different scope",
+    "nonfinite/nonpositive/bool/inconsistent closed OHLC",
+    "misaligned, duplicate, skipped or boolean timestamps",
+    "manifest/snapshot asof mismatch",
+    "market count/last-bar mismatch",
+    "missing or future proof known clocks",
+    "stale closed history",
+    "nearby but nonexact proof contact price",
+    "native audit no longer kept",
+    "ambiguous H/L inference",
+    "forged catalog order permission"
+  ],
+  "findings_resolved_by_root": [
+    {
+      "issue": "Native record125849.7 has kind=None; the valid high identity previously failed display loading.",
+      "resolution": "Infer only a unique exact high/low match on the already bound native source bar, leaving snapshot record unchanged; ambiguous same high/low refused."
+    },
+    {
+      "issue": "Manifest scope subset comparison could omit instrument fields.",
+      "resolution": "Require complete exact market scope and required fields."
+    },
+    {
+      "issue": "Readiness future/invalid/stale states could still enter the confirmed display group.",
+      "resolution": "Loader rejects invalid/future/stale readiness instead of relying solely on entry_allowed=False."
+    }
+  ],
+  "scope": {
+    "loader_modified_by_this_agent": false,
+    "readiness_copied_byte_exact": true,
+    "frozen_entry_review_modified": false,
+    "state_modified": false,
+    "full_discovery_or_PN_replay": false,
+    "entry_router_called": false,
+    "automatic_orders_allowed": false
+  },
+  "limitations": [
+    "This report validates saved display data, not trade strategy decisions or profitability.",
+    "Temporary synthetic formation records test schema/clock handling; they are not real market formation claims.",
+    "The current snapshot remains explicitly historical; viewing it does not establish current market readiness."
+  ]
+}

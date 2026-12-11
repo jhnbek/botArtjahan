@@ -182,6 +182,25 @@ class MarketTrainingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "prepared_cases_changed"):
                 trainer.load_prepared_cases(root)
 
+    def test_explicit_archived_producer_still_checks_every_hash(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_prepared(root)
+            producer = root / "archived_producer"
+            producer.mkdir()
+            for name in trainer.FEATURE_CODE | {"prepare_market_training.py"}:
+                (producer / name).write_bytes((trainer.MODULE / name).read_bytes())
+            with patch.object(trainer, "load_reviews", return_value=({}, {"review_fixture": "stable"})):
+                cases, _, provenance = trainer.load_prepared_cases(root, feature_code_root=producer)
+                self.assertEqual(len(cases), 10)
+                self.assertTrue(provenance['stored_features_are_historical'])
+                self.assertFalse(provenance['current_features_rebuilt_by_loader'])
+                (producer / "scenario_training_rules.py").write_text("changed", encoding="utf8")
+                with self.assertRaises(ValueError):
+                    trainer.load_prepared_cases(root, feature_code_root=producer)
+                # Explicit archive failure never silently selects current code.
+                self.assertEqual(len(trainer.load_prepared_cases(root)[0]), 10)
+
 
 if __name__ == "__main__":
     unittest.main()

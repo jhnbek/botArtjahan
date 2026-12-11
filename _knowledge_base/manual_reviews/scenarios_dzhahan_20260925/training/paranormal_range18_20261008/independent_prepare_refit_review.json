@@ -1,0 +1,55 @@
+{
+  "schema": "independent_PN_refit_static_review_v1",
+  "created_at_utc": "2026-10-08T11:54:48.483551+00:00",
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/prepare_and_refit.py": "93a294333595ecc594c41a29c587fc03a1dd2ff13ec972ec372abd415a9803c5",
+    "knowledge_bot/train_unified_setup_candidate.py": "c72c8c2aac9c90756c0e7eb57de6bb63bcf206bbc9d6f8783f71e8876bb7f05e",
+    "knowledge_bot/train_market_scenario_models.py": "93e3c2bccd6c846833fea98096da191bdf40cf91c08b815b7d7d5deaafaccffd",
+    "knowledge_bot/evaluate_market_scenario_pipeline.py": "564c3c06409974c5d6b31536d82398e1dec07ea212952cb377d3b88761e22b6c",
+    "knowledge_bot/scenario_author_model_features.py": "79ef06f2369fa5a9de288dd3b877aa087347a6e336c05caeeff17fec875dcf33",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/source_code/knowledge_bot/unified_setup_pipeline.py": "1582923c05c9e025ad6e46bd8136fa1a40dab34563d9003b788a224882f34700"
+  },
+  "scope": "Read-only static review of two-phase prepare/refit script and called feature/loader/trainer boundaries. No production, model, manifest, label or state writes by reviewer.",
+  "findings": [],
+  "blocking_findings": 0,
+  "checks": [
+    {
+      "lines": [
+        72,
+        85
+      ],
+      "check": "Frozen producer loaded as a separate package whose relative imports resolve into source_code; loaded package modules are checked for location."
+    },
+    {
+      "lines": [
+        88,
+        185
+      ],
+      "check": "Current/frozen all185 features and complete snapshots compared on2433 states. Original archived producer output is also compared; any difference blocks fitting. Preserves label/group/split metadata and excluded260; future malformed payload checks run per scenario."
+    },
+    {
+      "lines": [
+        206,
+        243
+      ],
+      "check": "Prepared artifact and source SHA verified before fit. Fit inputs include only labelled train/validation; independent mean/scale reconstruction and test/unlabelled poison reruns verify no use in normalization, parameters or selection."
+    },
+    {
+      "dependency": "knowledge_bot/train_unified_setup_candidate.py:108-135",
+      "check": "Group and scenario partitions validated; regularization selected using validation only, then train+validation final fit. No test evaluation selects parameters."
+    },
+    {
+      "lines": [
+        245,
+        277
+      ],
+      "check": "Refit reports actual equality/difference of control parameters and changed PN policy provenance. Exclusive-create artifact writes; no automatic promotion or current manifest writes."
+    }
+  ],
+  "limitations": [
+    "Static review only; runtime assertions and reported2433/427/328 counts require the separate owner-run prepare/fit logs to pass.",
+    "Same numerical descriptors and labels can yield identical weights after a rule-layer PN migration. This is not evidence of improved profitability or new independent validation.",
+    "Historical corpus and supplied levels are previously observed and not blind out-of-sample market evidence."
+  ],
+  "no_new_execution_requested": true
+}

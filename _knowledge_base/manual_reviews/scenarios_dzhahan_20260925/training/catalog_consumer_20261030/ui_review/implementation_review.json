@@ -1,0 +1,84 @@
+{
+  "schema": "catalog_ui_implementation_review_v1",
+  "review_date": "2026-10-30",
+  "scope": "Independent bounded source review and five targeted offscreen Qt tests of the isolated archival catalog UI.",
+  "all_checks_passed": true,
+  "checks": {
+    "offscreen_offline_button_preserves_main_chart_and_feedback": true,
+    "offscreen_error_reenables_button_and_retry_succeeds": true,
+    "offscreen_running_worker_close_defers_destruction": true,
+    "offscreen_real_ohlc_markers_ranges_payload_immutable": true,
+    "offscreen_finished_worker_pending_callbacks_close_race_regression": true,
+    "close_guard_tracks_pending_worker_not_only_is_running": true,
+    "pending_close_suppresses_dialog_creation": true,
+    "finished_handler_releases_reference_deletes_thread_and_finishes_close": true,
+    "production_catalog_hooks_do_not_block_wait_or_terminate": true,
+    "duplicate_load_and_visible_dialog_reuse_guards": true,
+    "catalog_hooks_do_not_invoke_main_fetch_analysis_or_execution": true,
+    "dialog_owns_plot_and_uses_existing_ohlc_factory": true,
+    "archive_timestamp_and_read_only_table_visible": true,
+    "invalid_future_stale_readiness_rejected_in_loader": true,
+    "display_manifest_and_code_sources_exist": true
+  },
+  "source_hashes": {
+    "knowledge_bot/catalog_dialog.py": "90e25e354055523fcc08d918b6f89781a757c50e43b610f11783c8e50f709df6",
+    "knowledge_bot/desktop_app.py": "7f55184070751b586d07ab3cb6955edf7c59c768c99dd135414920f4ab701bed",
+    "knowledge_bot/catalog_data.py": "ca0dcd68b5f2dac0b7c997254e59e09c317cb95042788211e658b9d84afa5d50",
+    "knowledge_bot/catalog_readiness.py": "0ff41ed828d5a4c1c5eae7e7772bcbf504eda046beda7dc688376d0a022149ca",
+    "tests/test_catalog_dialog.py": "8752300eca3ed233eaf991615846c8a18bdc0c0c8121328308b16652cb6c1227",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/catalog_consumer_20261030/display_manifest.json": "269593cd719f0856d1fd1fe63cdfd5e89403452e8289d87bbfca85588eeb3827"
+  },
+  "test_execution": {
+    "command": ".venv/Scripts/python.exe -X utf8 -B tests/test_catalog_dialog.py",
+    "exit_code": 0,
+    "passed": 5,
+    "duration_seconds": 0.674,
+    "framework": "unittest with Qt offscreen platform",
+    "not_run": [
+      "desktop --smoke",
+      "full discovery/PN replay",
+      "broker/order execution"
+    ]
+  },
+  "resolved_findings": [
+    {
+      "id": "finished_worker_queued_callbacks_close_race",
+      "severity": "medium",
+      "status": "fixed_and_regression_tested",
+      "before": "A completed QThread with undelivered loaded/finished callbacks had isRunning() false. Window close left the closing flag false and the queued loaded callback subsequently constructed a dialog. Independent pre-fix probe reproduced one dialog after window close.",
+      "after": "closeEvent defers close for every non-null worker reference, sets the closing flag and requests interruption. The loaded callback refuses to construct a dialog. Finished clears the reference, schedules deletion and completes close.",
+      "references": [
+        "knowledge_bot/desktop_app.py:780",
+        "knowledge_bot/desktop_app.py:793",
+        "knowledge_bot/desktop_app.py:801",
+        "tests/test_catalog_dialog.py:151"
+      ]
+    },
+    {
+      "id": "display_label_must_not_accept_invalid_proof",
+      "severity": "medium",
+      "status": "fixed_in_loader_and_source_reviewed",
+      "before": "A formation display label could accompany readiness reporting invalid or future evidence.",
+      "after": "The loader rejects unknown_invalid_evidence, blocked_future_evidence and unknown_stale_snapshot before returning a display payload.",
+      "references": [
+        "knowledge_bot/catalog_data.py:138"
+      ]
+    }
+  ],
+  "evidence": {
+    "thread_lifecycle": "QThread is parented to MainWindow and retained until its finished callback. Cancellation suppresses completion signals. Production does not call wait or terminate. Tests cover running and already-finished-but-undelivered close paths.",
+    "isolation": "The lazy hook opens a separate QDialog and PlotWidget using the existing OHLCBarItem factory. Tests patch feed/live-review/execution paths, verify main symbol/interval/chart/review state and feedback journal bytes are unchanged, and assert source payload immutability.",
+    "saved_data_boundary": "The loader uses a manifest-bound saved snapshot and market file, validates scope, closed D1 OHLC identity, hashes and semantic readiness. No live-data fallback. The archive date and dated status are displayed.",
+    "readiness_boundary": "The UI never grants entry and does not transfer catalog records into the main feedback/rejection or trading namespace. Detailed readiness-proof classification is the responsibility of the separate adapter review.",
+    "plot_semantics": "The chart uses real OHLC bars with saved indices and timestamps. Plot margins and recent/contact display windows do not change detector or entry thresholds."
+  },
+  "unresolved_findings": [],
+  "approved_for_isolated_archival_display": true,
+  "trading_or_entry_authorization": false,
+  "limitations": [
+    "Interruption cannot immediately abort an in-progress local file read; closing finishes asynchronously when the read returns.",
+    "Only the five targeted Qt tests were independently rerun here. Other root suites and screenshot inspection were not independently repeated.",
+    "This is not a full application trading or profitability verification. Archived readiness is not live entry readiness.",
+    "The frozen preimplementation ui_review/report.json is unchanged. The reviewer edited no implementation, test, candidate, snapshot, state or preference files."
+  ]
+}

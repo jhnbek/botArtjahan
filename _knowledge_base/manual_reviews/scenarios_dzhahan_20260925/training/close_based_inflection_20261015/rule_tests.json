@@ -1,0 +1,54 @@
+{
+  "schema": "author_close_based_low_update_rule_tests_v1",
+  "rule": "updates_lows(previous_close,current_close) returns current_close < previous_close; wick Low is not an input.",
+  "scope": "Canonical scalar comparison only. Caller must supply consecutive closed bars. No entry, reversal, ranking or admission condition is added. No highs rule is inferred.",
+  "command": [
+    "C:\\Projects\\bot_treiding\\botArtjahan\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "tests.test_author_bar_progression",
+    "-v"
+  ],
+  "returncode": 0,
+  "test_count": 8,
+  "passed": true,
+  "output": "test_btc_august_29_to_30_2025_does_not_update_lows (tests.test_author_bar_progression.AuthorBarProgressionTests.test_btc_august_29_to_30_2025_does_not_update_lows) ... ok\ntest_btc_august_31_to_september_1_2025_does_not_update_lows (tests.test_author_bar_progression.AuthorBarProgressionTests.test_btc_august_31_to_september_1_2025_does_not_update_lows) ... ok\ntest_equal_closes_do_not_update_lows (tests.test_author_bar_progression.AuthorBarProgressionTests.test_equal_closes_do_not_update_lows) ... ok\ntest_integer_comparison_does_not_require_float_conversion (tests.test_author_bar_progression.AuthorBarProgressionTests.test_integer_comparison_does_not_require_float_conversion) ... ok\ntest_lower_close_without_lower_wick_updates_lows (tests.test_author_bar_progression.AuthorBarProgressionTests.test_lower_close_without_lower_wick_updates_lows) ... ok\ntest_lower_wick_with_higher_close_does_not_update_lows (tests.test_author_bar_progression.AuthorBarProgressionTests.test_lower_wick_with_higher_close_does_not_update_lows) ... ok\ntest_rejects_non_finite_values_in_either_position (tests.test_author_bar_progression.AuthorBarProgressionTests.test_rejects_non_finite_values_in_either_position) ... ok\ntest_rejects_non_numeric_values_in_either_position (tests.test_author_bar_progression.AuthorBarProgressionTests.test_rejects_non_numeric_values_in_either_position) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n",
+  "actual_BTC_fixture_verification": {
+    "2025-08-29": {
+      "low": 107432.6,
+      "close": 108355.3
+    },
+    "2025-08-30": {
+      "low": 107300.0,
+      "close": 108780.7
+    },
+    "2025-08-31": {
+      "low": 108008.4,
+      "close": 108200.0
+    },
+    "2025-09-01": {
+      "low": 107202.0,
+      "close": 109191.8
+    }
+  },
+  "numeric_contract": "Finite built-in int/float only; bool and coercion rejected; equal closes false.",
+  "bindings": [
+    {
+      "path": "knowledge_bot/author_bar_progression.py",
+      "sha256": "01ed8e861a3a06b15a91e22e027c4b5f03c6e5278cc323b763b9e66aec24e159"
+    },
+    {
+      "path": "tests/test_author_bar_progression.py",
+      "sha256": "6dec7d3201086432f2c088c94acd1c93ca10b09e48585f5cfebbcd6b6b766c2b"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+      "sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45"
+    }
+  ],
+  "existing_runtime_algorithms_rewritten": false,
+  "model_retrained": false
+}

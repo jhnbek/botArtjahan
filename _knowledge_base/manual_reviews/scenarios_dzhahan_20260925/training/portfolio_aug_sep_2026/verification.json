@@ -1,0 +1,87 @@
+{
+  "created_utc": "2026-10-01T11:51:26.713976+00:00",
+  "status": "completed_exploratory_replay_verified",
+  "results": [
+    {
+      "variant": "confirmation_or_last_H1_3R",
+      "ledger_and_mark_conservation": true,
+      "sha256": "d8d2e024441b94fd7d2106ebf80e44af765cce30a90c88ba5ee06406be872055"
+    },
+    {
+      "variant": "confirmation_or_last_H1_4R",
+      "ledger_and_mark_conservation": true,
+      "sha256": "5f0fd3d2b996c57750d6005552adf0a32b6437dfc459c78ca321e353c820bbae"
+    },
+    {
+      "variant": "last_level_interaction_3R",
+      "ledger_and_mark_conservation": true,
+      "sha256": "17e6bb156d08deac9cf6fb6531c03742682ed1dbcac77fae3386de45c8be9b58"
+    },
+    {
+      "variant": "last_level_interaction_4R",
+      "ledger_and_mark_conservation": true,
+      "sha256": "da41ecb6e53249c14d11499240952f96d983994f3db3204787fbbe0c51defbdf"
+    }
+  ],
+  "full_tests": {
+    "count": 645,
+    "seconds": 144.637,
+    "unittest_result": "OK",
+    "log": "full_tests.log",
+    "shell_exit_code": 1,
+    "shell_note": "PowerShell stderr redirection reports NativeCommandError for successful unittest stderr; log finishes 645 tests OK."
+  },
+  "final_focused_tests": {
+    "count": 42,
+    "exit_code": 0,
+    "log": "final_focused_tests.log"
+  },
+  "independent_review": {
+    "reviewer": "audit_prior_atr_corpus",
+    "issues_found": 0,
+    "checks": [
+      "raw minute first barrier and gap fills",
+      "source quote and quantity rounding",
+      "fees and funding joins",
+      "cash ledger and current entry equity",
+      "3x admission and one position per symbol",
+      "monthly and final equity conservation"
+    ],
+    "evidence": "Agent audit message after all four result files; no engine import reused in barrier audit."
+  },
+  "artifacts_sha256": {
+    "report.json": "deaa630e195cde9f6902de81829bd5a4cfad101b18b4585bb174618e115ce03b",
+    "README.md": "2caf96915d70e91c088e9dcd699889ac254bcbcef814b2994427d7e05bfbd6bb",
+    "author_request.json": "74a8fc0bd8da9f3ccd9d6caf533e502ae25f5fa1bad95d34945347818caf9e06",
+    "data_manifest.json": "6b2c3ac3b4ac45bbcec45700b6952a49d0d9d3ac70e3dc494fe87e724686ab32",
+    "prefilter_audit.json": "3dd7173aed72e41c99046d24aba2ffbf7cc90d33d4dbbf777b343f18901de685",
+    "level_run_sources.json": "a35a45de1ae1ae7f55248fc70c385b72450bcacaf39ff35112353f25b972d072",
+    "full_tests.log": "814bf738218ab0ccabab1e67e97514bf6a9f9d713e08d8865664b381994d9d63",
+    "final_focused_tests.log": "89e033f67a6f8cdf907d4178eef42069cd33255ac191d6703e95da4e780fea46",
+    "revisions/research_monthly_entries_used_for_replay.py": "e4fcea1166af49a60c43444f9dc7835cd6cda0a37494eb1fb6979919d94e9f21",
+    "signals/BNBUSDT.json": "dd1549579851ecfec12c7354d0c0069ab4914d2c49a1438a02948b76f023c13b",
+    "signals/BTCUSDT.json": "715d77e609b0e7caccb19cf52f82bdbd6438b224c9e09897df60c482f33b9704",
+    "signals/ETHUSDT.json": "86e16c54f2d1d0e8d9a80a98e92ac20f5c5b7023a7cbe4f29548069f1cee8744",
+    "signals/SOLUSDT.json": "b710728f067d291b0c41f5913707fb7a7d2212c2b80885551cac52e91acb0b36",
+    "signals/XRPUSDT.json": "6ac340a489691a8cae67976dea01be3a4a14e40ff047afa84764869c89e2b356",
+    "prepared/confirmation_or_last_H1.json": "ca13f2ee278c7305ad953a5945c15cedcbe09835311c3bb3167f5f7ae14795b4",
+    "prepared/last_level_interaction.json": "e518c312958880e576da058f1db862a99d3598942297ce0088cc253dda337366",
+    "results/confirmation_or_last_H1_3R.json": "d8d2e024441b94fd7d2106ebf80e44af765cce30a90c88ba5ee06406be872055",
+    "results/confirmation_or_last_H1_3R_trades.csv": "d54fcb1f269a3f5bbcfbbebe9b2bec82bfb8812ef99e52ec027d5e4a97f704b6",
+    "results/confirmation_or_last_H1_4R.json": "5f0fd3d2b996c57750d6005552adf0a32b6437dfc459c78ca321e353c820bbae",
+    "results/confirmation_or_last_H1_4R_trades.csv": "508ff7e97487dc14f88492814db798e4f474fe926698dfa2b40a4a9497495fbe",
+    "results/last_level_interaction_3R.json": "17e6bb156d08deac9cf6fb6531c03742682ed1dbcac77fae3386de45c8be9b58",
+    "results/last_level_interaction_3R_trades.csv": "e73ccc280377a1d9a2b7f5adab58855dbc8fecbe86691f9870d112577a993ef9",
+    "results/last_level_interaction_4R.json": "da41ecb6e53249c14d11499240952f96d983994f3db3204787fbbe0c51defbdf",
+    "results/last_level_interaction_4R_trades.csv": "3f748363bc6585261df1dc5f2568ba684fef94904154aece6c683a1f98216d6e"
+  },
+  "current_code_sha256": {
+    "knowledge_bot/research_monthly_entries.py": "2a2492de5ebcb271bde7dae691431e0488cca527493cc774d1ebb130139ff888",
+    "knowledge_bot/research_portfolio.py": "3b59f00b6d13d0946c67375f2b9c87ead59445c999972d35afa6efb32a24c8f4",
+    "knowledge_bot/research_portfolio_report.py": "4bb0ce8347c0636acaa0491a575472648e27efe49509ab1fd9f38d716035eeb8",
+    "knowledge_bot/research_funding_history.py": "0b026e1684b55452366bd450fe7754d22c9fd24bf1d8e33d5f45ff94bc1afc8c",
+    "knowledge_bot/scenario_prior_atr_chop.py": "41977ddec3edd2d38e03c416c16452cb1d35540b3e0359a3f848b124f4efedc0"
+  },
+  "automatic_orders": false,
+  "overall_goal_complete": false
+}

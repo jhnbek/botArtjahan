@@ -1,0 +1,250 @@
+{
+  "schema": "independent_author_level_role_annotation_review_v1",
+  "reviewed_utc": "2026-10-15T11:37:55.089465+00:00",
+  "verdict": "bounded_pass_current_two_snapshots_after_evaluator_guard_fixes",
+  "scope": "Read-only source/target/evaluator review and in-memory loader mutation tests. No discovery replay, runtime edits or promotion.",
+  "source_quote_review": {
+    "exact_97963_answer": "да, считаем как подтверждение. Также этот уровень являтся не только зеркальным, но еще и уровнем излома тренда",
+    "matches_parent_supplied_author_answer_verbatim": true,
+    "exact_question_matches_prior_saved_question": true,
+    "neighbor_quote_scope": "The saved adjacent author statement was checked for consistency with existing P749_76200; its original conversation wording was not independently available in this subagent task."
+  },
+  "target_scope": {
+    "Jan14_H97963_2_is_own_origin": true,
+    "Nov13_L97931_is_confirmation_not_new_origin": true,
+    "required_types": [
+      "mirror_level",
+      "inflection"
+    ],
+    "general_piercing_threshold_unchanged": 0.03,
+    "observed_geometric_piercing_percent": 0.032869485684417304,
+    "single_existing_selection_fact": "POS-0d56e8a206aaeecfdf4b",
+    "new_selection_example_created": false,
+    "annotation_timestamp_not_market_availability": true
+  },
+  "source_integrity": {
+    "primary_contexts": [
+      {
+        "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+        "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+        "valid": true
+      },
+      {
+        "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0002.md",
+        "sha256": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c",
+        "valid": true
+      },
+      {
+        "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+        "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+        "valid": true
+      }
+    ],
+    "preference_sources_verified": 50,
+    "all_preference_source_hashes_valid": true,
+    "origin_and_contact_equal_author_instruction": true,
+    "preference_summary_unchanged": true,
+    "only_existing_pair_annotation_changed": [
+      {
+        "id": "P749_76200",
+        "changed_fields": [
+          "author_source_ids"
+        ]
+      }
+    ]
+  },
+  "complete_corpus_index_checks": [
+    {
+      "name": "validated_baseline",
+      "complete_preselection_count": 546,
+      "complete_audit_count": 546,
+      "closed_raw_count": 701,
+      "local_to_global_offset": 152,
+      "all_origin_index_and_date_bindings_verified": true
+    },
+    {
+      "name": "rejected_parent_removal",
+      "complete_preselection_count": 641,
+      "complete_audit_count": 641,
+      "closed_raw_count": 701,
+      "local_to_global_offset": 152,
+      "all_origin_index_and_date_bindings_verified": true
+    }
+  ],
+  "actual_results": {
+    "validated_baseline": {
+      "exact_origin_candidate_present": false,
+      "selected": false,
+      "individual_required_types": {
+        "mirror_level": null,
+        "inflection": null
+      },
+      "own_origin_inflection_observed": null,
+      "Nov13_confirmation": null,
+      "matches_all_reviewed_roles": false
+    },
+    "rejected_parent_removal": {
+      "exact_origin_candidate_present": true,
+      "selected": true,
+      "individual_required_types": {
+        "mirror_level": true,
+        "inflection": false
+      },
+      "own_origin_inflection_observed": false,
+      "Nov13_confirmation": false,
+      "matches_all_reviewed_roles": false
+    }
+  },
+  "saved_assessment_reproduced_exactly": true,
+  "meaningful_synthetic_guard_checks": [
+    {
+      "name": "both_types_required_not_mirror_alone",
+      "passed": true,
+      "observed": false,
+      "expected": false
+    },
+    {
+      "name": "unrelated_native_price_is_not_own",
+      "passed": true,
+      "observed": false,
+      "expected": false
+    },
+    {
+      "name": "exact_native_own_evidence",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "later_reinforcement_not_own",
+      "passed": true,
+      "observed": false,
+      "expected": false
+    },
+    {
+      "name": "merged_missing_origin_identity_is_unknown",
+      "passed": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "exact_own_current_leg",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "wrong_own_current_leg_wick",
+      "passed": true,
+      "observed": false,
+      "expected": false
+    },
+    {
+      "name": "wrong_own_current_leg_price",
+      "passed": true,
+      "observed": false,
+      "expected": false
+    },
+    {
+      "name": "future_own_current_leg_proof",
+      "passed": true,
+      "observed": false,
+      "expected": false
+    },
+    {
+      "name": "shifted_preselection_index_rejected",
+      "passed": true,
+      "observed_error": "preselection_history_offset_mismatch",
+      "expected_error": "preselection_history_offset_mismatch"
+    },
+    {
+      "name": "future_closed_count_mismatch_rejected",
+      "passed": true,
+      "observed_error": "snapshot_closed_history_mismatch",
+      "expected_error": "snapshot_closed_history_mismatch"
+    },
+    {
+      "name": "contact_LP_flag_not_credit",
+      "passed": true,
+      "observed": false,
+      "expected": false
+    },
+    {
+      "name": "contact_chop_flag_not_credit",
+      "passed": true,
+      "observed": false,
+      "expected": false
+    },
+    {
+      "name": "contact_wrong_date_rejected",
+      "passed": true,
+      "observed_error": "confirmation_event_date_mismatch",
+      "expected_error": "confirmation_event_date_mismatch"
+    },
+    {
+      "name": "contact_wrong_wick_price_rejected",
+      "passed": true,
+      "observed_error": "confirmation_wick_price_mismatch",
+      "expected_error": "confirmation_wick_price_mismatch"
+    },
+    {
+      "name": "contact_future_known_index_rejected",
+      "passed": true,
+      "observed_error": "confirmation_evidence_not_closed",
+      "expected_error": "confirmation_evidence_not_closed"
+    },
+    {
+      "name": "author_source_hash_mismatch_rejected",
+      "passed": true,
+      "observed_error": "author_source_hash_mismatch",
+      "expected_error": "author_source_hash_mismatch"
+    },
+    {
+      "name": "OHLC_source_hash_mismatch_rejected",
+      "passed": true,
+      "observed_error": "market_source_hash_mismatch",
+      "expected_error": "market_source_hash_mismatch"
+    },
+    {
+      "name": "wrong_OHLC_wick_identity_rejected",
+      "passed": true,
+      "observed_error": "exact_author_identity_mismatch",
+      "expected_error": "exact_author_identity_mismatch"
+    },
+    {
+      "name": "positive_control_all_separate_roles_required",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    }
+  ],
+  "synthetic_method": "Deep-copy cached real shadow input and transform one in-memory loader object at a time; source files never changed. Positive control proves conjunction can succeed; negative controls cover all-vs-any, own-vs-reinforcement, local/global offset, source hashes, event identity, future evidence and nonstructural role exclusion.",
+  "fixed_before_this_verdict": [
+    "Preselection local/global offset now checked against closed raw 18-month history.",
+    "Native evidence validates own price and available proof; ambiguous merged native identity remains unknown.",
+    "Own current-leg requires exact index/kind/price and available proof.",
+    "Credited confirmation excludes LP, chop and entry-only events and validates event date/price/closed availability."
+  ],
+  "input_and_code_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/prepare.py": "fee3bad987d9633f8b0592d5e20215323a9b4e014d53d5951ec5e11488f3cf47",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/evaluate_roles.py": "f52ad9cdac1b4763f81dd8683c34bc733c784a6001b0ace82114f462a25fcf88",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/author_instruction.json": "d75cbb6677908b8ac09c056e2c926ea2fe8ebdef99e79174e927e9f67437a750",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/author_neighbor_reaffirmation.json": "1003116357887b395d18decf26a081ff1da9ec4b3fc1af0301fd8bb2c6567e5c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/role_supervision.json": "832fea9feb488bdaa7dbf48730288f7e90ed4a37a9cff1f0465eff289b833ea7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/source_preferences_v12.json": "d4aaa06ca652d7a4ec512979771d9fa3dee8b4d8b33ba0303ad065adf1b0eb47",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/automatic_role_assessment.json": "95811eca930758b178a37263f2bfdd26d6f0bff2fb1c31d92a37885a8f0af821",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/own_origin/snapshot.json": "a1b89172229c4c4566ff119e432a9fe0cfa03110efd2958e9200723c61f4faf9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/own_origin/preselection.json": "03dd23a697cb28e7a0be3e35443f57133ed7f4b02adaa2abe4e2b305af13671e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_BTC_origins_20261015/shadow_removal/snapshot.json": "e79d02e3530904e6e2d3af06fe02a19645350b416f7bdad214aeedd63f261080",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_BTC_origins_20261015/shadow_removal/preselection.json": "414dd21ba60bdd128553ca5cc39cf832e2d60af04612ed4e80fcb929054b13b2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate_own/engine/level_history.py": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45"
+  },
+  "runtime_hashes_unchanged": true,
+  "limitations": [
+    "Pass is for the current two saved complete snapshots and the listed guard cases, not a general proof for arbitrary third-party schemas.",
+    "Historical author role labels are retrospective supervision and do not assign immediate historical inflection knowledge.",
+    "The rejected shadow removal remains rejected; its mirror tag alone does not satisfy both types or the Nov13 contact.",
+    "This assessment does not demonstrate automatic repair, model retraining, blind accuracy or profitability."
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "schema": "independent_closed_D1_observation_review_v1",
+  "reviewed_at_utc": "2026-10-08T03:32:14.771849+00:00",
+  "scope": "Bounded independent review of two scenarios262/264, not a rerun of404 observations. No runtime or previous report edits.",
+  "blocking_findings": [],
+  "checks": [
+    {
+      "check": "two_case_history_OHLC_prior14_TR_PN_and_closed_prefix_future_exclusion",
+      "scenario_id": 262,
+      "ten_bars_checked": 10,
+      "passed": true
+    },
+    {
+      "check": "two_case_history_OHLC_prior14_TR_PN_and_closed_prefix_future_exclusion",
+      "scenario_id": 264,
+      "ten_bars_checked": 10,
+      "passed": true
+    },
+    {
+      "check": "verification_counts_match_404_saved_rows_20_values_independently_recomputed_only",
+      "passed": true
+    },
+    {
+      "check": "all_recorded_source_hashes_and_script_hash_match",
+      "source_count": 66,
+      "passed": true
+    },
+    {
+      "check": "no_runtime_or_tests_import_or_read_new_observation_outputs",
+      "command": [
+        "rg",
+        "-n",
+        "measure_context|daily_observations|automatic_d1_context_20261008",
+        "knowledge_bot",
+        "tests"
+      ],
+      "passed": true
+    },
+    {
+      "check": "chart264_visually_inspected_previous_bar_is_2026_04_20_highlighted_index8",
+      "image_sha256": "f16eceb58427de37e0134d4630ca5cc1117ee15b5bcde6f8f9df4d61bc791657",
+      "OHLC_bar_open_left_close_right": true,
+      "body": 13.3,
+      "prior_TR14": 18.914285714285693,
+      "ratio": 0.7031722054380648,
+      "passed": true
+    },
+    {
+      "check": "source_question_is_not_treated_as_author_retraction_or_PN_relabel",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "observations": [
+    {
+      "scenario_id": 262,
+      "signal_date_utc": "2026-05-28",
+      "previous_bar": {
+        "open_time_ms": 1779840000000,
+        "close_time_ms": 1779926400000,
+        "open": 655.8,
+        "high": 659.6,
+        "low": 646.0,
+        "close": 648.3,
+        "date_utc": "2026-05-27",
+        "prior_TR14": 18.342857142857156,
+        "body": 7.5,
+        "range": 13.600000000000023,
+        "body_prior_TR14": 0.4088785046728969,
+        "paranormal_by_existing_body_1_6_rule": false,
+        "close_distance_percent": 2.3244110747484332,
+        "close_distance_prior_TR14": 0.8028653593202928
+      },
+      "close_runs": {
+        "long": null,
+        "short": {
+          "close_run_start_utc": "2026-05-26T00:00:00+00:00",
+          "origin_bar_utc": "2026-05-25T00:00:00+00:00",
+          "advancing_close_steps": 3,
+          "origin_close": 662.8,
+          "origin_extremum": 673.1,
+          "origin_scale_prior_TR14": 19.235714285714298,
+          "close_origin_to_level_prior_TR14": 1.5194052145319386,
+          "extremum_origin_to_level_prior_TR14": 2.0548675242237353,
+          "close_run_is_not_proof_of_uninterrupted_approach": true
+        }
+      },
+      "no_new_trading_rule": true
+    },
+    {
+      "scenario_id": 264,
+      "signal_date_utc": "2026-04-21",
+      "previous_bar": {
+        "open_time_ms": 1776643200000,
+        "close_time_ms": 1776729600000,
+        "open": 615.7,
+        "high": 631.8,
+        "low": 615.6,
+        "close": 629.0,
+        "date_utc": "2026-04-20",
+        "prior_TR14": 18.914285714285693,
+        "body": 13.299999999999955,
+        "range": 16.199999999999932,
+        "body_prior_TR14": 0.7031722054380648,
+        "paranormal_by_existing_body_1_6_rule": false,
+        "close_distance_percent": 0.720696664436794,
+        "close_distance_prior_TR14": 0.2414095749776983
+      },
+      "close_runs": {
+        "long": {
+          "close_run_start_utc": "2026-04-20T00:00:00+00:00",
+          "origin_bar_utc": "2026-04-19T00:00:00+00:00",
+          "advancing_close_steps": 2,
+          "origin_close": 615.7,
+          "origin_extremum": 613.9,
+          "origin_scale_prior_TR14": 19.028571428571404,
+          "close_origin_to_level_prior_TR14": 0.9389086165694224,
+          "extremum_origin_to_level_prior_TR14": 1.0335032111640208,
+          "close_run_is_not_proof_of_uninterrupted_approach": true
+        },
+        "short": null
+      },
+      "no_new_trading_rule": true
+    }
+  ],
+  "interpretation_limits": [
+    "A sequence of progressing closes is correctly labelled a close run, not proof of uninterrupted movement; adverse intrabar excursions remain possible.",
+    "Next close progressing does not prove no pullback; followup reports the actual contrary extreme.",
+    "Chart ATR label refers to the saved previous14 daily TR convention explicitly named in observation metadata; it does not revise the author PN label or introduce a new ATR estimator.",
+    "The latest request to locate the old PN wording is recorded as a source question; existing264 author correction is preserved."
+  ],
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BNBUSDT_1d_1704067200000_1790467200000.json": "335696d9a127561ee294b3ae26b81fb5cd633db2bd3914fc2864b59eb1cc73d0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_d1_context_20261008/measure_context.py": "d697963b50503eeae6fb654e218b51467040fee229cdb86e6aa5d89b0cdcac84",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_d1_context_20261008/daily_observations.json": "466c6e96cca94dd4bb066a346d5a1be766b748bfea3e89c72d212d882efffb02",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_d1_context_20261008/observation_verification.json": "ea2b2b950789d13e722c6ce955b0d17ceabe8e5fdbc76beb1842afd85f4dd668",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_d1_context_20261008/case264_daily_context.png": "f16eceb58427de37e0134d4630ca5cc1117ee15b5bcde6f8f9df4d61bc791657",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/no_reaction_264_20261006/author_instruction.json": "9bd5c1e0199b25cb5766da49049230587c4c30fa204567f28c55b5997848ab2e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_d1_context_20261008/pending_author_questions.json": "d06bf19a784a0ed7ce168d1aa067bc38066eb381036c0a3aba5eb7bda425ad60",
+    "knowledge_bot/scenario_prerequisites.py": "86cce76b3a6cf93ec1fb8de497d1d2b22e2b9b90039ba340ea0f7a8d4e4f9ae5",
+    "knowledge_bot/detector_prototype.py": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+    "knowledge_bot/prepare_market_training.py": "f13f4649560c1d63f1bd6312df447194f0e817b65148d725d8f8d6543c36c853"
+  },
+  "runtime_changes": []
+}

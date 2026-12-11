@@ -40,6 +40,10 @@ Source specs:
 
 from __future__ import annotations
 
+try:
+    from .false_breakout_context import separated_prebar, continues_crossing, qualifying_two_bar_return
+except ImportError:
+    from false_breakout_context import separated_prebar, continues_crossing, qualifying_two_bar_return
 import argparse
 import json
 import sys
@@ -70,8 +74,8 @@ BASIS_EXPLANATIONS = {
         "source": "level_selection_strength: lec_010_de07310a_0033, lec_015_26f6fc9d_0012",
     },
     "paranormal_bar": {
-        "summary": "уровень по паранормальному бару: тело |Close − Open| не менее 1,6 ATR",
-        "source": "user clarification 2026-09-25: real body >= 1.6 ATR",
+        "summary": "уровень по паранормальному бару: полный диапазон High − Low не менее 1,8 авторского ATR",
+        "source": "author_global_PN_high_low_1_8_ATR_instruction_v1; primary lecture 1627fea7:127",
     },
     "two_bar_limit": {
         "summary": "два бара/экстремума бьют в одну цену, уровень подтвержден точностью касаний",
@@ -141,7 +145,7 @@ class DiscoveryParams:
     inflection_replacement_window: int = 40  # nearby BSUs in the same evolving reversal
     inflection_replacement_distance_atr: float = 1.0
     reversal_lookahead: int = 20        # izlom needs an actual move away after the pivot
-    paranormal_lookback: int = 20       # incoming-move window (paranormal body uses ATR)
+    paranormal_lookback: int = 20       # incoming-move window; PN uses separate prior author ATR
     chop_window: int = 40               # window to test repeated-chop contamination
     chop_cross_ratio: float = 0.30      # fraction of closes on both sides => chopped
     post_chop_reaction_atr: float = 0.25
@@ -298,7 +302,7 @@ def _two_bar_rejection(bars: list[Bar], first: int, price: float,
     ``end`` is exclusive: an unfinished prefix cannot borrow a future return.
     Two consecutive outside closes are continuation, not this two-bar pattern.
     """
-    if first + 1 >= min(len(bars), end):
+    if first + 1 >= min(len(bars), end) or not separated_prebar(bars, first, price):
         return {}
     started_inside = bars[first].open < price if upper else bars[first].open > price
     outside = bars[first].close > price if upper else bars[first].close < price
@@ -679,6 +683,7 @@ def false_breakout_events(bars: list[Bar], price: float, atr: float,
             tail = max(upper_tail(b) if upper_sweep else 0.0,
                        lower_tail(b) if lower_sweep else 0.0)
 
+        sweep = sweep and separated_prebar(bars, i, price)
         meaningful_tail = (
             tail >= p.min_false_breakout_tail_atr * atr and
             tail >= p.min_false_breakout_tail_ratio * range_of(b)

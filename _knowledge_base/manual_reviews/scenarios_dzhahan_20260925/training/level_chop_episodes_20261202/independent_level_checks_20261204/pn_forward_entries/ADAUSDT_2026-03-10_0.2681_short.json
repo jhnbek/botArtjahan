@@ -1,0 +1,939 @@
+{
+  "job": {
+    "key": "ADAUSDT_2026-03-10_0.2681_short",
+    "market": "ADAUSDT",
+    "level": 0.2681,
+    "side": "short",
+    "local": false,
+    "permission": 1773187200000,
+    "start": 1773187200000,
+    "end": 1773295200000,
+    "day": "2026-03-10",
+    "clock": "ADAUSDT_2026-03-10",
+    "role": "fixed_pair_after_observed_D1_LP",
+    "methods": [
+      "new_PN_origin"
+    ],
+    "scenario_ids": [],
+    "daily": "training/bybit_history/bybit_linear_ADAUSDT_1d_1704067200000_1790467200000.json",
+    "daily_digest": "584c7dd97df75c466ddab0928ffd749aad1106d5190509209d4974bcbac5113c",
+    "D1_evidence": [
+      {
+        "code": "false_breakout",
+        "bars": [
+          "2026-03-10"
+        ]
+      }
+    ],
+    "origin_windows": [
+      {
+        "selected_on": "ADAUSDT_2026-02-19",
+        "added_origin": "2026-01-31",
+        "added_price": 0.2681,
+        "role": "new_PN_origin",
+        "first_LP_in_window": false
+      }
+    ],
+    "hourly": "training/bybit_history/bybit_linear_ADAUSDT_1h_1769817600000_1773446400000.json",
+    "hourly_digest": "f93a8875c67e9b6cd7f834a142679a681f29acdb8b385358fcb234738e706559"
+  },
+  "sources": {
+    "minutes": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/independent_level_checks_20261204/market/bybit_linear_ADAUSDT_1m_1773187140000_1773295200000.json",
+      "sha256": "2c9681168ddb3ad3c4bf7ce0daa4905e0255208c3c19670c5f1e9d198800546b"
+    },
+    "hourly": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ADAUSDT_1h_1769817600000_1773446400000.json",
+      "sha256": "f93a8875c67e9b6cd7f834a142679a681f29acdb8b385358fcb234738e706559"
+    },
+    "daily": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ADAUSDT_1d_1704067200000_1790467200000.json",
+      "sha256": "584c7dd97df75c466ddab0928ffd749aad1106d5190509209d4974bcbac5113c"
+    }
+  },
+  "checked_minute_opens": 821,
+  "public_checks": 28,
+  "prerequisite_counts": {
+    "long": 0,
+    "short": 1
+  },
+  "original_cycle_deadline_utc": "2026-03-12T06:00:00+00:00",
+  "first_signal": {
+    "market": "ADAUSDT",
+    "direction": "short",
+    "entry": 0.2674,
+    "observed_at_ms": 1773236400000,
+    "utc": "2026-03-11T13:40:00+00:00",
+    "distance_pct": 0.26109660574411725,
+    "level": 0.2681,
+    "permission_ms": 1773187200000,
+    "setup": "daily_false_breakout",
+    "reason": "daily_LP_near_level_entry",
+    "condition": {
+      "applies": true,
+      "direction": "short",
+      "daily_close_time_ms": 1773187200000,
+      "decision_time_ms": 1773234000000,
+      "predicts_entry_window_readiness": true,
+      "execution_signal": true,
+      "exact_fill_assumed": false,
+      "experimental_pn_widen": false,
+      "pn_timeframe": "D1",
+      "near_close_fraction": 0.003,
+      "research_only": true,
+      "automatic_order_execution_allowed": false,
+      "daily_scale_method": "author_prior_closed_D1_ATR5",
+      "daily_ATR": {
+        "subject_bar_open_time_ms": 1773100800000,
+        "method": "author_pine_5_150_50_last_closed_bar_v1",
+        "value": 0.015559999999999973,
+        "interval_ms": 86400000,
+        "timeframe": "1D",
+        "as_of_close_time_ms": 1773100800000,
+        "evaluated_bar_open_time_ms": 1773014400000,
+        "evaluation": "last_closed_bar_not_next_unfinished_bar",
+        "period": 5,
+        "filter_lower": 0.5,
+        "filter_upper": 1.5,
+        "filter_enabled": true,
+        "branch": "previous_filter_passed_use_prior_slots_with_replacement",
+        "raw_last_five_mean": 0.013039999999999973,
+        "slots": [
+          {
+            "slot": 1,
+            "nominal_bar_open_time_ms": 1772928000000,
+            "selected_bar_open_time_ms": 1772928000000,
+            "selected_bar_close_time_ms": 1773014400000,
+            "range": 0.011899999999999966,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 2,
+            "nominal_bar_open_time_ms": 1772841600000,
+            "selected_bar_open_time_ms": 1772841600000,
+            "selected_bar_close_time_ms": 1772928000000,
+            "range": 0.009499999999999953,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 3,
+            "nominal_bar_open_time_ms": 1772755200000,
+            "selected_bar_open_time_ms": 1772755200000,
+            "selected_bar_close_time_ms": 1772841600000,
+            "range": 0.016600000000000004,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 4,
+            "nominal_bar_open_time_ms": 1772668800000,
+            "selected_bar_open_time_ms": 1772668800000,
+            "selected_bar_close_time_ms": 1772755200000,
+            "range": 0.012999999999999956,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 5,
+            "nominal_bar_open_time_ms": 1772582400000,
+            "selected_bar_open_time_ms": 1772582400000,
+            "selected_bar_close_time_ms": 1772668800000,
+            "range": 0.02679999999999999,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          }
+        ],
+        "selected_bar_open_times_ms": [
+          1772928000000,
+          1772841600000,
+          1772755200000,
+          1772668800000,
+          1772582400000
+        ],
+        "selected_bar_ranges": [
+          0.011899999999999966,
+          0.009499999999999953,
+          0.016600000000000004,
+          0.012999999999999956,
+          0.02679999999999999
+        ],
+        "source_history_open_times_ms": [
+          1772236800000,
+          1772323200000,
+          1772409600000,
+          1772496000000,
+          1772582400000,
+          1772668800000,
+          1772755200000,
+          1772841600000,
+          1772928000000,
+          1773014400000
+        ],
+        "filter_observations": [
+          {
+            "bar_open_time_ms": 1772582400000,
+            "range": 0.02679999999999999,
+            "own_five_range_mean": 0.02243999999999998,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772668800000,
+            "range": 0.012999999999999956,
+            "own_five_range_mean": 0.019979999999999977,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772755200000,
+            "range": 0.016600000000000004,
+            "own_five_range_mean": 0.018699999999999984,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772841600000,
+            "range": 0.009499999999999953,
+            "own_five_range_mean": 0.01653999999999998,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772928000000,
+            "range": 0.011899999999999966,
+            "own_five_range_mean": 0.015559999999999973,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1773014400000,
+            "range": 0.01419999999999999,
+            "own_five_range_mean": 0.013039999999999973,
+            "passed": true
+          }
+        ],
+        "source": {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+          "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+          "author": "dmdman",
+          "license": "MPL-2.0",
+          "kind": "author_supplied_Pine_v4_defaults"
+        },
+        "positive_warmup": {
+          "required_closed_bars": 10,
+          "used_closed_bars": 10,
+          "consecutive": true,
+          "all_ranges_positive": true,
+          "startup_or_zero_range_fallback_supported": false
+        },
+        "unrounded_value": true,
+        "stop_multiplier_applied": false
+      },
+      "piercing_method": "author_level_fraction_piercing_003percent_v2",
+      "uncertain_false_breakouts": [],
+      "daily_signal_bar": {
+        "open_time_ms": 1773100800000,
+        "close_time_ms": 1773187200000,
+        "open_time": "2026-03-10T00:00:00Z",
+        "close_time": "2026-03-11T00:00:00Z",
+        "open": 0.2549,
+        "high": 0.2739,
+        "low": 0.2548,
+        "close": 0.2619,
+        "volume": 388225179.0,
+        "turnover": 102772933.9722
+      },
+      "daily_lp_evidence": [
+        {
+          "code": "false_breakout",
+          "bar_indices": [
+            79
+          ],
+          "known_index": 79,
+          "supports_direction": true,
+          "confirms_level": false,
+          "known_at_ms": 1773187200000,
+          "source_event": {
+            "index": 79,
+            "time": "2026-03-10T00:00:00+00:00",
+            "kind": "H",
+            "price": 0.2739,
+            "role": "false_breakout",
+            "indices": [
+              79
+            ],
+            "known_index": 79,
+            "contact_rule": null,
+            "distance_limit_atr": null,
+            "distance_limit_price_fraction": null,
+            "confirms_level": false,
+            "entry_context_only": true,
+            "known_time": "2026-03-10T00:00:00+00:00",
+            "gap_atr": 0.3727506426735207,
+            "atr": 0.015559999999999973,
+            "reaction_atr": 0.0,
+            "reaction_confirmed_index": null,
+            "reaction_confirmed_time": null,
+            "known_at_ms": 1773187200000,
+            "time_and_known_time_are_bar_open_times": true
+          },
+          "scale_method": "author_prior_closed_D1_ATR5",
+          "piercing": {
+            "method": "author_level_fraction_piercing_003percent_v2",
+            "status": "breakout",
+            "direction": "long",
+            "level": 0.2681,
+            "extreme": 0.2739,
+            "signed_distance": 0.005799999999999972,
+            "signed_fraction": 0.02163371876165599,
+            "penetration_fraction": 0.02163371876165599,
+            "penetration_percent": 2.1633718761655993,
+            "breakout_confirmed": true,
+            "luft_confirmed": false,
+            "author_breakout_fraction": 0.0003,
+            "author_breakout_percent": 0.03,
+            "threshold_source": "explicit_author_confirmation_of_0_03_percent_boundary",
+            "bounds": {
+              "luft_max_fraction": 0.0003,
+              "breakout_min_fraction": 0.0003,
+              "lower_inclusive": false,
+              "upper_inclusive": true,
+              "intermediate_interval": null
+            },
+            "calibration": {
+              "luft": {
+                "level": 59081.4,
+                "extreme": 59065.8,
+                "piercing_direction": "short",
+                "original_fraction": 0.00026404249052998987,
+                "author_rounded_percent": 0.026
+              },
+              "breakout": {
+                "level": 633.6455279478943,
+                "extreme": 633.4,
+                "piercing_direction": "short",
+                "original_fraction": 0.0003874847009327881,
+                "author_rounded_percent": 0.039
+              },
+              "source": "historical_explicit_author_contrast_of_two_reviewed_price_examples",
+              "historical_examples_only": true,
+              "bound_prices_used_instead_of_rounded_percentages": false
+            },
+            "machine_comparison_absolute_fraction_tolerance": 1.7763568394002505e-15,
+            "intermediate_threshold_invented": false,
+            "ATR_used": false,
+            "complete_false_breakout_or_entry_classification": false
+          }
+        }
+      ],
+      "initial_close_distance_fraction": 0.023125699365908137,
+      "daily_body_prior_ATR": 0.449871465295631,
+      "daily_range_prior_ATR": 1.2275064267352174,
+      "pn_daily_ATR_evidence": {
+        "method": "author_pine_5_150_50_last_closed_bar_v1",
+        "value": 0.015559999999999973,
+        "interval_ms": 86400000,
+        "timeframe": "1D",
+        "as_of_close_time_ms": 1773100800000,
+        "evaluated_bar_open_time_ms": 1773014400000,
+        "evaluation": "last_closed_bar_not_next_unfinished_bar",
+        "period": 5,
+        "filter_lower": 0.5,
+        "filter_upper": 1.5,
+        "filter_enabled": true,
+        "branch": "previous_filter_passed_use_prior_slots_with_replacement",
+        "raw_last_five_mean": 0.013039999999999973,
+        "slots": [
+          {
+            "slot": 1,
+            "nominal_bar_open_time_ms": 1772928000000,
+            "selected_bar_open_time_ms": 1772928000000,
+            "selected_bar_close_time_ms": 1773014400000,
+            "range": 0.011899999999999966,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 2,
+            "nominal_bar_open_time_ms": 1772841600000,
+            "selected_bar_open_time_ms": 1772841600000,
+            "selected_bar_close_time_ms": 1772928000000,
+            "range": 0.009499999999999953,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 3,
+            "nominal_bar_open_time_ms": 1772755200000,
+            "selected_bar_open_time_ms": 1772755200000,
+            "selected_bar_close_time_ms": 1772841600000,
+            "range": 0.016600000000000004,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 4,
+            "nominal_bar_open_time_ms": 1772668800000,
+            "selected_bar_open_time_ms": 1772668800000,
+            "selected_bar_close_time_ms": 1772755200000,
+            "range": 0.012999999999999956,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 5,
+            "nominal_bar_open_time_ms": 1772582400000,
+            "selected_bar_open_time_ms": 1772582400000,
+            "selected_bar_close_time_ms": 1772668800000,
+            "range": 0.02679999999999999,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          }
+        ],
+        "selected_bar_open_times_ms": [
+          1772928000000,
+          1772841600000,
+          1772755200000,
+          1772668800000,
+          1772582400000
+        ],
+        "selected_bar_ranges": [
+          0.011899999999999966,
+          0.009499999999999953,
+          0.016600000000000004,
+          0.012999999999999956,
+          0.02679999999999999
+        ],
+        "source_history_open_times_ms": [
+          1772236800000,
+          1772323200000,
+          1772409600000,
+          1772496000000,
+          1772582400000,
+          1772668800000,
+          1772755200000,
+          1772841600000,
+          1772928000000,
+          1773014400000
+        ],
+        "filter_observations": [
+          {
+            "bar_open_time_ms": 1772582400000,
+            "range": 0.02679999999999999,
+            "own_five_range_mean": 0.02243999999999998,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772668800000,
+            "range": 0.012999999999999956,
+            "own_five_range_mean": 0.019979999999999977,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772755200000,
+            "range": 0.016600000000000004,
+            "own_five_range_mean": 0.018699999999999984,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772841600000,
+            "range": 0.009499999999999953,
+            "own_five_range_mean": 0.01653999999999998,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772928000000,
+            "range": 0.011899999999999966,
+            "own_five_range_mean": 0.015559999999999973,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1773014400000,
+            "range": 0.01419999999999999,
+            "own_five_range_mean": 0.013039999999999973,
+            "passed": true
+          }
+        ],
+        "source": {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+          "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+          "author": "dmdman",
+          "license": "MPL-2.0",
+          "kind": "author_supplied_Pine_v4_defaults"
+        },
+        "positive_warmup": {
+          "required_closed_bars": 10,
+          "used_closed_bars": 10,
+          "consecutive": true,
+          "all_ranges_positive": true,
+          "startup_or_zero_range_fallback_supported": false
+        },
+        "unrounded_value": true,
+        "stop_multiplier_applied": false
+      },
+      "pn_hourly_evidence": null,
+      "paranormal_criterion": "High-Low >= 1.8 prior closed author ATR",
+      "paranormal_minimum_range_ATR": 1.8,
+      "body_used_for_PN_classification": false,
+      "pn_daily": false,
+      "pn_hourly": false,
+      "widened": false,
+      "widening_wait_one_closed_H1_is_experimental_convention": true,
+      "prior_H1_range_may_have_visited_base_zone": false,
+      "entry_zone": {
+        "lower": 0.2672957,
+        "upper": 0.2675638
+      },
+      "current_h1_atr": 0.0021600000000000174,
+      "one_atr_price": 0.26594,
+      "observed_price": 0.2674,
+      "observed_at_ms": 1773236400000,
+      "cancellation_is_research_convention": true,
+      "status": "daily_LP_near_level_entry",
+      "trigger": "observed_level_proximity"
+    }
+  },
+  "first_same_side": {
+    "market": "ADAUSDT",
+    "direction": "short",
+    "entry": 0.2674,
+    "observed_at_ms": 1773236400000,
+    "utc": "2026-03-11T13:40:00+00:00",
+    "distance_pct": 0.26109660574411725,
+    "level": 0.2681,
+    "permission_ms": 1773187200000,
+    "setup": "daily_false_breakout",
+    "reason": "daily_LP_near_level_entry",
+    "condition": {
+      "applies": true,
+      "direction": "short",
+      "daily_close_time_ms": 1773187200000,
+      "decision_time_ms": 1773234000000,
+      "predicts_entry_window_readiness": true,
+      "execution_signal": true,
+      "exact_fill_assumed": false,
+      "experimental_pn_widen": false,
+      "pn_timeframe": "D1",
+      "near_close_fraction": 0.003,
+      "research_only": true,
+      "automatic_order_execution_allowed": false,
+      "daily_scale_method": "author_prior_closed_D1_ATR5",
+      "daily_ATR": {
+        "subject_bar_open_time_ms": 1773100800000,
+        "method": "author_pine_5_150_50_last_closed_bar_v1",
+        "value": 0.015559999999999973,
+        "interval_ms": 86400000,
+        "timeframe": "1D",
+        "as_of_close_time_ms": 1773100800000,
+        "evaluated_bar_open_time_ms": 1773014400000,
+        "evaluation": "last_closed_bar_not_next_unfinished_bar",
+        "period": 5,
+        "filter_lower": 0.5,
+        "filter_upper": 1.5,
+        "filter_enabled": true,
+        "branch": "previous_filter_passed_use_prior_slots_with_replacement",
+        "raw_last_five_mean": 0.013039999999999973,
+        "slots": [
+          {
+            "slot": 1,
+            "nominal_bar_open_time_ms": 1772928000000,
+            "selected_bar_open_time_ms": 1772928000000,
+            "selected_bar_close_time_ms": 1773014400000,
+            "range": 0.011899999999999966,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 2,
+            "nominal_bar_open_time_ms": 1772841600000,
+            "selected_bar_open_time_ms": 1772841600000,
+            "selected_bar_close_time_ms": 1772928000000,
+            "range": 0.009499999999999953,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 3,
+            "nominal_bar_open_time_ms": 1772755200000,
+            "selected_bar_open_time_ms": 1772755200000,
+            "selected_bar_close_time_ms": 1772841600000,
+            "range": 0.016600000000000004,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 4,
+            "nominal_bar_open_time_ms": 1772668800000,
+            "selected_bar_open_time_ms": 1772668800000,
+            "selected_bar_close_time_ms": 1772755200000,
+            "range": 0.012999999999999956,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 5,
+            "nominal_bar_open_time_ms": 1772582400000,
+            "selected_bar_open_time_ms": 1772582400000,
+            "selected_bar_close_time_ms": 1772668800000,
+            "range": 0.02679999999999999,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          }
+        ],
+        "selected_bar_open_times_ms": [
+          1772928000000,
+          1772841600000,
+          1772755200000,
+          1772668800000,
+          1772582400000
+        ],
+        "selected_bar_ranges": [
+          0.011899999999999966,
+          0.009499999999999953,
+          0.016600000000000004,
+          0.012999999999999956,
+          0.02679999999999999
+        ],
+        "source_history_open_times_ms": [
+          1772236800000,
+          1772323200000,
+          1772409600000,
+          1772496000000,
+          1772582400000,
+          1772668800000,
+          1772755200000,
+          1772841600000,
+          1772928000000,
+          1773014400000
+        ],
+        "filter_observations": [
+          {
+            "bar_open_time_ms": 1772582400000,
+            "range": 0.02679999999999999,
+            "own_five_range_mean": 0.02243999999999998,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772668800000,
+            "range": 0.012999999999999956,
+            "own_five_range_mean": 0.019979999999999977,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772755200000,
+            "range": 0.016600000000000004,
+            "own_five_range_mean": 0.018699999999999984,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772841600000,
+            "range": 0.009499999999999953,
+            "own_five_range_mean": 0.01653999999999998,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772928000000,
+            "range": 0.011899999999999966,
+            "own_five_range_mean": 0.015559999999999973,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1773014400000,
+            "range": 0.01419999999999999,
+            "own_five_range_mean": 0.013039999999999973,
+            "passed": true
+          }
+        ],
+        "source": {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+          "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+          "author": "dmdman",
+          "license": "MPL-2.0",
+          "kind": "author_supplied_Pine_v4_defaults"
+        },
+        "positive_warmup": {
+          "required_closed_bars": 10,
+          "used_closed_bars": 10,
+          "consecutive": true,
+          "all_ranges_positive": true,
+          "startup_or_zero_range_fallback_supported": false
+        },
+        "unrounded_value": true,
+        "stop_multiplier_applied": false
+      },
+      "piercing_method": "author_level_fraction_piercing_003percent_v2",
+      "uncertain_false_breakouts": [],
+      "daily_signal_bar": {
+        "open_time_ms": 1773100800000,
+        "close_time_ms": 1773187200000,
+        "open_time": "2026-03-10T00:00:00Z",
+        "close_time": "2026-03-11T00:00:00Z",
+        "open": 0.2549,
+        "high": 0.2739,
+        "low": 0.2548,
+        "close": 0.2619,
+        "volume": 388225179.0,
+        "turnover": 102772933.9722
+      },
+      "daily_lp_evidence": [
+        {
+          "code": "false_breakout",
+          "bar_indices": [
+            79
+          ],
+          "known_index": 79,
+          "supports_direction": true,
+          "confirms_level": false,
+          "known_at_ms": 1773187200000,
+          "source_event": {
+            "index": 79,
+            "time": "2026-03-10T00:00:00+00:00",
+            "kind": "H",
+            "price": 0.2739,
+            "role": "false_breakout",
+            "indices": [
+              79
+            ],
+            "known_index": 79,
+            "contact_rule": null,
+            "distance_limit_atr": null,
+            "distance_limit_price_fraction": null,
+            "confirms_level": false,
+            "entry_context_only": true,
+            "known_time": "2026-03-10T00:00:00+00:00",
+            "gap_atr": 0.3727506426735207,
+            "atr": 0.015559999999999973,
+            "reaction_atr": 0.0,
+            "reaction_confirmed_index": null,
+            "reaction_confirmed_time": null,
+            "known_at_ms": 1773187200000,
+            "time_and_known_time_are_bar_open_times": true
+          },
+          "scale_method": "author_prior_closed_D1_ATR5",
+          "piercing": {
+            "method": "author_level_fraction_piercing_003percent_v2",
+            "status": "breakout",
+            "direction": "long",
+            "level": 0.2681,
+            "extreme": 0.2739,
+            "signed_distance": 0.005799999999999972,
+            "signed_fraction": 0.02163371876165599,
+            "penetration_fraction": 0.02163371876165599,
+            "penetration_percent": 2.1633718761655993,
+            "breakout_confirmed": true,
+            "luft_confirmed": false,
+            "author_breakout_fraction": 0.0003,
+            "author_breakout_percent": 0.03,
+            "threshold_source": "explicit_author_confirmation_of_0_03_percent_boundary",
+            "bounds": {
+              "luft_max_fraction": 0.0003,
+              "breakout_min_fraction": 0.0003,
+              "lower_inclusive": false,
+              "upper_inclusive": true,
+              "intermediate_interval": null
+            },
+            "calibration": {
+              "luft": {
+                "level": 59081.4,
+                "extreme": 59065.8,
+                "piercing_direction": "short",
+                "original_fraction": 0.00026404249052998987,
+                "author_rounded_percent": 0.026
+              },
+              "breakout": {
+                "level": 633.6455279478943,
+                "extreme": 633.4,
+                "piercing_direction": "short",
+                "original_fraction": 0.0003874847009327881,
+                "author_rounded_percent": 0.039
+              },
+              "source": "historical_explicit_author_contrast_of_two_reviewed_price_examples",
+              "historical_examples_only": true,
+              "bound_prices_used_instead_of_rounded_percentages": false
+            },
+            "machine_comparison_absolute_fraction_tolerance": 1.7763568394002505e-15,
+            "intermediate_threshold_invented": false,
+            "ATR_used": false,
+            "complete_false_breakout_or_entry_classification": false
+          }
+        }
+      ],
+      "initial_close_distance_fraction": 0.023125699365908137,
+      "daily_body_prior_ATR": 0.449871465295631,
+      "daily_range_prior_ATR": 1.2275064267352174,
+      "pn_daily_ATR_evidence": {
+        "method": "author_pine_5_150_50_last_closed_bar_v1",
+        "value": 0.015559999999999973,
+        "interval_ms": 86400000,
+        "timeframe": "1D",
+        "as_of_close_time_ms": 1773100800000,
+        "evaluated_bar_open_time_ms": 1773014400000,
+        "evaluation": "last_closed_bar_not_next_unfinished_bar",
+        "period": 5,
+        "filter_lower": 0.5,
+        "filter_upper": 1.5,
+        "filter_enabled": true,
+        "branch": "previous_filter_passed_use_prior_slots_with_replacement",
+        "raw_last_five_mean": 0.013039999999999973,
+        "slots": [
+          {
+            "slot": 1,
+            "nominal_bar_open_time_ms": 1772928000000,
+            "selected_bar_open_time_ms": 1772928000000,
+            "selected_bar_close_time_ms": 1773014400000,
+            "range": 0.011899999999999966,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 2,
+            "nominal_bar_open_time_ms": 1772841600000,
+            "selected_bar_open_time_ms": 1772841600000,
+            "selected_bar_close_time_ms": 1772928000000,
+            "range": 0.009499999999999953,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 3,
+            "nominal_bar_open_time_ms": 1772755200000,
+            "selected_bar_open_time_ms": 1772755200000,
+            "selected_bar_close_time_ms": 1772841600000,
+            "range": 0.016600000000000004,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 4,
+            "nominal_bar_open_time_ms": 1772668800000,
+            "selected_bar_open_time_ms": 1772668800000,
+            "selected_bar_close_time_ms": 1772755200000,
+            "range": 0.012999999999999956,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          },
+          {
+            "slot": 5,
+            "nominal_bar_open_time_ms": 1772582400000,
+            "selected_bar_open_time_ms": 1772582400000,
+            "selected_bar_close_time_ms": 1772668800000,
+            "range": 0.02679999999999999,
+            "replacement": false,
+            "selected_bar_filter_passed": true
+          }
+        ],
+        "selected_bar_open_times_ms": [
+          1772928000000,
+          1772841600000,
+          1772755200000,
+          1772668800000,
+          1772582400000
+        ],
+        "selected_bar_ranges": [
+          0.011899999999999966,
+          0.009499999999999953,
+          0.016600000000000004,
+          0.012999999999999956,
+          0.02679999999999999
+        ],
+        "source_history_open_times_ms": [
+          1772236800000,
+          1772323200000,
+          1772409600000,
+          1772496000000,
+          1772582400000,
+          1772668800000,
+          1772755200000,
+          1772841600000,
+          1772928000000,
+          1773014400000
+        ],
+        "filter_observations": [
+          {
+            "bar_open_time_ms": 1772582400000,
+            "range": 0.02679999999999999,
+            "own_five_range_mean": 0.02243999999999998,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772668800000,
+            "range": 0.012999999999999956,
+            "own_five_range_mean": 0.019979999999999977,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772755200000,
+            "range": 0.016600000000000004,
+            "own_five_range_mean": 0.018699999999999984,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772841600000,
+            "range": 0.009499999999999953,
+            "own_five_range_mean": 0.01653999999999998,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1772928000000,
+            "range": 0.011899999999999966,
+            "own_five_range_mean": 0.015559999999999973,
+            "passed": true
+          },
+          {
+            "bar_open_time_ms": 1773014400000,
+            "range": 0.01419999999999999,
+            "own_five_range_mean": 0.013039999999999973,
+            "passed": true
+          }
+        ],
+        "source": {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+          "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+          "author": "dmdman",
+          "license": "MPL-2.0",
+          "kind": "author_supplied_Pine_v4_defaults"
+        },
+        "positive_warmup": {
+          "required_closed_bars": 10,
+          "used_closed_bars": 10,
+          "consecutive": true,
+          "all_ranges_positive": true,
+          "startup_or_zero_range_fallback_supported": false
+        },
+        "unrounded_value": true,
+        "stop_multiplier_applied": false
+      },
+      "pn_hourly_evidence": null,
+      "paranormal_criterion": "High-Low >= 1.8 prior closed author ATR",
+      "paranormal_minimum_range_ATR": 1.8,
+      "body_used_for_PN_classification": false,
+      "pn_daily": false,
+      "pn_hourly": false,
+      "widened": false,
+      "widening_wait_one_closed_H1_is_experimental_convention": true,
+      "prior_H1_range_may_have_visited_base_zone": false,
+      "entry_zone": {
+        "lower": 0.2672957,
+        "upper": 0.2675638
+      },
+      "current_h1_atr": 0.0021600000000000174,
+      "one_atr_price": 0.26594,
+      "observed_price": 0.2674,
+      "observed_at_ms": 1773236400000,
+      "cancellation_is_research_convention": true,
+      "status": "daily_LP_near_level_entry",
+      "trigger": "observed_level_proximity"
+    }
+  },
+  "first_observed_prices_in_cap": [
+    {
+      "utc": "2026-03-11T13:40:00+00:00",
+      "price": 0.2674,
+      "action": "short",
+      "setup": "daily_false_breakout",
+      "reason": "daily_LP_near_level_entry"
+    }
+  ],
+  "in_cap_prices_on_original_side": 1,
+  "wait_reasons": {
+    "daily_LP_waiting_for_level_proximity": 820
+  },
+  "stops": {}
+}

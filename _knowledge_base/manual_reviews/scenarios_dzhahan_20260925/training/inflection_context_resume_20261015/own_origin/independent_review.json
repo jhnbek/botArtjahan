@@ -1,0 +1,345 @@
+{
+  "schema": "independent_own_current_leg_review_v1",
+  "recorded_UTC": "2026-10-15T10:52:30.791169+00:00",
+  "verdict": "bounded_pass_current_546_after_review_fixes",
+  "scope": "Independent read-only code and artifact review of candidate_own, with bounded native anchor-prefix probes and synthetic helper/channel checks. No full discovery was rerun by this reviewer. Only this JSON was written.",
+  "meaning_of_pass": "The reviewed final candidate addresses both issues raised during this review and the saved 546-candidate result preserves baseline geometry, the listed protected origins, and previously rejected neighbors. This is not proof of generalization, profitability, or readiness for production.",
+  "review_history": [
+    {
+      "finding": "Forward proposed-anchor LP accounting initially ran before automatic external-origin events and could miss a foreign LP positive step.",
+      "resolution": "Admission now reconstructs a closed prefix ending at proposed confirmation, filters external events/constraints and PN witnesses to that cutoff, requires an ordinary exact own contact, and calls ordinary_held_departure with those parameters. A failed validation prevents admission.",
+      "status": "resolved_for_reviewed_code"
+    },
+    {
+      "finding": "Adding confirmed_inflection before weak-channel filtering initially enabled a direct exemption, and using boosted scores could also hide the existing weak-channel condition.",
+      "resolution": "The direct exemption now applies only to baseline confirmed inflections without own-current-leg evidence. Channel comparison uses admission_scores with the own classification/confluence bonus removed on both sides.",
+      "status": "resolved_for_reviewed_code"
+    }
+  ],
+  "code_checks": [
+    {
+      "finding": "Baseline origin and LP graph isolation",
+      "status": "pass",
+      "evidence": "The extra anchors are computed separately; pending origins, automatic constraints, PN lineage, profiles and raw pivot union use the baseline anchors. Own evidence requires an exact parent key retained in the baseline anchor set. All 546 preselection objects match baseline after excluding the prior selection field."
+    },
+    {
+      "finding": "Exact own origin and independent eligibility",
+      "status": "pass_with_stated_scope",
+      "evidence": "Selector matching requires identical BSU index, side and raw price; initial reasons are computed before the feature. New admission validation requires confirming_contact at that own origin. Existing ordinary scores, rather than feature-boosted scores, drive later channel eligibility. Ranking and spacing are intentionally allowed to change."
+    },
+    {
+      "finding": "Close progression is not substituted for actual level crossing",
+      "status": "pass",
+      "evidence": "current_leg_context uses updates_lows only for the next adjacent close progression. Parent holding compares each close to the actual parent price. The forward reversal loop compares close to the exact own wick price, handles qualifying two-bar LP separately, and retains wick piercing checks."
+    },
+    {
+      "finding": "LP-positive exclusion and reaction window",
+      "status": "pass_after_fix",
+      "evidence": "The proposed detector still uses its 20-bar reversal scan as a candidate generator, but admission now additionally requires the actual ordinary_held_departure helper, with its existing 15-bar/1.5-ATR settings and filtered foreign-LP context. It does not claim that 1.5 ATR is an author-defined universal inflection threshold."
+    },
+    {
+      "finding": "Causal event availability",
+      "status": "bounded_pass",
+      "evidence": "Parent confirmation must precede the new origin. The context requires the next closed bar. Final validation uses only the prefix ending at confirmation and filters event known_index, plus PN known_index and known_at_ms. The closed D1 wrapper uses UTC open plus one day. Two actual native anchor-prefix transitions were checked independently."
+    },
+    {
+      "finding": "Same-area replacement protections",
+      "status": "pass_for_local_replacement_branch",
+      "evidence": "The replacement branch requires a higher score, no reduction in exact-price votes, and no reinforced-round or existing confirmed-inflection winner. These protections apply to this branch, not to every possible later minimum-spacing interaction."
+    }
+  ],
+  "actual_full_result_reviewed": {
+    "candidate_count_before": 546,
+    "candidate_count_after": 546,
+    "selected_before": 25,
+    "selected_after": 24,
+    "selected_removed": [
+      107134.3,
+      108850.0
+    ],
+    "selected_added": [
+      107432.6
+    ],
+    "protected_preserved": {
+      "123742.2": true,
+      "125849.7": true,
+      "94000.0": true,
+      "81787.0": true,
+      "117896.7": true,
+      "58042.6": true
+    },
+    "rejected_neighbors_stay_rejected": {
+      "119844.9": true,
+      "120321.0": true,
+      "117374.5": true,
+      "116998.0": true
+    },
+    "target": {
+      "107432.6": {
+        "decision": "kept",
+        "reasons": [],
+        "strength_score": 11.46271435194609,
+        "confirmed_inflection": true,
+        "representative_price": null
+      },
+      "107134.3": {
+        "decision": "rejected",
+        "reasons": [
+          "same_area_stronger_current_leg_origin"
+        ],
+        "strength_score": 9.401423159509255,
+        "confirmed_inflection": false,
+        "representative_price": 107432.6
+      }
+    },
+    "runtime_unchanged": true,
+    "elapsed_seconds": 40.74639209965244,
+    "production_promoted": false,
+    "all_preselection_geometry_identical_to_baseline": true
+  },
+  "changed_decisions": [
+    {
+      "price": 107134.3,
+      "before": "kept",
+      "after": "rejected",
+      "reasons": [
+        "same_area_stronger_current_leg_origin"
+      ]
+    },
+    {
+      "price": 107432.6,
+      "before": "rejected",
+      "after": "kept",
+      "reasons": []
+    },
+    {
+      "price": 108850.0,
+      "before": "kept",
+      "after": "rejected",
+      "reasons": [
+        "too_close_to_stronger_level"
+      ]
+    }
+  ],
+  "actual_own_origin_validations": [
+    {
+      "price": 111950.0,
+      "origin_global_index": 284,
+      "origin_bar_open_UTC": "2025-08-02T00:00:00Z",
+      "confirmation_global_index": 292,
+      "confirmation_bar_open_UTC": "2025-08-10T00:00:00Z",
+      "confirmation_available_UTC": "2025-08-11T00:00:00+00:00",
+      "parent_index": 265,
+      "parent_confirmation_index": 283,
+      "own_contact_known_index": 284,
+      "prefix_validation": {
+        "known_index": 292,
+        "ordinary_reaction_atr": 2.12898762107783,
+        "LP_positive_gain_excluded": 1629.1000000000058,
+        "context_known_index": 292,
+        "known_at_ms": 1754870400000,
+        "context_events_count": 42,
+        "ordinary_contact_known_index": 284,
+        "reaction_window_bars": 15,
+        "threshold_ATR": 1.5,
+        "origin_is_ordinary_contact": true
+      },
+      "manual_LP_step_audit": [
+        {
+          "global_index": 285,
+          "bar_open_UTC": "2025-08-03T00:00:00Z",
+          "positive_gain_excluded": 1629.1000000000058
+        }
+      ],
+      "ordinary_ATR_recomputed": 2.12898762107783,
+      "ordinary_strength_before_feature": 10.602776378099211,
+      "old_strength_score": 10.602776378099213,
+      "old_channel_context": null,
+      "new_channel_context": null,
+      "decision": "rejected"
+    },
+    {
+      "price": 107432.6,
+      "origin_global_index": 311,
+      "origin_bar_open_UTC": "2025-08-29T00:00:00Z",
+      "confirmation_global_index": 324,
+      "confirmation_bar_open_UTC": "2025-09-11T00:00:00Z",
+      "confirmation_available_UTC": "2025-09-12T00:00:00+00:00",
+      "parent_index": 295,
+      "parent_confirmation_index": 300,
+      "own_contact_known_index": 311,
+      "prefix_validation": {
+        "known_index": 324,
+        "ordinary_reaction_atr": 1.8329300514532092,
+        "LP_positive_gain_excluded": 1417.199999999997,
+        "context_known_index": 324,
+        "known_at_ms": 1757635200000,
+        "context_events_count": 53,
+        "ordinary_contact_known_index": 311,
+        "reaction_window_bars": 15,
+        "threshold_ATR": 1.5,
+        "origin_is_ordinary_contact": true
+      },
+      "manual_LP_step_audit": [
+        {
+          "global_index": 312,
+          "bar_open_UTC": "2025-08-30T00:00:00Z",
+          "positive_gain_excluded": 425.3999999999942
+        },
+        {
+          "global_index": 314,
+          "bar_open_UTC": "2025-09-01T00:00:00Z",
+          "positive_gain_excluded": 991.8000000000029
+        }
+      ],
+      "ordinary_ATR_recomputed": 1.8329300514532092,
+      "ordinary_strength_before_feature": 6.96271435194609,
+      "old_strength_score": 6.962714351946091,
+      "old_channel_context": null,
+      "new_channel_context": null,
+      "decision": "kept"
+    }
+  ],
+  "independent_executed_checks": {
+    "preselection_geometry_identity": {
+      "count": 546,
+      "passed": true
+    },
+    "native_anchor_closed_prefix": [
+      {
+        "price": 111950.0,
+        "origin_local_index": 132,
+        "confirming_local_index": 140,
+        "closed_count140_anchor_present": false,
+        "closed_count141_anchor_present": true,
+        "ordinary_ATR": 2.12898762107783,
+        "note": "Native proposed-anchor stage only; full profile/LP lineage discovery was not replayed by this probe."
+      },
+      {
+        "price": 107432.6,
+        "origin_local_index": 159,
+        "confirming_local_index": 172,
+        "closed_count172_anchor_present": false,
+        "closed_count173_anchor_present": true,
+        "ordinary_ATR": 1.8329300514532092,
+        "note": "Native proposed-anchor stage only; full profile/LP lineage discovery was not replayed by this probe."
+      }
+    ],
+    "synthetic_foreign_LP": {
+      "passed": true,
+      "own_level": 100.0,
+      "own_kind": "H",
+      "foreign_level": 99.94,
+      "foreign_LP_wick": 99.98,
+      "own_level_pierced": false,
+      "positive_step_from_foreign_LP": 1.75,
+      "without_external_event": {
+        "known_index": 2,
+        "ordinary_reaction_ATR": 1.9000000000000057
+      },
+      "with_known_external_event": null,
+      "with_future_unknown_event": "same result as no event",
+      "method": "Executed actual ordinary_held_departure and contextual_entry_events using four synthetic closed bars and StructureParams. The imported module was not modified."
+    },
+    "synthetic_late_channel": {
+      "passed": true,
+      "ordinary_interior_score": 5.0,
+      "feature_boosted_score": 9.5,
+      "ordinary_boundary_scores": [
+        8.0,
+        8.0
+      ],
+      "own_feature_internal_context_preserved": true,
+      "baseline_inflection_exemption_preserved": true,
+      "base_scores_assignment": "{price: admission_scores[price] for price in scores}",
+      "method": "Executed the actual internal-channel list-comprehension AST with synthetic records; verified its base_scores assignment reads admission_scores."
+    },
+    "manual_actual_LP_accounting": {
+      "passed": true,
+      "Aug29_positive_steps": [
+        425.3999999999942,
+        991.8000000000029
+      ],
+      "Aug29_total": 1417.199999999997,
+      "Aug2_positive_steps": [
+        1629.1000000000058
+      ],
+      "Aug2_total": 1629.1000000000058,
+      "comparison": "Both independently summed values match the proposed reaction and the final closed-prefix ordinary validation."
+    }
+  },
+  "limits_and_followup": [
+    "This corpus contains two newly classified own origins; only 107432.6 is selected. 111950 remains rejected against existing 111968. This is a small learned-context comparison, not a blind generalization test.",
+    "Selected count changes from25 to24: May19 high107134.3 is replaced by Aug29 low107432.6, and108850 loses the existing1.5-percent spacing comparison. The latter is an observable indirect selection effect, not evidence that its originating bar became invalid.",
+    "Same-area round/exact/inflection protection does not make these classes universally immune to final spacing. Keep the actual protected-level result separate from a universal guarantee.",
+    "Raw candidate generation still uses existing engineering horizons, efficiency exceptions and lifecycle rules. Closed-prefix checks here cover the two actual anchor transitions, not exhaustive replay of the entire automatic origin/PN graph.",
+    "The full-chart own witness can carry later descriptive limit_confirmations. Availability of its classification is bounded by the recorded confirming close and the separate closed_ordinary_departure_validation; do not backdate the full descriptive metadata.",
+    "No new trading rule, order path, ATR formula, PN definition, or production model was approved by this review."
+  ],
+  "source_bindings": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate_own/engine/current_leg_context.py",
+      "sha256": "f9c88ba4e883deea65b508c27f3f99ea5042113a2c39fab3f6ca8be2b1d590d5"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate_own/engine/level_discovery.py",
+      "sha256": "2d2a786a554495682926bd5e42c394e4cd4c889bcd64734c94a82842ee40e876"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate_own/engine/level_selection.py",
+      "sha256": "858f5d2ca34bf35294923cccbcca6f9203262c53e15b71c1606a2410b59623d4"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate_own/engine/level_structure.py",
+      "sha256": "dbe306af6ff3c11c9ce4519b7d39ec2d9146880b3d8a8f356ce1f78f56e3acf8"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate_own/snapshot.py",
+      "sha256": "97f1a817a35780ad446d65f27d9057c3317ec4e12a596ba6928b62597970e2d8"
+    },
+    {
+      "path": "knowledge_bot/author_bar_progression.py",
+      "sha256": "01ed8e861a3a06b15a91e22e027c4b5f03c6e5278cc323b763b9e66aec24e159"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/preselection.json",
+      "sha256": "03dd23a697cb28e7a0be3e35443f57133ed7f4b02adaa2abe4e2b305af13671e"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/snapshot.json",
+      "sha256": "83a9965988679f13b1b8fa677b0d875d48b722980efa82c4e9d7107d3e84ab0c"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/own_origin/preselection.json",
+      "sha256": "03dd23a697cb28e7a0be3e35443f57133ed7f4b02adaa2abe4e2b305af13671e"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/own_origin/snapshot.json",
+      "sha256": "a1b89172229c4c4566ff119e432a9fe0cfa03110efd2958e9200723c61f4faf9"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/own_origin/result.json",
+      "sha256": "5d1c02866e2e9140da432f2cb9ca6c04fdef2aa4395759646494aec06b4bd484"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/own_origin/changed_decisions.json",
+      "sha256": "23b3c807be1a480feffd2e311a734395451f3d81c01b5cc3e7c70d5b576e0bcf"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/own_origin/all_changed_records.json",
+      "sha256": "0955e29845256a80fa71b41cdd284a3e40a2218dd40ec3fbb2c8c22c60a9980f"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/own_origin/exact_pair_evaluation.json",
+      "sha256": "18dbf0046608c627520fd4bb97d0966f8b6f4bc900606abdc21248788bd15db4"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/primary_review.json",
+      "sha256": "40039486bd970ac78444afae46249a22f72b86afa3015c613b6d9dce14f452e3"
+    }
+  ],
+  "reviewer_code_edits": false,
+  "reviewer_full_discovery_run": false,
+  "runtime_changed_by_reviewer": false,
+  "production_promotion_authorized": false
+}

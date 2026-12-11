@@ -1,0 +1,1939 @@
+{
+  "all_checks_passed": true,
+  "test_process_exit_code": 0,
+  "focused_tests": 19,
+  "actual_public_base_calls": 7,
+  "model_sha256": "00f70deddf7b287e7993919d8bed2732e9972f0c9597f230f47d74fc8db4597c",
+  "production_installed": false,
+  "state_or_labels_or_weights_changed": false,
+  "results": [
+    {
+      "scenario_id": 74,
+      "utc": "2026-03-16T02:00:00+00:00",
+      "price": 92.08,
+      "baseline_action": "wait",
+      "revised_action": "wait",
+      "execution_signal": false,
+      "rule": {
+        "rule_version": "source_bound_explicit_observed_H1_entry_family_v1",
+        "applies": true,
+        "execution_signal": false,
+        "review": {
+          "entry_family": "closed_H1_body_breakout",
+          "direction": "long",
+          "daily_known_at_ms": 1773619200000,
+          "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_tvx_corrections_20260928.json",
+          "source_sha256": "7830c9804bca12397f4f867cbc56975f105b8e3f8f98b5212547fdfa40cb757c",
+          "source_quote": "после закрытия дневки дожидаемся пробоя уровня и заходим после его закрытия (твх – начало бара в 4:00)",
+          "explicit_author_supervision": true,
+          "source_bytes_verification_required_by_caller": true,
+          "supplies_H1_arming_time": false,
+          "supplies_future_H1_OHLC": false,
+          "automatic_family_selector": false,
+          "adds_D1_vote": false
+        },
+        "entry_family": "closed_H1_body_breakout",
+        "direction": "long",
+        "original_D1_known_at_ms": 1773619200000,
+        "deadline_ms": 1773727200000,
+        "observed_at_ms": 1773626400000,
+        "prerequisite_counts": {
+          "long": 1,
+          "short": 0
+        },
+        "prerequisite_votes_changed": false,
+        "previous_action": "wait",
+        "previous_selected_setup": "learned_rejection_or_continuation_readiness",
+        "model_probabilities_changed": false,
+        "trigger_latched": false,
+        "final_daily_direction_guard_required": true,
+        "expiry_clock_reset": false,
+        "deduplication_policy": "unchanged_external_consume_once",
+        "exact_fill_assumed": false,
+        "automatic_order_execution_allowed": false,
+        "prior_ATR_chop": {
+          "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+          "direction": "long",
+          "daily_close_time_ms": 1773619200000,
+          "decision_time_ms": 1773626400000,
+          "applies": false,
+          "block_ATR_entry": false,
+          "episode_start_ms": 1773612000000,
+          "approach": {
+            "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+            "direction": "long",
+            "level": 92.25733349509859,
+            "decision_time_ms": 1773619200000,
+            "blocked": true,
+            "status": "waiting_for_chop_end",
+            "approach_origin": {
+              "price": 87.85,
+              "time_ms": 1773601200000,
+              "atr": 0.7219999999999971,
+              "established_by": "opposite_bar_half_atr"
+            },
+            "initial_distance_atr": 6.10434002091221,
+            "first_contact": {
+              "bar_open_time_ms": 1773612000000,
+              "known_at_ms": 1773615600000,
+              "origin": {
+                "price": 87.85,
+                "time_ms": 1773601200000,
+                "atr": 0.7219999999999971,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 6.10434002091221,
+              "skipped": true
+            },
+            "qualifying_pullback": null,
+            "chop_active": true,
+            "chop_end_time_ms": null,
+            "full_bar_confirmation_time_ms": null,
+            "repeat_touch_armed": false,
+            "trigger_armed": false,
+            "last_contact_known_at_ms": 1773615600000,
+            "events": [
+              {
+                "event": "first_contact_observed",
+                "bar_open_time_ms": 1773612000000,
+                "known_at_ms": 1773615600000,
+                "origin": {
+                  "price": 87.85,
+                  "time_ms": 1773601200000,
+                  "atr": 0.7219999999999971,
+                  "established_by": "opposite_bar_half_atr"
+                },
+                "initial_distance_atr": 6.10434002091221,
+                "skipped": true
+              }
+            ],
+            "pullback_measure": "body",
+            "pullback_threshold_atr": 0.5,
+            "extended_threshold_atr": 1.0,
+            "origin_is_exact_author_accumulation_boundary": false,
+            "exact_intrabar_execution_known": false
+          },
+          "prior_ATR_hits": [],
+          "prior_ATR_reached": false,
+          "unresolved_chop_at_D1": true,
+          "extended_approach": true,
+          "released_at_ms": null,
+          "release_side": null,
+          "level_bounds": [
+            92.21446459387431,
+            92.30022232532959
+          ],
+          "context_frozen_at_D1": true,
+          "previous_ATR_recalculated_with_later_value": false,
+          "episode_boundary_is_research_convention": true,
+          "exact_intrabar_hit_time_known": false,
+          "automatic_order_execution_allowed": false,
+          "episode_boundary": {
+            "bar_open_time_ms": 1773608400000,
+            "known_at_ms": 1773612000000,
+            "side": "incoming"
+          },
+          "status": "no_extended_unresolved_chop_with_prior_ATR"
+        },
+        "closed_body_observation": {
+          "confirmed": false,
+          "status": "wait_eligible_closed_H1_body_breakout",
+          "frozen_D1_approach": {
+            "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+            "direction": "long",
+            "daily_close_time_ms": 1773619200000,
+            "decision_time_ms": 1773619200000,
+            "applies": false,
+            "block_ATR_entry": false,
+            "episode_start_ms": 1773612000000,
+            "approach": {
+              "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+              "direction": "long",
+              "level": 92.25733349509859,
+              "decision_time_ms": 1773619200000,
+              "blocked": true,
+              "status": "waiting_for_chop_end",
+              "approach_origin": {
+                "price": 87.85,
+                "time_ms": 1773601200000,
+                "atr": 0.7219999999999971,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 6.10434002091221,
+              "first_contact": {
+                "bar_open_time_ms": 1773612000000,
+                "known_at_ms": 1773615600000,
+                "origin": {
+                  "price": 87.85,
+                  "time_ms": 1773601200000,
+                  "atr": 0.7219999999999971,
+                  "established_by": "opposite_bar_half_atr"
+                },
+                "initial_distance_atr": 6.10434002091221,
+                "skipped": true
+              },
+              "qualifying_pullback": null,
+              "chop_active": true,
+              "chop_end_time_ms": null,
+              "full_bar_confirmation_time_ms": null,
+              "repeat_touch_armed": false,
+              "trigger_armed": false,
+              "last_contact_known_at_ms": 1773615600000,
+              "events": [
+                {
+                  "event": "first_contact_observed",
+                  "bar_open_time_ms": 1773612000000,
+                  "known_at_ms": 1773615600000,
+                  "origin": {
+                    "price": 87.85,
+                    "time_ms": 1773601200000,
+                    "atr": 0.7219999999999971,
+                    "established_by": "opposite_bar_half_atr"
+                  },
+                  "initial_distance_atr": 6.10434002091221,
+                  "skipped": true
+                }
+              ],
+              "pullback_measure": "body",
+              "pullback_threshold_atr": 0.5,
+              "extended_threshold_atr": 1.0,
+              "origin_is_exact_author_accumulation_boundary": false,
+              "exact_intrabar_execution_known": false
+            },
+            "prior_ATR_hits": [],
+            "prior_ATR_reached": false,
+            "unresolved_chop_at_D1": true,
+            "extended_approach": true,
+            "released_at_ms": null,
+            "release_side": null,
+            "level_bounds": [
+              92.21446459387431,
+              92.30022232532959
+            ],
+            "context_frozen_at_D1": true,
+            "previous_ATR_recalculated_with_later_value": false,
+            "episode_boundary_is_research_convention": true,
+            "exact_intrabar_hit_time_known": false,
+            "automatic_order_execution_allowed": false,
+            "episode_boundary": {
+              "bar_open_time_ms": 1773608400000,
+              "known_at_ms": 1773612000000,
+              "side": "incoming"
+            },
+            "status": "no_extended_unresolved_chop_with_prior_ATR"
+          }
+        },
+        "status": "wait_eligible_closed_H1_body_breakout"
+      }
+    },
+    {
+      "scenario_id": 74,
+      "utc": "2026-03-16T03:00:00+00:00",
+      "price": 91.46,
+      "baseline_action": "wait",
+      "revised_action": "wait",
+      "execution_signal": false,
+      "rule": {
+        "rule_version": "source_bound_explicit_observed_H1_entry_family_v1",
+        "applies": true,
+        "execution_signal": false,
+        "review": {
+          "entry_family": "closed_H1_body_breakout",
+          "direction": "long",
+          "daily_known_at_ms": 1773619200000,
+          "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_tvx_corrections_20260928.json",
+          "source_sha256": "7830c9804bca12397f4f867cbc56975f105b8e3f8f98b5212547fdfa40cb757c",
+          "source_quote": "после закрытия дневки дожидаемся пробоя уровня и заходим после его закрытия (твх – начало бара в 4:00)",
+          "explicit_author_supervision": true,
+          "source_bytes_verification_required_by_caller": true,
+          "supplies_H1_arming_time": false,
+          "supplies_future_H1_OHLC": false,
+          "automatic_family_selector": false,
+          "adds_D1_vote": false
+        },
+        "entry_family": "closed_H1_body_breakout",
+        "direction": "long",
+        "original_D1_known_at_ms": 1773619200000,
+        "deadline_ms": 1773727200000,
+        "observed_at_ms": 1773630000000,
+        "prerequisite_counts": {
+          "long": 1,
+          "short": 0
+        },
+        "prerequisite_votes_changed": false,
+        "previous_action": "wait",
+        "previous_selected_setup": "learned_rejection_or_continuation_readiness",
+        "model_probabilities_changed": false,
+        "trigger_latched": false,
+        "final_daily_direction_guard_required": true,
+        "expiry_clock_reset": false,
+        "deduplication_policy": "unchanged_external_consume_once",
+        "exact_fill_assumed": false,
+        "automatic_order_execution_allowed": false,
+        "prior_ATR_chop": {
+          "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+          "direction": "long",
+          "daily_close_time_ms": 1773619200000,
+          "decision_time_ms": 1773630000000,
+          "applies": false,
+          "block_ATR_entry": false,
+          "episode_start_ms": 1773612000000,
+          "approach": {
+            "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+            "direction": "long",
+            "level": 92.25733349509859,
+            "decision_time_ms": 1773619200000,
+            "blocked": true,
+            "status": "waiting_for_chop_end",
+            "approach_origin": {
+              "price": 87.85,
+              "time_ms": 1773601200000,
+              "atr": 0.7219999999999971,
+              "established_by": "opposite_bar_half_atr"
+            },
+            "initial_distance_atr": 6.10434002091221,
+            "first_contact": {
+              "bar_open_time_ms": 1773612000000,
+              "known_at_ms": 1773615600000,
+              "origin": {
+                "price": 87.85,
+                "time_ms": 1773601200000,
+                "atr": 0.7219999999999971,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 6.10434002091221,
+              "skipped": true
+            },
+            "qualifying_pullback": null,
+            "chop_active": true,
+            "chop_end_time_ms": null,
+            "full_bar_confirmation_time_ms": null,
+            "repeat_touch_armed": false,
+            "trigger_armed": false,
+            "last_contact_known_at_ms": 1773615600000,
+            "events": [
+              {
+                "event": "first_contact_observed",
+                "bar_open_time_ms": 1773612000000,
+                "known_at_ms": 1773615600000,
+                "origin": {
+                  "price": 87.85,
+                  "time_ms": 1773601200000,
+                  "atr": 0.7219999999999971,
+                  "established_by": "opposite_bar_half_atr"
+                },
+                "initial_distance_atr": 6.10434002091221,
+                "skipped": true
+              }
+            ],
+            "pullback_measure": "body",
+            "pullback_threshold_atr": 0.5,
+            "extended_threshold_atr": 1.0,
+            "origin_is_exact_author_accumulation_boundary": false,
+            "exact_intrabar_execution_known": false
+          },
+          "prior_ATR_hits": [],
+          "prior_ATR_reached": false,
+          "unresolved_chop_at_D1": true,
+          "extended_approach": true,
+          "released_at_ms": null,
+          "release_side": null,
+          "level_bounds": [
+            92.21446459387431,
+            92.30022232532959
+          ],
+          "context_frozen_at_D1": true,
+          "previous_ATR_recalculated_with_later_value": false,
+          "episode_boundary_is_research_convention": true,
+          "exact_intrabar_hit_time_known": false,
+          "automatic_order_execution_allowed": false,
+          "episode_boundary": {
+            "bar_open_time_ms": 1773608400000,
+            "known_at_ms": 1773612000000,
+            "side": "incoming"
+          },
+          "status": "no_extended_unresolved_chop_with_prior_ATR"
+        },
+        "closed_body_observation": {
+          "confirmed": false,
+          "status": "wait_eligible_closed_H1_body_breakout",
+          "frozen_D1_approach": {
+            "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+            "direction": "long",
+            "daily_close_time_ms": 1773619200000,
+            "decision_time_ms": 1773619200000,
+            "applies": false,
+            "block_ATR_entry": false,
+            "episode_start_ms": 1773612000000,
+            "approach": {
+              "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+              "direction": "long",
+              "level": 92.25733349509859,
+              "decision_time_ms": 1773619200000,
+              "blocked": true,
+              "status": "waiting_for_chop_end",
+              "approach_origin": {
+                "price": 87.85,
+                "time_ms": 1773601200000,
+                "atr": 0.7219999999999971,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 6.10434002091221,
+              "first_contact": {
+                "bar_open_time_ms": 1773612000000,
+                "known_at_ms": 1773615600000,
+                "origin": {
+                  "price": 87.85,
+                  "time_ms": 1773601200000,
+                  "atr": 0.7219999999999971,
+                  "established_by": "opposite_bar_half_atr"
+                },
+                "initial_distance_atr": 6.10434002091221,
+                "skipped": true
+              },
+              "qualifying_pullback": null,
+              "chop_active": true,
+              "chop_end_time_ms": null,
+              "full_bar_confirmation_time_ms": null,
+              "repeat_touch_armed": false,
+              "trigger_armed": false,
+              "last_contact_known_at_ms": 1773615600000,
+              "events": [
+                {
+                  "event": "first_contact_observed",
+                  "bar_open_time_ms": 1773612000000,
+                  "known_at_ms": 1773615600000,
+                  "origin": {
+                    "price": 87.85,
+                    "time_ms": 1773601200000,
+                    "atr": 0.7219999999999971,
+                    "established_by": "opposite_bar_half_atr"
+                  },
+                  "initial_distance_atr": 6.10434002091221,
+                  "skipped": true
+                }
+              ],
+              "pullback_measure": "body",
+              "pullback_threshold_atr": 0.5,
+              "extended_threshold_atr": 1.0,
+              "origin_is_exact_author_accumulation_boundary": false,
+              "exact_intrabar_execution_known": false
+            },
+            "prior_ATR_hits": [],
+            "prior_ATR_reached": false,
+            "unresolved_chop_at_D1": true,
+            "extended_approach": true,
+            "released_at_ms": null,
+            "release_side": null,
+            "level_bounds": [
+              92.21446459387431,
+              92.30022232532959
+            ],
+            "context_frozen_at_D1": true,
+            "previous_ATR_recalculated_with_later_value": false,
+            "episode_boundary_is_research_convention": true,
+            "exact_intrabar_hit_time_known": false,
+            "automatic_order_execution_allowed": false,
+            "episode_boundary": {
+              "bar_open_time_ms": 1773608400000,
+              "known_at_ms": 1773612000000,
+              "side": "incoming"
+            },
+            "status": "no_extended_unresolved_chop_with_prior_ATR"
+          }
+        },
+        "status": "wait_eligible_closed_H1_body_breakout"
+      }
+    },
+    {
+      "scenario_id": 74,
+      "utc": "2026-03-16T04:00:00+00:00",
+      "price": 93.13,
+      "baseline_action": "wait",
+      "revised_action": "long",
+      "execution_signal": true,
+      "rule": {
+        "rule_version": "source_bound_explicit_observed_H1_entry_family_v1",
+        "applies": true,
+        "execution_signal": true,
+        "review": {
+          "entry_family": "closed_H1_body_breakout",
+          "direction": "long",
+          "daily_known_at_ms": 1773619200000,
+          "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_tvx_corrections_20260928.json",
+          "source_sha256": "7830c9804bca12397f4f867cbc56975f105b8e3f8f98b5212547fdfa40cb757c",
+          "source_quote": "после закрытия дневки дожидаемся пробоя уровня и заходим после его закрытия (твх – начало бара в 4:00)",
+          "explicit_author_supervision": true,
+          "source_bytes_verification_required_by_caller": true,
+          "supplies_H1_arming_time": false,
+          "supplies_future_H1_OHLC": false,
+          "automatic_family_selector": false,
+          "adds_D1_vote": false
+        },
+        "entry_family": "closed_H1_body_breakout",
+        "direction": "long",
+        "original_D1_known_at_ms": 1773619200000,
+        "deadline_ms": 1773727200000,
+        "observed_at_ms": 1773633600000,
+        "prerequisite_counts": {
+          "long": 1,
+          "short": 0
+        },
+        "prerequisite_votes_changed": false,
+        "previous_action": "wait",
+        "previous_selected_setup": "wait",
+        "model_probabilities_changed": false,
+        "trigger_latched": false,
+        "final_daily_direction_guard_required": true,
+        "expiry_clock_reset": false,
+        "deduplication_policy": "unchanged_external_consume_once",
+        "exact_fill_assumed": false,
+        "automatic_order_execution_allowed": false,
+        "prior_ATR_chop": {
+          "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+          "direction": "long",
+          "daily_close_time_ms": 1773619200000,
+          "decision_time_ms": 1773633600000,
+          "applies": false,
+          "block_ATR_entry": false,
+          "episode_start_ms": 1773612000000,
+          "approach": {
+            "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+            "direction": "long",
+            "level": 92.25733349509859,
+            "decision_time_ms": 1773619200000,
+            "blocked": true,
+            "status": "waiting_for_chop_end",
+            "approach_origin": {
+              "price": 87.85,
+              "time_ms": 1773601200000,
+              "atr": 0.7219999999999971,
+              "established_by": "opposite_bar_half_atr"
+            },
+            "initial_distance_atr": 6.10434002091221,
+            "first_contact": {
+              "bar_open_time_ms": 1773612000000,
+              "known_at_ms": 1773615600000,
+              "origin": {
+                "price": 87.85,
+                "time_ms": 1773601200000,
+                "atr": 0.7219999999999971,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 6.10434002091221,
+              "skipped": true
+            },
+            "qualifying_pullback": null,
+            "chop_active": true,
+            "chop_end_time_ms": null,
+            "full_bar_confirmation_time_ms": null,
+            "repeat_touch_armed": false,
+            "trigger_armed": false,
+            "last_contact_known_at_ms": 1773615600000,
+            "events": [
+              {
+                "event": "first_contact_observed",
+                "bar_open_time_ms": 1773612000000,
+                "known_at_ms": 1773615600000,
+                "origin": {
+                  "price": 87.85,
+                  "time_ms": 1773601200000,
+                  "atr": 0.7219999999999971,
+                  "established_by": "opposite_bar_half_atr"
+                },
+                "initial_distance_atr": 6.10434002091221,
+                "skipped": true
+              }
+            ],
+            "pullback_measure": "body",
+            "pullback_threshold_atr": 0.5,
+            "extended_threshold_atr": 1.0,
+            "origin_is_exact_author_accumulation_boundary": false,
+            "exact_intrabar_execution_known": false
+          },
+          "prior_ATR_hits": [],
+          "prior_ATR_reached": false,
+          "unresolved_chop_at_D1": true,
+          "extended_approach": true,
+          "released_at_ms": null,
+          "release_side": null,
+          "level_bounds": [
+            92.21446459387431,
+            92.30022232532959
+          ],
+          "context_frozen_at_D1": true,
+          "previous_ATR_recalculated_with_later_value": false,
+          "episode_boundary_is_research_convention": true,
+          "exact_intrabar_hit_time_known": false,
+          "automatic_order_execution_allowed": false,
+          "episode_boundary": {
+            "bar_open_time_ms": 1773608400000,
+            "known_at_ms": 1773612000000,
+            "side": "incoming"
+          },
+          "status": "no_extended_unresolved_chop_with_prior_ATR"
+        },
+        "closed_body_observation": {
+          "confirmed": true,
+          "status": "first_eligible_closed_H1_body_breakout",
+          "known_at_ms": 1773633600000,
+          "signal_bar": {
+            "open_time_ms": 1773630000000,
+            "close_time_ms": 1773633600000,
+            "open_time": "2026-03-16T03:00:00Z",
+            "close_time": "2026-03-16T04:00:00Z",
+            "open": 91.46,
+            "high": 93.93,
+            "low": 91.24,
+            "close": 93.13,
+            "volume": 1198260.8,
+            "turnover": 111478252.142
+          },
+          "eligibility_cutoff_ms": 1773630000000,
+          "before_trigger_bar": {
+            "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+            "direction": "long",
+            "level": 92.25733349509859,
+            "decision_time_ms": 1773630000000,
+            "blocked": false,
+            "status": "repeat_touch_armed",
+            "approach_origin": {
+              "price": 87.85,
+              "time_ms": 1773601200000,
+              "atr": 0.7219999999999971,
+              "established_by": "opposite_bar_half_atr"
+            },
+            "initial_distance_atr": 6.10434002091221,
+            "first_contact": {
+              "bar_open_time_ms": 1773612000000,
+              "known_at_ms": 1773615600000,
+              "origin": {
+                "price": 87.85,
+                "time_ms": 1773601200000,
+                "atr": 0.7219999999999971,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 6.10434002091221,
+              "skipped": true
+            },
+            "qualifying_pullback": null,
+            "chop_active": false,
+            "chop_end_time_ms": 1773626400000,
+            "full_bar_confirmation_time_ms": null,
+            "repeat_touch_armed": true,
+            "trigger_armed": true,
+            "last_contact_known_at_ms": 1773615600000,
+            "events": [
+              {
+                "event": "first_contact_observed",
+                "bar_open_time_ms": 1773612000000,
+                "known_at_ms": 1773615600000,
+                "origin": {
+                  "price": 87.85,
+                  "time_ms": 1773601200000,
+                  "atr": 0.7219999999999971,
+                  "established_by": "opposite_bar_half_atr"
+                },
+                "initial_distance_atr": 6.10434002091221,
+                "skipped": true
+              },
+              {
+                "event": "chop_ended_on_approach_side",
+                "known_at_ms": 1773626400000
+              }
+            ],
+            "pullback_measure": "body",
+            "pullback_threshold_atr": 0.5,
+            "extended_threshold_atr": 1.0,
+            "origin_is_exact_author_accumulation_boundary": false,
+            "exact_intrabar_execution_known": false
+          },
+          "frozen_D1_approach": {
+            "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+            "direction": "long",
+            "daily_close_time_ms": 1773619200000,
+            "decision_time_ms": 1773619200000,
+            "applies": false,
+            "block_ATR_entry": false,
+            "episode_start_ms": 1773612000000,
+            "approach": {
+              "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+              "direction": "long",
+              "level": 92.25733349509859,
+              "decision_time_ms": 1773619200000,
+              "blocked": true,
+              "status": "waiting_for_chop_end",
+              "approach_origin": {
+                "price": 87.85,
+                "time_ms": 1773601200000,
+                "atr": 0.7219999999999971,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 6.10434002091221,
+              "first_contact": {
+                "bar_open_time_ms": 1773612000000,
+                "known_at_ms": 1773615600000,
+                "origin": {
+                  "price": 87.85,
+                  "time_ms": 1773601200000,
+                  "atr": 0.7219999999999971,
+                  "established_by": "opposite_bar_half_atr"
+                },
+                "initial_distance_atr": 6.10434002091221,
+                "skipped": true
+              },
+              "qualifying_pullback": null,
+              "chop_active": true,
+              "chop_end_time_ms": null,
+              "full_bar_confirmation_time_ms": null,
+              "repeat_touch_armed": false,
+              "trigger_armed": false,
+              "last_contact_known_at_ms": 1773615600000,
+              "events": [
+                {
+                  "event": "first_contact_observed",
+                  "bar_open_time_ms": 1773612000000,
+                  "known_at_ms": 1773615600000,
+                  "origin": {
+                    "price": 87.85,
+                    "time_ms": 1773601200000,
+                    "atr": 0.7219999999999971,
+                    "established_by": "opposite_bar_half_atr"
+                  },
+                  "initial_distance_atr": 6.10434002091221,
+                  "skipped": true
+                }
+              ],
+              "pullback_measure": "body",
+              "pullback_threshold_atr": 0.5,
+              "extended_threshold_atr": 1.0,
+              "origin_is_exact_author_accumulation_boundary": false,
+              "exact_intrabar_execution_known": false
+            },
+            "prior_ATR_hits": [],
+            "prior_ATR_reached": false,
+            "unresolved_chop_at_D1": true,
+            "extended_approach": true,
+            "released_at_ms": null,
+            "release_side": null,
+            "level_bounds": [
+              92.21446459387431,
+              92.30022232532959
+            ],
+            "context_frozen_at_D1": true,
+            "previous_ATR_recalculated_with_later_value": false,
+            "episode_boundary_is_research_convention": true,
+            "exact_intrabar_hit_time_known": false,
+            "automatic_order_execution_allowed": false,
+            "episode_boundary": {
+              "bar_open_time_ms": 1773608400000,
+              "known_at_ms": 1773612000000,
+              "side": "incoming"
+            },
+            "status": "no_extended_unresolved_chop_with_prior_ATR"
+          },
+          "closed_price_piercing": {
+            "method": "author_level_fraction_piercing_003percent_v2",
+            "status": "breakout",
+            "direction": "long",
+            "level": 92.25733349509859,
+            "extreme": 93.13,
+            "signed_distance": 0.8726665049014031,
+            "signed_fraction": 0.009459047555799623,
+            "penetration_fraction": 0.009459047555799623,
+            "penetration_percent": 0.9459047555799623,
+            "breakout_confirmed": true,
+            "luft_confirmed": false,
+            "author_breakout_fraction": 0.0003,
+            "author_breakout_percent": 0.03,
+            "threshold_source": "explicit_author_confirmation_of_0_03_percent_boundary",
+            "bounds": {
+              "luft_max_fraction": 0.0003,
+              "breakout_min_fraction": 0.0003,
+              "lower_inclusive": false,
+              "upper_inclusive": true,
+              "intermediate_interval": null
+            },
+            "calibration": {
+              "luft": {
+                "level": 59081.4,
+                "extreme": 59065.8,
+                "piercing_direction": "short",
+                "original_fraction": 0.00026404249052998987,
+                "author_rounded_percent": 0.026
+              },
+              "breakout": {
+                "level": 633.6455279478943,
+                "extreme": 633.4,
+                "piercing_direction": "short",
+                "original_fraction": 0.0003874847009327881,
+                "author_rounded_percent": 0.039
+              },
+              "source": "historical_explicit_author_contrast_of_two_reviewed_price_examples",
+              "historical_examples_only": true,
+              "bound_prices_used_instead_of_rounded_percentages": false
+            },
+            "machine_comparison_absolute_fraction_tolerance": 1.7763568394002505e-15,
+            "intermediate_threshold_invented": false,
+            "ATR_used": false,
+            "complete_false_breakout_or_entry_classification": false
+          },
+          "trigger_bar_cannot_qualify_itself": true,
+          "first_eligible_event_latched": true
+        },
+        "observed_price": 93.13,
+        "level_band_held": true,
+        "observation_source": "observed_price_event",
+        "delayed_quote_cannot_redeem_old_close": true,
+        "ongoing_H1_extremes_used": false,
+        "trigger": "closed_H1_body_breakout",
+        "status": "closed_H1_body_breakout",
+        "setup_cycle": "1773532800000:0x1.7107826e86749p+6:long"
+      }
+    },
+    {
+      "scenario_id": 74,
+      "utc": "2026-03-16T05:00:00+00:00",
+      "price": 93.59,
+      "baseline_action": "long",
+      "revised_action": "long",
+      "execution_signal": true,
+      "rule": {
+        "rule_version": "source_bound_explicit_observed_H1_entry_family_v1",
+        "applies": false,
+        "execution_signal": false,
+        "review": {
+          "entry_family": "closed_H1_body_breakout",
+          "direction": "long",
+          "daily_known_at_ms": 1773619200000,
+          "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_tvx_corrections_20260928.json",
+          "source_sha256": "7830c9804bca12397f4f867cbc56975f105b8e3f8f98b5212547fdfa40cb757c",
+          "source_quote": "после закрытия дневки дожидаемся пробоя уровня и заходим после его закрытия (твх – начало бара в 4:00)",
+          "explicit_author_supervision": true,
+          "source_bytes_verification_required_by_caller": true,
+          "supplies_H1_arming_time": false,
+          "supplies_future_H1_OHLC": false,
+          "automatic_family_selector": false,
+          "adds_D1_vote": false
+        },
+        "entry_family": "closed_H1_body_breakout",
+        "direction": "long",
+        "original_D1_known_at_ms": 1773619200000,
+        "deadline_ms": 1773727200000,
+        "observed_at_ms": 1773637200000,
+        "prerequisite_counts": {
+          "long": 1,
+          "short": 0
+        },
+        "prerequisite_votes_changed": false,
+        "previous_action": "long",
+        "previous_selected_setup": "pre_daily_chop_full_bar_confirmation",
+        "model_probabilities_changed": false,
+        "trigger_latched": false,
+        "final_daily_direction_guard_required": true,
+        "expiry_clock_reset": false,
+        "deduplication_policy": "unchanged_external_consume_once",
+        "exact_fill_assumed": false,
+        "automatic_order_execution_allowed": false,
+        "status": "existing_independent_execution_preserved"
+      }
+    },
+    {
+      "scenario_id": 74,
+      "utc": "2026-03-16T04:01:00+00:00",
+      "price": 93.13,
+      "baseline_action": "wait",
+      "revised_action": "wait",
+      "execution_signal": false,
+      "rule": {
+        "rule_version": "source_bound_explicit_observed_H1_entry_family_v1",
+        "applies": true,
+        "execution_signal": false,
+        "review": {
+          "entry_family": "closed_H1_body_breakout",
+          "direction": "long",
+          "daily_known_at_ms": 1773619200000,
+          "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_tvx_corrections_20260928.json",
+          "source_sha256": "7830c9804bca12397f4f867cbc56975f105b8e3f8f98b5212547fdfa40cb757c",
+          "source_quote": "после закрытия дневки дожидаемся пробоя уровня и заходим после его закрытия (твх – начало бара в 4:00)",
+          "explicit_author_supervision": true,
+          "source_bytes_verification_required_by_caller": true,
+          "supplies_H1_arming_time": false,
+          "supplies_future_H1_OHLC": false,
+          "automatic_family_selector": false,
+          "adds_D1_vote": false
+        },
+        "entry_family": "closed_H1_body_breakout",
+        "direction": "long",
+        "original_D1_known_at_ms": 1773619200000,
+        "deadline_ms": 1773727200000,
+        "observed_at_ms": 1773633660000,
+        "prerequisite_counts": {
+          "long": 1,
+          "short": 0
+        },
+        "prerequisite_votes_changed": false,
+        "previous_action": "wait",
+        "previous_selected_setup": "wait",
+        "model_probabilities_changed": false,
+        "trigger_latched": false,
+        "final_daily_direction_guard_required": true,
+        "expiry_clock_reset": false,
+        "deduplication_policy": "unchanged_external_consume_once",
+        "exact_fill_assumed": false,
+        "automatic_order_execution_allowed": false,
+        "prior_ATR_chop": {
+          "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+          "direction": "long",
+          "daily_close_time_ms": 1773619200000,
+          "decision_time_ms": 1773633600000,
+          "applies": false,
+          "block_ATR_entry": false,
+          "episode_start_ms": 1773612000000,
+          "approach": {
+            "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+            "direction": "long",
+            "level": 92.25733349509859,
+            "decision_time_ms": 1773619200000,
+            "blocked": true,
+            "status": "waiting_for_chop_end",
+            "approach_origin": {
+              "price": 87.85,
+              "time_ms": 1773601200000,
+              "atr": 0.7219999999999971,
+              "established_by": "opposite_bar_half_atr"
+            },
+            "initial_distance_atr": 6.10434002091221,
+            "first_contact": {
+              "bar_open_time_ms": 1773612000000,
+              "known_at_ms": 1773615600000,
+              "origin": {
+                "price": 87.85,
+                "time_ms": 1773601200000,
+                "atr": 0.7219999999999971,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 6.10434002091221,
+              "skipped": true
+            },
+            "qualifying_pullback": null,
+            "chop_active": true,
+            "chop_end_time_ms": null,
+            "full_bar_confirmation_time_ms": null,
+            "repeat_touch_armed": false,
+            "trigger_armed": false,
+            "last_contact_known_at_ms": 1773615600000,
+            "events": [
+              {
+                "event": "first_contact_observed",
+                "bar_open_time_ms": 1773612000000,
+                "known_at_ms": 1773615600000,
+                "origin": {
+                  "price": 87.85,
+                  "time_ms": 1773601200000,
+                  "atr": 0.7219999999999971,
+                  "established_by": "opposite_bar_half_atr"
+                },
+                "initial_distance_atr": 6.10434002091221,
+                "skipped": true
+              }
+            ],
+            "pullback_measure": "body",
+            "pullback_threshold_atr": 0.5,
+            "extended_threshold_atr": 1.0,
+            "origin_is_exact_author_accumulation_boundary": false,
+            "exact_intrabar_execution_known": false
+          },
+          "prior_ATR_hits": [],
+          "prior_ATR_reached": false,
+          "unresolved_chop_at_D1": true,
+          "extended_approach": true,
+          "released_at_ms": null,
+          "release_side": null,
+          "level_bounds": [
+            92.21446459387431,
+            92.30022232532959
+          ],
+          "context_frozen_at_D1": true,
+          "previous_ATR_recalculated_with_later_value": false,
+          "episode_boundary_is_research_convention": true,
+          "exact_intrabar_hit_time_known": false,
+          "automatic_order_execution_allowed": false,
+          "episode_boundary": {
+            "bar_open_time_ms": 1773608400000,
+            "known_at_ms": 1773612000000,
+            "side": "incoming"
+          },
+          "status": "no_extended_unresolved_chop_with_prior_ATR"
+        },
+        "closed_body_observation": {
+          "confirmed": true,
+          "status": "first_eligible_closed_H1_body_breakout",
+          "known_at_ms": 1773633600000,
+          "signal_bar": {
+            "open_time_ms": 1773630000000,
+            "close_time_ms": 1773633600000,
+            "open_time": "2026-03-16T03:00:00Z",
+            "close_time": "2026-03-16T04:00:00Z",
+            "open": 91.46,
+            "high": 93.93,
+            "low": 91.24,
+            "close": 93.13,
+            "volume": 1198260.8,
+            "turnover": 111478252.142
+          },
+          "eligibility_cutoff_ms": 1773630000000,
+          "before_trigger_bar": {
+            "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+            "direction": "long",
+            "level": 92.25733349509859,
+            "decision_time_ms": 1773630000000,
+            "blocked": false,
+            "status": "repeat_touch_armed",
+            "approach_origin": {
+              "price": 87.85,
+              "time_ms": 1773601200000,
+              "atr": 0.7219999999999971,
+              "established_by": "opposite_bar_half_atr"
+            },
+            "initial_distance_atr": 6.10434002091221,
+            "first_contact": {
+              "bar_open_time_ms": 1773612000000,
+              "known_at_ms": 1773615600000,
+              "origin": {
+                "price": 87.85,
+                "time_ms": 1773601200000,
+                "atr": 0.7219999999999971,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 6.10434002091221,
+              "skipped": true
+            },
+            "qualifying_pullback": null,
+            "chop_active": false,
+            "chop_end_time_ms": 1773626400000,
+            "full_bar_confirmation_time_ms": null,
+            "repeat_touch_armed": true,
+            "trigger_armed": true,
+            "last_contact_known_at_ms": 1773615600000,
+            "events": [
+              {
+                "event": "first_contact_observed",
+                "bar_open_time_ms": 1773612000000,
+                "known_at_ms": 1773615600000,
+                "origin": {
+                  "price": 87.85,
+                  "time_ms": 1773601200000,
+                  "atr": 0.7219999999999971,
+                  "established_by": "opposite_bar_half_atr"
+                },
+                "initial_distance_atr": 6.10434002091221,
+                "skipped": true
+              },
+              {
+                "event": "chop_ended_on_approach_side",
+                "known_at_ms": 1773626400000
+              }
+            ],
+            "pullback_measure": "body",
+            "pullback_threshold_atr": 0.5,
+            "extended_threshold_atr": 1.0,
+            "origin_is_exact_author_accumulation_boundary": false,
+            "exact_intrabar_execution_known": false
+          },
+          "frozen_D1_approach": {
+            "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+            "direction": "long",
+            "daily_close_time_ms": 1773619200000,
+            "decision_time_ms": 1773619200000,
+            "applies": false,
+            "block_ATR_entry": false,
+            "episode_start_ms": 1773612000000,
+            "approach": {
+              "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+              "direction": "long",
+              "level": 92.25733349509859,
+              "decision_time_ms": 1773619200000,
+              "blocked": true,
+              "status": "waiting_for_chop_end",
+              "approach_origin": {
+                "price": 87.85,
+                "time_ms": 1773601200000,
+                "atr": 0.7219999999999971,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 6.10434002091221,
+              "first_contact": {
+                "bar_open_time_ms": 1773612000000,
+                "known_at_ms": 1773615600000,
+                "origin": {
+                  "price": 87.85,
+                  "time_ms": 1773601200000,
+                  "atr": 0.7219999999999971,
+                  "established_by": "opposite_bar_half_atr"
+                },
+                "initial_distance_atr": 6.10434002091221,
+                "skipped": true
+              },
+              "qualifying_pullback": null,
+              "chop_active": true,
+              "chop_end_time_ms": null,
+              "full_bar_confirmation_time_ms": null,
+              "repeat_touch_armed": false,
+              "trigger_armed": false,
+              "last_contact_known_at_ms": 1773615600000,
+              "events": [
+                {
+                  "event": "first_contact_observed",
+                  "bar_open_time_ms": 1773612000000,
+                  "known_at_ms": 1773615600000,
+                  "origin": {
+                    "price": 87.85,
+                    "time_ms": 1773601200000,
+                    "atr": 0.7219999999999971,
+                    "established_by": "opposite_bar_half_atr"
+                  },
+                  "initial_distance_atr": 6.10434002091221,
+                  "skipped": true
+                }
+              ],
+              "pullback_measure": "body",
+              "pullback_threshold_atr": 0.5,
+              "extended_threshold_atr": 1.0,
+              "origin_is_exact_author_accumulation_boundary": false,
+              "exact_intrabar_execution_known": false
+            },
+            "prior_ATR_hits": [],
+            "prior_ATR_reached": false,
+            "unresolved_chop_at_D1": true,
+            "extended_approach": true,
+            "released_at_ms": null,
+            "release_side": null,
+            "level_bounds": [
+              92.21446459387431,
+              92.30022232532959
+            ],
+            "context_frozen_at_D1": true,
+            "previous_ATR_recalculated_with_later_value": false,
+            "episode_boundary_is_research_convention": true,
+            "exact_intrabar_hit_time_known": false,
+            "automatic_order_execution_allowed": false,
+            "episode_boundary": {
+              "bar_open_time_ms": 1773608400000,
+              "known_at_ms": 1773612000000,
+              "side": "incoming"
+            },
+            "status": "no_extended_unresolved_chop_with_prior_ATR"
+          },
+          "closed_price_piercing": {
+            "method": "author_level_fraction_piercing_003percent_v2",
+            "status": "breakout",
+            "direction": "long",
+            "level": 92.25733349509859,
+            "extreme": 93.13,
+            "signed_distance": 0.8726665049014031,
+            "signed_fraction": 0.009459047555799623,
+            "penetration_fraction": 0.009459047555799623,
+            "penetration_percent": 0.9459047555799623,
+            "breakout_confirmed": true,
+            "luft_confirmed": false,
+            "author_breakout_fraction": 0.0003,
+            "author_breakout_percent": 0.03,
+            "threshold_source": "explicit_author_confirmation_of_0_03_percent_boundary",
+            "bounds": {
+              "luft_max_fraction": 0.0003,
+              "breakout_min_fraction": 0.0003,
+              "lower_inclusive": false,
+              "upper_inclusive": true,
+              "intermediate_interval": null
+            },
+            "calibration": {
+              "luft": {
+                "level": 59081.4,
+                "extreme": 59065.8,
+                "piercing_direction": "short",
+                "original_fraction": 0.00026404249052998987,
+                "author_rounded_percent": 0.026
+              },
+              "breakout": {
+                "level": 633.6455279478943,
+                "extreme": 633.4,
+                "piercing_direction": "short",
+                "original_fraction": 0.0003874847009327881,
+                "author_rounded_percent": 0.039
+              },
+              "source": "historical_explicit_author_contrast_of_two_reviewed_price_examples",
+              "historical_examples_only": true,
+              "bound_prices_used_instead_of_rounded_percentages": false
+            },
+            "machine_comparison_absolute_fraction_tolerance": 1.7763568394002505e-15,
+            "intermediate_threshold_invented": false,
+            "ATR_used": false,
+            "complete_false_breakout_or_entry_classification": false
+          },
+          "trigger_bar_cannot_qualify_itself": true,
+          "first_eligible_event_latched": true
+        },
+        "status": "closed_body_trigger_not_current_boundary"
+      }
+    },
+    {
+      "scenario_id": 380,
+      "utc": "2025-12-01T00:18:00+00:00",
+      "price": 0.24147,
+      "baseline_action": "wait",
+      "revised_action": "wait",
+      "execution_signal": false,
+      "rule": {
+        "rule_version": "source_bound_explicit_observed_H1_entry_family_v1",
+        "applies": true,
+        "execution_signal": false,
+        "review": {
+          "entry_family": "observed_one_H1_ATR_after_breakout",
+          "direction": "short",
+          "daily_known_at_ms": 1764547200000,
+          "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/scenario_entry_resume_20261009/case380/source_review.json",
+          "source_sha256": "a594f985e4e1fff3c2c25e820b5f62c0bbff0cc52b7f1029a56c7e7ea437f26f",
+          "source_quote": "ЗАКРЫТИЕ ДНЕВКИ / ТВХ: ПОСЛЕ ТОГО КАК БУДЕТ ПРОЙДЕН 1 АТР НА ЧАСОВИКЕ ПОСЛЕ ПРОБИТИЯ УРОВНЯ",
+          "explicit_author_supervision": true,
+          "source_bytes_verification_required_by_caller": true,
+          "supplies_H1_arming_time": false,
+          "supplies_future_H1_OHLC": false,
+          "automatic_family_selector": false,
+          "adds_D1_vote": false
+        },
+        "entry_family": "observed_one_H1_ATR_after_breakout",
+        "direction": "short",
+        "original_D1_known_at_ms": 1764547200000,
+        "deadline_ms": 1764655200000,
+        "observed_at_ms": 1764548280000,
+        "prerequisite_counts": {
+          "long": 0,
+          "short": 3
+        },
+        "prerequisite_votes_changed": false,
+        "previous_action": "wait",
+        "previous_selected_setup": "wait",
+        "model_probabilities_changed": false,
+        "trigger_latched": false,
+        "final_daily_direction_guard_required": true,
+        "expiry_clock_reset": false,
+        "deduplication_policy": "unchanged_external_consume_once",
+        "exact_fill_assumed": false,
+        "automatic_order_execution_allowed": false,
+        "prior_ATR_chop": {
+          "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+          "direction": "short",
+          "daily_close_time_ms": 1764547200000,
+          "decision_time_ms": 1764547200000,
+          "applies": false,
+          "block_ATR_entry": false,
+          "episode_start_ms": null,
+          "approach": null,
+          "prior_ATR_hits": [],
+          "prior_ATR_reached": false,
+          "unresolved_chop_at_D1": false,
+          "extended_approach": false,
+          "released_at_ms": null,
+          "release_side": null,
+          "level_bounds": [
+            0.24289941154416517,
+            0.24308304250226614
+          ],
+          "context_frozen_at_D1": true,
+          "previous_ATR_recalculated_with_later_value": false,
+          "episode_boundary_is_research_convention": true,
+          "exact_intrabar_hit_time_known": false,
+          "automatic_order_execution_allowed": false,
+          "episode_boundary": {
+            "bar_open_time_ms": 1764543600000,
+            "known_at_ms": 1764547200000,
+            "side": "incoming"
+          },
+          "status": "whole_H1_on_approach_side_ended_episode"
+        },
+        "closed_H1_ATR": {
+          "method": "author_pine_5_150_50_last_closed_bar_v1",
+          "value": 0.00160200000000002,
+          "interval_ms": 3600000,
+          "timeframe": "1H",
+          "as_of_close_time_ms": 1764547200000,
+          "evaluated_bar_open_time_ms": 1764543600000,
+          "evaluation": "last_closed_bar_not_next_unfinished_bar",
+          "period": 5,
+          "filter_lower": 0.5,
+          "filter_upper": 1.5,
+          "filter_enabled": true,
+          "branch": "previous_filter_passed_use_prior_slots_with_replacement",
+          "raw_last_five_mean": 0.0022200000000000162,
+          "slots": [
+            {
+              "slot": 1,
+              "nominal_bar_open_time_ms": 1764540000000,
+              "selected_bar_open_time_ms": 1764540000000,
+              "selected_bar_close_time_ms": 1764543600000,
+              "range": 0.0021400000000000308,
+              "replacement": false,
+              "selected_bar_filter_passed": true
+            },
+            {
+              "slot": 2,
+              "nominal_bar_open_time_ms": 1764536400000,
+              "selected_bar_open_time_ms": 1764536400000,
+              "selected_bar_close_time_ms": 1764540000000,
+              "range": 0.001590000000000008,
+              "replacement": false,
+              "selected_bar_filter_passed": true
+            },
+            {
+              "slot": 3,
+              "nominal_bar_open_time_ms": 1764532800000,
+              "selected_bar_open_time_ms": 1764532800000,
+              "selected_bar_close_time_ms": 1764536400000,
+              "range": 0.0019500000000000073,
+              "replacement": false,
+              "selected_bar_filter_passed": true
+            },
+            {
+              "slot": 4,
+              "nominal_bar_open_time_ms": 1764529200000,
+              "selected_bar_open_time_ms": 1764529200000,
+              "selected_bar_close_time_ms": 1764532800000,
+              "range": 0.0009500000000000064,
+              "replacement": false,
+              "selected_bar_filter_passed": true
+            },
+            {
+              "slot": 5,
+              "nominal_bar_open_time_ms": 1764525600000,
+              "selected_bar_open_time_ms": 1764525600000,
+              "selected_bar_close_time_ms": 1764529200000,
+              "range": 0.0013800000000000479,
+              "replacement": false,
+              "selected_bar_filter_passed": true
+            }
+          ],
+          "selected_bar_open_times_ms": [
+            1764540000000,
+            1764536400000,
+            1764532800000,
+            1764529200000,
+            1764525600000
+          ],
+          "selected_bar_ranges": [
+            0.0021400000000000308,
+            0.001590000000000008,
+            0.0019500000000000073,
+            0.0009500000000000064,
+            0.0013800000000000479
+          ],
+          "source_history_open_times_ms": [
+            1764511200000,
+            1764514800000,
+            1764518400000,
+            1764522000000,
+            1764525600000,
+            1764529200000,
+            1764532800000,
+            1764536400000,
+            1764540000000,
+            1764543600000
+          ],
+          "filter_observations": [
+            {
+              "bar_open_time_ms": 1764525600000,
+              "range": 0.0013800000000000479,
+              "own_five_range_mean": 0.0021179999999999975,
+              "passed": true
+            },
+            {
+              "bar_open_time_ms": 1764529200000,
+              "range": 0.0009500000000000064,
+              "own_five_range_mean": 0.001870000000000005,
+              "passed": true
+            },
+            {
+              "bar_open_time_ms": 1764532800000,
+              "range": 0.0019500000000000073,
+              "own_five_range_mean": 0.001876000000000011,
+              "passed": true
+            },
+            {
+              "bar_open_time_ms": 1764536400000,
+              "range": 0.001590000000000008,
+              "own_five_range_mean": 0.0017900000000000194,
+              "passed": true
+            },
+            {
+              "bar_open_time_ms": 1764540000000,
+              "range": 0.0021400000000000308,
+              "own_five_range_mean": 0.00160200000000002,
+              "passed": true
+            },
+            {
+              "bar_open_time_ms": 1764543600000,
+              "range": 0.0044700000000000295,
+              "own_five_range_mean": 0.0022200000000000162,
+              "passed": false
+            }
+          ],
+          "source": {
+            "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+            "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+            "author": "dmdman",
+            "license": "MPL-2.0",
+            "kind": "author_supplied_Pine_v4_defaults"
+          },
+          "positive_warmup": {
+            "required_closed_bars": 10,
+            "used_closed_bars": 10,
+            "consecutive": true,
+            "all_ranges_positive": true,
+            "startup_or_zero_range_fallback_supported": false
+          },
+          "unrounded_value": true,
+          "stop_multiplier_applied": false
+        },
+        "observed_price": 0.24147,
+        "current_directional_distance": 0.001521209676740659,
+        "threshold_price": 0.24138920967674063,
+        "threshold_met": false,
+        "level_band_held": true,
+        "current_price_piercing": {
+          "method": "author_level_fraction_piercing_003percent_v2",
+          "status": "breakout",
+          "direction": "short",
+          "level": 0.24299120967674065,
+          "extreme": 0.24147,
+          "signed_distance": 0.001521209676740659,
+          "signed_fraction": 0.006260348589417598,
+          "penetration_fraction": 0.006260348589417598,
+          "penetration_percent": 0.6260348589417598,
+          "breakout_confirmed": true,
+          "luft_confirmed": false,
+          "author_breakout_fraction": 0.0003,
+          "author_breakout_percent": 0.03,
+          "threshold_source": "explicit_author_confirmation_of_0_03_percent_boundary",
+          "bounds": {
+            "luft_max_fraction": 0.0003,
+            "breakout_min_fraction": 0.0003,
+            "lower_inclusive": false,
+            "upper_inclusive": true,
+            "intermediate_interval": null
+          },
+          "calibration": {
+            "luft": {
+              "level": 59081.4,
+              "extreme": 59065.8,
+              "piercing_direction": "short",
+              "original_fraction": 0.00026404249052998987,
+              "author_rounded_percent": 0.026
+            },
+            "breakout": {
+              "level": 633.6455279478943,
+              "extreme": 633.4,
+              "piercing_direction": "short",
+              "original_fraction": 0.0003874847009327881,
+              "author_rounded_percent": 0.039
+            },
+            "source": "historical_explicit_author_contrast_of_two_reviewed_price_examples",
+            "historical_examples_only": true,
+            "bound_prices_used_instead_of_rounded_percentages": false
+          },
+          "machine_comparison_absolute_fraction_tolerance": 1.7763568394002505e-15,
+          "intermediate_threshold_invented": false,
+          "ATR_used": false,
+          "complete_false_breakout_or_entry_classification": false
+        },
+        "ongoing_H1_extremes_used": false,
+        "status": "wait_current_quote_one_H1_ATR_beyond_level"
+      }
+    },
+    {
+      "scenario_id": 380,
+      "utc": "2025-12-01T00:19:00+00:00",
+      "price": 0.24118,
+      "baseline_action": "wait",
+      "revised_action": "short",
+      "execution_signal": true,
+      "rule": {
+        "rule_version": "source_bound_explicit_observed_H1_entry_family_v1",
+        "applies": true,
+        "execution_signal": true,
+        "review": {
+          "entry_family": "observed_one_H1_ATR_after_breakout",
+          "direction": "short",
+          "daily_known_at_ms": 1764547200000,
+          "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/scenario_entry_resume_20261009/case380/source_review.json",
+          "source_sha256": "a594f985e4e1fff3c2c25e820b5f62c0bbff0cc52b7f1029a56c7e7ea437f26f",
+          "source_quote": "ЗАКРЫТИЕ ДНЕВКИ / ТВХ: ПОСЛЕ ТОГО КАК БУДЕТ ПРОЙДЕН 1 АТР НА ЧАСОВИКЕ ПОСЛЕ ПРОБИТИЯ УРОВНЯ",
+          "explicit_author_supervision": true,
+          "source_bytes_verification_required_by_caller": true,
+          "supplies_H1_arming_time": false,
+          "supplies_future_H1_OHLC": false,
+          "automatic_family_selector": false,
+          "adds_D1_vote": false
+        },
+        "entry_family": "observed_one_H1_ATR_after_breakout",
+        "direction": "short",
+        "original_D1_known_at_ms": 1764547200000,
+        "deadline_ms": 1764655200000,
+        "observed_at_ms": 1764548340000,
+        "prerequisite_counts": {
+          "long": 0,
+          "short": 3
+        },
+        "prerequisite_votes_changed": false,
+        "previous_action": "wait",
+        "previous_selected_setup": "wait",
+        "model_probabilities_changed": false,
+        "trigger_latched": false,
+        "final_daily_direction_guard_required": true,
+        "expiry_clock_reset": false,
+        "deduplication_policy": "unchanged_external_consume_once",
+        "exact_fill_assumed": false,
+        "automatic_order_execution_allowed": false,
+        "prior_ATR_chop": {
+          "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+          "direction": "short",
+          "daily_close_time_ms": 1764547200000,
+          "decision_time_ms": 1764547200000,
+          "applies": false,
+          "block_ATR_entry": false,
+          "episode_start_ms": null,
+          "approach": null,
+          "prior_ATR_hits": [],
+          "prior_ATR_reached": false,
+          "unresolved_chop_at_D1": false,
+          "extended_approach": false,
+          "released_at_ms": null,
+          "release_side": null,
+          "level_bounds": [
+            0.24289941154416517,
+            0.24308304250226614
+          ],
+          "context_frozen_at_D1": true,
+          "previous_ATR_recalculated_with_later_value": false,
+          "episode_boundary_is_research_convention": true,
+          "exact_intrabar_hit_time_known": false,
+          "automatic_order_execution_allowed": false,
+          "episode_boundary": {
+            "bar_open_time_ms": 1764543600000,
+            "known_at_ms": 1764547200000,
+            "side": "incoming"
+          },
+          "status": "whole_H1_on_approach_side_ended_episode"
+        },
+        "closed_H1_ATR": {
+          "method": "author_pine_5_150_50_last_closed_bar_v1",
+          "value": 0.00160200000000002,
+          "interval_ms": 3600000,
+          "timeframe": "1H",
+          "as_of_close_time_ms": 1764547200000,
+          "evaluated_bar_open_time_ms": 1764543600000,
+          "evaluation": "last_closed_bar_not_next_unfinished_bar",
+          "period": 5,
+          "filter_lower": 0.5,
+          "filter_upper": 1.5,
+          "filter_enabled": true,
+          "branch": "previous_filter_passed_use_prior_slots_with_replacement",
+          "raw_last_five_mean": 0.0022200000000000162,
+          "slots": [
+            {
+              "slot": 1,
+              "nominal_bar_open_time_ms": 1764540000000,
+              "selected_bar_open_time_ms": 1764540000000,
+              "selected_bar_close_time_ms": 1764543600000,
+              "range": 0.0021400000000000308,
+              "replacement": false,
+              "selected_bar_filter_passed": true
+            },
+            {
+              "slot": 2,
+              "nominal_bar_open_time_ms": 1764536400000,
+              "selected_bar_open_time_ms": 1764536400000,
+              "selected_bar_close_time_ms": 1764540000000,
+              "range": 0.001590000000000008,
+              "replacement": false,
+              "selected_bar_filter_passed": true
+            },
+            {
+              "slot": 3,
+              "nominal_bar_open_time_ms": 1764532800000,
+              "selected_bar_open_time_ms": 1764532800000,
+              "selected_bar_close_time_ms": 1764536400000,
+              "range": 0.0019500000000000073,
+              "replacement": false,
+              "selected_bar_filter_passed": true
+            },
+            {
+              "slot": 4,
+              "nominal_bar_open_time_ms": 1764529200000,
+              "selected_bar_open_time_ms": 1764529200000,
+              "selected_bar_close_time_ms": 1764532800000,
+              "range": 0.0009500000000000064,
+              "replacement": false,
+              "selected_bar_filter_passed": true
+            },
+            {
+              "slot": 5,
+              "nominal_bar_open_time_ms": 1764525600000,
+              "selected_bar_open_time_ms": 1764525600000,
+              "selected_bar_close_time_ms": 1764529200000,
+              "range": 0.0013800000000000479,
+              "replacement": false,
+              "selected_bar_filter_passed": true
+            }
+          ],
+          "selected_bar_open_times_ms": [
+            1764540000000,
+            1764536400000,
+            1764532800000,
+            1764529200000,
+            1764525600000
+          ],
+          "selected_bar_ranges": [
+            0.0021400000000000308,
+            0.001590000000000008,
+            0.0019500000000000073,
+            0.0009500000000000064,
+            0.0013800000000000479
+          ],
+          "source_history_open_times_ms": [
+            1764511200000,
+            1764514800000,
+            1764518400000,
+            1764522000000,
+            1764525600000,
+            1764529200000,
+            1764532800000,
+            1764536400000,
+            1764540000000,
+            1764543600000
+          ],
+          "filter_observations": [
+            {
+              "bar_open_time_ms": 1764525600000,
+              "range": 0.0013800000000000479,
+              "own_five_range_mean": 0.0021179999999999975,
+              "passed": true
+            },
+            {
+              "bar_open_time_ms": 1764529200000,
+              "range": 0.0009500000000000064,
+              "own_five_range_mean": 0.001870000000000005,
+              "passed": true
+            },
+            {
+              "bar_open_time_ms": 1764532800000,
+              "range": 0.0019500000000000073,
+              "own_five_range_mean": 0.001876000000000011,
+              "passed": true
+            },
+            {
+              "bar_open_time_ms": 1764536400000,
+              "range": 0.001590000000000008,
+              "own_five_range_mean": 0.0017900000000000194,
+              "passed": true
+            },
+            {
+              "bar_open_time_ms": 1764540000000,
+              "range": 0.0021400000000000308,
+              "own_five_range_mean": 0.00160200000000002,
+              "passed": true
+            },
+            {
+              "bar_open_time_ms": 1764543600000,
+              "range": 0.0044700000000000295,
+              "own_five_range_mean": 0.0022200000000000162,
+              "passed": false
+            }
+          ],
+          "source": {
+            "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+            "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+            "author": "dmdman",
+            "license": "MPL-2.0",
+            "kind": "author_supplied_Pine_v4_defaults"
+          },
+          "positive_warmup": {
+            "required_closed_bars": 10,
+            "used_closed_bars": 10,
+            "consecutive": true,
+            "all_ranges_positive": true,
+            "startup_or_zero_range_fallback_supported": false
+          },
+          "unrounded_value": true,
+          "stop_multiplier_applied": false
+        },
+        "observed_price": 0.24118,
+        "current_directional_distance": 0.0018112096767406438,
+        "threshold_price": 0.24138920967674063,
+        "threshold_met": true,
+        "level_band_held": true,
+        "current_price_piercing": {
+          "method": "author_level_fraction_piercing_003percent_v2",
+          "status": "breakout",
+          "direction": "short",
+          "level": 0.24299120967674065,
+          "extreme": 0.24118,
+          "signed_distance": 0.0018112096767406438,
+          "signed_fraction": 0.007453807399659259,
+          "penetration_fraction": 0.007453807399659259,
+          "penetration_percent": 0.7453807399659259,
+          "breakout_confirmed": true,
+          "luft_confirmed": false,
+          "author_breakout_fraction": 0.0003,
+          "author_breakout_percent": 0.03,
+          "threshold_source": "explicit_author_confirmation_of_0_03_percent_boundary",
+          "bounds": {
+            "luft_max_fraction": 0.0003,
+            "breakout_min_fraction": 0.0003,
+            "lower_inclusive": false,
+            "upper_inclusive": true,
+            "intermediate_interval": null
+          },
+          "calibration": {
+            "luft": {
+              "level": 59081.4,
+              "extreme": 59065.8,
+              "piercing_direction": "short",
+              "original_fraction": 0.00026404249052998987,
+              "author_rounded_percent": 0.026
+            },
+            "breakout": {
+              "level": 633.6455279478943,
+              "extreme": 633.4,
+              "piercing_direction": "short",
+              "original_fraction": 0.0003874847009327881,
+              "author_rounded_percent": 0.039
+            },
+            "source": "historical_explicit_author_contrast_of_two_reviewed_price_examples",
+            "historical_examples_only": true,
+            "bound_prices_used_instead_of_rounded_percentages": false
+          },
+          "machine_comparison_absolute_fraction_tolerance": 1.7763568394002505e-15,
+          "intermediate_threshold_invented": false,
+          "ATR_used": false,
+          "complete_false_breakout_or_entry_classification": false
+        },
+        "ongoing_H1_extremes_used": false,
+        "trigger": "observed_one_H1_ATR_after_breakout",
+        "status": "observed_one_H1_ATR_after_breakout",
+        "setup_cycle": "1764460800000:0x1.f1a560163775ap-3:short"
+      }
+    }
+  ],
+  "code_sha256": {
+    "knowledge_bot/__init__.py": "d1af89598a707c9f651fc873537dde100b1c6b8fdafee4f226a2b1019660b6ef",
+    "knowledge_bot/_apply_blind_predictions.py": "f4a83133ffbc41280a78d0b6a45adfd2939d78907ca7eee324453d8a84a7bcdc",
+    "knowledge_bot/_print_blind_bars.py": "b671aa97447f73e6bbcae95ec1581b2b7ea602b0f7d3c478d0d634fa6f10c0a2",
+    "knowledge_bot/active_scenario_model.py": "58af0976ad072e4507758f2758cc17d50b3baa72cdc8dc2b38e7ea3d073df6d8",
+    "knowledge_bot/align_scenario_market.py": "617f40ac4252d01f82b928e06fa9e8a60b37926c39590e756177ea33246d9b3c",
+    "knowledge_bot/analyze_breakout_by_trend.py": "1d5fb3dde7d055d647d148eb72afe802f42f4cc580da8c0f84e60ceade58cc59",
+    "knowledge_bot/analyze_chart_native.py": "4904932cfa9b9123aadb34c68ef8ab758a607f7724c1e9f830e680626826adc3",
+    "knowledge_bot/approach_context.py": "6a0986125c7f2e06f905b846c8b1259fcb2cea02fc9673eca034a0a6087f4757",
+    "knowledge_bot/audit_prior_atr_followup.py": "8dd169c54cdd2e3f8c556fb8c4919cd1744888f905c51282d925f915091cd1b5",
+    "knowledge_bot/autofill_batch_kb_labels.py": "e3492d36e574426d96a63816103718bab8a95ecc08f839c66b018b71895903e1",
+    "knowledge_bot/batch_kb_trader_audit.py": "aa93d0c6a6e0e58234609685f4d1d62fbd458e11cdca9060e252ac4ce40bcbca",
+    "knowledge_bot/binance_feed.py": "9576044df375d54e26e56cb85fe3d63ea52151b8dbe3ff61a8cfc3d0d3457587",
+    "knowledge_bot/broker_adapter.py": "f22cb491146260656e20ae746841183ccad530ba59d410dad7d091339e7bdae6",
+    "knowledge_bot/build_calibration_ground_truth_catalog.py": "a6df84ca2fb585f7d0417442cfc925d21220c3b90c57d211e80e68bb939d2654",
+    "knowledge_bot/build_frame_aware_overviews.py": "6dc3d9dc8fb1f010e0106778a68e15729b6a8a6e7a8d62102c4f9a7126313b93",
+    "knowledge_bot/build_kb_coverage_audit.py": "1aebf62ae3d9cc552addcbf5ca54c83cbbfd8617bb44041e8a467b4bee101a32",
+    "knowledge_bot/build_knowledge_base.py": "eaa363645c819aced8b0c31647c8d63cd0cd5cfb721f15bea81d8494eb19ce71",
+    "knowledge_bot/build_knowledge_inventory.py": "ae1d5919d51bcf8250094170cf290d39d7cdb0c3c3c8d24770ae6a7d933aac95",
+    "knowledge_bot/build_layer7_real_case_draft.py": "709c8daddab2aaa35f9030a33422549915416e03b2fac64284d9f9e3a9c51338",
+    "knowledge_bot/build_layer7_real_case_review_brief.py": "1383d689c95e830035a91eaa374882eee3a6e60759b7820a5ccc02136fbd108f",
+    "knowledge_bot/build_layer8_trade_review_brief.py": "068dde36eadc1b34208246c2a745b9e1bcb632af5f6f41119af67c6d2ca08d36",
+    "knowledge_bot/build_level_feedback_statistics.py": "867b2891b2e81e1e80899d660b12f9cfb0dfb24ee4401a3a91eb0dcae28e008c",
+    "knowledge_bot/build_market_training_review.py": "6892b2b4da4d1bdc7487ecf65a4af56c1401d1d184663e410ac6b161d3d4a1dd",
+    "knowledge_bot/build_multimodal_evidence_units.py": "75c52cc165f1342a919cedff3a0c801a98dc3a4bf51b0db0b48698a436209ac3",
+    "knowledge_bot/build_rulebook_skeleton.py": "cd514f5f169f35a4022e5adb63539044ac0c6df1653cc9bf2c703b73f213bc00",
+    "knowledge_bot/build_scenario_calibration_report.py": "c72eb4563d1b76cd2073b94f90c66fd74d86b8ac9b324120b1b783bbd533c065",
+    "knowledge_bot/build_scenario_training_review.py": "ed6de55037d111447b2f51d478aa38cf0630c0045d7b0bf068cea6de17b5201d",
+    "knowledge_bot/build_visual_backfill_status.py": "893be463ee9811efddaa7dce6a6eafe801ec7066f4358ef65f932d542cdc44e2",
+    "knowledge_bot/build_visual_extraction_worklist.py": "34af21b8819ea71e410049452bb6a401487525c64290754677dcb11cbd4ec252",
+    "knowledge_bot/build_visual_knowledge_observations.py": "2404995614f823905dbd443c4dff8bf6e68c1d71901a6eee106c86cd55fc79e7",
+    "knowledge_bot/build_visual_knowledge_sqlite.py": "764784729a938d5184e73f679dd3d93dd6313a3e119c30b9309415b35d752a0d",
+    "knowledge_bot/build_visual_review_inventory_report.py": "9fda1be291f6532dd36dbbddb324a3749ed471b53316fd73db975cfd082ce2e7",
+    "knowledge_bot/bybit_feed.py": "b7fd2a858163d7c236dab37912a3f2d138ea41f66c9971abe08f9c47055d800a",
+    "knowledge_bot/casebook.py": "c5b898471f9107c04bc6b50891efd96a94a14ef0873cbf64d4ab328a24e225f5",
+    "knowledge_bot/casebook_store.py": "eb7b214bb5f069327064fdc7c627998b5afe748f6b7c2735b6797aab710a436f",
+    "knowledge_bot/chart_level_modes.py": "49517071c69917043da05119a69d0c407a327e68a2e460bfd422c238da083e8a",
+    "knowledge_bot/chart_review_packet.py": "59e7b2bfa2129ea8d1155c1647ff2121e1a517b00d58a7cae354922ab6542f54",
+    "knowledge_bot/chart_vision.py": "572ebf165f5e0b4aca014bcbac323c3d751334e29be525566544fa271511c701",
+    "knowledge_bot/chat_lectures.py": "4c7a6444d52c6e3c5751794eb79ecc754237c9c65307528913d21140a914e48d",
+    "knowledge_bot/corrected_action_training.py": "eb608b053ddc0f77d2316883a1c612398217aa92ffc8666068558fd64d1114c7",
+    "knowledge_bot/daily_false_breakout_pipeline.py": "f10e3454558a405ca266c8868bf33ce50d95993b71c5311fd3ce97f244393859",
+    "knowledge_bot/desktop_app.py": "5a59c560ebe3347089ccc80267ccbeec7f17b1f8ea53c604c2e29ef05ce90ee9",
+    "knowledge_bot/detector_prototype.py": "47d6e9dbb6c69a0c1e328dd16046539519ba7bedc6525e771e60ef6d79508227",
+    "knowledge_bot/entry_context.py": "e0cbbd2e607b437efb18f7e8ac3b6eb601e11a5364fa7c1f2e86d0ff03789ba0",
+    "knowledge_bot/evaluate_confirmation_zone_policy.py": "0975fb22f2a139b1ea9c9bf0673d1963d66f5503cce6856511c61c64e4721386",
+    "knowledge_bot/evaluate_daily_false_breakout_candidate.py": "7e16f019890f76f8043cc4caaad84bc22be63e9e7265ce3dc0613dd4ee044732",
+    "knowledge_bot/evaluate_entry_revision.py": "f16baf1b81798913d252649e4a1e02ace8e3eb2bb934e08baf5f74c7a3f8dc30",
+    "knowledge_bot/evaluate_entry_timing_reviews.py": "1e3792ebba154b1f02c861bdddc4a88a8acc7a3b105b47d45c9456a0ae39303a",
+    "knowledge_bot/evaluate_extended_confirmation_retest.py": "2f9d1c97eb5636baee9cbb3e14ee6b1da8e71d3b896e7d52dfc49e039c884ec1",
+    "knowledge_bot/evaluate_hourly_false_breakout_candidate.py": "2e9565048d9a9d6dd4e757343a5ea262ef3736315600f2d4f0ebe7f3ad4f0b78",
+    "knowledge_bot/evaluate_market_scenario_pipeline.py": "564c3c06409974c5d6b31536d82398e1dec07ea212952cb377d3b88761e22b6c",
+    "knowledge_bot/evaluate_observed_entry_candidate.py": "317b42e59b5d98591887d635f64e8f721411e6e9f5d86a1e5f82e1414a8cbf91",
+    "knowledge_bot/evaluate_prior_atr_chop_candidate.py": "61608df97ae95ead4ca76b51de8c4334ef20f80a437b7f071117453defe5ec96",
+    "knowledge_bot/evaluate_scenario_pipeline.py": "d00e5547e74ba0c2826d99f8c6491c8d065dc95fb60257137bdbf550940bbb5c",
+    "knowledge_bot/generate_blind_batch.py": "caa7ccb39494c7c14c7348e9425e825ddb03757ee43accd0047b35044a07de43",
+    "knowledge_bot/generate_blind_batch2.py": "30485c9c86fdc7baf2ef9fe3fb89a24ac66d8777ce3fcdfc7c1b0865e238db94",
+    "knowledge_bot/ingest_raw_lectures.py": "488a6f66a19289d4f37cb0d58dd50aa24ce4990e8cb1a55bdffb324c8f5f1738",
+    "knowledge_bot/ingest_scenario_archive.py": "3712659bc5cf52b7b4e722c9ae345eadcde5d5d664e7be40c759a689f183667a",
+    "knowledge_bot/ingest_supplemental_charts.py": "901a41d44b9b10cbf5b0ed02ec33706013cb3bf3f61c0188735f0d12454943b0",
+    "knowledge_bot/knowledge_base.py": "a5052483de95711b7f629f2617a1f8ef11aa7d061718c7cbb5c2c3d29c1d61f5",
+    "knowledge_bot/label_review_server.py": "7e788df233528c723a5d9da87b3be9879a3475c96b8b6a6be142a6bede57032d",
+    "knowledge_bot/lecture_terms.py": "3630790fc578bef9562c3b5bd456891fc4ee170cd1da63f0e26f014af7390a58",
+    "knowledge_bot/level_discovery.py": "8b1749d380d7230e509de7d41a5e70a3cecab2c76661de4e874a0b41cc595aa7",
+    "knowledge_bot/level_evidence_strength.py": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+    "knowledge_bot/level_history.py": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d",
+    "knowledge_bot/level_origin_context.py": "445c7f141a312a48c28ebc522bb2b2dd84156c2832f142d304359e5743085cd7",
+    "knowledge_bot/level_selection.py": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+    "knowledge_bot/level_structure.py": "f869ec8762f1d82af81a27da6549ac5d7cb8b4dccf41b68cd9ab9c039bc7a9c6",
+    "knowledge_bot/link_scenarios_to_market.py": "eff128bc7a1ea858dd7c8b926bdc4693bb45377ea46f2bb41c27e6487b5bc57e",
+    "knowledge_bot/make_rag_prompt.py": "1cc75a80c433b34b9b02ebb79de5841f912925da76c865a91f43fadfacedf1d4",
+    "knowledge_bot/market_universe_review.py": "c1304c41aacb106eacab9e2ffe5618237c59c07bec81675517353494b7affc23",
+    "knowledge_bot/match_scenario_charts.py": "fdec6ceef54e884bc3792c331833a58b988216b969dd3e4cf14f48bc19b057cc",
+    "knowledge_bot/mine_lecture_multimodal_calibration_candidates.py": "f359fa0fbccbbec9590969c3441c75fadb8ebe204615d6bfdbb4c820a9759263",
+    "knowledge_bot/mine_trade_review_calibration_candidates.py": "2b04130636bcb5f9bf2572306d030e5a45f1c446b08d0ce02918bb15dc3f184d",
+    "knowledge_bot/multitimeframe_trade_review_packet.py": "887d8df7121dc1c077693f93c38af90ae1182611eb0464071facee86f3b94569",
+    "knowledge_bot/ohlc_situation_adapter.py": "d859c40317d530e3cd2a396b24ce2f3de8a372c8ed56bd33b70f9a61bee47c53",
+    "knowledge_bot/outcome_descriptor.py": "0faca9879b038622ea2935f7d90e10a12eeea002a94ad1af0d9ebcd84a6db056",
+    "knowledge_bot/paranormal_scale.py": "0780c47a1c7ac74af7ff766504ec67194bf33874080f854a88528e293196abdd",
+    "knowledge_bot/permission_context.py": "50a6773f67edefde38567d5b92ce7c18ba89ae7018125e6ce92b1bc83df0dc46",
+    "knowledge_bot/portable_app.py": "34760494182d96d3dc7d221fe115cc8fcccc784e290ecd013a588d505a827353",
+    "knowledge_bot/prepare_market_training.py": "f13f4649560c1d63f1bd6312df447194f0e817b65148d725d8f8d6543c36c853",
+    "knowledge_bot/prepare_scenario_training.py": "f41a3afe6e07e876b732e7039aab48d839b0fa06f0288460f4d61495b3fc5041",
+    "knowledge_bot/promote_layer7_real_case.py": "51c8ff5df2e524220e37f7ba4eea94976b577bd42edbb4b1d9ae1c2e774e4cd6",
+    "knowledge_bot/render_layer7_case_chart.py": "4ae4239e263fd195bb3c0acb966c137a1decfd4eafbeacbaf2a8b5e160f791e9",
+    "knowledge_bot/repair_visual_ocr.py": "95561ff7d25361edb0fb6907bce4db343214d5782f71cc55ac7b273d2297b98b",
+    "knowledge_bot/research_funding_history.py": "0b026e1684b55452366bd450fe7754d22c9fd24bf1d8e33d5f45ff94bc1afc8c",
+    "knowledge_bot/research_monthly_entries.py": "2a2492de5ebcb271bde7dae691431e0488cca527493cc774d1ebb130139ff888",
+    "knowledge_bot/research_portfolio.py": "3b59f00b6d13d0946c67375f2b9c87ead59445c999972d35afa6efb32a24c8f4",
+    "knowledge_bot/research_portfolio_report.py": "4bb0ce8347c0636acaa0491a575472648e27efe49509ab1fd9f38d716035eeb8",
+    "knowledge_bot/review_bsu_distance.py": "fa5929ceb19aaf5e940669c5231271e79a64f34c479c318fb22aa8d452e626aa",
+    "knowledge_bot/review_level_structure.py": "e310dbc59c13e7238e3f2c1a02c66819495fa7fc9ad7c13425b61d025ce2c607",
+    "knowledge_bot/review_working_levels.py": "31f2131d9fd518a8fd4779912b2294c269cbb377e8cb15f0db3f436334370a0e",
+    "knowledge_bot/run_calibration_crypto_ohlc_bridge.py": "50f96eb87af4c830c7551bc0d8c739eff82d672257e4ab5caad6d8097f095ccc",
+    "knowledge_bot/run_calibration_crypto_retest_compare.py": "2306674269d3b17275b2857bed4e5cd5b10a2d8e38b0cf0cbdfb8f701e3b3d4d",
+    "knowledge_bot/run_detector_regression.py": "9385eea6de427bb66feee406d994492f005392f0a144daad5169077af35675bc",
+    "knowledge_bot/run_new_lecture_pipeline.py": "f4cbd64bebe211f3b23375c46f1930c4831e70cf5d1b8e052492744044a0e722",
+    "knowledge_bot/runtime_root.py": "d4b8bd87b6060cb89510f4b0445a8e862da77fdb590919a7f08161cf6f1457e9",
+    "knowledge_bot/scanner_daemon.py": "b8d4583275b51bb10f9a69d4e1a637e328db56b446df6d3727a827f23c056f2c",
+    "knowledge_bot/scenario_adhesion_boundary.py": "4e06ef52bc36a1fd4cf23c8f5629b4161755c98fbc928c3b5d4c09095b51516b",
+    "knowledge_bot/scenario_adhesion_boundary_context.py": "a56db57d10d131c83bb47a47d98d1afd282b5f0504b912370fdb5e0498f156b2",
+    "knowledge_bot/scenario_adhesion_features.py": "88a4e4baf9b0cab9fa520bbb2d0eb1684369409adecbe78ef7ae6325323f1250",
+    "knowledge_bot/scenario_adhesion_full_range.py": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+    "knowledge_bot/scenario_adhesion_retrieval.py": "959ea957bc2beb0c3897dbe3cc7979fd9fd28060792977fd10080f76ac80adfb",
+    "knowledge_bot/scenario_author_atr.py": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f",
+    "knowledge_bot/scenario_author_compression.py": "18e1f3ddc77c9bb511ee331b18ab9fc61187e1d71a16a7f026ffe9ba3e120109",
+    "knowledge_bot/scenario_author_daily_atr.py": "5d6862cfb4345b623a6be45f15cc4f2eac982c7e78ef02b0027d963be6bab87e",
+    "knowledge_bot/scenario_author_daily_geometry.py": "be2eb27af94c1bda00f14d1a7f8d42fce2e1f3b54a26968cae7b341d02abb782",
+    "knowledge_bot/scenario_author_direction_review.py": "5c04168c41fc30e9a78dc2378a051f1f1e95364bcf65b0943cde8b547ea20cf5",
+    "knowledge_bot/scenario_author_entry.py": "8239a022f58accd0a52a86d6b8c4909a884ba26d47dfa1959df85199e2081f76",
+    "knowledge_bot/scenario_author_model_features.py": "79ef06f2369fa5a9de288dd3b877aa087347a6e336c05caeeff17fec875dcf33",
+    "knowledge_bot/scenario_author_piercing.py": "0780608ef870fb23fef570736260249a47c61fb9a7455acd517fc88c63c91999",
+    "knowledge_bot/scenario_automatic_chop_atr.py": "679440f79de1afe3fc4b704c40f49ce7136497343020216ff3b096568ffcb4db",
+    "knowledge_bot/scenario_automatic_confirmation_zone.py": "5b959bfc7e98ed3cca28affc82835ae53d489bb49e82d3fc6b84909ee993a586",
+    "knowledge_bot/scenario_breakout_approach.py": "68cea5018c281719e234e91c3826d27d02a79bb522edd89fdf02ce197320ee3d",
+    "knowledge_bot/scenario_breakout_state.py": "5dabd90b3a84b66b2e63a6cd2e8d066300a3a9ac4396adff7517c8057e7dca38",
+    "knowledge_bot/scenario_bybit_history.py": "1f098e37b8588e727282e5f66ca8b32b520931ba5ed70cf3c480afaea18ae132",
+    "knowledge_bot/scenario_chart_geometry.py": "d7ff87102f1ff0948dafd41f0c0f8624ca82599db4e142379fa2447d0e1c6e0f",
+    "knowledge_bot/scenario_checklist.py": "4a07b30198ba76ef98428579a36315d0186adf40163d62ebcb3360311e77aa41",
+    "knowledge_bot/scenario_close_at_extreme.py": "f443fab1f3d0fda6c83c0cc2c36cab6e5676a470df4898d6a208b81ba2e1503a",
+    "knowledge_bot/scenario_compression_review.py": "84463ecd2bf4f07753b017b0bc14b05f24c6b1fd5262ff3033d306b49c6bda02",
+    "knowledge_bot/scenario_confirmation_zone_policy.py": "4773a4a1e07c956bcedbaa1d1e7a10e81f8b9bc3d34d683870551d177a54742f",
+    "knowledge_bot/scenario_corpus_scope.py": "1451decd625d1164efea12945a247b2f11aa73c5a2d255b717ba0d37296b197a",
+    "knowledge_bot/scenario_daily_body_breakout.py": "ff7de4250e6f7ade95a8e9e8de615e7c12bb180ec86681f6fca22085235ebb6f",
+    "knowledge_bot/scenario_daily_direction_guard.py": "e75b1bbdfd735d51d8baa67b0b7be137ce612c6350cb9370fcbd220661839e49",
+    "knowledge_bot/scenario_daily_prerequisite_ledger.py": "9ad834b5748d16e7a100b0a15d09bc6f207b5e8937a744084804ec33298b6870",
+    "knowledge_bot/scenario_daily_tie_confirmation.py": "d19aaf503cabf7d4804e2543fb7050aeef78e770ad7ce8485c4bb91cdade12fc",
+    "knowledge_bot/scenario_daily_uninterrupted_approach.py": "4414817c88a0c9e762b11237c3382e4045b675cbf2fa82b90d677c4f9e21ce87",
+    "knowledge_bot/scenario_direction_model.py": "65f1d38bcca4e05c853f017a268c4088330737650242cf1f7cf00e9b7b0ba666",
+    "knowledge_bot/scenario_entry_execution.py": "2b9c71ae74954a8d73dee301a61c757e164fe8d224bae616ba0d0c0a44acc102",
+    "knowledge_bot/scenario_entry_policy.py": "757e9d6336f0a794e55325704d8914a132423d85dcba15ec7ba400871b291946",
+    "knowledge_bot/scenario_entry_revision.py": "08720fd2c9767484aeccfe5288887a29a5b56a631a1974271fbddf4f38a9e7e0",
+    "knowledge_bot/scenario_extended_confirmation_retest.py": "e7f2b19d2b25f67acf11a25e415b72696c5b9bfdc4cb1e905233681d6b9b69d3",
+    "knowledge_bot/scenario_full_bar_confirmation.py": "a57d8124b86357727776b1f76a5afdea5d3ed1e2d9ec2a711f08761725b795b1",
+    "knowledge_bot/scenario_full_h1_zone_tie.py": "c691964bce503a301304756b0459b09a331b64d5bd0f8d537d195f735e809faf",
+    "knowledge_bot/scenario_hourly_atr.py": "bcdfa41daca51c4eb968ef13f2fe6a1f1b4a36ccb5bb1916228c1b31079fdb47",
+    "knowledge_bot/scenario_hourly_false_breakout.py": "663496927704080906d362c89412441be5d476ba91496dec1bf3e8f1efc508a8",
+    "knowledge_bot/scenario_image_features.py": "0de84d215f09d9a518d7ffe4a6a6e0f4a702f576b520a7b9e78af088beb43120",
+    "knowledge_bot/scenario_intraday_accumulation_features.py": "0ee267b34e295bda12d9bd8b6d0d74fa9a92fbe3fd6e05dd485a8e7d7ff1f2f6",
+    "knowledge_bot/scenario_level_band.py": "1df4a24a073a43919e922004db164a4736d1ea0da24b3e5991e64c7fc8b2a33a",
+    "knowledge_bot/scenario_lp_chop_context.py": "6010da50ffef614e97f29e54b4afb117087719f8a91010f12326ab9a6d24d7fd",
+    "knowledge_bot/scenario_lp_response_trace.py": "eec9d346e215f745469dfd54989ede0f3995804e5def613314e141fa478b4208",
+    "knowledge_bot/scenario_market_match.py": "8527bfe5b9c77ec4164347056381771671825b6f5c3c4d582d74aa59c10f0648",
+    "knowledge_bot/scenario_market_metadata.py": "18f87efacccf970e10ab6c15a23c540e46980bfb1bb2e533c1288b483b394efb",
+    "knowledge_bot/scenario_model.py": "9b3c553e8ee0c88d718fc4921227b1af6a883d15974a795fb0254536c2840877",
+    "knowledge_bot/scenario_no_reaction_breakout.py": "412cc96481e1b47bbc01e2cebf203ec0fd59161ad6c49b29bb61f3e0b334dd87",
+    "knowledge_bot/scenario_no_reaction_review.py": "d2434f7a27cb8793c058805ee31d68ae8d205f4acd9066b40314d0687454f60e",
+    "knowledge_bot/scenario_pre_daily_chop_confirmation.py": "74b664458cca43d4b2f152a8161e489ebc5144e6449b2f6bf5ce8afa3dde3a6b",
+    "knowledge_bot/scenario_pre_daily_reclaim.py": "3bdf931e8ee99deff5bad13324ea371a5c962e57e82dff86029a73e5fee89d70",
+    "knowledge_bot/scenario_prerequisite_majority.py": "bb3dc6331220fdeae3c0874deac396f30a986ecd7dfa3a9570580b2d31b95d61",
+    "knowledge_bot/scenario_prerequisites.py": "86cce76b3a6cf93ec1fb8de497d1d2b22e2b9b90039ba340ea0f7a8d4e4f9ae5",
+    "knowledge_bot/scenario_prior_atr_chop.py": "0d6a5fa6b2a29de4400b1e0867247e276a50d60546a8201431e07a5ab4136ce9",
+    "knowledge_bot/scenario_retained_chop_breakout.py": "6c06ea4f035fe73e840cb03928d6da01b672af308e19e7b8c9a3489c8074870a",
+    "knowledge_bot/scenario_reviewed_approach.py": "24064c46478e0fce0569b3f36f56f41c183fb3532aff8067eb0ad76d84b42f68",
+    "knowledge_bot/scenario_reviewed_chop_atr.py": "3e7e45ce228ef8dba409983ee706b8c3f86e0ecbc23c44abbac6dc699492d5da",
+    "knowledge_bot/scenario_reviewed_confirmation_zone.py": "d798004b09d3a05a0e4aaf492275675bb71196aba4a9820964c3174930d6611f",
+    "knowledge_bot/scenario_reviewed_h1_lp_veto.py": "89569639082b758353c48362f7a6a0fe73c7a8faabd734659958fd1c54f76bf1",
+    "knowledge_bot/scenario_reviewed_reverse_lp_atr.py": "9fac06f2bfe874c4b2070f308abc0e12536d20d2126bb278faa01c496b93ba29",
+    "knowledge_bot/scenario_rounding_review.py": "6b37b866535d8503b9ef016ae66c182c8170e039a26c376fde40c96ad50216bc",
+    "knowledge_bot/scenario_setup_expiry.py": "8d18b9233b777161828ac7fd84279255b492cf37d13a91d4e740fc6803947e4f",
+    "knowledge_bot/scenario_signal_journal.py": "763b06e0c5fe0a39af6d872ac995974ee23c00b146d5b85102cb6eedd359b58e",
+    "knowledge_bot/scenario_training_rules.py": "9ed51ac1e88eb11edb30d789c5ffa647271de2fb144b40facb2569de8a9df600",
+    "knowledge_bot/scn002_spec_driven_backtest.py": "2351d0514e50756c747975e97c8cd389cd32cb2b193bf008001c03371d1ca315",
+    "knowledge_bot/scn002_strict_kb_backtest.py": "a8b7b136d5b7058bf2e314723907d4412cae57b9207d5178c9c2cc4958a961c6",
+    "knowledge_bot/scn003_bsu_bpu_m5_backtest.py": "846e703f9b093ea8069c83a3afa5210172c81da13025c407ef21e9291aef6ecb",
+    "knowledge_bot/search_lectures.py": "301eedc7d85a761ccc3fe2abd218667ad9405ea19d3fe6213cccb97c80d6ea26",
+    "knowledge_bot/shadow_breakout_tracker.py": "835de811d40a84f27abaa7498e4c0b14d8521304b85c268e9eff3f1222265e06",
+    "knowledge_bot/situation_analyzer.py": "0ca094a929b0c959e2051e2e9ab10dfebffb8f054d55799b9672c45c8a0a065e",
+    "knowledge_bot/train_corrected_action_candidate.py": "444f5901747c33d918161a233f8195e3d5b121415ec0cd24a290ff8fcab15cc2",
+    "knowledge_bot/train_market_context_direction.py": "15e5acfbaa36ea9a29c4fd20e33fea2a101f5692d5142c00b97f72329282b6e3",
+    "knowledge_bot/train_market_direction.py": "d986e6d8df5de374ecbfdcfddbaf56eb6da8d2db920be5396687c4fcb32a903c",
+    "knowledge_bot/train_market_scenario_models.py": "93e3c2bccd6c846833fea98096da191bdf40cf91c08b815b7d7d5deaafaccffd",
+    "knowledge_bot/train_scenario_entry_model.py": "75e4c97f26a8f355c796954eb890e6f856d104e4b853679dd812604b8fa11800",
+    "knowledge_bot/train_unified_setup_candidate.py": "c72c8c2aac9c90756c0e7eb57de6bb63bcf206bbc9d6f8783f71e8876bb7f05e",
+    "knowledge_bot/train_whole_approach_candidate.py": "bbb0e8d2678710553523a288e8d4e0fccaf02303714309ef3c363dbf9ae610c1",
+    "knowledge_bot/trend_direction.py": "18853d3d70339934456059fc247a8b0dd1d67e4915e559ff22fe8c6034cb5dd0",
+    "knowledge_bot/unified_setup_pipeline.py": "1582923c05c9e025ad6e46bd8136fa1a40dab34563d9003b788a224882f34700",
+    "knowledge_bot/validate_detector_casebook.py": "5ac4f6e0fd388ce9d371bedc1bfd747d425b8f0b875d49b4ff3b1039a1ebb45d",
+    "knowledge_bot/validate_kb_usage_correctness.py": "bb557f22de2437a73f8452f7305b13aa9fff863850a460213a7bebe317ad93ab",
+    "knowledge_bot/validate_layer6_golden_packets.py": "200a5be7d8812122501e608e03e12edc16fec7d1f359f6c81a7566b25ffc6433",
+    "knowledge_bot/validate_layer7_real_chart_cases.py": "019e0b0d03d538257efd79f6ee532c50a21217b1aa5a11aed0b44b50d2405b2c",
+    "knowledge_bot/validate_layer8_multitimeframe_packets.py": "78c7f9406d901b767f3fa413d138f014b991f22abca6453b2ca380692e36b27e",
+    "knowledge_bot/validate_layer9_trader_alignment.py": "1eef41df5bb656f7fdf1153e37fa74457596db670b652b87ac8a73d47760ca6f",
+    "knowledge_bot/wait_for_ocr_repair_and_rebuild.py": "ea2a1817b4de6559b7004e4b154479108fdd3d6187fd15a551b92317955ef298",
+    "knowledge_bot/web_app.py": "353b809f96e1debd79ce672605bd4b9159cc31c3cb731363dd50cfb561b78860",
+    "knowledge_bot/whole_approach_pipeline.py": "e8a90d0c3b9b22930b69f014c1f0b16d72f82d6e1c8e159204209007316021c9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/staged_code/scenario_reviewed_entry_family.py": "cc0018ff130f456832409c398df0c5953c876c7eec29c0cd0115e0c87307b46f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/staged_code/test_reviewed_entry_family.py": "6647ae5b1df29a76e2374af8a274bcfcfe6592127ffc6836a05f53056e617d65",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/run_staged_entry_family_checks.py": "458d0d0cd75f82a748d9214326a3f25b0a07096973b6a4f80269390e69d289eb"
+  },
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/entry_family_review_inputs.json": "feee4636a97113b6ef497e03cc3d5ba9477026d6652a7f51b5407bde2b2de92f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/source_checkpoint/TRAINING_STATE.json": "e493398ed209e9e07c8c548dd83437f3ec9431b66d22b1d9d5e2e0d1b6784e45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/ACTIVE_SCENARIO_MODEL.json": "06b6da5e61c2400617e8809321d97f876fc91c6cfeecd0a06445c44863f2b6ac",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/market_v2/cases.jsonl": "e644575264c74bb021461b50119ef0304f88847de6dac0870968de3da40e8ccf",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/model.json": "00f70deddf7b287e7993919d8bed2732e9972f0c9597f230f47d74fc8db4597c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/accumulation_review_inputs.json": "98e7c691110495b8806c82fdd588e6c397ecb3c159cb9b3eb82adb2e4516a5f3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/scenario_entry_resume_20261009/approach38/direction_review_inputs.json": "b93a53d8aea22243fb8b6e4fc6d0493d414fc1875fb533d47235e57369b3ea4e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remove_pn264_20261008/review_inputs.json": "ce1f0b4859de83a13543c1cffd749e501e32aa51d74f35500f02166b9587af3d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/review_inputs.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/false_breakout_retest307_20261007/review_inputs.json": "470aa0455361a36b0d81c7892c0a9876768d51d01dd84a573fa464b621b633b8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/reviewed_confirmation_zone_inputs.json": "106c877114a5c703c6faaa5022fafa2912c60506452559b9c91ec0eb9bec90c9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/reviewed_daily_direction_inputs.json": "4e7c28c5b0f06fa05227166ddc01f4a54cd9cacf77c81c251e81f1e8b83aa61c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_tvx_corrections_20260928.json": "7830c9804bca12397f4f867cbc56975f105b8e3f8f98b5212547fdfa40cb757c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_SOLUSDT_1d_1704067200000_1790467200000.json": "ea784aa71d878e5f713c1995daee8d690e0344150cb95a99599ec71a37305069",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_SOLUSDT_1h_1772496000000_1774828800000.json": "be4e97955660e19889ab0cd6571540cd5611c8a8366614c754243e859d496942",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/scenario_entry_resume_20261009/case380/source_review.json": "a594f985e4e1fff3c2c25e820b5f62c0bbff0cc52b7f1029a56c7e7ea437f26f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_XLMUSDT_1d_1704067200000_1790467200000.json": "c5839a59f3a722780650e0ba23fd4fbe44b4eb78a9197bd1c88651b91e65b689",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_XLMUSDT_1h_1762992000000_1765843200000.json": "a34925d8c101082b99e4b0e7d56165aacb6877f34f56fd01b2350cd04589af29",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/scenario_entry_resume_20261009/case380/minute_history.json": "f086b70bd8c2644d5d4f4c3c24ed1d6b7ebfbd4d04193299ebcf3173a0050afe"
+  },
+  "test_log_sha256": "d734128f1295ef39aec971f6466748830daffee44d47aa8f1112c881559ddf58"
+}

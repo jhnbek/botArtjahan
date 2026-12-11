@@ -1,0 +1,25 @@
+{
+  "status": "planned_not_executed_helper_provenance_unresolved",
+  "frozen_import_root": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90422_rejection_20261123/candidate",
+  "frozen_module": "snapshot.discover_author_daily_levels",
+  "source_proven_call": "discover_author_daily_levels(closed_daily, 1766620800000)",
+  "closed_daily_source": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+  "closed_daily_source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+  "closed_filter": "row.open_time_ms + 86400000 <= 1766620800000, retaining original order",
+  "closed_count": 429,
+  "working_offset": 0,
+  "intercept": "Patch ONLY the imported engine.level_selection.select_working_levels function in memory; capture args, do not call original; raise private sentinel and restore in finally.",
+  "reference_raw": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_group_coverage_20261123/historical_availability/2025-12-25/preselection.json",
+  "reference_raw_sha256": "e9c02304d1dc9d34df13f5cbd71cc02b029a3ff1285c2b6b8d1476c42fd1b0c5",
+  "raw_field": "entire top-level ordered list, 514 Level dataclass dictionaries",
+  "exact_raw_equality": "json.loads(json.dumps([asdict(level) for level in intercepted_levels])) == json.loads(reference_preselection.read_text()). Includes every nested field and array order; no sorting, price-only match, field dropping, union or approximate numeric tolerance.",
+  "captured_fields": [
+    "asdict(params)",
+    "working_offset",
+    "all raw Level dictionaries",
+    "full_bars OHLC and timestamps",
+    "module paths and hashes"
+  ],
+  "no_full_selection_before_proof": true,
+  "original_runner_must_not_be_run_in_place": "replay_level_availability.py writes frozen folders and calls full selection. A new output-only capture harness must be created after helper binding; no executable capture command is claimed ready now."
+}

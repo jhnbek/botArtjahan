@@ -1,0 +1,23 @@
+{
+  "schema": "author_case38_H1_adhesion_resolution_v1",
+  "scenario_id": 38,
+  "question": "№38, ETH, 10 июля 2025: H1 02:00–03:00 проколол уровень 2789,09 до 2797,94 и закрылся ниже, по 2782,75 — примерно в 0,23% от уровня. При подтверждённом равенстве 2:2 алгоритм предлагает шорт в 03:00 после этого часового ложного пробоя. На исходной картинке отмечен более поздний лонг, а этот ранний шорт не оценён. Разрешён ли здесь шорт в 03:00 UTC?",
+  "author_answer_exact": "нет, после закрытия дневки цена прилипает к уровню. Хотя на дневке был ложный пробой, но реакции нету",
+  "author_followup_exact": "т.к. у нас после закрыти дневки началось прилипание, это это уже очень сильный признак того, что цена не уйдет  обратно. Я думаю там уже можно делать предпосылку в лонг и убрать  ложные сигналы в шорт",
+  "revoked_message_exact": "убрать предпосылку не в лонг, а в шорт (была опечатка)",
+  "revocation_exact": "ой, последнее смс пр оопечатку - ошибка. Не читай его",
+  "revoked_message_not_applied": true,
+  "interpretation": {
+    "D1_counts_remain": {"long": 2, "short": 2},
+    "H1_prerequisite_name": "Прилипание к уровню после D1 без реакции на дневной ложный пробой",
+    "H1_prerequisite_direction": "long",
+    "rejected_entry": "2025-07-10T03:00:00Z SHORT after closed H1 false breakout",
+    "scope": "The author rejects this H1 short confirmation because the post-D1 context supports LONG. The reviewed closed H1 context is bound to this event, not added retroactively to D1 votes.",
+    "implementation_scope": "exact_reviewed_closed_H1_confirmation_only",
+    "general_adhesion_detector_or_numeric_threshold_created": false,
+    "H1_premise_is_not_immediate_LONG_entry_permission": true,
+    "future_H1_bars_not_used_to_reject_0300": true,
+    "later_independent_LONG_trigger_preserved": true,
+    "universal_all_day_direction_lock_not_inferred": true
+  }
+}

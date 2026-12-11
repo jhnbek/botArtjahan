@@ -1,0 +1,115 @@
+{
+  "schema": "independent_staged_hourly_direction_guard_review_v1",
+  "all_checks_passed": true,
+  "blocking_findings": [],
+  "runtime_files_edited": false,
+  "model_files_edited": false,
+  "labels_or_state_edited": false,
+  "reviewed_module_sha256": "2c0eadffd8951d5b7710c84fda45353ddfc56b0d80b5ecebcae93e52f367efd6",
+  "reviewed_test_sha256": "646c5671ed8aaf85bb64f7c88037aba9d35c7680dea2f5c7f2787e6090e95e5b",
+  "static_review_completed": true,
+  "focused_test_file_read_in_full": true,
+  "author_agent_focused_tests_passed": 20,
+  "independent_guard_helper_calls": 8,
+  "new_full_public_API_calls": 0,
+  "source_checks": [
+    {
+      "check": "actual_1008_SHORT_becomes_WAIT",
+      "passed": true,
+      "old_action": "short",
+      "new_action": "wait"
+    },
+    {
+      "check": "first_LP_and_return_are_causal_not_review_clock",
+      "passed": true,
+      "first_LP_known_ms": 1752116400000,
+      "context_known_ms": 1752130800000
+    },
+    {
+      "check": "actual_three_distinct_names_from_author_context_not_D1votes",
+      "passed": true,
+      "premise_names": [
+        "Прилипание к уровню после закрытия дневки",
+        "Отсутствие хорошей реакции на часовой ложный пробой",
+        "Ближний ретест через ложный пробой"
+      ],
+      "source_note": "Adhesion is supported by the earlier source; the latest reply explicitly supplies no-good-reaction and nearby-retest. The current source interpretation includes all three; not an exhaustive autonomous H1registry."
+    },
+    {
+      "check": "latest_via_LP_variant_stronger_descriptive_only_single_vote",
+      "passed": true,
+      "authority": "дополнение: есть ближний ретест, а еще есть ближний ретест через лп, такой вид ближнего ретеста еще сильнее , чем просто ближний ретест. В нашем случае там ближний ретест через лп"
+    },
+    {
+      "check": "real_base_model_D1_cycle_and_expiry_unchanged",
+      "passed": true
+    },
+    {
+      "check": "actual_0709_LONG_retains_own_entry",
+      "passed": true
+    },
+    {
+      "check": "WAIT_is_not_converted_to_LONG",
+      "passed": true
+    },
+    {
+      "check": "legitimate_WAIT_with_None_condition_is_supported",
+      "passed": true
+    },
+    {
+      "check": "no_review_exact_parity",
+      "passed": true
+    },
+    {
+      "check": "real_prefix_parity",
+      "passed": true
+    },
+    {
+      "check": "real_future_OHLC_poison_parity",
+      "passed": true
+    },
+    {
+      "check": "wrong_market_source_rejected",
+      "passed": true
+    },
+    {
+      "check": "all_reviewed_inputs_unchanged_during_probes",
+      "passed": true
+    }
+  ],
+  "static_findings": [
+    "First post-D1 opposite LP is recovered from causal closed prefixes, not just the last event at current cutoff.",
+    "Return bar must open no earlier than the original LP known close, so the LP cannot confirm its own future wick.",
+    "The existing closed_prefix validates gaps, ordering, exact boundary and excludes future OHLC before parsing.",
+    "Confirmed strict D1 majority and explicit validated daily_direction_review take priority before H1filter; finalD1guard remains required.",
+    "No review is exact parity; source/market/level/D1/time validation rejects malformed or reused contexts.",
+    "Distinct reviewed H1 facts are counted separately; they do not alter the original D1tie or model probabilities.",
+    "The module filters every existing entry family and never constructsLONG fromWAIT or reverses aSHORT intoLONG.",
+    "Original30h expiry/cycle survive; source context lifecycle and absence of a universal invalidation detector are explicit."
+  ],
+  "scope_limits": [
+    "No autonomous adhesion/no-response/nearby-retest classification is implemented. Author supplies qualitative context.",
+    "Tip-return is a conservative sufficient availability marker; primary also describes touching part of a wick, so this is not a universal earliest rule.",
+    "Reviewed context persistence until original30h is an explicit engineering review policy, not a verified physical market-invalidation rule.",
+    "Future qualitative shifts require separate validated context/supervision; an opposing1ATRquote is not itself classified as cancellation.",
+    "Source byte authentication/semantic attribution is the caller/publisher responsibility; this script independently verified the active mapping source hash.",
+    "These probes reuse saved full public bases, not a new full30h public replay, broker fill simulation or blind quality test.",
+    "Separate focused tests include mirror equality, before-marker boundaries, syntheticLP2, luft rejection, source malformation, strictD1priority and expiry. Shared LP1/LP2 geometry is reused; no independent real LP2episode was tested here. No claim of broader autonomous strategy validation."
+  ],
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/staged_code/scenario_hourly_direction_guard.py": "2c0eadffd8951d5b7710c84fda45353ddfc56b0d80b5ecebcae93e52f367efd6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/staged_code/test_hourly_direction_guard.py": "646c5671ed8aaf85bb64f7c88037aba9d35c7680dea2f5c7f2787e6090e95e5b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/hourly_direction_review_inputs.json": "fc5e42fd292eec3022833f368d55c05de7e230bc0c228bf924723ac239f496c7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_retest_variant.json": "ff0d4ebc06d79ae8d6f0c2a1399edb51d453a56c9c915b8e4b1683f587303512",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/staged_guard_verification_v2.json": "745c5aebb079c45ecd03b2d003bec079ba9139dbb87652762fdba270a0acfaa8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/case38_KB_context.json": "7488dbcb2a253a7adad1e158f6b5aaf29ede444d3c3bfc04a908b95e3f5fb62c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/author_38_adhesion_resolution.json": "b67d7cd8715fcb219cd41db74d8ff43a38154bad9c69bcf8f1ceb3cce740159a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/author_38_reaffirmation.json": "2521682a2398a23d6ef6259afed6a165d58fa112e14949560a2e3931538ebbc9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/case38_replay/minute_report.json": "6809fb73755bdeab127506f9de0ada5907c526bc88b3cb9f6dc0f966e0660944",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/model.json": "00f70deddf7b287e7993919d8bed2732e9972f0c9597f230f47d74fc8db4597c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ETHUSDT_1h_1749772800000_1752969600000.json": "685451a4213c19ccf2dd0547b7724ff65f975b76025156db2fb695707ddbd394",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ETHUSDT_1d_1704067200000_1790467200000.json": "41ef483701fe357c03d74bb32d14598043baa65d940f3bd1fcff7216b1fc0ee9"
+  },
+  "producer_sha256": "b9fc12760b29600d6423042cfcba1fa297984c42b0ed7239d6eee4ed5b92afb4"
+}

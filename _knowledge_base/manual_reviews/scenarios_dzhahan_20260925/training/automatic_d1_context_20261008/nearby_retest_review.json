@@ -1,0 +1,974 @@
+{
+  "schema": "nearby_retest_185_307_read_only_review_v1",
+  "scope": "Узкая проверка оставшихся ручных условий №185/307 по последним словам автора, исходным рисункам и первичным материалам базы. Runtime, веса, старые артефакты и разметка не менялись. Тема прилипания не возобновлялась.",
+  "findings": [
+    {
+      "id": "185_early_LONG_is_authorized_not_rejected",
+      "scenario_id": 185,
+      "meaning": "Автор прямо разрешил LONG после 1 H1 ATR от уровня. Исходная D1-подпись требует отсутствия реакции на ЛП на следующий день; H1-подпись указывает отсутствие отката после сильного роста и накопление возле уровня. Ранний LONG03:22 — восстановленный разрешённый вход, а не ошибочный вход, на который получен veto.",
+      "manual_dependency": "Факт no_false_breakout_reaction_confirmed и начало доступности review в03:00 заданы вручную по исходному контексту. Сам расчёт ATR, отмена исходной SHORT LP-ветки закрытым H1, проверка текущей цены и срок30ч вычисляются.",
+      "not_established": "Нет общего причинного правила, автоматически выбирающего участок накопления/отсутствия реакции и самый ранний момент его подтверждения. Фиксированные три H1 не являются новым общим правилом автора."
+    },
+    {
+      "id": "307_exact_SHORT_veto_is_not_universal_wick_filter",
+      "scenario_id": 307,
+      "meaning": "SHORT03:30 отвергнут автором: ближний ретест через ЛП и большой опасный хвост. Локальный H1 ЛП02:00–03:00 не может разрешать этот SHORT, игнорируя весь контекст. Запрет сам по себе не создаёт LONG и не отменяет отдельно подтверждённый LONG после1 H1 ATR.",
+      "current_error_without_review": "Частичный D1 счёт1:1 разрешается в SHORT свежим H1 ложным пробоем; текущая цена попадает в разрешённую зону под уровнем. Ручной veto запрещает только такое использование указанного закрытого H1.",
+      "not_established": "Автор не указал универсальную границу опасного хвоста и не уточнил, какую именно геометрическую величину считать этим хвостом в общем фильтре. Нельзя по одному случаю выводить порог хвост/тело, нижний/верхний хвост либо заменять его глубиной прокола за уровень."
+    },
+    {
+      "id": "nearby_retest_numbers_need_a_defined_impulse_origin",
+      "scenario_ids": [
+        185,
+        307
+      ],
+      "meaning": "Первичный материал описывает возврат до10 баров при откате не глубже30% первоначального движения. Начало этого движения, его экстремум и временной масштаб должны быть выбраны причинно, до входа. Ближний ретест — предпосылка; он сам по себе не определяет точную ТВХ.",
+      "not_established": "Из указанных авторских поправок не получен общий алгоритм выбора начальной точки импульса. Для307 использование low только сигнальногоD1 и low всей четырёхдневной последовательности даёт разные ответы на проверку30%. Эти альтернативы в диагностике — демонстрация неоднозначности, не новые правила."
+    },
+    {
+      "id": "307_D1_caption_integration_risk",
+      "scenario_id": 307,
+      "meaning": "Исходная D1-подпись указывает в SHORT и ЛП, и длинное безоткатное движение. Текущий частичный реестр учитывает только ЛП; LONG получает поджатие. Близкое закрытие при ЛП не возвращается отдельным голосом после поздней авторской поправки.",
+      "risk": "Если новый общий D1-детектор добавит SHORT-голос безоткатного подхода, получится1:2. Нынешняя reviewed_reverse_lp_atr требует LONG>=SHORT и может заблокировать подтверждённый LONG06:01. Это нужно проверить отдельно вместе с H1-контекстом отсутствия реакции, а не подменять новыми голосами или отменять разрешённый вход.",
+      "status": "specific_integration_risk_not_a_runtime_change"
+    }
+  ],
+  "computable_from_closed_history": [
+    "D1 false-breakout geometry and compression from four closed D1 bars; counts in the current partial prerequisite registry.",
+    "All H1 OHLC, high/low/body/wicks, distance to line and band, elapsed bars and every candidate retracement fraction once its anchors are explicitly specified.",
+    "First closed H1 returning beyond the D1 false-breakout level, using the preserved cancellation convention.",
+    "H1 ATR from a closed prefix and a genuinely observed current-price crossing of level plus/minus1ATR.",
+    "Source-review identity and exact closed-bar binding, observation time and unchanged original30h deadline."
+  ],
+  "must_remain_distinct": [
+    "30% of an initial impulse in the nearby-retest discussion.",
+    "30%ATR in the shallow beyond-level false-breakout discussion; this is not a lower body-wick threshold.",
+    "50%ATR in the separate exception for drawing an additional level on a long false-breakout tail.",
+    "Author entry quote0.2–0.3% near the level versus the separately authorized reverse-LP entry after1H1ATR."
+  ],
+  "next_minimal_step": {
+    "unambiguous_new_runtime_fix_found": false,
+    "preserve_current_author_approved_entries_and_exact_veto": true,
+    "do_not_ask_again": [
+      "Допустим ли тот же SHORT30703:30? Уже запрещён.",
+      "Нужен ли LONG185/307 после1H1ATR? Уже подтверждён."
+    ],
+    "targeted_question_if_automating_veto": "В №307 под большим опасным хвостом вы имеете в виду нижний хвост H1 длиной3,49 (тело1,91), либо другую часть движения? Как отличать такой опасный ЛП в остальных примерах? Выход максимума за уровень здесь всего0,1785 — это отдельная величина.",
+    "targeted_question_if_automating_reverse_context": "Для автоматического распознавания отсутствия реакции/ближнего ретеста какую начальную точку движения брать за100%? Например, в №307 считать рост от low сигнальногоD1 269,12 либо весь подъём, включая предыдущие дни? Сам разрешённый LONG06:01 и запрет SHORT03:30 остаются подтверждёнными.",
+    "no_question_required_for_parallel_D1_work": true
+  },
+  "source_limitations": [
+    "Primary lecture text was read in context; original audio was not replayed. Imported transcript wording is not silently promoted above current author corrections.",
+    "Original185/307D1/H1 images were visually inspected. Their captions are original annotations, not new author corrections.",
+    "Known_at03:00 for185 and06:00 for307 LONG are saved manual-review boundaries, not independently learned or universally defined timing rules.",
+    "M1 open/close observations demonstrate saved quotes, not exchange fills or exact intraminute tick ordering."
+  ],
+  "context_navigation": [
+    {
+      "scenario_id": 185,
+      "record_ids": [
+        "entries/A10"
+      ],
+      "source_files_verified": 33,
+      "focused_KB_ids": [
+        "entries/closed_ATR"
+      ]
+    },
+    {
+      "scenario_id": 307,
+      "record_ids": [
+        "entries/A10",
+        "entries/A25",
+        "direction/D25"
+      ],
+      "source_files_verified": 41,
+      "focused_KB_ids": [
+        "entries/closed_ATR",
+        "entries/context_before_local_LP",
+        "entries/technical_stop",
+        "direction/D1_context",
+        "direction/retest",
+        "direction/no_reaction",
+        "direction/tail",
+        "direction/deep_LP"
+      ]
+    }
+  ],
+  "direct_author_evidence": [
+    {
+      "scenario_id": 185,
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_h1_atr_corrections_20260928.json",
+        "sha256": "2817a3315287995e7fa70f2ececf7e0a08680728546405e579e5fc3ae5040513"
+      },
+      "json_pointer": "/instructions/4/author_text",
+      "quote": "твх после того как будет пройден 1атр(часовика) после пробития уровня в лонг",
+      "authority": "saved_explicit_author_entry_instruction"
+    },
+    {
+      "scenario_id": 307,
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_h1_atr_corrections_20260928.json",
+        "sha256": "2817a3315287995e7fa70f2ececf7e0a08680728546405e579e5fc3ae5040513"
+      },
+      "json_pointer": "/instructions/7/author_text",
+      "quote": "твх после того как будет пройден 1атр(часовика) после пробития уровня в лонг",
+      "authority": "saved_explicit_author_entry_instruction"
+    },
+    {
+      "scenario_id": 307,
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_307_rejection.json",
+        "sha256": "0a89e4337b6936c812f7997be363d51c5a4844ff032f38c984501332f268878c"
+      },
+      "json_pointer": "/author_text",
+      "quote": "нет, его за шорт не берем т.к. там на картинке написано, что работают другие правила - там ближний ретест через лп (читай информацию в базе данных и у нас очень большой хвост для лп, такой ложный пробой опасно торговать в шорт",
+      "author_followup": "это про 307 я напиал только что",
+      "authority": "latest_specific_explicit_author_veto"
+    }
+  ],
+  "original_image_context": [
+    {
+      "scenario_id": 185,
+      "timeframe": "D1",
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1D_185.jpg",
+        "sha256": "ce03818669f4ea999934af37472c260a05d67a556115d77112bfa441a9648afe"
+      },
+      "visually_inspected_now": true,
+      "caption_summary": "compression from below; close near level; LONG tomorrow if no reaction to LP",
+      "authority": "original_annotation_not_new_author_correction"
+    },
+    {
+      "scenario_id": 185,
+      "timeframe": "H1",
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_185.jpg",
+        "sha256": "4f2c74ae23a450015340e7cc31b6a3086ea2801239a5306c2b4c41fcae03d9b0"
+      },
+      "visually_inspected_now": true,
+      "caption_summary": "no pullback after strong rise; accumulation near level; enter after1 H1 ATR",
+      "authority": "original_annotation_not_new_author_correction"
+    },
+    {
+      "scenario_id": 307,
+      "timeframe": "D1",
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1D_307.jpg",
+        "sha256": "f177b778ec4504b1697cf9c86230413e9dbbfdc992f2dbc023111f592d130ccb"
+      },
+      "visually_inspected_now": true,
+      "caption_summary": "LONG compression from below and close near level; SHORT false breakout and long uninterrupted approach; decide on H1",
+      "authority": "original_annotation_not_new_author_correction"
+    },
+    {
+      "scenario_id": 307,
+      "timeframe": "H1",
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_307.jpg",
+        "sha256": "6455d3ae165ffc646c669e8f0998dda08586f6ec13f0d599a0bd550d0e3875ac"
+      },
+      "visually_inspected_now": true,
+      "caption_summary": "no reaction to LP; nearby retest through LP; LONG after1 H1 ATR",
+      "authority": "original_annotation_not_new_author_correction"
+    }
+  ],
+  "primary_KB": [
+    {
+      "id": "nearby_retest",
+      "source": {
+        "path": "knowledge/catalog/lectures/68b149bb85ef14d2adb891a9a12f82cce9f08c543d98c6abc5d2586d8beec3f4/transcript_segment-0001.md",
+        "sha256": "6c007be9a773e3f6c7225b7e8cb5a1111010980a076b1f6105047ee2764d3916"
+      },
+      "context_windows_read": [
+        [
+          91,
+          107
+        ],
+        [
+          139,
+          163
+        ],
+        [
+          199,
+          229
+        ],
+        [
+          341,
+          369
+        ]
+      ],
+      "excerpts": [
+        {
+          "line": 99,
+          "exact_file_text": "Из того, что ведет к пробою или к продолжению, это ближний ретест\\. Что такое ретест? Ретест это возврат туда же, где были\\. То есть, если есть какая\\-то ценовая отметка, к примеру, даже если не было уровня, просто были здесь когда\\-то, отскочили, потом затем вернулись туда же, где были ранее\\. То есть, здесь были,"
+        },
+        {
+          "line": 163,
+          "exact_file_text": "Один бар, второй бар, третий бар, четвертый, пятый, шестой\\. Шесть баров, и на седьмой можно ожидать пробой\\. И уже на седьмом баре, когда\\.\\.\\. То есть мы не знаем, это на третьем баре будет, на втором сразу же, или на девятом баре, мы не знаем\\. Мы знаем, что если вернулись в течение десяти баров к уровню, то это уже ведет к пробою\\. Это из предпосылок к пробою\\."
+        },
+        {
+          "line": 203,
+          "exact_file_text": "Отскок\\. И цена вернется вот сюда\\. Будет, например, отскок\\. И цена вернется, например, в течение 10 баров обратно сюда\\. Это не ближний ретест\\. Почему? Потому что вернулись после того, как откатились на 50% или больше от первоначального движения\\."
+        },
+        {
+          "line": 221,
+          "exact_file_text": "не глубже, чем 30% от первоначального движения, то есть вот возьмем, что откатились вот до этой отметки\\. То есть было такое движение вниз, и начали отскакивать обратно наверх, и возвращается в течение менее чем 10 баров, вернулись обратно туда же, где были\\. То что мы берем? Мы берем вот это движение, которое было сверху вниз за значение 100%\\."
+        },
+        {
+          "line": 357,
+          "exact_file_text": "И в следующий день открылся сегодняшний\\. И идет туда же, где был вчера\\. Это ближний ретест тоже\\. То есть от одного дня это тоже ближний ретест\\. То есть вчера были, сегодня опять туда идет\\. Это ближний ретест тоже\\. Но до 10 баров\\. Самые сильные ближние ретесты это 2\\-3 бара\\. Например, были здесь какой\\-то день\\. И делает, например, откат\\."
+        }
+      ],
+      "source_kind": "primary_imported_lecture_transcript",
+      "original_audio_newly_verified": false
+    },
+    {
+      "id": "D1_context_before_local_LP",
+      "source": {
+        "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0003.md",
+        "sha256": "1e199f9ec75942f3c5b85fac5f9e8766c080880c4d5e0384a6cee6e39a66f8a6"
+      },
+      "context_windows_read": [
+        [
+          413,
+          469
+        ],
+        [
+          489,
+          517
+        ]
+      ],
+      "excerpts": [
+        {
+          "line": 421,
+          "exact_file_text": "и вот прошли 50% АТР, идет в сторону уровня, то мы понимаем, что в целом картинка — это накопление на дневке, ближний ретест на дневке, например\\. Там был ложный пробой, нет реакции на ложный пробой\\. То мы понимаем, что этот уровень, если будет пробит, то это движение пойдет вверх\\. То есть самое главное — это направление дневки, потому что точка входа или часовик, он может в моменте показать,"
+        },
+        {
+          "line": 457,
+          "exact_file_text": "Хорошо, а если локальная ситуация тут показала шорт на 5\\-минутном таймфрейме, на часовике, это не значит, что если сегодня рано его лонговать, а нужно подождать, лучше подождать, это не значит, что можно его шортить\\. Раз не лонг, значит шорт\\. Нет, есть ситуации, когда лучше подождать\\. То есть в целом картинка, даже вот этот ложный пробой\\. Глядя на него, тоже можно сказать, ну, надо было шортить\\. Или можно тут зайти в шорт\\."
+        },
+        {
+          "line": 469,
+          "exact_file_text": "Пока в моменте что\\-то не устраивает для ланга, я его не буду шортить, даже если он будет показывать ложный пробой\\. И почему я не буду шортить ложный пробой здесь, даже если будет ложный пробой сегодня? Ну, потому что может быть отсутствие реакции на ложный пробой, и следующий день пойти\\. Или следующий день неглубокий откат дать, и потом пойти на ближний ретест\\. Поэтому мне интересно\\.\\.\\."
+        }
+      ],
+      "source_kind": "primary_imported_lecture_transcript",
+      "original_audio_newly_verified": false
+    },
+    {
+      "id": "no_reaction",
+      "source": {
+        "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0001.md",
+        "sha256": "cd885fa7cc73ea54a1db9308c133f543dbcbc16da59dfa6c1ff8ebec6ad9fd6e"
+      },
+      "context_windows_read": [
+        [
+          281,
+          301
+        ],
+        [
+          381,
+          411
+        ],
+        [
+          565,
+          623
+        ]
+      ],
+      "excerpts": [
+        {
+          "line": 289,
+          "exact_file_text": "то это нормальное явление, это реакция на ложный пробой\\. И чем короче хвост ложного пробоя, тем обычно сильнее движение\\. Вот, например, такой короткий хвост\\. Короткий хвост ложного пробоя\\. И обычно после коротких хвостов начинается более сильное движение\\."
+        },
+        {
+          "line": 401,
+          "exact_file_text": "должно произойти сильное движение в обратную сторону\\. Это реакция\\. За счет того, что люди начинают закрывать свои лонги, видя, что движение не смогло продолжиться и закрепиться выше уровня\\. А представим такую ситуацию\\. Сделали ложный пробой, но на место того, чтобы произошло вот такое движение после ложного пробоя, он начинает здесь крутиться возле уровня и идти на ближний ретест\\."
+        },
+        {
+          "line": 575,
+          "exact_file_text": "Мы их рассмотрим потом\\. Это отсутствие реакции на ложный пробой, это то, что ведет к пробою уровня или к продолжению\\. И теперь рассмотрим это как в комплексе, как это может смотреться\\. И сильная предпосылка или сильная картинка для пробоя, это, например, есть уровень, ложный пробой, неглубокий откат, возврат на ближний ретест\\."
+        },
+        {
+          "line": 617,
+          "exact_file_text": "неглубокий откат это то есть в пределах 30 процентов например мы берем вот это движение за сто процентов как и в ближнем ретесте и 30 процентов это где\\-то вот здесь то есть если после ложного пробоя где\\-то здесь начнет разворачиваться найти на ближний ретест это уже отсутствие реакция на ложный пробой это один из вариантов"
+        }
+      ],
+      "source_kind": "primary_imported_lecture_transcript",
+      "original_audio_newly_verified": false
+    },
+    {
+      "id": "deep_LP_not_lower_wick",
+      "source": {
+        "path": "knowledge/catalog/lectures/7f01fdb30f26421a5bbc94e39e6bdad4012561eae97db8d2fba921af24bbd4b8/transcript_segment-0001.md",
+        "sha256": "76cb92f9b7f60341614d8048becb3d295993b7bd3dd3e91724ebf2a3ed883908"
+      },
+      "context_windows_read": [
+        [
+          235,
+          273
+        ],
+        [
+          301,
+          309
+        ]
+      ],
+      "excerpts": [
+        {
+          "line": 243,
+          "exact_file_text": "30% АТАРа\\. И то 30% АТАРа это уже много\\. То есть для того, чтобы взять на возврат\\. Чем меньше хвост ложного пробоя, тем резче пойдет движение вниз\\. Потому что здесь еще никто не успел зайти в шорт\\. И здесь есть те, которые успели зайти в лонг, они еще не заработали\\. Например, глубокий ложный пробой\\. Вчерашний день закрылся далеко от уровня\\. И сегодня сделали глубокий ложный пробой\\."
+        },
+        {
+          "line": 307,
+          "exact_file_text": "точку входа ихнюю, то есть уже в убыток движение начинает идти, то тут начинается паника, и за счет этого может произойти обратное сильное движение, когда хвост ложного пробоя не глубокий\\. Это первый момент\\. То есть если ложный пробой глубокий, то в первый возврат шортить нельзя\\. Второй пункт\\. То есть это такие заметки, которые пригодятся"
+        }
+      ],
+      "source_kind": "primary_imported_lecture_transcript",
+      "original_audio_newly_verified": false
+    },
+    {
+      "id": "closed_ATR",
+      "source": {
+        "path": "knowledge/catalog/lectures/9377d3ab8d3e5f2af6180dedba667dfacc6f6d7cc8077915c95c579c69ebe277/source_unit-0003.md",
+        "sha256": "4e669e3cf5d4d92011c3500554a83c5edd8f9284ec293c2ea74886cd409e2b9d"
+      },
+      "context_windows_read": [
+        [
+          563,
+          591
+        ]
+      ],
+      "excerpts": [
+        {
+          "line": 571,
+          "exact_file_text": "Тогда мы будем его учитывать как размер бара для ATR\\. Но именно сколько он прошел сегодня ATR, он прошел ATR отсюда сюда\\. Точка ATR, нулевая точка, считается от закрытия прошлого дня и до текущей цены\\. И скрипт, который я сбросил сегодня в чат, это как раз называется ATR\\."
+        },
+        {
+          "line": 589,
+          "exact_file_text": "Тут уже указано 5 баров за последние 5 дней\\. И не включая паранормальные бары, это что более 1,5 АТРа в данном случае здесь\\. И не включая в расчет АТРа паранормально маленькие, что является 50% АТРа\\. И для стопа использовать 10% от АТРа, то есть 0,1\\. Это в программе так, здесь 0,1\\. И тогда мы можем видеть\\.\\.\\."
+        }
+      ],
+      "source_kind": "primary_imported_lecture_transcript",
+      "original_audio_newly_verified": false
+    }
+  ],
+  "fresh_diagnostics": [
+    {
+      "scenario_id": 185,
+      "market": "DOGEUSDT",
+      "level": 0.09791392365024373,
+      "level_bounds": [
+        0.09789621408852171,
+        0.09793163641565024
+      ],
+      "D1_known_at_utc": "2026-03-16T00:00:00+00:00",
+      "manual_reverse_context_known_at_utc": "2026-03-16T03:00:00+00:00",
+      "manual_reverse_context_H1_count": 3,
+      "D1_votes": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "long",
+          "confirmed": true
+        },
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "short",
+          "confirmed": true
+        }
+      ],
+      "signal_D1": {
+        "open_time_ms": 1773532800000,
+        "close_time_ms": 1773619200000,
+        "open": 0.09598,
+        "high": 0.09808,
+        "low": 0.09436,
+        "close": 0.09735
+      },
+      "closed_H1_context": [
+        {
+          "open_time_utc": "2026-03-16T00:00:00+00:00",
+          "known_at_utc": "2026-03-16T01:00:00+00:00",
+          "open_time_ms": 1773619200000,
+          "close_time_ms": 1773622800000,
+          "open": 0.09735,
+          "high": 0.09818,
+          "low": 0.0972,
+          "close": 0.09794,
+          "body": 0.0005899999999999933,
+          "upper_wick": 0.0002400000000000041,
+          "lower_wick": 0.00015000000000001124,
+          "range": 0.0009800000000000086,
+          "ATR_at_bar_open": 0.0013099999999999974,
+          "high_minus_level": 0.0002660763497562696,
+          "high_minus_level_percent": 0.27174516129770954,
+          "close_minus_level_percent": 0.026631911769170458
+        },
+        {
+          "open_time_utc": "2026-03-16T01:00:00+00:00",
+          "known_at_utc": "2026-03-16T02:00:00+00:00",
+          "open_time_ms": 1773622800000,
+          "close_time_ms": 1773626400000,
+          "open": 0.09794,
+          "high": 0.09814,
+          "low": 0.09726,
+          "close": 0.09759,
+          "body": 0.0003500000000000031,
+          "upper_wick": 0.00020000000000000573,
+          "lower_wick": 0.00032999999999999696,
+          "range": 0.0008800000000000058,
+          "ATR_at_bar_open": 0.001124,
+          "high_minus_level": 0.00022607634975627122,
+          "high_minus_level_percent": 0.23089295304294932,
+          "close_minus_level_percent": -0.3308249104599481
+        },
+        {
+          "open_time_utc": "2026-03-16T02:00:00+00:00",
+          "known_at_utc": "2026-03-16T03:00:00+00:00",
+          "open_time_ms": 1773626400000,
+          "close_time_ms": 1773630000000,
+          "open": 0.09759,
+          "high": 0.09845,
+          "low": 0.09701,
+          "close": 0.09809,
+          "body": 0.0005000000000000004,
+          "upper_wick": 0.0003599999999999992,
+          "lower_wick": 0.0005799999999999972,
+          "range": 0.0014399999999999968,
+          "ATR_at_bar_open": 0.0011880000000000029,
+          "high_minus_level": 0.0005360763497562621,
+          "high_minus_level_percent": 0.5474975670173077,
+          "close_minus_level_percent": 0.17982769272451016
+        }
+      ],
+      "observations": [
+        {
+          "at_ms": 1773631320000,
+          "utc": "2026-03-16T03:22:00+00:00",
+          "price": 0.09922,
+          "saved_M1_matches": [
+            {
+              "kind": "M1_close",
+              "source_bar_open_ms": 1773631260000
+            },
+            {
+              "kind": "M1_open",
+              "source_bar_open_ms": 1773631320000
+            }
+          ],
+          "H1_ATR": 0.0011780000000000041,
+          "LONG_one_ATR_threshold": 0.09909192365024373,
+          "signed_LONG_distance_ATR": 1.1087235566691547,
+          "outputs": {
+            "without_context_reviews": {
+              "action": "wait",
+              "selected_setup": "learned_rejection_or_continuation_readiness",
+              "reason": "joint_model_entry_readiness",
+              "chosen_direction": null,
+              "setup_cycle": "1773532800000:0x1.910e30be69d4ep-4:long",
+              "D1_counts": {
+                "long": 1,
+                "short": 1
+              },
+              "H1_tie_confirmation_kind": null,
+              "daily_LP_status": "daily_false_breakout_return_side_lost",
+              "daily_LP_invalidated_at_ms": 1773622800000,
+              "reverse_status": null,
+              "original_deadline_ms": 1773727200000
+            },
+            "reverse_review_only": {
+              "action": "long",
+              "selected_setup": "reviewed_reverse_LP_ATR",
+              "reason": "observed_one_H1_ATR_after_reviewed_LP_failure",
+              "chosen_direction": "long",
+              "setup_cycle": "1773532800000:0x1.910e30be69d4ep-4:long",
+              "D1_counts": {
+                "long": 1,
+                "short": 1
+              },
+              "H1_tie_confirmation_kind": null,
+              "daily_LP_status": "daily_false_breakout_return_side_lost",
+              "daily_LP_invalidated_at_ms": 1773622800000,
+              "reverse_status": "observed_one_H1_ATR_after_reviewed_LP_failure",
+              "original_deadline_ms": 1773727200000
+            },
+            "all_existing_reviews": {
+              "action": "long",
+              "selected_setup": "reviewed_reverse_LP_ATR",
+              "reason": "observed_one_H1_ATR_after_reviewed_LP_failure",
+              "chosen_direction": "long",
+              "setup_cycle": "1773532800000:0x1.910e30be69d4ep-4:long",
+              "D1_counts": {
+                "long": 1,
+                "short": 1
+              },
+              "H1_tie_confirmation_kind": null,
+              "daily_LP_status": "daily_false_breakout_return_side_lost",
+              "daily_LP_invalidated_at_ms": 1773622800000,
+              "reverse_status": "observed_one_H1_ATR_after_reviewed_LP_failure",
+              "original_deadline_ms": 1773727200000
+            }
+          }
+        }
+      ],
+      "origin_ambiguity_descriptive_not_rules": [
+        {
+          "origin_name": "signal_D1_low",
+          "origin_price": 0.09436,
+          "initial_peak": 0.09808,
+          "lowest_post_D1_before_review_known": 0.09701,
+          "pullback_from_peak": 0.0010700000000000015,
+          "initial_impulse": 0.003720000000000001,
+          "pullback_fraction": 0.28763440860215084
+        },
+        {
+          "origin_name": "last_four_D1_minimum",
+          "origin_price": 0.09173,
+          "initial_peak": 0.09808,
+          "lowest_post_D1_before_review_known": 0.09701,
+          "pullback_from_peak": 0.0010700000000000015,
+          "initial_impulse": 0.0063499999999999945,
+          "pullback_fraction": 0.1685039370078744
+        }
+      ]
+    },
+    {
+      "scenario_id": 307,
+      "market": "TAOUSDT",
+      "level": 298.5215256361096,
+      "level_bounds": [
+        298.41661134989084,
+        298.6264768070292
+      ],
+      "D1_known_at_utc": "2025-04-20T00:00:00+00:00",
+      "manual_reverse_context_known_at_utc": "2025-04-20T06:00:00+00:00",
+      "manual_reverse_context_H1_count": 6,
+      "D1_votes": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "long",
+          "confirmed": true
+        },
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "short",
+          "confirmed": true
+        }
+      ],
+      "signal_D1": {
+        "open_time_ms": 1745020800000,
+        "close_time_ms": 1745107200000,
+        "open": 274.08,
+        "high": 299.12,
+        "low": 269.12,
+        "close": 290.22
+      },
+      "closed_H1_context": [
+        {
+          "open_time_utc": "2025-04-20T00:00:00+00:00",
+          "known_at_utc": "2025-04-20T01:00:00+00:00",
+          "open_time_ms": 1745107200000,
+          "close_time_ms": 1745110800000,
+          "open": 290.22,
+          "high": 294.17,
+          "low": 288.29,
+          "close": 291.44,
+          "body": 1.2199999999999704,
+          "upper_wick": 2.730000000000018,
+          "lower_wick": 1.9300000000000068,
+          "range": 5.8799999999999955,
+          "ATR_at_bar_open": 6.034000000000003,
+          "high_minus_level": -4.351525636109557,
+          "high_minus_level_percent": -1.457692414922851,
+          "close_minus_level_percent": -2.3721993316963563
+        },
+        {
+          "open_time_utc": "2025-04-20T01:00:00+00:00",
+          "known_at_utc": "2025-04-20T02:00:00+00:00",
+          "open_time_ms": 1745110800000,
+          "close_time_ms": 1745114400000,
+          "open": 291.44,
+          "high": 297.88,
+          "low": 291.0,
+          "close": 297.52,
+          "body": 6.079999999999984,
+          "upper_wick": 0.36000000000001364,
+          "lower_wick": 0.4399999999999977,
+          "range": 6.8799999999999955,
+          "ATR_at_bar_open": 6.968000000000006,
+          "high_minus_level": -0.6415256361095771,
+          "high_minus_level_percent": -0.21490096392298152,
+          "close_minus_level_percent": -0.3354952826183921
+        },
+        {
+          "open_time_utc": "2025-04-20T02:00:00+00:00",
+          "known_at_utc": "2025-04-20T03:00:00+00:00",
+          "open_time_ms": 1745114400000,
+          "close_time_ms": 1745118000000,
+          "open": 297.52,
+          "high": 298.7,
+          "low": 292.12,
+          "close": 295.61,
+          "body": 1.9099999999999682,
+          "upper_wick": 1.1800000000000068,
+          "lower_wick": 3.490000000000009,
+          "range": 6.579999999999984,
+          "ATR_at_bar_open": 6.994000000000005,
+          "high_minus_level": 0.17847436389041604,
+          "high_minus_level_percent": 0.05978609532766299,
+          "close_minus_level_percent": -0.9753151401412308,
+          "upper_wick_to_body": 0.6178010471204327,
+          "lower_wick_to_body": 1.8272251308900875,
+          "depth_beyond_level_to_ATR_at_bar_open": 0.025518210450445514,
+          "these_are_descriptions_not_author_thresholds": true
+        },
+        {
+          "open_time_utc": "2025-04-20T03:00:00+00:00",
+          "known_at_utc": "2025-04-20T04:00:00+00:00",
+          "open_time_ms": 1745118000000,
+          "close_time_ms": 1745121600000,
+          "open": 295.61,
+          "high": 299.39,
+          "low": 293.88,
+          "close": 299.03,
+          "body": 3.419999999999959,
+          "upper_wick": 0.36000000000001364,
+          "lower_wick": 1.7300000000000182,
+          "range": 5.509999999999991,
+          "ATR_at_bar_open": 7.170000000000004,
+          "high_minus_level": 0.8684743638904138,
+          "high_minus_level_percent": 0.2909252061605416,
+          "close_minus_level_percent": 0.17033088746511993
+        },
+        {
+          "open_time_utc": "2025-04-20T04:00:00+00:00",
+          "known_at_utc": "2025-04-20T05:00:00+00:00",
+          "open_time_ms": 1745121600000,
+          "close_time_ms": 1745125200000,
+          "open": 299.03,
+          "high": 299.29,
+          "low": 295.16,
+          "close": 297.76,
+          "body": 1.2699999999999818,
+          "upper_wick": 0.26000000000004775,
+          "lower_wick": 2.599999999999966,
+          "range": 4.1299999999999955,
+          "ATR_at_bar_open": 7.112,
+          "high_minus_level": 0.7684743638904479,
+          "high_minus_level_percent": 0.2574267843006961,
+          "close_minus_level_percent": -0.25509907015478506
+        },
+        {
+          "open_time_utc": "2025-04-20T05:00:00+00:00",
+          "known_at_utc": "2025-04-20T06:00:00+00:00",
+          "open_time_ms": 1745125200000,
+          "close_time_ms": 1745128800000,
+          "open": 297.76,
+          "high": 304.37,
+          "low": 295.17,
+          "close": 303.38,
+          "body": 5.6200000000000045,
+          "upper_wick": 0.9900000000000091,
+          "lower_wick": 2.589999999999975,
+          "range": 9.199999999999989,
+          "ATR_at_bar_open": 6.8559999999999945,
+          "high_minus_level": 5.848474363890432,
+          "high_minus_level_percent": 1.9591466147803382,
+          "close_minus_level_percent": 1.6275122383679674
+        }
+      ],
+      "observations": [
+        {
+          "at_ms": 1745119800000,
+          "utc": "2025-04-20T03:30:00+00:00",
+          "price": 297.87,
+          "saved_M1_matches": [
+            {
+              "kind": "M1_close",
+              "source_bar_open_ms": 1745119740000
+            },
+            {
+              "kind": "M1_open",
+              "source_bar_open_ms": 1745119800000
+            }
+          ],
+          "H1_ATR": 7.170000000000004,
+          "LONG_one_ATR_threshold": 305.6915256361096,
+          "signed_LONG_distance_ATR": -0.09086828955503036,
+          "outputs": {
+            "without_context_reviews": {
+              "action": "short",
+              "selected_setup": "daily_false_breakout",
+              "reason": "daily_LP_near_level_entry",
+              "chosen_direction": "short",
+              "setup_cycle": "1745020800000:0x1.2a8582b43f1dcp+8:short",
+              "D1_counts": {
+                "long": 1,
+                "short": 1
+              },
+              "H1_tie_confirmation_kind": "closed_H1_false_breakout",
+              "daily_LP_status": "daily_LP_near_level_entry",
+              "daily_LP_invalidated_at_ms": null,
+              "reverse_status": null,
+              "original_deadline_ms": 1745215200000
+            },
+            "reverse_review_only": {
+              "action": "short",
+              "selected_setup": "daily_false_breakout",
+              "reason": "daily_LP_near_level_entry",
+              "chosen_direction": "short",
+              "setup_cycle": "1745020800000:0x1.2a8582b43f1dcp+8:short",
+              "D1_counts": {
+                "long": 1,
+                "short": 1
+              },
+              "H1_tie_confirmation_kind": "closed_H1_false_breakout",
+              "daily_LP_status": "daily_LP_near_level_entry",
+              "daily_LP_invalidated_at_ms": null,
+              "reverse_status": "existing_execution_family_preserved",
+              "original_deadline_ms": 1745215200000
+            },
+            "all_existing_reviews": {
+              "action": "wait",
+              "selected_setup": "daily_false_breakout",
+              "reason": "author_review_rejects_this_H1_LP_direction_confirmation",
+              "chosen_direction": null,
+              "setup_cycle": "1745020800000:0x1.2a8582b43f1dcp+8:short",
+              "D1_counts": {
+                "long": 1,
+                "short": 1
+              },
+              "H1_tie_confirmation_kind": "closed_H1_false_breakout",
+              "daily_LP_status": "daily_LP_near_level_entry",
+              "daily_LP_invalidated_at_ms": null,
+              "reverse_status": "existing_execution_family_preserved",
+              "original_deadline_ms": 1745215200000
+            }
+          }
+        },
+        {
+          "at_ms": 1745128860000,
+          "utc": "2025-04-20T06:01:00+00:00",
+          "price": 305.42,
+          "saved_M1_matches": [
+            {
+              "kind": "M1_close",
+              "source_bar_open_ms": 1745128800000
+            },
+            {
+              "kind": "M1_open",
+              "source_bar_open_ms": 1745128860000
+            }
+          ],
+          "H1_ATR": 5.795999999999992,
+          "LONG_one_ATR_threshold": 304.31752563610956,
+          "signed_LONG_distance_ATR": 1.1902129682350677,
+          "outputs": {
+            "without_context_reviews": {
+              "action": "wait",
+              "selected_setup": "learned_rejection_or_continuation_readiness",
+              "reason": "joint_model_entry_readiness",
+              "chosen_direction": null,
+              "setup_cycle": "1745020800000:0x1.2a8582b43f1dcp+8:long",
+              "D1_counts": {
+                "long": 1,
+                "short": 1
+              },
+              "H1_tie_confirmation_kind": null,
+              "daily_LP_status": "daily_false_breakout_return_side_lost",
+              "daily_LP_invalidated_at_ms": 1745121600000,
+              "reverse_status": null,
+              "original_deadline_ms": 1745215200000
+            },
+            "reverse_review_only": {
+              "action": "long",
+              "selected_setup": "reviewed_reverse_LP_ATR",
+              "reason": "observed_one_H1_ATR_after_reviewed_LP_failure",
+              "chosen_direction": "long",
+              "setup_cycle": "1745020800000:0x1.2a8582b43f1dcp+8:long",
+              "D1_counts": {
+                "long": 1,
+                "short": 1
+              },
+              "H1_tie_confirmation_kind": null,
+              "daily_LP_status": "daily_false_breakout_return_side_lost",
+              "daily_LP_invalidated_at_ms": 1745121600000,
+              "reverse_status": "observed_one_H1_ATR_after_reviewed_LP_failure",
+              "original_deadline_ms": 1745215200000
+            },
+            "all_existing_reviews": {
+              "action": "long",
+              "selected_setup": "reviewed_reverse_LP_ATR",
+              "reason": "observed_one_H1_ATR_after_reviewed_LP_failure",
+              "chosen_direction": "long",
+              "setup_cycle": "1745020800000:0x1.2a8582b43f1dcp+8:long",
+              "D1_counts": {
+                "long": 1,
+                "short": 1
+              },
+              "H1_tie_confirmation_kind": null,
+              "daily_LP_status": "daily_false_breakout_return_side_lost",
+              "daily_LP_invalidated_at_ms": 1745121600000,
+              "reverse_status": "observed_one_H1_ATR_after_reviewed_LP_failure",
+              "original_deadline_ms": 1745215200000
+            }
+          }
+        }
+      ],
+      "origin_ambiguity_descriptive_not_rules": [
+        {
+          "origin_name": "signal_D1_low",
+          "origin_price": 269.12,
+          "initial_peak": 299.12,
+          "lowest_post_D1_before_review_known": 288.29,
+          "pullback_from_peak": 10.829999999999984,
+          "initial_impulse": 30.0,
+          "pullback_fraction": 0.3609999999999995
+        },
+        {
+          "origin_name": "last_four_D1_minimum",
+          "origin_price": 222.54,
+          "initial_peak": 299.12,
+          "lowest_post_D1_before_review_known": 288.29,
+          "pullback_from_peak": 10.829999999999984,
+          "initial_impulse": 76.58000000000001,
+          "pullback_fraction": 0.14142073648472162
+        }
+      ],
+      "separate_veto_context": {
+        "known_at_utc": "2025-04-20T03:00:00+00:00",
+        "closed_H1_count": 3,
+        "last_evidence_bar_interval_utc": [
+          "2025-04-20T02:00:00+00:00",
+          "2025-04-20T03:00:00+00:00"
+        ],
+        "later_06_00_reverse_review_not_used_to_veto_03_30": true,
+        "banned_evidence_kind": "closed_H1_false_breakout",
+        "not_a_permanent_SHORT_blacklist": true
+      }
+    }
+  ],
+  "code_paths": [
+    {
+      "path": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+      "sha256": "faf780f2af56ca499932a9aa5edbecb0749a48e417d70711658c0cb51d1e0689",
+      "relevant_lines": [
+        [
+          47,
+          104
+        ],
+        [
+          169,
+          221
+        ],
+        [
+          222,
+          245
+        ]
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_h1_lp_veto.py",
+      "sha256": "c8387de35c4935132109dfd63023d3bdbdffcdd4f000d8b8cea5ecd717943bcd",
+      "relevant_lines": [
+        [
+          43,
+          98
+        ],
+        [
+          101,
+          195
+        ]
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_tie_confirmation.py",
+      "sha256": "016a19ee46d8a6e8f3d12d981885a186caefcd42f73f6b2159daa456e5e36e68",
+      "relevant_lines": [
+        [
+          13,
+          56
+        ]
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_automatic_confirmation_zone.py",
+      "sha256": "0499d753e370f15aea2b8ff5893783f131622e389d88f8e028d4fb8629c64ca0",
+      "relevant_lines": [
+        [
+          1,
+          30
+        ]
+      ]
+    }
+  ],
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/correction_context.py": "15fe28c0ce8b8c188b70739c558ec34f108e18cf6d1fbbf08cbc45e5cdd94789",
+    "AGENTS.md": "22127009f0ae5ca4b00f9a595021dc3d2f932935a456f4e40e812b3795a116d4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_h1_atr_corrections_20260928.json": "2817a3315287995e7fa70f2ececf7e0a08680728546405e579e5fc3ae5040513",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_307_rejection.json": "0a89e4337b6936c812f7997be363d51c5a4844ff032f38c984501332f268878c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1D_185.jpg": "ce03818669f4ea999934af37472c260a05d67a556115d77112bfa441a9648afe",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_185.jpg": "4f2c74ae23a450015340e7cc31b6a3086ea2801239a5306c2b4c41fcae03d9b0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1D_307.jpg": "f177b778ec4504b1697cf9c86230413e9dbbfdc992f2dbc023111f592d130ccb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_307.jpg": "6455d3ae165ffc646c669e8f0998dda08586f6ec13f0d599a0bd550d0e3875ac",
+    "knowledge/catalog/lectures/68b149bb85ef14d2adb891a9a12f82cce9f08c543d98c6abc5d2586d8beec3f4/transcript_segment-0001.md": "6c007be9a773e3f6c7225b7e8cb5a1111010980a076b1f6105047ee2764d3916",
+    "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0003.md": "1e199f9ec75942f3c5b85fac5f9e8766c080880c4d5e0384a6cee6e39a66f8a6",
+    "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0001.md": "cd885fa7cc73ea54a1db9308c133f543dbcbc16da59dfa6c1ff8ebec6ad9fd6e",
+    "knowledge/catalog/lectures/7f01fdb30f26421a5bbc94e39e6bdad4012561eae97db8d2fba921af24bbd4b8/transcript_segment-0001.md": "76cb92f9b7f60341614d8048becb3d295993b7bd3dd3e91724ebf2a3ed883908",
+    "knowledge/catalog/lectures/9377d3ab8d3e5f2af6180dedba667dfacc6f6d7cc8077915c95c579c69ebe277/source_unit-0003.md": "4e669e3cf5d4d92011c3500554a83c5edd8f9284ec293c2ea74886cd409e2b9d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/review_inputs.json": "657e900866f0def940db7ea1c67881e0e4728cb8ec088960c2231c5aefd2705a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/false_breakout_retest307_20261007/review_inputs.json": "470aa0455361a36b0d81c7892c0a9876768d51d01dd84a573fa464b621b633b8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/unified_setup_candidate/model.json": "519fe364caf607d4803540511b3f7afced20e41d925aeeb10cc3e16dc32013bd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/source_review_185.json": "04b89bffe6bcb56a94b8f11a1519ceda1ce17e649f5380806a1639ee82ba35b9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/confirmation_distance_20261002/training_states.jsonl": "e2ea44f84370b5e0d61de99bcef6ade8b79c9e9370afbc27547067a5d5e7b3d8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_DOGEUSDT_1d_1704067200000_1790467200000.json": "a356b8f58b44efb8fd7dbf9f4e7ce1a126fb5516cbb36ed63d4662f41bffc6fa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_DOGEUSDT_1h_1771977600000_1775174400000.json": "21d9a81ee3e1e3a583dd5080adeb91bd641f8d20a2bd1fda896d8f3fea9dc603",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/source_review_307.json": "a84859c9c01bd68e115a58103f9434b3fdc7474a1e9d0ec5a6527a1c942a3a2f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_TAOUSDT_1d_1704067200000_1790467200000.json": "cd5e033a13f419572db615def126c6db17b8337e67777fe03dcfc9c4d0931e5c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_TAOUSDT_1h_1742947200000_1745971200000.json": "91d2d3bd7f82ce9568f46c039bc657e396871f6ea40e672a918136fd28e2d5c9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/minutes/185.json": "4da054df451987cabc3e9bf71c4cd6832685f49e0d25d81625b784401b26be51",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/minutes/307.json": "d38953f67b63ca563cc2ea430b143a5910c45b228fa1df6705325a8743a00063",
+    "knowledge_bot/scenario_reviewed_reverse_lp_atr.py": "faf780f2af56ca499932a9aa5edbecb0749a48e417d70711658c0cb51d1e0689",
+    "knowledge_bot/scenario_reviewed_h1_lp_veto.py": "c8387de35c4935132109dfd63023d3bdbdffcdd4f000d8b8cea5ecd717943bcd",
+    "knowledge_bot/scenario_daily_tie_confirmation.py": "016a19ee46d8a6e8f3d12d981885a186caefcd42f73f6b2159daa456e5e36e68",
+    "knowledge_bot/scenario_automatic_confirmation_zone.py": "0499d753e370f15aea2b8ff5893783f131622e389d88f8e028d4fb8629c64ca0"
+  },
+  "checks": [
+    {
+      "check": "whole_output_equal_with_closed_prefix_and_poisoned_future",
+      "scenario_id": 185,
+      "at_ms": 1773631320000,
+      "passed": true
+    },
+    {
+      "check": "saved_M1_H1_aggregates_and_quote_identity",
+      "scenario_id": 185,
+      "bars": 300,
+      "passed": true
+    },
+    {
+      "check": "whole_output_equal_with_closed_prefix_and_poisoned_future",
+      "scenario_id": 307,
+      "at_ms": 1745119800000,
+      "passed": true
+    },
+    {
+      "check": "whole_output_equal_with_closed_prefix_and_poisoned_future",
+      "scenario_id": 307,
+      "at_ms": 1745128860000,
+      "passed": true
+    },
+    {
+      "check": "saved_M1_H1_aggregates_and_quote_identity",
+      "scenario_id": 307,
+      "bars": 540,
+      "passed": true
+    },
+    {
+      "check": "all_29_source_hashes_and_primary_quote_lines_reverified",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "generated_at_utc": "2026-10-08T03:28:52.565848+00:00",
+  "runtime_changes": []
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "author_scoped_intraday_accumulation_acceptance_v1",
+  "review_date": "2026-10-02",
+  "scenario_id": 273,
+  "split": "train",
+  "market_symbol": "XAUTUSDT",
+  "market_category": "linear",
+  "author_quote": "273 - там на часовике есть накопление, я показал это на картинках и обвел накопление в прямоугольник",
+  "scope": "Only scenario 273 and its already aligned D1 bar. This acceptance does not define a general H1 accumulation detector.",
+  "acceptance": {
+    "prerequisite_id": "D1.close_at_extreme",
+    "direction": "long",
+    "intraday_accumulation_confirmed": true,
+    "confirmation_method": "explicit_author_acceptance_of_pre_entry_H1_rectangles",
+    "paranormal_exception_accepted": true,
+    "prerequisite_confirmed": true,
+    "entry_permission_granted_by_this_fact_alone": false,
+    "other_scenarios_changed": false,
+    "general_detector_implemented": false
+  },
+  "signal_daily_bar": {
+    "open_time_ms": 1768867200000,
+    "close_time_ms": 1768953600000,
+    "open_time_utc": "2026-01-20T00:00:00Z",
+    "close_time_utc": "2026-01-21T00:00:00Z",
+    "open": 4665.3,
+    "high": 4788.0,
+    "low": 4659.6,
+    "close": 4781.4,
+    "body": 116.09999999999945,
+    "upper_wick": 6.600000000000364,
+    "upper_wick_body_fraction": 0.056847545219641644,
+    "maximum_wick_body_fraction": 0.1,
+    "prior_daily_ATR": 53.72857142857135,
+    "body_prior_ATR": 2.1608614730124898,
+    "paranormal_minimum_body_ATR": 1.6,
+    "paranormal": true
+  },
+  "evidence_timing": {
+    "known_at_ms": 1768953600000,
+    "known_at_utc": "2026-01-21T00:00:00Z",
+    "meaning": "Earliest availability of the completed D1 and its closed H1 market data, not the later author-review date.",
+    "intraday_window_start_ms": 1768867200000,
+    "intraday_window_end_ms_exclusive": 1768953600000,
+    "closed_H1_bars_inside_D1": 24,
+    "post_D1_close_bars_used_to_accept_accumulation": false,
+    "exact_rectangle_bar_indices_established": false
+  },
+  "source_image_inspection": {
+    "image_path": "images/1H_273.jpg",
+    "image_width": 1131,
+    "image_height": 641,
+    "observed": "Two rectangles left of the entry arrow identify accumulation before the marked daily close. The original image includes the label 'накопление'.",
+    "entry_arrow_x_from_existing_review": 619,
+    "pixel_rectangles_are_not_a_new_numeric_accumulation_definition": true
+  },
+  "source_review": {
+    "path": "training/anchor_reviews_resume_20260927.jsonl",
+    "scenario_id": 273,
+    "review_date": "2026-09-27",
+    "review_method": "manual_visual_h1_author_annotations",
+    "reason": "H1: стрелка x619 помечает закрытие дневки и ТВХ сразу после закрытия. Более ранние стрелки и прямоугольники обозначают накопления, а не вход; для входа выбран закрывшийся зелёный час x619."
+  },
+  "source_sha256_relative_to_collection": {
+    "images/1D_273.jpg": "aefe7e0ee0133a373d0748d4b31ebcfa755ab9408aa1f4c89411aa7093b61933",
+    "images/1H_273.jpg": "7bc2203435b10b150a272aef67a222632789a7724fea04fa35d686704a0143dd",
+    "training/anchor_reviews_resume_20260927.jsonl": "d20e93e66b08ef53d4c1efb91da75a5b1d09d9446ccdf09a8b33c12ec708b9dc",
+    "training/bybit_history/bybit_linear_XAUTUSDT_1h_1768003200000_1769817600000.json": "bd782e7e93bc1975c36e6be2c024b0c1ebd30239eccad2b00670ecb5c466e21f",
+    "training/bybit_history/bybit_linear_XAUTUSDT_1d_1704067200000_1790467200000.json": "5eec72d934cc6b8831ebf256be194acc14ce5b5a55155956899cc8ff1157eaf5",
+    "training/direction_wick_body_20261002/author_instruction.json": "623f796861d2511f2cbcd6c6f15f1a5f098f17ec740a0a92146ccbfb2121f138"
+  },
+  "use_policy": {
+    "research_only": true,
+    "explicit_author_supervision": true,
+    "do_not_claim_automatic_accumulation_detection": true,
+    "do_not_rewrite_frozen_historical_reports": true,
+    "do_not_duplicate_the_extreme_vote_with_an_additional_accumulation_vote": true,
+    "automatic_order_execution_allowed": false
+  }
+}

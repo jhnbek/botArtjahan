@@ -1,0 +1,88 @@
+{
+  "job": {
+    "key": "LINKUSDT_2025-12-18_11.892_long",
+    "local": false,
+    "role": "autonomous_working_price_after_D1_LP",
+    "market": "LINKUSDT",
+    "level": 11.892,
+    "side": "long",
+    "permission": 1766102400000,
+    "start": 1766102400000,
+    "end": 1766210400000,
+    "daily": "training/bybit_history/bybit_linear_LINKUSDT_1d_1704067200000_1790467200000.json",
+    "daily_digest": "ec710b52f6437c31c6bba760d042cc336e634eb6619271fead475a0e8e35c8b9",
+    "hourly": "training/bybit_history/bybit_linear_LINKUSDT_1h_1763856000000_1768003200000.json",
+    "hourly_digest": "6a9417eb4c7a09c74bb0023bcdcf346d9eab40e22fc981e782ade1af84f5a704",
+    "clock": "LINKUSDT_2025-12-18",
+    "scenario_ids": [
+      254
+    ],
+    "origin": "2025-04-16",
+    "methods": [
+      "native",
+      "qualified_combined"
+    ],
+    "day": "2025-12-18",
+    "D1_evidence": [
+      {
+        "code": "false_breakout",
+        "dates": [
+          "2025-12-18"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "minutes": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/independent_level_checks_20261204/market/bybit_linear_LINKUSDT_1m_1766102340000_1766210400000.json",
+      "sha256": "c1990097fabe96a4154b7309a84b87c03115f2baabc0c35b719f9793496b6524"
+    },
+    "hourly": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_LINKUSDT_1h_1763856000000_1768003200000.json",
+      "sha256": "6a9417eb4c7a09c74bb0023bcdcf346d9eab40e22fc981e782ade1af84f5a704"
+    },
+    "daily": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_LINKUSDT_1d_1704067200000_1790467200000.json",
+      "sha256": "ec710b52f6437c31c6bba760d042cc336e634eb6619271fead475a0e8e35c8b9"
+    }
+  },
+  "checked_minute_opens": 1800,
+  "public_checks": 60,
+  "prerequisite_counts": {
+    "long": 1,
+    "short": 1
+  },
+  "original_cycle_deadline_utc": "2025-12-20T06:00:00+00:00",
+  "first_signal": null,
+  "first_same_side": null,
+  "first_observed_prices_in_cap": [
+    {
+      "utc": "2025-12-19T00:00:00+00:00",
+      "price": 11.925,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "near_D1_full_H1_or_one_ATR"
+    },
+    {
+      "utc": "2025-12-19T00:01:00+00:00",
+      "price": 11.924,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "near_D1_full_H1_or_one_ATR"
+    },
+    {
+      "utc": "2025-12-19T00:02:00+00:00",
+      "price": 11.919,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "near_D1_full_H1_or_one_ATR"
+    }
+  ],
+  "in_cap_prices_on_original_side": 70,
+  "wait_reasons": {
+    "near_D1_full_H1_or_one_ATR": 120,
+    "learned_wait": 120,
+    "causal_full_bar_beyond_level": 1560
+  },
+  "stops": {}
+}

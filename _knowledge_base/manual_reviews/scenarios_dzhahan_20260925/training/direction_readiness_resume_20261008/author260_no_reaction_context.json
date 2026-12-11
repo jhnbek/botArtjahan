@@ -1,0 +1,542 @@
+{
+  "schema": "source_bound_author260_no_reaction_and_ambiguous_supervision_v1",
+  "scenario_id": 260,
+  "source": "explicit_author_followups_2026_10_08_after_D1_tie_clarification",
+  "author_quotes": [
+    {
+      "sequence": 1,
+      "text": "сделаю пояснение: в 260 после закрытия дневки мы должны смотреть в какую сторону идет движение, а не заходить в сделку сразу. После закрытия дневки мы видим что первые три бара показывают отсутствие реакции на ложный пробой",
+      "scope": "case260: observe post-D1 H1 direction; no immediate D1 entry; first three H1 are author-confirmed no-reaction context",
+      "quote_utf8_sha256": "d0d4808a0a2aa611cb9f0bdb1a82090cf38a1ecfdbc2f60df7026b99ef75323a"
+    },
+    {
+      "sequence": 2,
+      "text": "на самом деле ситуация там довольно таки сложная т.к. потом идет распил уровня и точка входа может очень часто закрываться по стопам, причем как в сторону шорта, так и в сторону лонга. МОжно будет убрать этот пример из сценария, если обработка является очень сложной",
+      "scope": "case260: subsequent chop makes either direction's entries difficult; conditional permission to remove this ambiguous example from scenario supervision",
+      "quote_utf8_sha256": "76d90a4c4b610c99d1fb8d6b3532647470c7ed4db4afc8a346fe12e5ba27fb7e"
+    }
+  ],
+  "interpretation": {
+    "no_immediate_D1_entry": true,
+    "observe_first_three_closed_H1": true,
+    "first_three_H1_no_reaction_is_explicit_author_classification": true,
+    "classification_available_only_after_third_H1_close": true,
+    "no_new_universal_three_bar_minimum": true,
+    "no_new_reaction_distance_or_ATR_threshold": true,
+    "D1_tie_uses_H1_not_full_day_LONG_lock": true,
+    "previous_early_LONG_approval_not_replaced_by_immediate_D1_entry": true,
+    "early_LONG_permitted_does_not_mean_profitable_or_stop_free": true,
+    "later_chop_does_not_retroactively_disprove_observed_first_three_H1_context": true,
+    "SHORT_0800_or_1400_explicitly_approved": false,
+    "SHORT_0800_or_1400_explicitly_rejected": false,
+    "absence_of_reaction_alone_is_not_an_entry": true
+  },
+  "recommended_supervision_boundary": {
+    "status": "recommendation_for_root_explicit_supervision_revision_not_runtime_change",
+    "exclude": "All case260 direction/entry training and headline evaluation labels from the new active supervision view while the later chop lacks an unambiguous author-labelled entry sequence.",
+    "reason": "The old14:00 LONG proxy, later early-LONG approval and opposing fresh H1 confirmations describe different times and semantics. Selectively dropping only an inconvenient SHORT comparison would bias evaluation; the author permits excluding the complicated example.",
+    "retain": [
+      "Original D1/H1 images and all historical label versions",
+      "Actual D1/H1/M1 history, model outputs and full replay diagnostics",
+      "The confirmed four-D1 compression teaching",
+      "The current D1 one-LONG/one-SHORT tie and general H1 resolution rule",
+      "The explicit no-immediate-D1-entry instruction",
+      "The first-three-H1 no-reaction author classification with its03:00 causal availability",
+      "The prior permitted06:01 LONG observation as a diagnostic fact, without calling it stop-free or the sole valid entry"
+    ],
+    "do_not": [
+      "Delete scenario260 from the archive or knowledge base",
+      "Add a runtime scenario-ID trading ban or opposite-direction permission",
+      "Restore the withdrawn full-day LONG review",
+      "Invent universal no-reaction geometry from these three bars",
+      "Claim retained model weights have unlearned case260 without a separately versioned refit",
+      "Compare new filtered metrics to old denominators without an explicit exclusion manifest",
+      "Label actual stops or trade outcomes without chosen stops and execution data"
+    ],
+    "runtime_case_filter_recommended": false,
+    "historical_model_overwrite_recommended": false,
+    "new_user_question_required_for_this_bounded_exclusion": false,
+    "other_scenarios_unchanged": true,
+    "current_active_label_source": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/training_states.jsonl",
+    "affected_states": 15,
+    "affected_label_counts": {
+      "long": 1,
+      "unlabelled": 14
+    },
+    "proposed_view_only_not_applied_here": true
+  },
+  "production_changed": false,
+  "state_changed": false,
+  "models_changed": false,
+  "automatic_order_execution_allowed": false,
+  "created_utc": "2026-10-08T06:30:47.935475+00:00",
+  "closed_market_evidence": {
+    "market_symbol": "LINKUSDT",
+    "market_category": "linear",
+    "level": 13.002791440098173,
+    "signal_D1": {
+      "open_time_ms": 1745020800000,
+      "close_time_ms": 1745107200000,
+      "open_time": "2025-04-19T00:00:00Z",
+      "close_time": "2025-04-20T00:00:00Z",
+      "open": 12.556,
+      "high": 13.052,
+      "low": 12.534,
+      "close": 12.93,
+      "volume": 4277000.6,
+      "turnover": 54807781.8724
+    },
+    "D1_known_at_ms": 1745107200000,
+    "first_three_H1": [
+      {
+        "open_time_ms": 1745107200000,
+        "close_time_ms": 1745110800000,
+        "open_time": "2025-04-20T00:00:00Z",
+        "close_time": "2025-04-20T01:00:00Z",
+        "open": 12.93,
+        "high": 12.989,
+        "low": 12.913,
+        "close": 12.926,
+        "volume": 126225.6,
+        "turnover": 1633430.8281
+      },
+      {
+        "open_time_ms": 1745110800000,
+        "close_time_ms": 1745114400000,
+        "open_time": "2025-04-20T01:00:00Z",
+        "close_time": "2025-04-20T02:00:00Z",
+        "open": 12.926,
+        "high": 13.001,
+        "low": 12.908,
+        "close": 12.965,
+        "volume": 140627.6,
+        "turnover": 1822711.9381
+      },
+      {
+        "open_time_ms": 1745114400000,
+        "close_time_ms": 1745118000000,
+        "open_time": "2025-04-20T02:00:00Z",
+        "close_time": "2025-04-20T03:00:00Z",
+        "open": 12.965,
+        "high": 12.978,
+        "low": 12.926,
+        "close": 12.943,
+        "volume": 93501.6,
+        "turnover": 1211441.7229
+      }
+    ],
+    "no_reaction_observation_known_at_ms": 1745118000000,
+    "no_reaction_observation_known_utc": "2025-04-20T03:00:00Z",
+    "measurements": {
+      "D1_close": 12.93,
+      "first_three_minimum": 12.908,
+      "first_three_maximum": 13.001,
+      "first_three_final_close": 12.943,
+      "additional_decline_from_D1_close": 0.02200000000000024,
+      "additional_decline_percent_of_D1_close": 0.17014694508894232,
+      "final_close_change_from_D1_close": 0.0129999999999999,
+      "frozen_H1_ATR_at_D1_close": 0.08480000000000025,
+      "additional_decline_in_that_H1_ATR": 0.25943396226415305,
+      "farthest_low_distance_from_level_percent": 0.7290083866596114,
+      "nearest_high_distance_below_level_percent": 0.013777350089991557
+    },
+    "H1_ATR_evidence": {
+      "method": "author_pine_5_150_50_last_closed_bar_v1",
+      "value": 0.08480000000000025,
+      "interval_ms": 3600000,
+      "timeframe": "1H",
+      "as_of_close_time_ms": 1745107200000,
+      "evaluated_bar_open_time_ms": 1745103600000,
+      "evaluation": "last_closed_bar_not_next_unfinished_bar",
+      "period": 5,
+      "filter_lower": 0.5,
+      "filter_upper": 1.5,
+      "filter_enabled": true,
+      "branch": "previous_filter_passed_use_prior_slots_with_replacement",
+      "raw_last_five_mean": 0.07920000000000016,
+      "slots": [
+        {
+          "slot": 1,
+          "nominal_bar_open_time_ms": 1745100000000,
+          "selected_bar_open_time_ms": 1745100000000,
+          "selected_bar_close_time_ms": 1745103600000,
+          "range": 0.06799999999999962,
+          "replacement": false,
+          "selected_bar_filter_passed": true
+        },
+        {
+          "slot": 2,
+          "nominal_bar_open_time_ms": 1745096400000,
+          "selected_bar_open_time_ms": 1745096400000,
+          "selected_bar_close_time_ms": 1745100000000,
+          "range": 0.0710000000000015,
+          "replacement": false,
+          "selected_bar_filter_passed": true
+        },
+        {
+          "slot": 3,
+          "nominal_bar_open_time_ms": 1745092800000,
+          "selected_bar_open_time_ms": 1745092800000,
+          "selected_bar_close_time_ms": 1745096400000,
+          "range": 0.08200000000000074,
+          "replacement": false,
+          "selected_bar_filter_passed": true
+        },
+        {
+          "slot": 4,
+          "nominal_bar_open_time_ms": 1745089200000,
+          "selected_bar_open_time_ms": 1745089200000,
+          "selected_bar_close_time_ms": 1745092800000,
+          "range": 0.08399999999999963,
+          "replacement": false,
+          "selected_bar_filter_passed": true
+        },
+        {
+          "slot": 5,
+          "nominal_bar_open_time_ms": 1745085600000,
+          "selected_bar_open_time_ms": 1745085600000,
+          "selected_bar_close_time_ms": 1745089200000,
+          "range": 0.11899999999999977,
+          "replacement": false,
+          "selected_bar_filter_passed": true
+        }
+      ],
+      "selected_bar_open_times_ms": [
+        1745100000000,
+        1745096400000,
+        1745092800000,
+        1745089200000,
+        1745085600000
+      ],
+      "selected_bar_ranges": [
+        0.06799999999999962,
+        0.0710000000000015,
+        0.08200000000000074,
+        0.08399999999999963,
+        0.11899999999999977
+      ],
+      "source_history_open_times_ms": [
+        1745071200000,
+        1745074800000,
+        1745078400000,
+        1745082000000,
+        1745085600000,
+        1745089200000,
+        1745092800000,
+        1745096400000,
+        1745100000000,
+        1745103600000
+      ],
+      "filter_observations": [
+        {
+          "bar_open_time_ms": 1745085600000,
+          "range": 0.11899999999999977,
+          "own_five_range_mean": 0.12100000000000044,
+          "passed": true
+        },
+        {
+          "bar_open_time_ms": 1745089200000,
+          "range": 0.08399999999999963,
+          "own_five_range_mean": 0.1272000000000002,
+          "passed": true
+        },
+        {
+          "bar_open_time_ms": 1745092800000,
+          "range": 0.08200000000000074,
+          "own_five_range_mean": 0.1208000000000002,
+          "passed": true
+        },
+        {
+          "bar_open_time_ms": 1745096400000,
+          "range": 0.0710000000000015,
+          "own_five_range_mean": 0.11220000000000034,
+          "passed": true
+        },
+        {
+          "bar_open_time_ms": 1745100000000,
+          "range": 0.06799999999999962,
+          "own_five_range_mean": 0.08480000000000025,
+          "passed": true
+        },
+        {
+          "bar_open_time_ms": 1745103600000,
+          "range": 0.0909999999999993,
+          "own_five_range_mean": 0.07920000000000016,
+          "passed": true
+        }
+      ],
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+        "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+        "author": "dmdman",
+        "license": "MPL-2.0",
+        "kind": "author_supplied_Pine_v4_defaults"
+      },
+      "positive_warmup": {
+        "required_closed_bars": 10,
+        "used_closed_bars": 10,
+        "consecutive": true,
+        "all_ranges_positive": true,
+        "startup_or_zero_range_fallback_supported": false
+      },
+      "unrounded_value": true,
+      "stop_multiplier_applied": false
+    },
+    "numeric_measurements_are_descriptive_not_trading_thresholds": true,
+    "first_three_bars_are_not_all_green": true,
+    "no_no_reaction_fact_may_be_backdated_to_D1_close": true,
+    "later_H1_bars_for_chop_context": [
+      {
+        "open_time_ms": 1745118000000,
+        "close_time_ms": 1745121600000,
+        "open_time": "2025-04-20T03:00:00Z",
+        "close_time": "2025-04-20T04:00:00Z",
+        "open": 12.943,
+        "high": 13.038,
+        "low": 12.929,
+        "close": 13.03,
+        "volume": 142733.7,
+        "turnover": 1853509.8155
+      },
+      {
+        "open_time_ms": 1745121600000,
+        "close_time_ms": 1745125200000,
+        "open_time": "2025-04-20T04:00:00Z",
+        "close_time": "2025-04-20T05:00:00Z",
+        "open": 13.03,
+        "high": 13.096,
+        "low": 13.005,
+        "close": 13.068,
+        "volume": 128962.4,
+        "turnover": 1682592.3716
+      },
+      {
+        "open_time_ms": 1745125200000,
+        "close_time_ms": 1745128800000,
+        "open_time": "2025-04-20T05:00:00Z",
+        "close_time": "2025-04-20T06:00:00Z",
+        "open": 13.068,
+        "high": 13.087,
+        "low": 13.039,
+        "close": 13.043,
+        "volume": 118364.8,
+        "turnover": 1546070.2399
+      },
+      {
+        "open_time_ms": 1745128800000,
+        "close_time_ms": 1745132400000,
+        "open_time": "2025-04-20T06:00:00Z",
+        "close_time": "2025-04-20T07:00:00Z",
+        "open": 13.043,
+        "high": 13.07,
+        "low": 12.929,
+        "close": 12.976,
+        "volume": 231779.3,
+        "turnover": 3012512.6979
+      },
+      {
+        "open_time_ms": 1745132400000,
+        "close_time_ms": 1745136000000,
+        "open_time": "2025-04-20T07:00:00Z",
+        "close_time": "2025-04-20T08:00:00Z",
+        "open": 12.976,
+        "high": 12.978,
+        "low": 12.869,
+        "close": 12.974,
+        "volume": 312964.6,
+        "turnover": 4041604.9489
+      },
+      {
+        "open_time_ms": 1745136000000,
+        "close_time_ms": 1745139600000,
+        "open_time": "2025-04-20T08:00:00Z",
+        "close_time": "2025-04-20T09:00:00Z",
+        "open": 12.974,
+        "high": 13.135,
+        "low": 12.965,
+        "close": 13.082,
+        "volume": 356209.6,
+        "turnover": 4652551.8936
+      },
+      {
+        "open_time_ms": 1745139600000,
+        "close_time_ms": 1745143200000,
+        "open_time": "2025-04-20T09:00:00Z",
+        "close_time": "2025-04-20T10:00:00Z",
+        "open": 13.082,
+        "high": 13.131,
+        "low": 13.006,
+        "close": 13.082,
+        "volume": 234829.3,
+        "turnover": 3069191.6715
+      },
+      {
+        "open_time_ms": 1745143200000,
+        "close_time_ms": 1745146800000,
+        "open_time": "2025-04-20T10:00:00Z",
+        "close_time": "2025-04-20T11:00:00Z",
+        "open": 13.082,
+        "high": 13.116,
+        "low": 12.929,
+        "close": 12.973,
+        "volume": 332473.3,
+        "turnover": 4328714.3694
+      },
+      {
+        "open_time_ms": 1745146800000,
+        "close_time_ms": 1745150400000,
+        "open_time": "2025-04-20T11:00:00Z",
+        "close_time": "2025-04-20T12:00:00Z",
+        "open": 12.973,
+        "high": 13.013,
+        "low": 12.873,
+        "close": 12.907,
+        "volume": 272820.3,
+        "turnover": 3528059.9544
+      },
+      {
+        "open_time_ms": 1745150400000,
+        "close_time_ms": 1745154000000,
+        "open_time": "2025-04-20T12:00:00Z",
+        "close_time": "2025-04-20T13:00:00Z",
+        "open": 12.907,
+        "high": 13.024,
+        "low": 12.902,
+        "close": 12.983,
+        "volume": 238355.9,
+        "turnover": 3091691.0765
+      },
+      {
+        "open_time_ms": 1745154000000,
+        "close_time_ms": 1745157600000,
+        "open_time": "2025-04-20T13:00:00Z",
+        "close_time": "2025-04-20T14:00:00Z",
+        "open": 12.983,
+        "high": 12.995,
+        "low": 12.91,
+        "close": 12.977,
+        "volume": 109824.6,
+        "turnover": 1423035.0428
+      },
+      {
+        "open_time_ms": 1745157600000,
+        "close_time_ms": 1745161200000,
+        "open_time": "2025-04-20T14:00:00Z",
+        "close_time": "2025-04-20T15:00:00Z",
+        "open": 12.977,
+        "high": 13.205,
+        "low": 12.971,
+        "close": 13.164,
+        "volume": 391339.3,
+        "turnover": 5134350.251
+      }
+    ],
+    "later_bars_unavailable_in_first_three_H1_classification": true
+  },
+  "primary_knowledge": [
+    {
+      "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0001.md",
+      "sha256": "cd885fa7cc73ea54a1db9308c133f543dbcbc16da59dfa6c1ff8ebec6ad9fd6e",
+      "read_in_context": true,
+      "meaning_and_limits": "After a false breakout expected strong reverse reaction can fail; staying nearby supports return/breakout, but local H1 conditions still decide entry. Thirty percent is an example relative to original movement, not ATR; no origin is newly chosen here.",
+      "windows": [
+        {
+          "start": 381,
+          "end": 415,
+          "text": "<a id=\"e-dab850bb081db2445825a1aabfb66c1527f75676b1b12956798f5b2b035c2fa4\"></a>\n\n## 00:21:59.850 - 00:22:34.880\n\nотсутствие реакции на ложный пробой и насколько эта предпосылка важна\\. Теперь представим, что есть уровень и идет движение к уровню\\. Давайте вот так сделаем, пусть будет покрасивее то, что может привести к продолжению\\. И представим такую ситуацию, здесь происходит ложный пробой\\. Все ожидали тут, например, продолжение пробой и случился ложный пробой\\. То что должно здесь произойти?\n\n[Открыть кадр](../../../blobs/84/8458ec80d6d69aed1fe7cb40a6bbfbc1694c0337a09902a021e871792bbd5f0b)\n\n[Открыть кадр](../../../blobs/9f/9f44a9f1c438cdecc1f2d1feaa5f58809e5b7fbf76f1f1b9bac48774c63bf732)\n\n[Открыть кадр](../../../blobs/25/258758441b47451a97e13a63893a34fa7567e48f6c0efff68008dc43513cb53c)\n\n[Открыть кадр](../../../blobs/d2/d2529895e1cbdaa10b98e2e46e4fc190216a7dc5b891d53d1f9b17ca21dcc62f)\n\n[Открыть кадр](../../../blobs/5c/5c198293c8d55700e06215eef365a5aef254b47e783a9cb0e37d20f2bd5b8e01)\n\n<a id=\"e-12cb70219cc1b0ef671cfb257631da4490c635b8ea6f64c05c1b86fd1ca429ac\"></a>\n\n## 00:22:35.820 - 00:23:04.570\n\nдолжно произойти сильное движение в обратную сторону\\. Это реакция\\. За счет того, что люди начинают закрывать свои лонги, видя, что движение не смогло продолжиться и закрепиться выше уровня\\. А представим такую ситуацию\\. Сделали ложный пробой, но на место того, чтобы произошло вот такое движение после ложного пробоя, он начинает здесь крутиться возле уровня и идти на ближний ретест\\.\n\n<a id=\"e-22918188001ee9612ec97662ea6624a991cb553f8072dde63f83db3399836068\"></a>\n\n## 00:23:05.650 - 00:23:32.020\n\nто это отсутствие реакции на ложный пробой\\. И сейчас рассмотрим, насколько глубоко или неглубоко может считаться, есть реакция или нет реакции\\. Теперь рассмотрим здесь этот момент\\. Почему это ведет к пробою? Ну, во\\-первых, давайте рассмотрим ситуацию вот так\\. Мы понимаем, что здесь люди, которые покупали, они будут выходить\\.\n\n[Открыть кадр](../../../blobs/7b/7bb106c8349c1fb2b0ffc361336cccfbe74bb1d1f099b159db966db8bc20f3b0)\n\n<a id=\"e-72522b9b91387f666173aae14e8a33cf02927089dcdfb6b44d13ac4ade3df223\"></a>\n\n## 00:23:32.340 - 00:23:54.200\n\nИ мы бы, если здесь купили, мы бы здесь тоже вышли, потому что увидели, что не пробит уровень, не смогли пойти дальше\\. Зачем терять деньги? Он может сейчас свалиться, все начнут продавать, и мы тоже начнем продавать\\. И большинство людей сделает именно так\\. И поэтому, когда все продают, но движение не идет вниз, а начинает разворачиваться\\."
+        },
+        {
+          "start": 561,
+          "end": 625,
+          "text": "<a id=\"e-5702045547e78d3e4766b079e68d0327235de4ab747245a9b1bffd2f9675ea34\"></a>\n\n## 00:31:37.160 - 00:32:06.110\n\nвсе равно идет разворот, идет в сторону уровня\\. То есть это как раз нет реакции на ложный пробой\\. Это скриншот я сделал сегодня, то есть это свежий график, вы можете сегодня тоже наблюдать, завтра, послезавтра\\. То есть это сегодняшний день, он тусует возле уровня уже несколько часов\\. И поэтому этот график интересный, надо смотреть уже локально, что там будет на часовике, потому что есть другие предпосылки, которые нам подскажут, заходить или нет\\.\n\n[Открыть кадр](../../../blobs/f6/f6d86ebcde25c7f998f4209fdb4d6e08209e875289a2656f4179319a227cd65b)\n\n[Открыть кадр](../../../blobs/af/af56aee97ca004024f6533a592553171707299a734b8898e7c581a246b995067)\n\n<a id=\"e-7081be06949ab22f4ed0a1d7951379017162deecbff9bf97a49540f4b93daff6\"></a>\n\n## 00:32:06.470 - 00:32:38.620\n\nМы их рассмотрим потом\\. Это отсутствие реакции на ложный пробой, это то, что ведет к пробою уровня или к продолжению\\. И теперь рассмотрим это как в комплексе, как это может смотреться\\. И сильная предпосылка или сильная картинка для пробоя, это, например, есть уровень, ложный пробой, неглубокий откат, возврат на ближний ретест\\.\n\n[Открыть кадр](../../../blobs/49/49d2d9a47edf245cee337042c307dc330bc1d96e585e8a898f9c17c38cd93e72)\n\n[Открыть кадр](../../../blobs/a8/a81728488fb238d355aa769635188ee4da2bebaf0a76db0723db6aaefd1732b0)\n\n<a id=\"e-498e41ad8b32c72891e2e7b6654034db6b8bcb5957fb151746ac71fdb03661a7\"></a>\n\n## 00:32:39.220 - 00:33:11.140\n\nто это большая вероятность пробоя\\. То есть это ближний ретест вместе с отсутствием реакции на ложный пробой\\. То есть был ложный пробой, и начинается какой\\-то отскок неглубокий и возвращается на ближний ретест\\. Это уже два в одном\\. Ближний ретест, отсутствие реакции на ложный пробой, это то, что ведет к пробою\\. И пойдем дальше по остальным предпосылкам, какую возьмем\\.\n\n[Открыть кадр](../../../blobs/54/54fa79b3aaa79afd626799b01ed94f13f957126a6ffd303a0f55abe5043eedc4)\n\n<a id=\"e-8d9f4dd72a15440ac17407fb74fcd14ebf13467ac4992ca61196d7295dbf2d6d\"></a>\n\n## 00:33:19.850 - 00:33:46.150\n\nДавайте вот закрытие вблизи уровня\\. Начнем с таких несложных\\. Закрытие вблизи уровня\\. А, и насчет реакции на ложный пробой, сколько это не глубоко\\. Как понять, есть реакция или нет? Ну, по\\-любому начинается какой\\-то откат после ложного пробоя\\. Начинаются какие\\-то, например, продажи, если ложный пробой наверху\\. Как понять?\n\n[Открыть кадр](../../../blobs/7f/7f1f09236c75ff3ad60199b61096737c9f6d963f937f90c4d38885dbaacdf9b5)\n\n[Открыть кадр](../../../blobs/2c/2cfc92a04333787da87b1e7d385205d2cdb96326d4c436d352dc0a323131b164)\n\n<a id=\"e-4cc37b85be623c6a586e9540ad5a5c6713b80bfbc61059c8efaa34e4f6a4dd22\"></a>\n\n## 00:33:46.640 - 00:34:20.520\n\nЭто считается глубокий откат или неглубокий\\. Теперь рассмотрим такую ситуацию\\. Как понять глубокий или неглубокий откат? Предположим, у нас есть уровень и идет какое\\-то движение\\. Если даже это движение просто такое прямое и происходит ложный пробой, то как понять откат? Это считается глубокий, это и есть реакция на ложный пробой\\. Если возвращается, как понять?\n\n<a id=\"e-6138fcc6ca9f5650121ca9b64b2fa76d387a5f12e4a16ff27971a2a1d41195f5\"></a>\n\n## 00:34:20.910 - 00:34:48.640\n\nЭто все\\-таки пошла реакция и просто вернулись обратно спустя какое\\-то время, когда люди уже продали\\. Это понять можно в данной картинке\\. То есть картинки могут быть разные, сейчас рассмотрим несколько\\. То это глубокий откат\\. Почему? Потому что это движение в 100%, а тут продали половину этого движения\\. То логика та же, что и в ближнем ретесте\\.\n\n[Открыть кадр](../../../blobs/02/0215b163389e51d14770eb0041a67ba5c3311f036ea7d4124f5fbd5600bf2502)\n\n<a id=\"e-1dbfe502a342a497977638f61d25d43eff7b9fde22df26efd4209afa94f49293\"></a>\n\n## 00:34:49.980 - 00:35:13.060\n\nнеглубокий откат это то есть в пределах 30 процентов например мы берем вот это движение за сто процентов как и в ближнем ретесте и 30 процентов это где\\-то вот здесь то есть если после ложного пробоя где\\-то здесь начнет разворачиваться найти на ближний ретест это уже отсутствие реакция на ложный пробой это один из вариантов\n\n[Открыть кадр](../../../blobs/82/821afb0979ed40ca0389051de9fc6deb9587a47181b1ffffa3f833fe02c52d7e)\n\n<a id=\"e-87a0fa56eb7dd7672953b542f131622fad91dc864d73ea3d9c2c93f85956ccb2\"></a>\n\n## 00:35:13.520 - 00:35:47.340\n\nА также, как понять силу картинки, возможно, не взять сразу на следующий день, но силу картинки, вот как в суше\\. В суше там есть откат, и он, возможно, больше, чем 30%\\. Но когда есть, например, давайте вот просто движение, движение и какая\\-то коррекция, потом пробили, пошли дальше, постояли\\. Рынок не может идти постоянно в одну сторону\\."
+        }
+      ]
+    },
+    {
+      "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0002.md",
+      "sha256": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c",
+      "read_in_context": true,
+      "meaning_and_limits": "Avoid entering during unresolved chop; a whole bar beyond the level supplies local confirmation. The latest case260 author warning does not create a universal safe-entry guarantee from this passage.",
+      "windows": [
+        {
+          "start": 7,
+          "end": 21,
+          "text": "## 00:42:46.760 - 00:43:14.020\n\nто этот уровень приобретает силу, то есть этот уровень становится сильнее\\. А что такое уровень сильный, сейчас мы чуть позже это обсудим\\. Но этот уровень становится сильнее, когда у этого уровня происходила вот такая борьба\\. В будущем, когда вернется цена к этому уровню, учитывая, что после непонятной ситуации, когда была борьба, после этого подтвердили одним баром, который целиком\\.\\.\\.\n\n<a id=\"e-9c61071934c3cbca3f8849c6abbfcc5e48b4e20abd82cc0c79798327dae33c21\"></a>\n\n## 00:43:14.600 - 00:43:42.200\n\nкоторый оказался выше уровня в данном случае и не пробил уровень, и произошло движение\\. То есть после борьбы есть кто победил\\. А когда цена вернется к этой точке, мы уже можем торговать этот уровень, так как последний раз, когда были у этого уровня, последний раз его подтвердили\\. То есть пока уровень пилится вот таким образом, как здесь, мы туда не лезем\\. Но когда появился такой бар, который не пробил уровень,\n\n<a id=\"e-e277cf5ffdd02e16e7c7b299b84cb12a65468f0e225366166269ead392621ea4\"></a>\n\n## 00:43:42.620 - 00:44:13.790\n\nПолностью он оказался за пределами уровня\\. Его тело полностью, то есть и хвост, верхний, нижний, и закрытие, и открытие полностью в одной из плоскостей\\. После этого мы имеем право торговать этот уровень\\. И мы понимаем, что последний раз были, его подтвердили\\. Но именно в момент вот такого распила мы туда не лезем\\. Сейчас поговорим про уровни и дойдем до этого уровня\\. Это уровень называется уровень проторговки\\."
+        }
+      ]
+    },
+    {
+      "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0003.md",
+      "sha256": "1e199f9ec75942f3c5b85fac5f9e8766c080880c4d5e0384a6cee6e39a66f8a6",
+      "read_in_context": true,
+      "meaning_and_limits": "Resolved D1 direction differs from an unresolved D1 tie; current explicit user tie clarification has priority and prevents a260 full-day LONG lock.",
+      "windows": [
+        {
+          "start": 413,
+          "end": 469,
+          "text": "## 02:01:38.380 - 02:02:18.840\n\nэто если дневка в пользу пробоя\\. То есть самое первое, надо рассматривать, почему здесь может произойти пробой\\. Кроме сам факта закрытия прошлого дня, например, 50% АТР, кроме этого, если есть здесь, если есть уровень, и есть здесь, например, сильное накопление, долго стояли, копили, и, например, даже вот уровень,\n\n<a id=\"e-4855cfefba5e15795c7ae565955abb47312065ba091ace54c1d4cfd5a3aa1a43\"></a>\n\n## 02:02:19.920 - 02:02:48.910\n\nи вот прошли 50% АТР, идет в сторону уровня, то мы понимаем, что в целом картинка — это накопление на дневке, ближний ретест на дневке, например\\. Там был ложный пробой, нет реакции на ложный пробой\\. То мы понимаем, что этот уровень, если будет пробит, то это движение пойдет вверх\\. То есть самое главное — это направление дневки, потому что точка входа или часовик, он может в моменте показать,\n\n[Открыть кадр](../../../blobs/d4/d47ca12aabeacb777dbbb9f20f528f4eab7efd6520bd72daaf3c1e9775b7a449)\n\n<a id=\"e-0b1eaad585968556f0a724703ecf711deb27fac173a578371db5643cd46fb978\"></a>\n\n## 02:02:49.260 - 02:03:05.440\n\nи противоположную сторону, и нужную сторону\\. То есть самое главное — это, как сказать, общая картинка на дневке\\. А дальше то, что, например, на часовике, если даже рисуют лимит, то\\.\\.\\.\n\n<a id=\"e-517f4ab3e6cb0a8c64fb55ba74f5e280327a035ca9bb348699794c44b4db5db2\"></a>\n\n## 02:03:05.260 - 02:03:27.320\n\nНадо смотреть ситуацию, когда уже, это рассмотрим в точке входа, когда уже более выроятен пробой\\. Я рисовал, не идея была рисунка лимит, я, может, рисовал вот так, суть не лимит, а суть то, что бары, которые стоят возле уровня, после того, как подошли сюда\\.\n\n[Открыть кадр](../../../blobs/c2/c256a10801fef617e19d693ccc3b01d15174ac423333cb1b09f9e5ec0b7a3524)\n\n<a id=\"e-fdc4a045c9c10a6d982be745e0968c05b4cb8a8579efd2b2edde0a2b8455cf1f\"></a>\n\n## 02:03:28.470 - 02:03:55.730\n\nстоят возле уровня, это больше приводит к тому, что будет пробой\\. Не всегда лимит – это к отбою\\. Да, можно пробовать шортить от лимита, но это будет локальная ситуация, но она будет противоречить глобальной картинке\\. Поэтому интереснее посмотреть, даже если будет лимит, посмотреть, может, будут поджатия, то интереснее зайти в пробой, даже если есть лимит\\. Ну и что, лимит может не выдержать\\. Самое главное – это основная картинка\\.\n\n<a id=\"e-9cfcaa2120c68fbb0983c0f559001a1747ecc72b2f1a4f002fd457c7e96ae225\"></a>\n\n## 02:03:57.170 - 02:04:31.370\n\nВ этой картинке даже\\. Вот, например, эта картинка\\. Сегодня мы говорим, что открылись далеко от уровня\\. Открылись далеко от уровня\\. То если здесь будет стоять в течение вечера всего, то под вечер, если пойдет в пробой, тоже неплохо\\. Но если сейчас пойдет пробивать, мы говорим, что неинтересно заходить\\. Открылись далеко, неинтересно заходить\\.\n\n[Открыть кадр](../../../blobs/0a/0aeae48e7f1f638347a810bf0b7e4bb855ccb2de2d828393543e647a2b4d09e9)\n\n<a id=\"e-31c77f9d22b7660c7ef296f040b27d3b1f5729df26bbc380f10d8f5d93741db7\"></a>\n\n## 02:04:31.760 - 02:05:00.970\n\nХорошо, а если локальная ситуация тут показала шорт на 5\\-минутном таймфрейме, на часовике, это не значит, что если сегодня рано его лонговать, а нужно подождать, лучше подождать, это не значит, что можно его шортить\\. Раз не лонг, значит шорт\\. Нет, есть ситуации, когда лучше подождать\\. То есть в целом картинка, даже вот этот ложный пробой\\. Глядя на него, тоже можно сказать, ну, надо было шортить\\. Или можно тут зайти в шорт\\.\n\n<a id=\"e-4168ba77fe8b953efd041a9f769d4586241fc99fe81f14698bace369aabb630e\"></a>\n\n## 02:05:01.230 - 02:05:16.150\n\nЯ, например, не буду это шортить\\. В целом, мне график нравится, ситуация общая\\. Не просто вот тут один бар закрылся, как он закрылся\\. Нет, в целом ситуация, мне нравится она в лонг\\. То, что, например, здесь происходит локально\\.\n\n<a id=\"e-ca6e1dc4909a4eb0bb06410cbb85a01c45932a23541de31abee8d565173e222c\"></a>\n\n## 02:05:16.870 - 02:05:42.290\n\nПока в моменте что\\-то не устраивает для ланга, я его не буду шортить, даже если он будет показывать ложный пробой\\. И почему я не буду шортить ложный пробой здесь, даже если будет ложный пробой сегодня? Ну, потому что может быть отсутствие реакции на ложный пробой, и следующий день пойти\\. Или следующий день неглубокий откат дать, и потом пойти на ближний ретест\\. Поэтому мне интересно\\.\\.\\."
+        },
+        {
+          "start": 587,
+          "end": 621,
+          "text": "То есть есть моменты, когда именно нужно оказаться в сделке\\. Почему не здесь? Почему не зашортить может его? Он же ниже уровня идет\\. Это пятиминутка\\. Там не принимаются решения лонг или шорт\\. Там принимаются решения, когда зайдем по направлению дневки\\.\n\n<a id=\"e-b5c435239cb55f8442327b990822c328dc16c83ca619fc00d5669114494669ec\"></a>\n\n## 02:13:48.610 - 02:14:20.750\n\nТо есть все мы определяем на дневке, дальше на пятиминутке, или часовик, или получасовик\\. Мы определяем, в какой момент зайти, когда зайти, но направление мы не меняем\\. Даже если здесь, после пробоя уровня, вот здесь появился лимит\\. БПУ\\-1, БПУ\\-2, точка входа, и начинается такое падение\\. Будем ли мы здесь шортить этот лимит? Нет, не будем шортить\\. Почему? Потому что дневка лонг\\.\n\n<a id=\"e-2cda86300e531e18a4690b56c71cfaaea2d00c73b1ca7ac8b1cb1ed7ec006305\"></a>\n\n## 02:14:21.610 - 02:14:44.990\n\nИ поэтому от лимита может движение не пойти, он может развернуться, нарисовать поджатие, и вот здесь точка входа\\. Поэтому всегда важно общее направление, и только если уже локальная ситуация не противоречит, а только в пользу общего направления, там и рисуется уже сделка\\. Но никогда в обратную сторону\\.\n\n[Открыть кадр](../../../blobs/3f/3f5d8b10d067a14b20f35bae4c65dd7de1216dfcac6a60e02ebd1bfef717f2e0)\n\n<a id=\"e-b927af32684ea8e2a8132a6333453f35a367c838e804c7f5267f4f495bcb96fa\"></a>\n\n## 02:14:46.330 - 02:15:14.920\n\nсценария, то есть если мы сказали, что вот эта картинка, там по цене 10, например, 50, лонг, все, и тут шорта не может быть\\. То есть с нашей стороны ни на графике не может произойти шорт, нет, с нашей стороны тут обратной сделки не должно быть вообще\\. То есть если мы решили, что сегодня это лонг, если не рисуется лонг, значит там сделки нет\\. Если рисуется лонг, значит там сделка есть\\.\n\n<a id=\"e-68fb580f4b94e8f519bd3787b37c343857b031e518c64ce3c40a4a90a22e9d7f\"></a>\n\n## 02:15:15.260 - 02:15:38.760\n\nЕсли мы сегодня решили, что это лонг, это не значит, что завтра там шорта не может быть\\. Нет, завтра может ситуация поменяться, и предпосылки на графике будут говорить о том, что вот надо уже шортить, вот сегодня шорт\\. То есть монета или акция, она может вчера смотреться в лонг, а сегодня она неплохая на шорт\\. Значит, вчера мы лонговали, сегодня будем шортить\\. Но всегда важно\\.\\.\\.\n\n[Открыть кадр](../../../blobs/e5/e5576fb42b41b1c6455d4344e92559bf558e8d596d0f9670411816f415c7fd17)\n\n<a id=\"e-8c0700a3dfa33d4b04c947a07d6948483e925238076df53e9a0719a230c91a33\"></a>\n\n## 02:15:39.240 - 02:16:07.590\n\nкак она выглядит и что мы там решили\\. Если мы решили, что мы эту дневку сегодня будем лонговать, то значит, что бы здесь ни нарисовалось, никогда здесь не будет у нас сделки в другую сторону\\. Только если будет рисоваться сделка в нашу сторону\\. Только тогда мы зайдем в сделку\\. Я сейчас покажу тоже пример\\. Я не знаю, если я сейчас найду среди этих сделок, которые\\.\\.\\."
+        }
+      ]
+    }
+  ],
+  "original_anchor": {
+    "scenario_id": 260,
+    "reviewed": true,
+    "decision_bar_x": 477,
+    "decision_timing": "before_bar_open",
+    "daily_close_bar_x": 309,
+    "usable_for_entry_training": true,
+    "approximate_decision": true,
+    "reason": "H1: закрытие D1 отдельно отмечено x309; горизонтальная стрелка ТВХ указывает на позднейший зелёный пробойный час x477. D1 подписан как закрытие возле уровня и поджатие снизу. Закрытие входного часа не оговорено: только состояние до x477, без его будущего OHLC; точный внутрибарный момент неизвестен.",
+    "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_260.jpg",
+    "source_sha256": "569928a44c5555bf570f3cefb0f484d231e589271401c8c12a2c1fad432c064a",
+    "image_width": 675,
+    "image_height": 473,
+    "daily_close_verified": true,
+    "review_method": "manual_visual_h1_author_annotations",
+    "review_date": "2026-09-27",
+    "input_ohlc_policy": "strictly_before_entry_bar"
+  },
+  "specific_non_generalizations": [
+    "The three-bar observation belongs to post-close H1, not the completed signal D1. Do not add it as aD1 vote known00:00.",
+    "No-reaction context visible03:00 supports looking for continuation; it is not a trade trigger at03:00.",
+    "Later chop warning acknowledges risk on either side, not literal approval of the model SHORT08:00/14:00 or proof those trades would hit stops.",
+    "Preserving the original case for diagnosis is compatible with excluding its ambiguous teacher labels from new fitting and aggregate scores.",
+    "No threshold may be derived from the measured0.022 pullback, the count3, or a convenient ATR fraction solely from this example."
+  ],
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_LINKUSDT_1d_1704067200000_1790467200000.json": "ec710b52f6437c31c6bba760d042cc336e634eb6619271fead475a0e8e35c8b9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_LINKUSDT_1h_1743292800000_1747612800000.json": "f8a4aa80507a036378fbfa3fe03518656142d5b556b2177b0c86249cadc78f94",
+    "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0001.md": "cd885fa7cc73ea54a1db9308c133f543dbcbc16da59dfa6c1ff8ebec6ad9fd6e",
+    "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0002.md": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c",
+    "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0003.md": "1e199f9ec75942f3c5b85fac5f9e8766c080880c4d5e0384a6cee6e39a66f8a6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_instruction.json": "e9d3c1835a33430d02af800b705d8bc12b11230afb100b318fa33500ce55e15e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/pending_author_questions.json": "b7e034301693a9182dd79e824deac52fbd0492d17eb842213557009a528dbcdc",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_readiness_resume_20261008/author_D1_tie_clarification.json": "d981884d1cdb320e1634b03f5e19640a42399349580cd18a5139f237ee0c09d8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_readiness_resume_20261008/source260_H1_tie_followup.json": "a87318be47058e7e1a08fa76366d343488791f39dca7055e42293b85ca7961f2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/anchor_reviews_resume_20260927.jsonl": "d20e93e66b08ef53d4c1efb91da75a5b1d09d9446ccdf09a8b33c12ec708b9dc",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1D_260.jpg": "cd6cb43c7be9e4e97ba35d4530659759c85fd81913f73aaa4f774d0426a2dfef",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_260.jpg": "569928a44c5555bf570f3cefb0f484d231e589271401c8c12a2c1fad432c064a",
+    "knowledge_bot/scenario_author_atr.py": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f",
+    "knowledge_bot/scenario_daily_prerequisite_ledger.py": "620d937d7923fe3f7c026dddee4c1a98821ff3d5c7422523679fdf28b3ef318a",
+    "knowledge_bot/scenario_full_bar_confirmation.py": "a57d8124b86357727776b1f76a5afdea5d3ed1e2d9ec2a711f08761725b795b1",
+    "knowledge_bot/scenario_daily_tie_confirmation.py": "d19aaf503cabf7d4804e2543fb7050aeef78e770ad7ce8485c4bb91cdade12fc",
+    "knowledge_bot/scenario_daily_direction_guard.py": "e75b1bbdfd735d51d8baa67b0b7be137ce612c6350cb9370fcbd220661839e49",
+    "knowledge_bot/scenario_author_daily_atr.py": "ff15395bed919851b30880a2f56f6bebfd2767d2a493e523dab537700ea3cf25",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/TRAINING_STATE.json": "f6de5983acb104e42c5481f292097a9fac9607c6d3d6cb4298a59f6e3396cfb9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/training_states.jsonl": "882703f96051567f072fc38af520ce98b0ba25b51442299da3105913a48edc6e"
+  },
+  "checks": {
+    "first_three_are_closed_by03UTC": true,
+    "first_three_data_unavailable_at_D1_close": true,
+    "source_bytes_unchanged": true,
+    "previous_frozen_reports_unchanged": true,
+    "all_checks_passed": true
+  }
+}

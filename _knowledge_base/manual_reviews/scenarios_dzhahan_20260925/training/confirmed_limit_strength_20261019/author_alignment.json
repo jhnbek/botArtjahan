@@ -1,0 +1,684 @@
+{
+  "schema": "author_confirmed_limit_strength_alignment_v1",
+  "source": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/confirmed_limit_strength_20261019/author_reply.json",
+    "sha256": "5bcb79e6603b0c477abe386e4c424bd9fc4e653d90b66fbb4c8ac6cefc61bec3",
+    "json_pointer": "/exact_user_answer"
+  },
+  "exact_user_answer": "5 апреля 2025 - слабый уровень. Посотри с 26 февраля по 21 апреля . Этот уровень везде пилится нету четких отскоков от уровней,\n\nнасчёт 1 декабря - это хвост ложного пробоя  и одного сильного движения одним баром не всегда достаточно для уровня. Для примера, примерно в этот же период 24 ноября и 16-17 декабря показывают лимитный уровень. Т.е. чем больше баров подтверждают уровень - тем он крепче",
+  "question_contexts": [
+    {
+      "id": "BTC_84244_April5_origin_quality",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/weak_local_selection_20261019/questions.json",
+      "sha256": "29acb05a5361757a891eed2e7fc1322d8fd5cec4222af65ec5f3d68fce563f85",
+      "json_pointer": "/pending/1",
+      "question": "BTC, максимум бара 5 апреля 2025 — 84 244. Это отдельная линия рядом с уже разобранным уровнем 6 апреля. Робот нашёл её по апрельскому максимуму и последующим подтверждениям 18–19 апреля; сейчас она исключена из рабочего набора из-за соседнего уровня. Вы бы выделяли 84 244 или считаете её слабой? Что именно видно по бару и окружающему движению?"
+    },
+    {
+      "id": "BTC_Dec1_late_reaction_attribution",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/weak_local_selection_20261019/questions.json",
+      "sha256": "29acb05a5361757a891eed2e7fc1322d8fd5cec4222af65ec5f3d68fce563f85",
+      "json_pointer": "/pending/2",
+      "question": "Уточню роль бара BTC 1 декабря 2025. Его минимум — 83 755,3, почти на линии 83 774,3 от 6 апреля; затем цена выросла. Робот засчитывает это как сильное подтверждение апрельской линии. Почему здесь такое подтверждение не делает её достойной рабочего набора: движение относится к вашей границе 85 211, подтверждение само по себе слабое или причина другая? Ваш отказ от уровня 6 апреля уже сохранён; вопрос именно о позднем баре."
+    }
+  ],
+  "new_labels": {
+    "Apr5": {
+      "symbol": "BTCUSDT",
+      "exchange": "bybit",
+      "market": "linear",
+      "interval": "1d",
+      "author_source_ids": [
+        "A20261019_APR5_DEC1_LIMIT_STRENGTH"
+      ],
+      "runtime_price_blacklist_authorized": false,
+      "universal_all_context_price_rejection": false,
+      "raw_candidate_deletion_authorized": false,
+      "no_new_numeric_threshold": true,
+      "available_to_training_after_author_reply_only": true,
+      "id": "A20261019_APR5_EXISTS_WEAK_CHOP",
+      "status": "explicit_author_working_decision",
+      "price": 84244.0,
+      "bsu_date": "2025-04-05",
+      "wick": "H",
+      "observed_origin_identity": {
+        "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+        "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+        "json_pointer": "/bars/165",
+        "open_time_ms": 1743811200000,
+        "bar_open_UTC": "2025-04-05T00:00:00Z",
+        "actual_close_time_ms": 1743897600000,
+        "OHLC": {
+          "open": 83862.1,
+          "high": 84244.0,
+          "low": 82343.0,
+          "close": 83496.7
+        },
+        "wick": "high",
+        "observed_wick_price": 84244.0,
+        "price_identity_exact": true
+      },
+      "existence": true,
+      "working_selection": false,
+      "foundation_existence_label": 1,
+      "selection_label": 0,
+      "local_level_label": 1,
+      "strong_reaction_label": 0,
+      "exact_source_paragraph": "5 апреля 2025 - слабый уровень. Посотри с 26 февраля по 21 апреля . Этот уровень везде пилится нету четких отскоков от уровней,",
+      "label_scope": "The exact reviewedApr5 line is a weak level, repeatedly chopped without clear bounces over the namedFeb26-Apr21 context, and should not be highlighted in the reviewed working set. Existence=true follows the author calling it a weak level, not a raw-deletion decision.",
+      "historical_evidence_window": {
+        "start": "2025-02-26",
+        "end": "2025-04-21",
+        "year_bound_from_question_and_answer": 2025,
+        "date_precision": "author_named_review_dates_not_detector_window",
+        "role": "surrounding historical price-line behaviour; includes history before and afterApr5",
+        "clear_bounces_observed_by_author": false,
+        "repeated_chop_observed_by_author": true
+      },
+      "reason_codes": [
+        "weak_level",
+        "historical_repeated_chop",
+        "no_clear_bounces"
+      ],
+      "exact_unary_working_selection_learning_eligible": true,
+      "exact_pairwise_training_eligible": false,
+      "pairwise_label": null,
+      "origin_BSU_relabelled": false,
+      "foundation_type_labels_changed": false
+    },
+    "Dec1_working_context": {
+      "symbol": "BTCUSDT",
+      "exchange": "bybit",
+      "market": "linear",
+      "interval": "1d",
+      "author_source_ids": [
+        "A20261019_APR5_DEC1_LIMIT_STRENGTH"
+      ],
+      "runtime_price_blacklist_authorized": false,
+      "universal_all_context_price_rejection": false,
+      "raw_candidate_deletion_authorized": false,
+      "no_new_numeric_threshold": true,
+      "available_to_training_after_author_reply_only": true,
+      "id": "A20261019_DEC1_LP_TAIL_NOT_WORKING",
+      "type": "author_scoped_exact_origin_working_selection_only",
+      "status": "context_bound_author_reply_interpretation",
+      "price": 83755.3,
+      "bsu_date": "2025-12-01",
+      "wick": "L",
+      "observed_origin_identity": {
+        "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+        "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+        "json_pointer": "/bars/405",
+        "open_time_ms": 1764547200000,
+        "bar_open_UTC": "2025-12-01T00:00:00Z",
+        "actual_close_time_ms": 1764633600000,
+        "OHLC": {
+          "open": 90308.6,
+          "high": 90374.4,
+          "low": 83755.3,
+          "close": 86244.1
+        },
+        "wick": "low",
+        "observed_wick_price": 83755.3,
+        "price_identity_exact": true
+      },
+      "existence": null,
+      "existence_supervised": false,
+      "working_selection": false,
+      "selection_label": 0,
+      "exact_working_selection_evaluation_eligible": true,
+      "question_id": "BTC_Dec1_late_reaction_attribution",
+      "exact_source_paragraph": "насчёт 1 декабря - это хвост ложного пробоя  и одного сильного движения одним баром не всегда достаточно для уровня. Для примера, примерно в этот же период 24 ноября и 16-17 декабря показывают лимитный уровень. Т.е. чем больше баров подтверждают уровень - тем он крепче",
+      "label_basis": "The new dated reply explicitly describesDec1 as anLP tail and explains why its single strong move is insufficient versus the held limit. The contextual working exclusion is additionally consistent withJ16, which already hid exactprice83755.3 but did not record aBSU.",
+      "not_literal_quote": "The author did not literally say removeDec1 or deny every independently confirmed future level at this price; working=false is the scoped interpretation of this reply in the exact question context, separately identified from the directLP-role assertion.",
+      "source_J16_not_retroactively_relabelled": true,
+      "old_J16_BSU_date": null,
+      "new_event_date_from_question_and_reply": true,
+      "fixed_BSU_assigned_to_author85211": false,
+      "exact_pairwise_training_eligible": false,
+      "pairwise_label": null
+    },
+    "Dec1_explicit_role_and_strength": {
+      "symbol": "BTCUSDT",
+      "exchange": "bybit",
+      "market": "linear",
+      "interval": "1d",
+      "author_source_ids": [
+        "A20261019_APR5_DEC1_LIMIT_STRENGTH"
+      ],
+      "runtime_price_blacklist_authorized": false,
+      "universal_all_context_price_rejection": false,
+      "raw_candidate_deletion_authorized": false,
+      "no_new_numeric_threshold": true,
+      "available_to_training_after_author_reply_only": true,
+      "id": "A20261019_DEC1_LP_TAIL_SINGLE_MOVE_INSUFFICIENT",
+      "type": "author_event_role_and_strength_sufficiency",
+      "status": "explicit_event_role_and_context_bound_comparison",
+      "observed_event_identity": {
+        "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+        "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+        "json_pointer": "/bars/405",
+        "open_time_ms": 1764547200000,
+        "bar_open_UTC": "2025-12-01T00:00:00Z",
+        "actual_close_time_ms": 1764633600000,
+        "OHLC": {
+          "open": 90308.6,
+          "high": 90374.4,
+          "low": 83755.3,
+          "close": 86244.1
+        },
+        "wick": "low",
+        "observed_wick_price": 83755.3,
+        "price_identity_exact": true
+      },
+      "event_date": "2025-12-01",
+      "event_price": 83755.3,
+      "direct_role": "false_breakout_tail",
+      "direct_role_source": "new_explicit_author_reply_not_inferred_fromJ16",
+      "comparison_question": "BTC_Dec1_late_reaction_attribution",
+      "relative_manual_line": {
+        "price": 85211.738329556,
+        "approx_author_price": 85211,
+        "binding": "J107/J145 and preceding question; exact price is not repeated in new answer",
+        "fixed_BSU_assigned": false,
+        "earliest_algorithm_availability_claimed": false
+      },
+      "reviewed_prior_origin": {
+        "price": 83774.3,
+        "date": "2025-04-06",
+        "wick": "H"
+      },
+      "single_strong_bar_alone_sufficient_for_reviewed_working_strength": false,
+      "single_bar_never_sufficient_universal_rule": false,
+      "ordinary_near_price_alignment_overrides_author_LP_role": false,
+      "Apr6_promoted_by_this_episode": false,
+      "all_numeric_strength_contributions_necessarily_zero": null,
+      "movement_wholly_assigned_to_author85211": false,
+      "late_confirmation_impossible_forever": false,
+      "strengthening_factor": "More genuine confirming bars make the level stronger; distinguish clear held contacts from bars which only pass through the line.",
+      "no_new_minimum_confirming_bars": true,
+      "raw_OHLC_geometry_unchanged": true,
+      "exact_source_paragraph": "насчёт 1 декабря - это хвост ложного пробоя  и одного сильного движения одним баром не всегда достаточно для уровня. Для примера, примерно в этот же период 24 ноября и 16-17 декабря показывают лимитный уровень. Т.е. чем больше баров подтверждают уровень - тем он крепче"
+    },
+    "85211_limit_reaffirmation": {
+      "symbol": "BTCUSDT",
+      "exchange": "bybit",
+      "market": "linear",
+      "interval": "1d",
+      "author_source_ids": [
+        "A20261019_APR5_DEC1_LIMIT_STRENGTH"
+      ],
+      "runtime_price_blacklist_authorized": false,
+      "universal_all_context_price_rejection": false,
+      "raw_candidate_deletion_authorized": false,
+      "no_new_numeric_threshold": true,
+      "available_to_training_after_author_reply_only": true,
+      "id": "A20261019_85211_HELD_LIMIT_REAFFIRMED",
+      "type": "author_manual_line_held_limit_confirmation",
+      "status": "positive_reaffirmation_with_named_bars",
+      "manual_price": 85211.738329556,
+      "author_approx_price": 85211,
+      "price_binding": "J107/J145 and preceding question; not a new exactOHLC endpoint",
+      "existence": true,
+      "working_selection": true,
+      "fixed_BSU_assigned": false,
+      "observed_origin_identity": null,
+      "confirmation_dates": [
+        "2025-11-24",
+        "2025-12-16",
+        "2025-12-17"
+      ],
+      "confirmation_OHLC": [
+        {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/398",
+          "open_time_ms": 1763942400000,
+          "bar_open_UTC": "2025-11-24T00:00:00Z",
+          "actual_close_time_ms": 1764028800000,
+          "OHLC": {
+            "open": 86802.8,
+            "high": 89172.2,
+            "low": 85211.1,
+            "close": 88240.1
+          },
+          "wick": "low",
+          "observed_wick_price": 85211.1,
+          "price_identity_exact": true
+        },
+        {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/420",
+          "open_time_ms": 1765843200000,
+          "bar_open_UTC": "2025-12-16T00:00:00Z",
+          "actual_close_time_ms": 1765929600000,
+          "OHLC": {
+            "open": 86391.7,
+            "high": 88149.6,
+            "low": 85222.0,
+            "close": 87821.3
+          },
+          "wick": "low",
+          "observed_wick_price": 85222.0,
+          "price_identity_exact": true
+        },
+        {
+          "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+          "source_sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+          "json_pointer": "/bars/421",
+          "open_time_ms": 1765929600000,
+          "bar_open_UTC": "2025-12-17T00:00:00Z",
+          "actual_close_time_ms": 1766016000000,
+          "OHLC": {
+            "open": 87821.3,
+            "high": 90341.0,
+            "low": 85259.2,
+            "close": 86197.3
+          },
+          "wick": "low",
+          "observed_wick_price": 85259.2,
+          "price_identity_exact": true
+        }
+      ],
+      "confirmation_OHLC_is_diagnostic_not_new_BSU": true,
+      "author_role": "limit_level",
+      "source_ref_prior_reviews": [
+        "J107",
+        "J145",
+        "user_corrections_20260924/L10"
+      ],
+      "latest_quote_ref": "A20261019_APR5_DEC1_LIMIT_STRENGTH",
+      "new_exact_manual_price_target_added": false,
+      "existing_channel_positive_reason_retained": true
+    }
+  },
+  "prior_J16": {
+    "path": "_knowledge_base/user_level_feedback.jsonl",
+    "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+    "line": 16,
+    "record_line_sha256": "b112f3ec6bdb5fa06f5d066e2f5ea3c5532e0fdeb33087699c2437e8d6c86f99",
+    "fields": {
+      "recorded_at": "2026-09-11T05:25:12.145536+00:00",
+      "action": "hide_robot_level",
+      "label": "human_rejected",
+      "price": 83755.3,
+      "reason_labels": [
+        "Мало касаний",
+        "Нет сильной реакции от уровня"
+      ],
+      "note": ""
+    }
+  },
+  "prior_J16_scope": "Saved exact working-price rejection with noBSU. The newDec1 role and timestamp now come from the new dated question/reply; the old record is not edited or backfilled.",
+  "prior85211_sources": [
+    {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "line": 107,
+      "record_line_sha256": "6d61d20eac50019cc12f7ba43f631565199597d9068773afa6685f5feb359b79",
+      "fields": {
+        "recorded_at": "2026-09-23T05:26:53.897633+00:00",
+        "action": "update_manual_level",
+        "label": "human_accepted",
+        "price": 85211.738329556,
+        "reason_labels": [
+          "Есть сильная реакция от уровня",
+          "Лимитный уровень",
+          "Есть несколько касаний",
+          "Граница канала или диапазона"
+        ],
+        "note": "Подтверждения: 24 ноября 2025, 16 и 17 декабря 2025.",
+        "human_confirmation_bars": [
+          {
+            "date": "2025-11-24",
+            "role": "confirmation"
+          },
+          {
+            "date": "2025-12-16",
+            "role": "confirmation"
+          },
+          {
+            "date": "2025-12-17",
+            "role": "confirmation"
+          }
+        ],
+        "human_explanation": "Подтверждения: 24 ноября 2025, 16 и 17 декабря 2025."
+      }
+    },
+    {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "line": 145,
+      "record_line_sha256": "4abdcef4c38dabd2e6564ea34449c891eec06341ad738a865cdd5ad35e9a6ae8",
+      "fields": {
+        "recorded_at": "2026-09-24T09:06:06.081060+00:00",
+        "action": "update_manual_level",
+        "price": 85211.738329556,
+        "reason_labels": [
+          "Есть сильная реакция от уровня",
+          "Лимитный уровень",
+          "Есть несколько касаний",
+          "Граница канала или диапазона"
+        ],
+        "note": "Три близких нижних хвоста: 24 ноября 2025, 16 и 17 декабря 2025. Бары 16 и 17 декабря образуют чёткий лимитный уровень: не пилят цену, касаются без сильного люфта.",
+        "human_confirmation_bars": [
+          {
+            "date": "2025-11-24",
+            "role": "confirmation"
+          },
+          {
+            "date": "2025-12-16",
+            "role": "confirmation"
+          },
+          {
+            "date": "2025-12-17",
+            "role": "confirmation"
+          }
+        ],
+        "human_explanation": "Три близких нижних хвоста: 24 ноября 2025, 16 и 17 декабря 2025. Бары 16 и 17 декабря образуют чёткий лимитный уровень: не пилят цену, касаются без сильного люфта."
+      }
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/user_corrections_20260924/review.json",
+      "sha256": "45f2ccddd0f72f9cd3e5e7d7ef7a583b9364bb879de57c93e908a5aaf659050c",
+      "json_pointer": "/levels/9",
+      "record": {
+        "id": "L10",
+        "user_item": 10,
+        "price_approx": 85211,
+        "explicit_types": [],
+        "touches": [
+          {
+            "date": "2025-11-24",
+            "role": "confirmation"
+          },
+          {
+            "date": "2025-12-16",
+            "role": "confirmation"
+          },
+          {
+            "date": "2025-12-17",
+            "role": "confirmation"
+          }
+        ],
+        "statement": "Три близких нижних хвоста: 24 ноября 2025, 16 и 17 декабря 2025. Бары 16 и 17 декабря образуют чёткий лимитный уровень: не пилят цену, касаются без сильного люфта.",
+        "previous_statement": "Подтверждения: 24 ноября 2025, 16 и 17 декабря 2025."
+      }
+    }
+  ],
+  "primary_contexts": [
+    {
+      "id": "mirror_and_general_strengtheners",
+      "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+      "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+      "full_context_read_lines": [
+        35,
+        95
+      ],
+      "full_context_sha256": "e86c43f8605472523e6f86c5ef95bc600d6b050546f1105382e84a611f277193",
+      "excerpts": [
+        {
+          "line": 39,
+          "exact_text": "Мы обсуждали моменты такие, как, к примеру, зеркальный уровень\\. У него усиливающий фактор – это цена зеркала близка\\. То есть два бара, которые бьют в одну цену, один снизу, один сверху\\. То есть чем ближе цена этих двух баров, тем сильнее уровень зеркальный\\."
+        },
+        {
+          "line": 53,
+          "exact_text": "тем сильнее лимит\\. Или чем больше этих ударов, тем сильнее лимит\\. И чем меньше баров между каждым из ударов в одну точку, тем сильнее лимит\\. Но это присуще именно только этому уровню\\. Например, как паранормальный бар\\. Когда более трех АТАров, это усиливает данный уровень\\. Но есть факторы, которые усиливают абсолютно любой уровень, который мы раньше обсуждали\\."
+        },
+        {
+          "line": 59,
+          "exact_text": "Абсолютно любой уровень его усиливает, и напишем усиливающие факторы любого уровня\\. То есть вообще неважно, какой это уровень, его усиливает\\. Это если уровень встречался раньше\\. Такой вид уровня сам по себе есть, но если, к примеру, сейчас включу эту штуку, сам по себе такой уровень есть, это вид уровня встречался раньше\\."
+        },
+        {
+          "line": 79,
+          "exact_text": "а сейчас это другой уровень, но он встречался раньше\\. То есть это усиливающий фактор любого уровня, абсолютно неважно, какой раньше был и какой сейчас, и это усиливающий фактор\\. Мы по ним быстро пройдемся, это не сложная информация, это уровень встречался раньше\\. Потом второй усиливающий фактор, это любое дополнительное касание в ту же цену уровня\\. Например, был излом тренда,"
+        },
+        {
+          "line": 87,
+          "exact_text": "Или уровень паранормального бара, к примеру\\. Паранормальный бар\\. И там, например, подтвержден ложным пробоем\\. Есть ложный пробой и паранормальный бар\\. И потом появилось еще одно касание в будущем\\. Это усилило уровень\\. То есть любое дополнительное касание, абсолютно каждое дополнительное касание, которое будет после этого в эту же цену, это усиливает уровень\\."
+        }
+      ],
+      "meaning": "Close opposing contacts strengthen mirrors; clean repeated limit contacts and historical recurrence strengthen appropriate levels. Later contacts may strengthen an existing level.",
+      "limits": "These are factors, not proof that every price coincidence wins working selection; no requirement that every mirror originate in a strong departure."
+    },
+    {
+      "id": "local_versus_strong",
+      "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0002.md",
+      "sha256": "365304227af6f33a3c722b336120d260ee7271e634353f29aca955285f519e74",
+      "full_context_read_lines": [
+        337,
+        405
+      ],
+      "full_context_sha256": "27bce80f593d71fd0d359af3bc9a0f4d1e837586cc1002c1e2f3f4180201b109",
+      "excerpts": [
+        {
+          "line": 341,
+          "exact_text": "именно по прошлому дню\\. Это локальный уровень\\. Но есть еще другие моменты по локальному уровню\\. Давайте сейчас сначала нарисуем\\. Локальный уровень — это тот уровень, который зажат между двумя сильными уровнями\\. Например, вот здесь есть сильный уровень, с которого сделали сильное движение\\. Потом здесь была остановка этого сильного движения\\. Образовался еще один уровень\\."
+        },
+        {
+          "line": 349,
+          "exact_text": "А вот с этой точки, с этой точки, что произошло? Ну, произошел такой незначительный излом\\. Но смогли обновить вот эти цены? Нет\\. То есть вот здесь опять развернулись\\. И поэтому вот этот уровень, он зажат между вот этим уровнем, с которого было сделано хорошее движение, и между вот этим уровнем\\."
+        },
+        {
+          "line": 357,
+          "exact_text": "который остановил падение\\. То есть у нас есть два сильных уровня, которые оставили неплохой след на графике\\. То есть это один уровень, с которого сделали сильное движение вниз, второй уровень – это тот уровень, который остановил это падение и началась, например, проторговка\\."
+        },
+        {
+          "line": 363,
+          "exact_text": "то в данном случае это локальный уровень\\. То есть он особо этот уровень ничего не сделал, и поэтому, например, пробой вот этого уровня, он может как бы вот особо сильное движение с него не пойти и может вот так опять согнуться\\."
+        },
+        {
+          "line": 369,
+          "exact_text": "Это локальный уровень\\. Сильный уровень – это тот уровень, после которого мы говорим, что расположение сил поменялись\\. Это сильный уровень\\. Для чего нам нужен сильный уровень? Ложный пробой, например, торговать ложный пробой\\. Только у сильного уровня\\. Почему? Потому что локальные уровни\\.\\.\\."
+        },
+        {
+          "line": 399,
+          "exact_text": "это та точка, где можно ловить ложный пробой или ловить сильный импульс на пробой\\. То есть мы торгуем только сильные уровни, смотрим\\. Но бывают ситуации, когда сильных уровней особо так нет, которые бы нравились, и поэтому иногда приходится торговать в локальные уровни, это если говорить про криптовалюту\\. Ну, как, например, уровень\\.\\.\\."
+        }
+      ],
+      "meaning": "Distinguish an internal minor turn from boundaries which started or stopped significant movement and changed the balance of forces.",
+      "limits": "The lecture also mentions occasional use of local levels in crypto; it is not a universal existence ban or quantitative threshold. The Apr6 working rejection is from the later direct answer."
+    },
+    {
+      "id": "plain_wick_later_mirror",
+      "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+      "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+      "full_context_read_lines": [
+        23,
+        107
+      ],
+      "full_context_sha256": "4b98a3fee9ae97eb3a1ce9a32ae4c022bc5ea217f0a2a40c577689b4c1324c09",
+      "excerpts": [
+        {
+          "line": 41,
+          "exact_text": "И сейчас рассмотрим его на графике\\. Но что такое зеркальный уровень? Для того, чтобы сказать, что есть зеркальный уровень, достаточно два касания в ту же цену\\. Может быть незначительное расхождение в цене\\. Не будет копейка в копейку прямо\\. А об этом расхождении потом поговорим\\. Потому что это расхождение называется люфт\\. А что такое люфт? Для этого нужно поговорить про стопы\\. Поэтому пока\\.\\.\\."
+        },
+        {
+          "line": 71,
+          "exact_text": "Другие уровни, например, как зеркальный, если в нем будет много касаний, наличие ложного пробоя, например, и еще дополнительное касание, то это уровень зеркальный, который станет сильнее, чем\\.\\.\\."
+        },
+        {
+          "line": 77,
+          "exact_text": "Почему? Потому что появились в нем факторы, которые усилили этот уровень в разы\\. И про силу уровня потом поговорим, что такое усилили уровень, когда поговорим про факторы, усиливающие уровень\\. Зеркальный уровень даже есть на биткоине\\. Сейчас посмотрим график\\. То есть ранее был просто бар\\. Ранее был просто бар\\. И все\\. Ранее был уровень чуть\\-чуть в другом месте\\."
+        },
+        {
+          "line": 85,
+          "exact_text": "А это был просто хвост\\. Но появилось касание в ту же цену, с другой стороны, с обратной\\. То есть ударили в ту же цену, что и вот этот бар\\. И тем самым появился зеркальный уровень\\. Это сильный уровень\\. То внимание будет именно, и наше внимание будет именно у этой цены, когда цена\\.\\.\\."
+        },
+        {
+          "line": 99,
+          "exact_text": "Это уровень, где было касание в ту же цену, как минимум два касания, то есть одно сверху, ударили в ту же цену, и второй раз снизу, в ту же цену\\. Это зеркальный уровень\\. И в будущем вам будет попадаться много случаев с зеркальным уровнем\\."
+        }
+      ],
+      "meaning": "A previously plain wick may become a meaningful mirror after a later opposite-side contact.",
+      "limits": "A blanket requirement for strong movement from every old endpoint would contradict this example. Later testimony must be known before use."
+    },
+    {
+      "id": "held_limit_after_chop",
+      "path": "knowledge/catalog/lectures/70ed711006c5d8f5a994be9450227b5e47ba37417760d0a24e7be5c841b35777/source_unit-0001.md",
+      "sha256": "c6afd415778007ef0b2320908b9584e9f5a854b2ad31ffd2bec6595a62b77655",
+      "full_context_read_lines": [
+        107,
+        251
+      ],
+      "full_context_sha256": "ee4530b15b78b053655e76754279963d3f37bd46247eecbdd69c3abc6a240572",
+      "excerpts": [
+        {
+          "line": 123,
+          "exact_text": "четко в уровень и подтвердит его, но сильнее, когда появляется лимит\\. А лимит – это минимум 2 бара\\. Если помните, уровень лимита, из чего он состоит, это минимум 2 бара\\. Два касания в одну и ту же цену\\. То здесь уже сверху закрепились, то есть ударили в 5\\.75 сверху уже\\. И этот бар 5\\.75\\."
+        },
+        {
+          "line": 131,
+          "exact_text": "И вот этот бар 5,75\\. То есть есть три удара в одну цену, и это закрепление выше уровня\\. То есть получается после распила подошли сверху, ударили один раз, отошли\\. А здесь лимит, который не пускает ниже\\. Все, он удерживает уровень\\. Если помните\\.\\.\\."
+        },
+        {
+          "line": 137,
+          "exact_text": "Лимитный игрок — это тот игрок, который строит уровни или защищает уровни\\. В данном случае после борьбы за уровень тут появился лимит\\. Один удар в уровень, отскочили, еще раз попытались уйти, не пустил, он удержал 5\\.75, отошли, подошли еще раз 5\\.75, удержал, не пустили, и после этого только начинается движение\\. То есть это когда уже можно отторговывать уровень\\."
+        },
+        {
+          "line": 145,
+          "exact_text": "есть проторговка, это борьба за уровень, и бары просто начинают насквозь прошивать уровень\\. Сильнее всего это когда появляется лимит\\. В данном случае лимит из трех баров на этом графике, но для того, чтобы мы сказали, что появился лимит, и этот уровень торговать можно, достаточно, даже два бара это уже лимит\\. Любые два касания в ту же цену, это лимит\\. В данном случае это еще сильнее\\."
+        },
+        {
+          "line": 165,
+          "exact_text": "чтобы можно было торговать уровень проторговки достаточно\\. Или даже это является условием вообще\\. Это как минимум\\. Как минимум один из баров должен открыться и закрыться в одной из плоскостей\\. То есть или наверху, или внизу\\. Но не прошить уровень\\."
+        },
+        {
+          "line": 181,
+          "exact_text": "и закрылся, и ни один из элементов бара, то есть ни хаи, ни лаи, ни закрытие, ни открытие, они находятся в разных сторонах, то есть полностью бар целиком в одной из плоскостей, или наверху, или внизу, то это является обязательным условием, хотя бы один бар должен открыться и закрыться в одной из плоскостей и не пробить уровень\\."
+        },
+        {
+          "line": 195,
+          "exact_text": "То есть такой вариант не подходит\\. Для того, чтобы мы сказали, что этот уровень, он опять актуальный, и сейчас поговорим вообще, для чего это нам нужно\\. Чтобы мы сказали, что этот уровень опять актуальный, должно произойти такое\\. Или должно произойти наоборот\\. То есть или наверху, или внизу, неважно в какой стороне, главное, чтобы он полностью, целиком оказался или наверху, или внизу\\. Только после этого этот уровень можно торговать\\."
+        },
+        {
+          "line": 215,
+          "exact_text": "Что дальше будет? Это когда мы уже открываем график, смотрим, что там появился потом такой бар\\. Потом себе там можно сказать, вот здесь можно было зайти\\. Нет, нельзя было зайти, это уже как бы произошло, и оно могло не произойти\\. То есть могло просто дальше вот так продолжиться\\. И мы не знаем, когда это закончится\\. Это борьба за уровень, и это может продолжаться сколько угодно\\. Когда уже можно вообще рассматривать?"
+        },
+        {
+          "line": 235,
+          "exact_text": "И поймать это движение очень редко, когда можно\\. Но что нам дает вообще это понимание? Понимание, что здесь есть уровень, он пилился, то есть это уровень проторговки, вокруг которого была борьба, потом произошло сильное движение\\. Что оно нам дает? Оно нам дает то, когда вернется цена сюда\\. То есть в какой\\-то момент цена может вернуться в эту точку\\."
+        },
+        {
+          "line": 249,
+          "exact_text": "как вот этот, оказался целиком выше уровня\\. И он не дал точку входа в этом росте\\. Да, этот рост редко, когда можно поймать вот такое движение после распила уровня, то есть после уровня проторговки\\. Но в будущем мы имеем право торговать этот уровень, если один из баров, в данном случае вот этот, открылся и закрылся в одной из плоскостей и не пробил уровень\\."
+        }
+      ],
+      "meaning": "Held contacts after chop and a fully separated candle can establish current relevance. The repeated holding event differs from simply crossing a line.",
+      "limits": "Tradeability, existence, origin identity and comparative working-set strength are distinct. Do not infer a new minimum duration, occupancy fraction, universal reaction threshold or a pre-event availability date."
+    },
+    {
+      "id": "former_LP_wick_with_new_confirmation",
+      "path": "knowledge/catalog/lectures/59bd9099ece6a803e2f1460c815f6c98c1efb10611fa54e0dbfb7dd89a368ed4/source_unit-0002.md",
+      "sha256": "1a7437c2bf14258845200b35a2705f9a25d779be0848b671e9aaafe7cab78d68",
+      "full_context_read_lines": [
+        251,
+        299
+      ],
+      "full_context_sha256": "e4908df7344632276cd44784184d3ffcc3735953b93a49890558ab5a69002cc9",
+      "excerpts": [
+        {
+          "line": 267,
+          "exact_text": "И у нас тут уровень, круглая цифра, доллар 75, сильный уровень, то есть пробивая этот уровень, возможно, пойдет неплохое движение\\. Почему был взят именно вот этот уровень? По сути, если так смотреть, то уровень, где должен пройти, должен пройти по вот этому паранормальному бару, относительно него был ложный пробой, правильно? И дальше пошли вниз\\. А тут уже пошел распил, все, пилят уровень\\. Хорошо, но нам важна картинка в целом\\."
+        },
+        {
+          "line": 275,
+          "exact_text": "Мы видим, что это хвост ложного пробоя, но мы понимаем, что по хвосту ложного пробоя проводить уровень нельзя, но если есть подтверждение уровню, или точнее хвосту ложного пробоя есть подтверждение будущим дополнительным касанием, то этот уровень\\.\\.\\."
+        },
+        {
+          "line": 281,
+          "exact_text": "может пройти по хвосту, так как потом мы получаем больше подтверждений\\. Что нам дают подтверждения? Это то, что там кто\\-то есть, кто пытается удержать\\. Если он не сможет удержать, то может пойти движение наверх\\. Почему я взял именно по этому хвосту? Потому что общая картинка дает понимание того, что лучше взять по этому бару, потому что именно здесь появился кто\\-то\\."
+        },
+        {
+          "line": 287,
+          "exact_text": "Мы видим это касаниями дополнительными\\. Как только цена сюда подходит, один раз подошли, вытолкали вниз, потом еще раз подошли, пытались уйти выше, ложный пробой короткий, пустили вниз, а потом опять подходит и касание четко в уровень и не пускает выше\\. Все, мы видим много подтверждений, несмотря на то, что до этого был такой распил\\. Нам важен уже именно вот этот уровень, доллар 75\\. Но глядя на этот график,"
+        }
+      ],
+      "meaning": "The initial LP wick is not an immediate level origin, but later additional holding contacts can validate a line there in the overall context.",
+      "limits": "Do not permanently ban every earlier LP wick or erase its LP provenance; this passage supplies no automatic approval for Apr13 or positive credit for every foreign LP event."
+    }
+  ],
+  "prior_source_review": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/weak_local_selection_20261019/source_review.json",
+    "sha256": "be0621acd422cc0296ff818e541caa3282b23124ac4ae62e015a4a74f66b2fa5"
+  },
+  "resolved_meaning": [
+    "Apr5 is weak in theFeb26-Apr21 surrounding history because the line is repeatedly chopped without clear bounces. Preserve raw existence and remove from the reviewed working set.",
+    "Dec1 is explicitly anLP tail; a single strong bar does not necessarily establish sufficient level strength. Mere alignment withApr6 does not override this explanation.",
+    "Author85211 is a held limit confirmed byNov24/Dec16/Dec17; more genuine confirming bars increase strength. Do not treat arbitrary crossing bars as confirmations."
+  ],
+  "limits": [
+    "No fixedBSU or exactNov24Low85211.1 origin assigned to the manual85211 line.",
+    "No universal minimum confirmations, numerical weight, fixedlookback, reactiondistance/bodyATR threshold or new0.03percent rule.",
+    "Not a universal ban on single bars, PN levels, mirrors, all foreignLP events or future independently confirmed formerLP wicks.",
+    "The author did not explicitly allocate the entirety ofDec1-Dec3 movement to85211; preserve the event-role/sufficiency distinction.",
+    "The new answer does not resolveApr13 High86099 or change its author label.",
+    "Do not feedauthor prices/dates/labels into discovery, scoring or runtimepostfilters."
+  ],
+  "supervision_decision": {
+    "Apr5_existing_weak_working_negative": "direct_answer_in_exact_question_context",
+    "Dec1_false_breakout_tail_role": "direct_answer",
+    "Dec1_single_move_insufficient": "direct_answer_in_context",
+    "Dec1_working_false": "context_bound_interpretation_with_oldJ16_support_not_literal_remove_quote",
+    "Dec1_existence": null,
+    "manual85211_existing_limit_positive": "direct_reaffirmation_bound_to_oldmanualprice",
+    "why_new_typed_selection_only_field": "UnknownDec1 existence must not be interpreted as false or force removal of a raw candidate."
+  },
+  "preservation_checks": {
+    "inherited_schema_preserved": true,
+    "inherited_created_date_preserved": true,
+    "inherited_scope_preserved": true,
+    "inherited_coverage_preserved": true,
+    "inherited_primary_contexts_preserved": true,
+    "old_sources_preserved": true,
+    "inherited_preferences_preserved": true,
+    "inherited_summary_preserved": true,
+    "inherited_global_training_constraints_preserved": true,
+    "inherited_supersession_notes_preserved": true,
+    "inherited_verification_preserved": true,
+    "inherited_market_source_preserved": true,
+    "inherited_parent_binding_preserved": true,
+    "inherited_version_note_preserved": true,
+    "inherited_selection_overrides_preserved": true,
+    "inherited_author_level_role_reviews_preserved": true,
+    "old_unary_reviews_preserved": true,
+    "inherited_v14_extension_preserved": true,
+    "inherited_author_manual_working_level_reviews_preserved": true,
+    "inherited_v15_extension_preserved": true,
+    "old10_exact_pairs_preserved": true,
+    "Apr5_exact_H84244_binding": true,
+    "Dec1_exact_L83755_binding": true,
+    "Dec1_existence_not_fabricated": true,
+    "new_quote_utf8_intact": true,
+    "source_hashes_current": true
+  },
+  "v16": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/confirmed_limit_strength_20261019/source_preferences_v16.json",
+    "sha256": "00fe72d54ff1dce962668490412935ecf742788aa2de7a92bb8f082d55e72286"
+  },
+  "source_bindings": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90025_review_20261019/source_preferences_v15.json": "facfcda6704d8367014a0669e70a688ccee84f6c290c8af7be61030d27f02d24",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/confirmed_limit_strength_20261019/author_reply.json": "5bcb79e6603b0c477abe386e4c424bd9fc4e653d90b66fbb4c8ac6cefc61bec3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/weak_local_selection_20261019/questions.json": "29acb05a5361757a891eed2e7fc1322d8fd5cec4222af65ec5f3d68fce563f85",
+    "_knowledge_base/user_level_feedback.jsonl": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/weak_local_selection_20261019/source_review.json": "be0621acd422cc0296ff818e541caa3282b23124ac4ae62e015a4a74f66b2fa5",
+    "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+    "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0002.md": "365304227af6f33a3c722b336120d260ee7271e634353f29aca955285f519e74",
+    "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+    "knowledge/catalog/lectures/70ed711006c5d8f5a994be9450227b5e47ba37417760d0a24e7be5c841b35777/source_unit-0001.md": "c6afd415778007ef0b2320908b9584e9f5a854b2ad31ffd2bec6595a62b77655",
+    "knowledge/catalog/lectures/59bd9099ece6a803e2f1460c815f6c98c1efb10611fa54e0dbfb7dd89a368ed4/source_unit-0002.md": "1a7437c2bf14258845200b35a2705f9a25d779be0848b671e9aaafe7cab78d68",
+    "_knowledge_base/manual_reviews/user_corrections_20260924/review.json": "45f2ccddd0f72f9cd3e5e7d7ef7a583b9364bb879de57c93e908a5aaf659050c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/confirmed_limit_strength_20261019/source_preferences_v16.json": "00fe72d54ff1dce962668490412935ecf742788aa2de7a92bb8f082d55e72286"
+  },
+  "edits": {
+    "new_stage_only": true,
+    "old_reports_changed": false,
+    "author_J16_backfilled": false,
+    "candidate_changed": false,
+    "runtime_changed": false,
+    "root_state_changed": false
+  },
+  "all_checks_passed": true
+}

@@ -1,0 +1,146 @@
+{
+  "schema": "bounded_independent_correction_context_review_v1",
+  "blocking_findings": [],
+  "scope": "Case195 attribution, separate general/individual KB context, strict source/context validation, representative level supersession chains. No repeated full source audit.",
+  "checks": [
+    {
+      "check": "case195_only_A21_A22_direct_groups",
+      "passed": true,
+      "details": [
+        [
+          "entries",
+          "A21"
+        ],
+        [
+          "entries",
+          "A22"
+        ]
+      ]
+    },
+    {
+      "check": "case195_no_43_40_author_field_attribution",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "case283_quotes_marked_related_for195",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "answer129195_not_expanded_to283",
+      "passed": true,
+      "details": [
+        129,
+        195
+      ]
+    },
+    {
+      "check": "general_KB_context_separated_from_focused195",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "every_returned_KB_context_has_referencing_record",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "unknown_KB_reference_rejected",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "wrong_source_SHA_rejected",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "all_level_supersession_targets_exist",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "74900_hide_superseded_by_restoration",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "94550_delete_undo_new_delete_chain_preserved",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "stage_supersession_dense_prices_20260924",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "stage_supersession_weighted_density_20260924",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "stage_supersession_bar_rules_20260925",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "bar_rules_only_PN_threshold_superseded",
+      "passed": true,
+      "details": "Only PN threshold 2.5 ATR; LP-origin and disabled-type meanings remain active."
+    },
+    {
+      "check": "navigation_is_not_trading_input",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "reviewed_input_bytes_stable_during_check",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "resolved_during_review": [
+    "Case283 sibling quotes in a195query are now explicitly related-case context.",
+    "Answer129/195 scope no longer inherits283.",
+    "Unknown explicit KB references fail rather than disappearing.",
+    "General and focused KB contexts are separate and carry referenced_by."
+  ],
+  "query_test_mode": "Actual query implementation with the root-rebuilt on-disk context_index.json. Mutation probes use only a deepcopy of datasets in memory; no index or registry changed.",
+  "on_disk_query_at_test_start": "passed",
+  "final195_direct_refs": [
+    [
+      "entries",
+      "A21"
+    ],
+    [
+      "entries",
+      "A22"
+    ]
+  ],
+  "level_record_count": 385,
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/correction_context.py": "15fe28c0ce8b8c188b70739c558ec34f108e18cf6d1fbbf08cbc45e5cdd94789",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/entries/correction_groups.json": "f718b24c8ffa878e4b95bd5759127b8a63b02e5719257da99c07a264e99fce23",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/entries/all_409_cases_correction_alignment.json": "5066f3d70a75b99d0cb3a68bdcfd7856d1f19a69ab78d183c3912052f52b201a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/entries/primary_kb_context.json": "0b399eb8172b179a05d631da80f6f263c5935d563cae0d717f426afc6ee9f3d7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/direction/alignment.json": "664ea6e14fa01dd52572071ee76324bf75a52590b21e10950fa69341410367fb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/correction_registry.json": "c52af122f9d81dfa7d79f1c4ed215ae968f58ee1c5ec5fceb683059b0b1e7476",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/primary_contexts.json": "93a5739a84dc920eea8c63957324d498c2367cbdac73fa02c8ef3a2ffdde640d"
+  },
+  "reproduction_notes": [
+    "Import correction_context.py without running main.",
+    "Run query(scenario=195) against the existing index, which verifies current FILES SHA.",
+    "Verify focused fields, related283roles, separated context/reference IDs.",
+    "Inject one unknown KB-ID in a deepcopy of A21 and one wrong sourceSHA; both must raiseValueError.",
+    "Verify named level superseded_by chains and bar_rules partial_supersession_scope."
+  ],
+  "runtime_or_registry_files_changed": false,
+  "existing_direction_verification_changed": false,
+  "limits": [
+    "Semantic/source auditing remains in existing registries; this is a bounded navigation review.",
+    "An obsolete on-disk index is intentionally rejected until root rebuilds it."
+  ],
+  "context_index_sha256_at_review": "069ee9f06bc2ccd52efa62b980e5e7255cd28f8fa184542ef4de9f7c6a28d023"
+}

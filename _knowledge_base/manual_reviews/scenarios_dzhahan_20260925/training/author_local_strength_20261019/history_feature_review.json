@@ -1,0 +1,64 @@
+{
+  "schema": "bounded_full_history_feature_independent_review_v1",
+  "status": "approved_for_observation_only_after_time_semantics_correction",
+  "scope": "Source review and bounded replay of598 saved features; no full discovery or PN graph recalculation, no score/formula validation or selection correction.",
+  "all_checks_passed": true,
+  "checks": {
+    "all_598_saved_feature_contexts_match_bounded_helper": true,
+    "summary_matches_embedded_summary_and_401_raw17_selected": true,
+    "fourteen_empty_structures_preserved": true,
+    "all_current_evidence_scores_decisions_exact_and_episode_partition_lossless": true,
+    "corrected_time_semantics_all598": true,
+    "all_sampled_prior_bars_closed_before_origin_and_no_origin_OHLC_used": true,
+    "saved_market_snapshot_and_preselection_hashes_match": true,
+    "baseline_candidate_unchanged": true,
+    "runtime_active_model_and_guard_unchanged": true,
+    "geometric_features_zero_score_no_decision": true
+  },
+  "findings": [
+    "Generic helper accepts only validated closed OHLC, candidate price and derived indices. No author labels, named author intervals, target price constants or fitted weights enter the feature calculation. The83774.3/date assertions in the builder are an isolated example check after all candidates are processed; they do not select or alter feature rows.",
+    "All598 candidates remain present, including14 empty structural profiles with kind=null. Earlier-than-local intersections occur for401 raw candidates and17 of25 currently selected lines. Intersections and strict close-side switches remain geometry, not LP/chop classification, ordinary confirmation or a strength vote.",
+    "Existing own-origin, earlier and later reaction episodes partition the saved audit without losing an episode. Body evidence at the origin is kept separate from bodies elsewhere. All aggregate scores and decisions are copied exactly as current-asof evidence; an own episode may require later confirmation and is not available merely because its best bar is the origin.",
+    "Current requested asof is2026-09-23T06:00:00Z; latest retained closed D1 cutoff is2026-09-23T00:00:00Z. The new pre-origin history cutoff is a data boundary conditional on the current discovered candidate, not proof that the candidate quote/identity existed at that boundary.",
+    "Candidate files, saved inputs/results and191 runtime/model/guard files match protected bindings. The accepted baseline still keeps83774.3; this diagnostic does not claim the new author working-selection requirement is implemented."
+  ],
+  "resolved_required_corrections": [
+    {
+      "finding": "Original available_by_origin_open_ms/all_history_features_known_by_origin_open wording backdated the origin-derived High/Low quote and current discovered candidate identity.",
+      "correction": "Renamed to pre_origin_history_cutoff_ms; added origin_quote_closed_bar_lower_bound_ms, candidate_conditioned_retrospective_observation=true, actual_candidate_availability_established=false and origin_extreme_known_at_origin_open_claimed=false. Updated summary checks distinguish prior OHLC closure from quote/candidate availability.",
+      "verified": true,
+      "geometric_result_changed": false
+    }
+  ],
+  "outstanding_required_corrections": [],
+  "limits": [
+    "No entire-exchange-history claim: retained701 bars only.",
+    "No earliest actual native availability established.",
+    "The preserved current aggregate is not an origin-time strength estimate.",
+    "Geometric history alone does not resolve strong versus weak local origin, channel ownership, or author working selection.",
+    "Any later selection consumer requires justified source scope and whole-corpus validation."
+  ],
+  "observed_counts": {
+    "closed_bars": 701,
+    "local_start_index": 152,
+    "raw_candidates": 598,
+    "selected": 25,
+    "empty_structures": 14,
+    "prelocal_intersection_raw": 401,
+    "prelocal_intersection_selected": 17,
+    "protected_candidate_files": 22,
+    "protected_runtime_model_guard_files": 191
+  },
+  "checked_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_local_strength_20261019/full_history_strength_context.py": "7b0039161f829084980fb395fd42e7500be644b62892d293bd2e14e0a333d2de",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_local_strength_20261019/build_history_features.py": "fe85dc9e09b37b98bb31c2fa2c5b80054202698a3e45f5248b9d875397d0108b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_local_strength_20261019/prepare_history.py": "594ebd4bafe7b46732bc40b9f928b9db1e534ab0099fe4d536b34099b0ecfad1",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_local_strength_20261019/history_features.json": "94d316cab664f10e810653b2982011099b541d3891e73429a4f61b9828e1ace4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_local_strength_20261019/history_features_summary.json": "e08e0568e52188bb99cb0f6eb426b03d2848891a8ba3c2f8b35832b51cc2ad29",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_local_strength_20261019/runtime_before.json": "06a6368fda23cbb30c4c370f0e54f093e2d2f03581a8bb5276a14d663194d4d4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/unlabelled_origin_review_20261016/source_bindings.json": "fe286281f8f00107c1dfd38356c396ea4fb854de1590afbc9ff338804215e2c2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_availability_20261016/result/snapshot.json": "5136d7acdfe947b41f2ef4303b275975371940768c2e7c53f7b988765bfec1fc",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_availability_20261016/result/preselection.json": "420ae9d578b42fb5dfc602609300c7f6f0d34e7a7ada3d6bf318625561358eeb"
+  }
+}

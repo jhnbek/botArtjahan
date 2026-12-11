@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'knowledge_bot'))
 
-from detector_prototype import is_paranormal_body
+from detector_prototype import is_paranormal_range
 from level_discovery import Bar, DiscoveryParams, Level
 from level_evidence_strength import (body_strength_evidence, origin_evidence,
                                      progressive_body_strength)
@@ -48,9 +48,9 @@ class ProgressiveBodyStrengthTests(unittest.TestCase):
         self.assertTrue(all(weight < 2.5 for weight in weights))
 
     def test_continuous_strength_does_not_change_paranormal_boundary(self):
-        self.assertFalse(is_paranormal_body(100.0, 101.35, 1.0))
-        self.assertFalse(is_paranormal_body(100.0, 101.59999, 1.0))
-        self.assertTrue(is_paranormal_body(100.0, 101.6, 1.0))
+        self.assertFalse(is_paranormal_range(101.35,100.0,1.0))
+        self.assertFalse(is_paranormal_range(101.79999,100.0,1.0))
+        self.assertTrue(is_paranormal_range(101.8,100.0,1.0))
         below = progressive_body_strength(1.6 - 1e-8)
         at = progressive_body_strength(1.6)
         above = progressive_body_strength(1.6 + 1e-8)

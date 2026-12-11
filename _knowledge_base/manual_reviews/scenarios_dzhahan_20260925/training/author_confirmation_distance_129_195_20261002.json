@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "source": "Explicit author reply in the current conversation, 2026-10-02",
+  "question": "Нужно уточнить общее правило после полного закрепления H1. В №283 при расстоянии 0,46% вы выбрали ожидание зоны 0,2–0,3%. Но в исходной подписи №129 указан немедленный вход после закрепления, хотя закрытие примерно на 1,58% выше уровня; в №195 — примерно на 0,90%. Если цена закрытия полного H1 дальше 0,3%, всегда ждём приближения к уровню, включая №129/195, или есть условие, разрешающее немедленный вход дальше 0,3%?",
+  "author_answer_verbatim": "тогда 129 исключаем, а 195 ждем пока цена достигнет 0.2-0.3% от уровня",
+  "corrections": [
+    {
+      "scenario_id": 129,
+      "author_entry_disposition": "skip",
+      "previous_immediate_full_H1_entry_withdrawn": true,
+      "original_corpus_case_removed": false,
+      "source_split_preserved": true
+    },
+    {
+      "scenario_id": 195,
+      "entry_policy": "after_full_H1_zone",
+      "previous_immediate_full_H1_entry_withdrawn": true,
+      "full_closed_H1_required_before_zone": true,
+      "zone_distance_percent": [0.2, 0.3],
+      "maximum_scenario_age_hours": 30,
+      "prior_ATR_does_not_replace_confirmation": true
+    }
+  ],
+  "existing_283_correction_preserved": true,
+  "existing_30h_lifetime_preserved": true,
+  "arbitrary_candle_colour_discriminator_added": false,
+  "historical_reports_remain_frozen": true,
+  "automatic_order_execution_allowed": false
+}

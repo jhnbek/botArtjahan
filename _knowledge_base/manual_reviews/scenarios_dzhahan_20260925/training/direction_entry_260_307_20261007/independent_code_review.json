@@ -1,0 +1,51 @@
+{
+  "schema": "independent_reviewed_reverse_LP_code_audit_v1",
+  "reviewer": "entry_remaining_audit",
+  "scope": "code, tests, causal binding, source-review contract, expiry, side-specific prior ATR and cycle identity",
+  "blocking_findings": [],
+  "code_or_model_changes_made": false,
+  "unit_tests": {
+    "command": ".\\.venv\\Scripts\\python.exe -B -m unittest tests.test_reviewed_reverse_lp_atr -v",
+    "run": 17,
+    "passed": true,
+    "log": "independent_reverse_lp_tests.log"
+  },
+  "additional_checks": {
+    "future_existing_execution_base_rejected": "reverse_LP_base_must_match_cutoff_and_observation",
+    "different_observation_existing_execution_rejected": "reverse_LP_base_must_match_cutoff_and_observation",
+    "different_original_D1_existing_execution_rejected": "reverse_LP_base_must_match_original_D1_context",
+    "future_review_metadata_cannot_activate_reviewed_LONG": true,
+    "preknown_review_preserves_other_existing_family_without_future_OHLC_access": true,
+    "supplied_review_cannot_preserve_executable_signal_at_30h_expiry": true,
+    "real_train185_causal_prefix_and_threshold": true,
+    "real_train185_same_original_D1_side_cycle_deduplicates_later_route": true,
+    "runtime_has_no_case_identifiers_or_per_ID_routing": true,
+    "reviewed_module_and_tests_unchanged_during_audit": true
+  },
+  "source_sha256": {
+    "knowledge_bot/scenario_reviewed_reverse_lp_atr.py": "faf780f2af56ca499932a9aa5edbecb0749a48e417d70711658c0cb51d1e0689",
+    "tests/test_reviewed_reverse_lp_atr.py": "f08f2f7f72b5495ad80d7371bc2437e82afe1af87cb46cbec39fea5747fab2bf",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/review_inputs.json": "657e900866f0def940db7ea1c67881e0e4728cb8ec088960c2231c5aefd2705a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/source_review_185.json": "04b89bffe6bcb56a94b8f11a1519ceda1ce17e649f5380806a1639ee82ba35b9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/source_review_307.json": "a84859c9c01bd68e115a58103f9434b3fdc7474a1e9d0ec5a6527a1c942a3a2f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/case307_early_short.json": "1afc2a58c611feda68c4d18b44360e4b6eb9f84120047114484f9b198a9d45f5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/audit_reverse_lp_code.py": "f27fe79985fe40855ce315dd21cf363b8cc4c57927e166631e2829c5352582ca"
+  },
+  "reviewed_design": {
+    "source_integrity": "The caller must verify source_ref bytes and bind the supplied review to explicit author evidence. Runtime validates source-reference/SHA format, market, line bounds, D1 OHLC, complete closed H1 sequence and known time; it does not authenticate source bytes or discover no reaction automatically.",
+    "base_integrity": "Helper is for a validated public-chain base. It checks exact cutoff, observation time and original D1 lifetime before preserving existing execution, then recounts the causal D1 ledger when considering a new route.",
+    "direction": "A reviewed direction needs a nonzero matching D1 vote and a tie or matching majority; an opposite D1 false-breakout premise and failed return side are recomputed. Review adds no daily vote.",
+    "prior_ATR": "The new direction is recomputed with assess_prior_atr_chop. Same-side/unspecified inherited ATR blocks and explicit full-H1/zone/retest obligations remain restrictions.",
+    "lifecycle": "Observed quote and closed-H1 ATR only; canonical original D1/level/side cycle, 30h expiry and consume_once are preserved. Caller still owns persistent memory and first-signal portfolio policy.",
+    "preknown_review": "Future review direction/source may appear only inside pending review metadata. Base action/direction remain unchanged and future H1 OHLC is not read.",
+    "promotion_limit": "This is an explicitly reviewed route, not a general selector or a learned model improvement. Corpus/M1 replay and source caption verification are performed separately by the parent/data reviewer."
+  },
+  "case307_not_fully_resolved": {
+    "preserved_earlier_SHORT_utc": "2025-04-20T03:30:00+00:00",
+    "preserved_earlier_SHORT_price": 297.87,
+    "reviewed_later_LONG_utc": "2025-04-20T06:01:00+00:00",
+    "status": "Parent's actual M1 replay found an earlier existing SHORT family. Its validity versus no-reaction context awaits the author. This audit validates the later reviewed ATR route and preserved precedence, not the correctness of the first trade or full scenario resolution.",
+    "existing_family_priority_changed": false
+  },
+  "automatic_order_execution_allowed": false
+}

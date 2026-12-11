@@ -1,0 +1,1309 @@
+{
+  "panel": "second_supplied_BTC_pair_D1_LP",
+  "working_level_days": {
+    "author_conditional_local": {
+      "working_price_days": 492,
+      "in_last_two_D1_ranges": 12,
+      "confirmed_D1_LPs": 3
+    },
+    "rejected_counterfactual": {
+      "working_price_days": 492,
+      "in_last_two_D1_ranges": 19,
+      "confirmed_D1_LPs": 6
+    }
+  },
+  "counts": {
+    "author_conditional_local": {
+      "D1_LP_events": 3,
+      "first_signals": 2,
+      "direction_agrees_with_D1_LP": 2
+    },
+    "rejected_counterfactual": {
+      "D1_LP_events": 6,
+      "first_signals": 3,
+      "direction_agrees_with_D1_LP": 3
+    }
+  },
+  "barrier_counts": {
+    "author_conditional_local": {
+      "last_level_interaction": {
+        "valid_stop": 2,
+        "2R_stop": 1,
+        "3R_stop": 1,
+        "2R_target": 1,
+        "3R_target": 1
+      },
+      "confirmation_or_last_H1": {
+        "valid_stop": 2,
+        "2R_target": 2,
+        "3R_stop": 1,
+        "3R_target": 1
+      }
+    },
+    "rejected_counterfactual": {
+      "last_level_interaction": {
+        "valid_stop": 3,
+        "2R_target": 2,
+        "3R_target": 2,
+        "2R_stop": 1,
+        "3R_stop": 1
+      },
+      "confirmation_or_last_H1": {
+        "valid_stop": 3,
+        "2R_stop": 2,
+        "3R_stop": 2,
+        "2R_target": 1,
+        "3R_target": 1
+      }
+    }
+  },
+  "distinct_events": 9,
+  "public_vs_cached_decisions": 267,
+  "changed_membership": [
+    {
+      "key": "BTC_100688_2025-06-05_long",
+      "clock": "BTCUSDT_2025-06-05",
+      "market": "BTCUSDT",
+      "level": 100688.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "author_conditional_local"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 1800,
+      "checks_against_public_api": 60,
+      "signal": null
+    },
+    {
+      "key": "BTC_101333_2025-06-05_long",
+      "clock": "BTCUSDT_2025-06-05",
+      "market": "BTCUSDT",
+      "level": 101333.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "rejected_counterfactual"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 121,
+      "checks_against_public_api": 5,
+      "signal": {
+        "direction": "long",
+        "utc": "2025-06-06T02:00:00+00:00",
+        "observed_at_ms": 1749175200000,
+        "entry": 101800.0,
+        "distance_pct": 0.4608567791341419,
+        "setup": "daily_false_breakout",
+        "trigger": "full_closed_H1"
+      },
+      "sources": {
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/remaining_levels/market/bybit_linear_BTCUSDT_1m_1749167940000_1749276000000.json": "99c9dd8828d602944c458ee020557ca6eeb4bbbb093c24428be9765f5fb2ab95",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1747440000000_1750118400000.json": "2f2382b82ae1d1b0d7e437c1ff8bb7c8b7e5f084122989e483e34e6d2c461ccf",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+      },
+      "historical_tick_assumed": {
+        "tick": "0.10",
+        "symbol": "BTCUSDT",
+        "source": "portfolio_aug_sep_2026/data/instruments.json",
+        "sha256": "7f8638b24bf43ea4bcb1e83e114fec94ed5855b67dfa56075141bac7e7498a01"
+      },
+      "exit_checks": {
+        "last_level_interaction": {
+          "structural_evidence": {
+            "reason": "last_closed_H1_interacting_with_level",
+            "anchor_open_times_ms": [
+              1749168000000
+            ],
+            "anchor_known_times_ms": [
+              1749171600000
+            ],
+            "extreme": 101046.0,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 101045.9,
+            "historical_tick_size_assumed_current": true,
+            "variant": "last_level_interaction"
+          },
+          "barriers": [
+            {
+              "entry": 101800.0,
+              "stop": 101045.9,
+              "target": 103308.2,
+              "multiple_R": 2,
+              "result": "target",
+              "interval_start_utc": "2025-06-06T07:25:00+00:00",
+              "interval_end_utc": "2025-06-06T07:26:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101800.0,
+              "stop": 101045.9,
+              "target": 104062.3,
+              "multiple_R": 3,
+              "result": "target",
+              "interval_start_utc": "2025-06-06T12:30:00+00:00",
+              "interval_end_utc": "2025-06-06T12:31:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        },
+        "confirmation_or_last_H1": {
+          "structural_evidence": {
+            "reason": "closed_confirming_H1_extreme",
+            "anchor_open_times_ms": [
+              1749171600000
+            ],
+            "anchor_known_times_ms": [
+              1749175200000
+            ],
+            "extreme": 101627.2,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 101627.1,
+            "historical_tick_size_assumed_current": true,
+            "variant": "confirmation_or_last_H1"
+          },
+          "barriers": [
+            {
+              "entry": 101800.0,
+              "stop": 101627.1,
+              "target": 102145.8,
+              "multiple_R": 2,
+              "result": "stop",
+              "interval_start_utc": "2025-06-06T02:16:00+00:00",
+              "interval_end_utc": "2025-06-06T02:17:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101800.0,
+              "stop": 101627.1,
+              "target": 102318.7,
+              "multiple_R": 3,
+              "result": "stop",
+              "interval_start_utc": "2025-06-06T02:16:00+00:00",
+              "interval_end_utc": "2025-06-06T02:17:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "BTC_101333_2025-06-21_long",
+      "clock": "BTCUSDT_2025-06-21",
+      "market": "BTCUSDT",
+      "level": 101333.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "rejected_counterfactual"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 1800,
+      "checks_against_public_api": 60,
+      "signal": null
+    },
+    {
+      "key": "BTC_100688_2025-06-22_long",
+      "clock": "BTCUSDT_2025-06-22",
+      "market": "BTCUSDT",
+      "level": 100688.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "author_conditional_local"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 181,
+      "checks_against_public_api": 7,
+      "signal": {
+        "direction": "long",
+        "utc": "2025-06-23T03:00:00+00:00",
+        "observed_at_ms": 1750647600000,
+        "entry": 101241.1,
+        "distance_pct": 0.549320673764506,
+        "setup": "daily_false_breakout",
+        "trigger": "full_closed_H1"
+      },
+      "sources": {
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/remaining_levels/market/bybit_linear_BTCUSDT_1m_1750636740000_1750744800000.json": "89ed97c46298b0985b6fdd4ebb32825760e7db64d062a24d5530370491942619",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1748995200000_1752278400000.json": "111d77ca68de9e0f1f5fec980995fdf303b0dea455abcf3726d96b364eb95a66",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+      },
+      "historical_tick_assumed": {
+        "tick": "0.10",
+        "symbol": "BTCUSDT",
+        "source": "portfolio_aug_sep_2026/data/instruments.json",
+        "sha256": "7f8638b24bf43ea4bcb1e83e114fec94ed5855b67dfa56075141bac7e7498a01"
+      },
+      "exit_checks": {
+        "last_level_interaction": {
+          "structural_evidence": {
+            "reason": "last_closed_H1_interacting_with_level",
+            "anchor_open_times_ms": [
+              1750640400000
+            ],
+            "anchor_known_times_ms": [
+              1750644000000
+            ],
+            "extreme": 100509.7,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 100509.6,
+            "historical_tick_size_assumed_current": true,
+            "variant": "last_level_interaction"
+          },
+          "barriers": [
+            {
+              "entry": 101241.1,
+              "stop": 100509.6,
+              "target": 102704.1,
+              "multiple_R": 2,
+              "result": "stop",
+              "interval_start_utc": "2025-06-23T16:24:00+00:00",
+              "interval_end_utc": "2025-06-23T16:25:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101241.1,
+              "stop": 100509.6,
+              "target": 103435.6,
+              "multiple_R": 3,
+              "result": "stop",
+              "interval_start_utc": "2025-06-23T16:24:00+00:00",
+              "interval_end_utc": "2025-06-23T16:25:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        },
+        "confirmation_or_last_H1": {
+          "structural_evidence": {
+            "reason": "closed_confirming_H1_extreme",
+            "anchor_open_times_ms": [
+              1750644000000
+            ],
+            "anchor_known_times_ms": [
+              1750647600000
+            ],
+            "extreme": 100870.0,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 100869.9,
+            "historical_tick_size_assumed_current": true,
+            "variant": "confirmation_or_last_H1"
+          },
+          "barriers": [
+            {
+              "entry": 101241.1,
+              "stop": 100869.9,
+              "target": 101983.5,
+              "multiple_R": 2,
+              "result": "target",
+              "interval_start_utc": "2025-06-23T06:16:00+00:00",
+              "interval_end_utc": "2025-06-23T06:17:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101241.1,
+              "stop": 100869.9,
+              "target": 102354.7,
+              "multiple_R": 3,
+              "result": "stop",
+              "interval_start_utc": "2025-06-23T13:31:00+00:00",
+              "interval_end_utc": "2025-06-23T13:32:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "BTC_101333_2025-10-10_long",
+      "clock": "BTCUSDT_2025-10-10",
+      "market": "BTCUSDT",
+      "level": 101333.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "rejected_counterfactual"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 1800,
+      "checks_against_public_api": 60,
+      "signal": null
+    },
+    {
+      "key": "BTC_100688_2025-11-04_long",
+      "clock": "BTCUSDT_2025-11-04",
+      "market": "BTCUSDT",
+      "level": 100688.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "author_conditional_local"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 18,
+      "checks_against_public_api": 2,
+      "signal": {
+        "direction": "long",
+        "utc": "2025-11-05T00:17:00+00:00",
+        "observed_at_ms": 1762301820000,
+        "entry": 100926.3,
+        "distance_pct": 0.23667169871285845,
+        "setup": "daily_false_breakout",
+        "trigger": "observed_level_proximity"
+      },
+      "sources": {
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/remaining_levels/market/bybit_linear_BTCUSDT_1m_1762300740000_1762408800000.json": "2d4736f875e0b174996698d0ba5bdb0c6c546f69588a2a6ef3f2481d47f4bc17",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1759968000000_1763251200000.json": "b7e6cf73d18763f2591686edf954084ad0867d0f379aaba73e9be7634873667c",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+      },
+      "historical_tick_assumed": {
+        "tick": "0.10",
+        "symbol": "BTCUSDT",
+        "source": "portfolio_aug_sep_2026/data/instruments.json",
+        "sha256": "7f8638b24bf43ea4bcb1e83e114fec94ed5855b67dfa56075141bac7e7498a01"
+      },
+      "exit_checks": {
+        "last_level_interaction": {
+          "structural_evidence": {
+            "reason": "closed_D1_false_breakout_extreme",
+            "anchor_open_times_ms": [
+              1762214400000
+            ],
+            "anchor_known_times_ms": [
+              1762300800000
+            ],
+            "extreme": 98888.1,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 98888.0,
+            "historical_tick_size_assumed_current": true,
+            "variant": "last_level_interaction"
+          },
+          "barriers": [
+            {
+              "entry": 100926.3,
+              "stop": 98888.0,
+              "target": 105002.9,
+              "multiple_R": 2,
+              "result": "target",
+              "interval_start_utc": "2025-11-09T00:00:00+00:00",
+              "interval_end_utc": "2025-11-10T00:00:00+00:00",
+              "resolution_minutes": 1440
+            },
+            {
+              "entry": 100926.3,
+              "stop": 98888.0,
+              "target": 107041.2,
+              "multiple_R": 3,
+              "result": "target",
+              "interval_start_utc": "2025-11-11T00:00:00+00:00",
+              "interval_end_utc": "2025-11-12T00:00:00+00:00",
+              "resolution_minutes": 1440
+            }
+          ]
+        },
+        "confirmation_or_last_H1": {
+          "structural_evidence": {
+            "reason": "closed_D1_false_breakout_extreme",
+            "anchor_open_times_ms": [
+              1762214400000
+            ],
+            "anchor_known_times_ms": [
+              1762300800000
+            ],
+            "extreme": 98888.1,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 98888.0,
+            "historical_tick_size_assumed_current": true,
+            "variant": "confirmation_or_last_H1"
+          },
+          "barriers": [
+            {
+              "entry": 100926.3,
+              "stop": 98888.0,
+              "target": 105002.9,
+              "multiple_R": 2,
+              "result": "target",
+              "interval_start_utc": "2025-11-09T00:00:00+00:00",
+              "interval_end_utc": "2025-11-10T00:00:00+00:00",
+              "resolution_minutes": 1440
+            },
+            {
+              "entry": 100926.3,
+              "stop": 98888.0,
+              "target": 107041.2,
+              "multiple_R": 3,
+              "result": "target",
+              "interval_start_utc": "2025-11-11T00:00:00+00:00",
+              "interval_end_utc": "2025-11-12T00:00:00+00:00",
+              "resolution_minutes": 1440
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "BTC_101333_2025-11-04_long",
+      "clock": "BTCUSDT_2025-11-04",
+      "market": "BTCUSDT",
+      "level": 101333.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "rejected_counterfactual"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 268,
+      "checks_against_public_api": 10,
+      "signal": {
+        "direction": "long",
+        "utc": "2025-11-05T04:27:00+00:00",
+        "observed_at_ms": 1762316820000,
+        "entry": 101593.5,
+        "distance_pct": 0.2570732140566252,
+        "setup": "full_bar_confirmation",
+        "trigger": null
+      },
+      "sources": {
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/remaining_levels/market/bybit_linear_BTCUSDT_1m_1762300740000_1762408800000.json": "2d4736f875e0b174996698d0ba5bdb0c6c546f69588a2a6ef3f2481d47f4bc17",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1759968000000_1763251200000.json": "b7e6cf73d18763f2591686edf954084ad0867d0f379aaba73e9be7634873667c",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+      },
+      "historical_tick_assumed": {
+        "tick": "0.10",
+        "symbol": "BTCUSDT",
+        "source": "portfolio_aug_sep_2026/data/instruments.json",
+        "sha256": "7f8638b24bf43ea4bcb1e83e114fec94ed5855b67dfa56075141bac7e7498a01"
+      },
+      "exit_checks": {
+        "last_level_interaction": {
+          "structural_evidence": {
+            "reason": "last_closed_H1_interacting_with_level",
+            "anchor_open_times_ms": [
+              1762308000000
+            ],
+            "anchor_known_times_ms": [
+              1762311600000
+            ],
+            "extreme": 100703.1,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 100703.0,
+            "historical_tick_size_assumed_current": true,
+            "variant": "last_level_interaction"
+          },
+          "barriers": [
+            {
+              "entry": 101593.5,
+              "stop": 100703.0,
+              "target": 103374.5,
+              "multiple_R": 2,
+              "result": "target",
+              "interval_start_utc": "2025-11-05T14:52:00+00:00",
+              "interval_end_utc": "2025-11-05T14:53:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101593.5,
+              "stop": 100703.0,
+              "target": 104265.0,
+              "multiple_R": 3,
+              "result": "target",
+              "interval_start_utc": "2025-11-05T18:47:00+00:00",
+              "interval_end_utc": "2025-11-05T18:48:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        },
+        "confirmation_or_last_H1": {
+          "structural_evidence": {
+            "reason": "closed_confirming_H1_extreme",
+            "anchor_open_times_ms": [
+              1762311600000
+            ],
+            "anchor_known_times_ms": [
+              1762315200000
+            ],
+            "extreme": 101414.1,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 101414.0,
+            "historical_tick_size_assumed_current": true,
+            "variant": "confirmation_or_last_H1"
+          },
+          "barriers": [
+            {
+              "entry": 101593.5,
+              "stop": 101414.0,
+              "target": 101952.5,
+              "multiple_R": 2,
+              "result": "target",
+              "interval_start_utc": "2025-11-05T04:40:00+00:00",
+              "interval_end_utc": "2025-11-05T04:41:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101593.5,
+              "stop": 101414.0,
+              "target": 102132.0,
+              "multiple_R": 3,
+              "result": "target",
+              "interval_start_utc": "2025-11-05T04:51:00+00:00",
+              "interval_end_utc": "2025-11-05T04:52:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "BTC_101333_2025-11-09_long",
+      "clock": "BTCUSDT_2025-11-09",
+      "market": "BTCUSDT",
+      "level": 101333.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "rejected_counterfactual"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 1800,
+      "checks_against_public_api": 60,
+      "signal": null
+    },
+    {
+      "key": "BTC_101333_2025-11-12_long",
+      "clock": "BTCUSDT_2025-11-12",
+      "market": "BTCUSDT",
+      "level": 101333.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "rejected_counterfactual"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 61,
+      "checks_against_public_api": 3,
+      "signal": {
+        "direction": "long",
+        "utc": "2025-11-13T01:00:00+00:00",
+        "observed_at_ms": 1762995600000,
+        "entry": 101813.6,
+        "distance_pct": 0.4742778759140713,
+        "setup": "daily_false_breakout",
+        "trigger": "full_closed_H1"
+      },
+      "sources": {
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/independent_level_checks_20261204/market/bybit_linear_BTCUSDT_1m_1762991940000_1763100000000.json": "2d9c561f25cd10c9ab406522238fa01501d6ef6340cbabeb570366acd73ecda1",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1759968000000_1763251200000.json": "b7e6cf73d18763f2591686edf954084ad0867d0f379aaba73e9be7634873667c",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+      },
+      "historical_tick_assumed": {
+        "tick": "0.10",
+        "symbol": "BTCUSDT",
+        "source": "portfolio_aug_sep_2026/data/instruments.json",
+        "sha256": "7f8638b24bf43ea4bcb1e83e114fec94ed5855b67dfa56075141bac7e7498a01"
+      },
+      "exit_checks": {
+        "last_level_interaction": {
+          "structural_evidence": {
+            "reason": "last_closed_H1_interacting_with_level",
+            "anchor_open_times_ms": [
+              1762977600000
+            ],
+            "anchor_known_times_ms": [
+              1762981200000
+            ],
+            "extreme": 101078.3,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 101078.2,
+            "historical_tick_size_assumed_current": true,
+            "variant": "last_level_interaction"
+          },
+          "barriers": [
+            {
+              "entry": 101813.6,
+              "stop": 101078.2,
+              "target": 103284.4,
+              "multiple_R": 2,
+              "result": "stop",
+              "interval_start_utc": "2025-11-13T03:15:00+00:00",
+              "interval_end_utc": "2025-11-13T03:16:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101813.6,
+              "stop": 101078.2,
+              "target": 104019.8,
+              "multiple_R": 3,
+              "result": "stop",
+              "interval_start_utc": "2025-11-13T03:15:00+00:00",
+              "interval_end_utc": "2025-11-13T03:16:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        },
+        "confirmation_or_last_H1": {
+          "structural_evidence": {
+            "reason": "closed_confirming_H1_extreme",
+            "anchor_open_times_ms": [
+              1762992000000
+            ],
+            "anchor_known_times_ms": [
+              1762995600000
+            ],
+            "extreme": 101409.0,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 101408.9,
+            "historical_tick_size_assumed_current": true,
+            "variant": "confirmation_or_last_H1"
+          },
+          "barriers": [
+            {
+              "entry": 101813.6,
+              "stop": 101408.9,
+              "target": 102623.0,
+              "multiple_R": 2,
+              "result": "stop",
+              "interval_start_utc": "2025-11-13T03:14:00+00:00",
+              "interval_end_utc": "2025-11-13T03:15:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101813.6,
+              "stop": 101408.9,
+              "target": 103027.7,
+              "multiple_R": 3,
+              "result": "stop",
+              "interval_start_utc": "2025-11-13T03:14:00+00:00",
+              "interval_end_utc": "2025-11-13T03:15:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "key": "BTC_100688_2025-06-05_long",
+      "clock": "BTCUSDT_2025-06-05",
+      "market": "BTCUSDT",
+      "level": 100688.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "author_conditional_local"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 1800,
+      "checks_against_public_api": 60,
+      "signal": null
+    },
+    {
+      "key": "BTC_101333_2025-06-05_long",
+      "clock": "BTCUSDT_2025-06-05",
+      "market": "BTCUSDT",
+      "level": 101333.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "rejected_counterfactual"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 121,
+      "checks_against_public_api": 5,
+      "signal": {
+        "direction": "long",
+        "utc": "2025-06-06T02:00:00+00:00",
+        "observed_at_ms": 1749175200000,
+        "entry": 101800.0,
+        "distance_pct": 0.4608567791341419,
+        "setup": "daily_false_breakout",
+        "trigger": "full_closed_H1"
+      },
+      "sources": {
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/remaining_levels/market/bybit_linear_BTCUSDT_1m_1749167940000_1749276000000.json": "99c9dd8828d602944c458ee020557ca6eeb4bbbb093c24428be9765f5fb2ab95",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1747440000000_1750118400000.json": "2f2382b82ae1d1b0d7e437c1ff8bb7c8b7e5f084122989e483e34e6d2c461ccf",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+      },
+      "historical_tick_assumed": {
+        "tick": "0.10",
+        "symbol": "BTCUSDT",
+        "source": "portfolio_aug_sep_2026/data/instruments.json",
+        "sha256": "7f8638b24bf43ea4bcb1e83e114fec94ed5855b67dfa56075141bac7e7498a01"
+      },
+      "exit_checks": {
+        "last_level_interaction": {
+          "structural_evidence": {
+            "reason": "last_closed_H1_interacting_with_level",
+            "anchor_open_times_ms": [
+              1749168000000
+            ],
+            "anchor_known_times_ms": [
+              1749171600000
+            ],
+            "extreme": 101046.0,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 101045.9,
+            "historical_tick_size_assumed_current": true,
+            "variant": "last_level_interaction"
+          },
+          "barriers": [
+            {
+              "entry": 101800.0,
+              "stop": 101045.9,
+              "target": 103308.2,
+              "multiple_R": 2,
+              "result": "target",
+              "interval_start_utc": "2025-06-06T07:25:00+00:00",
+              "interval_end_utc": "2025-06-06T07:26:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101800.0,
+              "stop": 101045.9,
+              "target": 104062.3,
+              "multiple_R": 3,
+              "result": "target",
+              "interval_start_utc": "2025-06-06T12:30:00+00:00",
+              "interval_end_utc": "2025-06-06T12:31:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        },
+        "confirmation_or_last_H1": {
+          "structural_evidence": {
+            "reason": "closed_confirming_H1_extreme",
+            "anchor_open_times_ms": [
+              1749171600000
+            ],
+            "anchor_known_times_ms": [
+              1749175200000
+            ],
+            "extreme": 101627.2,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 101627.1,
+            "historical_tick_size_assumed_current": true,
+            "variant": "confirmation_or_last_H1"
+          },
+          "barriers": [
+            {
+              "entry": 101800.0,
+              "stop": 101627.1,
+              "target": 102145.8,
+              "multiple_R": 2,
+              "result": "stop",
+              "interval_start_utc": "2025-06-06T02:16:00+00:00",
+              "interval_end_utc": "2025-06-06T02:17:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101800.0,
+              "stop": 101627.1,
+              "target": 102318.7,
+              "multiple_R": 3,
+              "result": "stop",
+              "interval_start_utc": "2025-06-06T02:16:00+00:00",
+              "interval_end_utc": "2025-06-06T02:17:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "BTC_101333_2025-06-21_long",
+      "clock": "BTCUSDT_2025-06-21",
+      "market": "BTCUSDT",
+      "level": 101333.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "rejected_counterfactual"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 1800,
+      "checks_against_public_api": 60,
+      "signal": null
+    },
+    {
+      "key": "BTC_100688_2025-06-22_long",
+      "clock": "BTCUSDT_2025-06-22",
+      "market": "BTCUSDT",
+      "level": 100688.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "author_conditional_local"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 181,
+      "checks_against_public_api": 7,
+      "signal": {
+        "direction": "long",
+        "utc": "2025-06-23T03:00:00+00:00",
+        "observed_at_ms": 1750647600000,
+        "entry": 101241.1,
+        "distance_pct": 0.549320673764506,
+        "setup": "daily_false_breakout",
+        "trigger": "full_closed_H1"
+      },
+      "sources": {
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/remaining_levels/market/bybit_linear_BTCUSDT_1m_1750636740000_1750744800000.json": "89ed97c46298b0985b6fdd4ebb32825760e7db64d062a24d5530370491942619",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1748995200000_1752278400000.json": "111d77ca68de9e0f1f5fec980995fdf303b0dea455abcf3726d96b364eb95a66",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+      },
+      "historical_tick_assumed": {
+        "tick": "0.10",
+        "symbol": "BTCUSDT",
+        "source": "portfolio_aug_sep_2026/data/instruments.json",
+        "sha256": "7f8638b24bf43ea4bcb1e83e114fec94ed5855b67dfa56075141bac7e7498a01"
+      },
+      "exit_checks": {
+        "last_level_interaction": {
+          "structural_evidence": {
+            "reason": "last_closed_H1_interacting_with_level",
+            "anchor_open_times_ms": [
+              1750640400000
+            ],
+            "anchor_known_times_ms": [
+              1750644000000
+            ],
+            "extreme": 100509.7,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 100509.6,
+            "historical_tick_size_assumed_current": true,
+            "variant": "last_level_interaction"
+          },
+          "barriers": [
+            {
+              "entry": 101241.1,
+              "stop": 100509.6,
+              "target": 102704.1,
+              "multiple_R": 2,
+              "result": "stop",
+              "interval_start_utc": "2025-06-23T16:24:00+00:00",
+              "interval_end_utc": "2025-06-23T16:25:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101241.1,
+              "stop": 100509.6,
+              "target": 103435.6,
+              "multiple_R": 3,
+              "result": "stop",
+              "interval_start_utc": "2025-06-23T16:24:00+00:00",
+              "interval_end_utc": "2025-06-23T16:25:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        },
+        "confirmation_or_last_H1": {
+          "structural_evidence": {
+            "reason": "closed_confirming_H1_extreme",
+            "anchor_open_times_ms": [
+              1750644000000
+            ],
+            "anchor_known_times_ms": [
+              1750647600000
+            ],
+            "extreme": 100870.0,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 100869.9,
+            "historical_tick_size_assumed_current": true,
+            "variant": "confirmation_or_last_H1"
+          },
+          "barriers": [
+            {
+              "entry": 101241.1,
+              "stop": 100869.9,
+              "target": 101983.5,
+              "multiple_R": 2,
+              "result": "target",
+              "interval_start_utc": "2025-06-23T06:16:00+00:00",
+              "interval_end_utc": "2025-06-23T06:17:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101241.1,
+              "stop": 100869.9,
+              "target": 102354.7,
+              "multiple_R": 3,
+              "result": "stop",
+              "interval_start_utc": "2025-06-23T13:31:00+00:00",
+              "interval_end_utc": "2025-06-23T13:32:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "BTC_101333_2025-10-10_long",
+      "clock": "BTCUSDT_2025-10-10",
+      "market": "BTCUSDT",
+      "level": 101333.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "rejected_counterfactual"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 1800,
+      "checks_against_public_api": 60,
+      "signal": null
+    },
+    {
+      "key": "BTC_100688_2025-11-04_long",
+      "clock": "BTCUSDT_2025-11-04",
+      "market": "BTCUSDT",
+      "level": 100688.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "author_conditional_local"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 18,
+      "checks_against_public_api": 2,
+      "signal": {
+        "direction": "long",
+        "utc": "2025-11-05T00:17:00+00:00",
+        "observed_at_ms": 1762301820000,
+        "entry": 100926.3,
+        "distance_pct": 0.23667169871285845,
+        "setup": "daily_false_breakout",
+        "trigger": "observed_level_proximity"
+      },
+      "sources": {
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/remaining_levels/market/bybit_linear_BTCUSDT_1m_1762300740000_1762408800000.json": "2d4736f875e0b174996698d0ba5bdb0c6c546f69588a2a6ef3f2481d47f4bc17",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1759968000000_1763251200000.json": "b7e6cf73d18763f2591686edf954084ad0867d0f379aaba73e9be7634873667c",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+      },
+      "historical_tick_assumed": {
+        "tick": "0.10",
+        "symbol": "BTCUSDT",
+        "source": "portfolio_aug_sep_2026/data/instruments.json",
+        "sha256": "7f8638b24bf43ea4bcb1e83e114fec94ed5855b67dfa56075141bac7e7498a01"
+      },
+      "exit_checks": {
+        "last_level_interaction": {
+          "structural_evidence": {
+            "reason": "closed_D1_false_breakout_extreme",
+            "anchor_open_times_ms": [
+              1762214400000
+            ],
+            "anchor_known_times_ms": [
+              1762300800000
+            ],
+            "extreme": 98888.1,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 98888.0,
+            "historical_tick_size_assumed_current": true,
+            "variant": "last_level_interaction"
+          },
+          "barriers": [
+            {
+              "entry": 100926.3,
+              "stop": 98888.0,
+              "target": 105002.9,
+              "multiple_R": 2,
+              "result": "target",
+              "interval_start_utc": "2025-11-09T00:00:00+00:00",
+              "interval_end_utc": "2025-11-10T00:00:00+00:00",
+              "resolution_minutes": 1440
+            },
+            {
+              "entry": 100926.3,
+              "stop": 98888.0,
+              "target": 107041.2,
+              "multiple_R": 3,
+              "result": "target",
+              "interval_start_utc": "2025-11-11T00:00:00+00:00",
+              "interval_end_utc": "2025-11-12T00:00:00+00:00",
+              "resolution_minutes": 1440
+            }
+          ]
+        },
+        "confirmation_or_last_H1": {
+          "structural_evidence": {
+            "reason": "closed_D1_false_breakout_extreme",
+            "anchor_open_times_ms": [
+              1762214400000
+            ],
+            "anchor_known_times_ms": [
+              1762300800000
+            ],
+            "extreme": 98888.1,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 98888.0,
+            "historical_tick_size_assumed_current": true,
+            "variant": "confirmation_or_last_H1"
+          },
+          "barriers": [
+            {
+              "entry": 100926.3,
+              "stop": 98888.0,
+              "target": 105002.9,
+              "multiple_R": 2,
+              "result": "target",
+              "interval_start_utc": "2025-11-09T00:00:00+00:00",
+              "interval_end_utc": "2025-11-10T00:00:00+00:00",
+              "resolution_minutes": 1440
+            },
+            {
+              "entry": 100926.3,
+              "stop": 98888.0,
+              "target": 107041.2,
+              "multiple_R": 3,
+              "result": "target",
+              "interval_start_utc": "2025-11-11T00:00:00+00:00",
+              "interval_end_utc": "2025-11-12T00:00:00+00:00",
+              "resolution_minutes": 1440
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "BTC_101333_2025-11-04_long",
+      "clock": "BTCUSDT_2025-11-04",
+      "market": "BTCUSDT",
+      "level": 101333.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "rejected_counterfactual"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 268,
+      "checks_against_public_api": 10,
+      "signal": {
+        "direction": "long",
+        "utc": "2025-11-05T04:27:00+00:00",
+        "observed_at_ms": 1762316820000,
+        "entry": 101593.5,
+        "distance_pct": 0.2570732140566252,
+        "setup": "full_bar_confirmation",
+        "trigger": null
+      },
+      "sources": {
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/remaining_levels/market/bybit_linear_BTCUSDT_1m_1762300740000_1762408800000.json": "2d4736f875e0b174996698d0ba5bdb0c6c546f69588a2a6ef3f2481d47f4bc17",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1759968000000_1763251200000.json": "b7e6cf73d18763f2591686edf954084ad0867d0f379aaba73e9be7634873667c",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+      },
+      "historical_tick_assumed": {
+        "tick": "0.10",
+        "symbol": "BTCUSDT",
+        "source": "portfolio_aug_sep_2026/data/instruments.json",
+        "sha256": "7f8638b24bf43ea4bcb1e83e114fec94ed5855b67dfa56075141bac7e7498a01"
+      },
+      "exit_checks": {
+        "last_level_interaction": {
+          "structural_evidence": {
+            "reason": "last_closed_H1_interacting_with_level",
+            "anchor_open_times_ms": [
+              1762308000000
+            ],
+            "anchor_known_times_ms": [
+              1762311600000
+            ],
+            "extreme": 100703.1,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 100703.0,
+            "historical_tick_size_assumed_current": true,
+            "variant": "last_level_interaction"
+          },
+          "barriers": [
+            {
+              "entry": 101593.5,
+              "stop": 100703.0,
+              "target": 103374.5,
+              "multiple_R": 2,
+              "result": "target",
+              "interval_start_utc": "2025-11-05T14:52:00+00:00",
+              "interval_end_utc": "2025-11-05T14:53:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101593.5,
+              "stop": 100703.0,
+              "target": 104265.0,
+              "multiple_R": 3,
+              "result": "target",
+              "interval_start_utc": "2025-11-05T18:47:00+00:00",
+              "interval_end_utc": "2025-11-05T18:48:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        },
+        "confirmation_or_last_H1": {
+          "structural_evidence": {
+            "reason": "closed_confirming_H1_extreme",
+            "anchor_open_times_ms": [
+              1762311600000
+            ],
+            "anchor_known_times_ms": [
+              1762315200000
+            ],
+            "extreme": 101414.1,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 101414.0,
+            "historical_tick_size_assumed_current": true,
+            "variant": "confirmation_or_last_H1"
+          },
+          "barriers": [
+            {
+              "entry": 101593.5,
+              "stop": 101414.0,
+              "target": 101952.5,
+              "multiple_R": 2,
+              "result": "target",
+              "interval_start_utc": "2025-11-05T04:40:00+00:00",
+              "interval_end_utc": "2025-11-05T04:41:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101593.5,
+              "stop": 101414.0,
+              "target": 102132.0,
+              "multiple_R": 3,
+              "result": "target",
+              "interval_start_utc": "2025-11-05T04:51:00+00:00",
+              "interval_end_utc": "2025-11-05T04:52:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "BTC_101333_2025-11-09_long",
+      "clock": "BTCUSDT_2025-11-09",
+      "market": "BTCUSDT",
+      "level": 101333.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "rejected_counterfactual"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 1800,
+      "checks_against_public_api": 60,
+      "signal": null
+    },
+    {
+      "key": "BTC_101333_2025-11-12_long",
+      "clock": "BTCUSDT_2025-11-12",
+      "market": "BTCUSDT",
+      "level": 101333.0,
+      "D1_LP_side": "long",
+      "methods": [
+        "rejected_counterfactual"
+      ],
+      "scenario_ids": [],
+      "checked_prices": 61,
+      "checks_against_public_api": 3,
+      "signal": {
+        "direction": "long",
+        "utc": "2025-11-13T01:00:00+00:00",
+        "observed_at_ms": 1762995600000,
+        "entry": 101813.6,
+        "distance_pct": 0.4742778759140713,
+        "setup": "daily_false_breakout",
+        "trigger": "full_closed_H1"
+      },
+      "sources": {
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/independent_level_checks_20261204/market/bybit_linear_BTCUSDT_1m_1762991940000_1763100000000.json": "2d9c561f25cd10c9ab406522238fa01501d6ef6340cbabeb570366acd73ecda1",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1759968000000_1763251200000.json": "b7e6cf73d18763f2591686edf954084ad0867d0f379aaba73e9be7634873667c",
+        "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+      },
+      "historical_tick_assumed": {
+        "tick": "0.10",
+        "symbol": "BTCUSDT",
+        "source": "portfolio_aug_sep_2026/data/instruments.json",
+        "sha256": "7f8638b24bf43ea4bcb1e83e114fec94ed5855b67dfa56075141bac7e7498a01"
+      },
+      "exit_checks": {
+        "last_level_interaction": {
+          "structural_evidence": {
+            "reason": "last_closed_H1_interacting_with_level",
+            "anchor_open_times_ms": [
+              1762977600000
+            ],
+            "anchor_known_times_ms": [
+              1762981200000
+            ],
+            "extreme": 101078.3,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 101078.2,
+            "historical_tick_size_assumed_current": true,
+            "variant": "last_level_interaction"
+          },
+          "barriers": [
+            {
+              "entry": 101813.6,
+              "stop": 101078.2,
+              "target": 103284.4,
+              "multiple_R": 2,
+              "result": "stop",
+              "interval_start_utc": "2025-11-13T03:15:00+00:00",
+              "interval_end_utc": "2025-11-13T03:16:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101813.6,
+              "stop": 101078.2,
+              "target": 104019.8,
+              "multiple_R": 3,
+              "result": "stop",
+              "interval_start_utc": "2025-11-13T03:15:00+00:00",
+              "interval_end_utc": "2025-11-13T03:16:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        },
+        "confirmation_or_last_H1": {
+          "structural_evidence": {
+            "reason": "closed_confirming_H1_extreme",
+            "anchor_open_times_ms": [
+              1762992000000
+            ],
+            "anchor_known_times_ms": [
+              1762995600000
+            ],
+            "extreme": 101409.0,
+            "tick_size": 0.1,
+            "buffer_ticks": 1,
+            "stop": 101408.9,
+            "historical_tick_size_assumed_current": true,
+            "variant": "confirmation_or_last_H1"
+          },
+          "barriers": [
+            {
+              "entry": 101813.6,
+              "stop": 101408.9,
+              "target": 102623.0,
+              "multiple_R": 2,
+              "result": "stop",
+              "interval_start_utc": "2025-11-13T03:14:00+00:00",
+              "interval_end_utc": "2025-11-13T03:15:00+00:00",
+              "resolution_minutes": 1
+            },
+            {
+              "entry": 101813.6,
+              "stop": 101408.9,
+              "target": 103027.7,
+              "multiple_R": 3,
+              "result": "stop",
+              "interval_start_utc": "2025-11-13T03:14:00+00:00",
+              "interval_end_utc": "2025-11-13T03:15:00+00:00",
+              "resolution_minutes": 1
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "scope": "At most one first observed M1 opening price per qualifying D1 LP per frozen working level. This is the selected archive of scenario dates. Opposite-direction signals, no valid stop, unclosed trades and shared signals are explicit. Targets and stops are gross price barriers, without fees, guaranteed fills, net P&L or cross-position capital rules. A day with only one barrier can be settled from D1. If both barriers occur, resolve through H1 then M1; ties on M1 remain unknown. Tick sizes are public contract observations used as historical assumptions."
+}

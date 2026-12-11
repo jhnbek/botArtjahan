@@ -1,0 +1,46 @@
+{
+  "schema": "direction_readiness_causal_api_proposal_v1",
+  "implemented": false,
+  "trained": false,
+  "candidate_module": "knowledge_bot/scenario_frozen_daily_direction.py",
+  "feature_schema": "closed_original_signal_D1_author_ATR5_direction_v1",
+  "features_API": "build_daily_direction_inputs(daily, level, signal_daily_open) -> (features24, evidence)",
+  "feature_contract": [
+    "No hourly argument; cutoff is exactly signal_daily_open+DAY.",
+    "Reuse numerical D1 implementation from scenario_author_model_features._context_frame behind a new versioned public adapter; retain the current maximum80-bar prefix and minimum16-bar closed-history contract, with the author ATR warmup requirement.",
+    "Use author ATR before each subject D1 bar and the0.03% piercing geometry. Do not rename legacy TR weights as ATR.",
+    "Return original signal timestamp, actual last closed D1 timestamp, ATR provenance and feature schema. Reject different closing bar; future daily payloads must not affect output."
+  ],
+  "prediction_API": "predict_frozen_daily_direction(features, evidence, model) -> {model_predicted_direction, long_probability, known_at_ms, schema, model_sha256, research_only}",
+  "context_API": "resolve_daily_direction_context(ledger, *, daily_direction_review=None, model_prediction=None) -> {selected_direction, resolution_source, known_at_ms, original_deadline_ms, unresolved_tie, model_diagnostic}",
+  "context_priority": [
+    "Validated exact author D1 context first.",
+    "Otherwise confirmed distinct D1 majority, evaluated at original D1 close.",
+    "An author-required tie/H1-dependent episode stays unresolved; a binary learned side cannot silently replace its causal H1 resolution.",
+    "Model prediction remains separate and never overrides an established side. Any unresolved-case model fallback is a separately evaluated research policy, not part of this minimal proposal."
+  ],
+  "readiness_API": "predict_side_readiness(hourly, level, cutoff, signal_daily_open, *, direction_context, model, level_bounds=None, price_event=None) -> {selected_direction, readiness_score, setup_candidate, observed_execution, original_expiry}",
+  "readiness_contract": [
+    "Known selected direction is an inference input from preceding context, never a teacher label.",
+    "Use versioned author-ATR side-conditioned H1 features; scores do not pick a new direction or themselves emit an order.",
+    "Evaluate actual corresponding-side setup geometry and quote; an opposite H1 trigger must not be relabelled as a matching entry.",
+    "When context is unresolved, retain explicitly authorized causal H1 tie-resolution; do not multiply teacher-side samples into guessed negatives.",
+    "Keep original30h expiry and existing source-bound guards; signal journal remains emission memory, not position/fill state."
+  ],
+  "minimal_rollout": [
+    "First add a source-bound context mapping where author evidence already resolves the day, using existing final guard: no model refit needed.",
+    "Prepare separate D1 target provenance, then train a new author-ATR D1 binary candidate only on verified D1-resolved labels; keep ties/unknowns out of binary fit or separately represented.",
+    "Reuse existing readiness estimator structure with a new schema and reviewed readiness labels. Do not immediately retrain or promote from this audit.",
+    "Independent frozen-controls comparison, all404 cases,2433 labels, continuous original scenarios and real M1; retain source-review/test exposure limitations."
+  ],
+  "required_checks": [
+    "D1 prediction unchanged by any H1 modification or post-signal D1 change.",
+    "Test/unlabelled poison leaves fitted normalization/parameters/model selection invariant.",
+    "No instrument split leakage; normalize from fit partition only.",
+    "Both direction guards symmetric and never construct entries from WAIT.",
+    "Existing source-reviewed307/260 context cannot be overridden by model.",
+    "No backwards use of H1-resolved labels at original D1 close."
+  ],
+  "no_new_trading_thresholds": true,
+  "legacy_models_replaced": false
+}

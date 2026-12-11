@@ -1,0 +1,604 @@
+{
+  "schema": "bounded_qualified_recovery_experiment_v1",
+  "checks": {
+    "baseline598_exact": true,
+    "all598_present": true,
+    "native_geometry_unchanged": true,
+    "Sep18_accepted_line_entire_audit_preserved": true,
+    "prior_80092_fix_preserved": true,
+    "no_production_or_active_changes": true,
+    "all_bound_sources_match": true,
+    "evaluator_integrity": true
+  },
+  "all_checks_passed": true,
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/run_experiment.py": "2fa67ef09ae96fd2bd155b7b03f8f45051bc4ba54c224c69297dd6a321df1850",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/author_scale.py": "d7b18cf5c2adb8da2820421d2ed143da380c9e6c5df5fd8aeaf077d3f33b64e7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/pn.py": "52e66552496b6828e111b6cd7fa8440d034ac348b1b7ee83bfe44c1e2284e827",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/snapshot.py": "946519568eaecba9ecd38255ea36568b9f52df2464e77419b5aafc8bd9fafc18",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/__init__.py": "76af2cc49c8bf854010174baa627bc0c2a343d410aee368110a01dae09545cfc",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/breakout_attribution.py": "b7e0b7571255ad90b4f6471b311b1501c16ecaf12e83367463cc773c953331c0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/breakout_chain.py": "b78a13cf9be554a09ef10ac73eefa4fe36593a2754711d31f8cb0ef1cc634f38",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/breakout_path.py": "abd5d5c3185f324152f47664a4d77b9251bc891d19261112b6ee8a73643c9a5d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/channel_origin_role.py": "3bc73ca0c7b11b03395027893f59422e54bf3ccec79a799b0e765febdcd78414",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/continuation_context.py": "473c3c37b76ddb259563f654c0d1bd74e8d69bed6e892dddd131a2e2a3d6ec60",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/current_leg_context.py": "f9c88ba4e883deea65b508c27f3f99ea5042113a2c39fab3f6ca8be2b1d590d5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/detector_prototype.py": "188429ee109559fc4f1fde13bfcdac2e94190317875f39d190b69da24eb56c1a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/fresh_retest_context.py": "42bbfd6d4441871d1e515d094440d78a3c33fecb17c09faabb12781648a87e98",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/held_boundary_priority.py": "4d6f8a369f5917a34d633d177410f60d3b9bbb7c76256c0b6eb18b3d210e4987",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/historical_mirror_observation.py": "c7cc5e0d863ccbbbbd0b651d90f7d87e6737f6b01c7e28ca9f892cda66b2f4e3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/historical_mirror_relation.py": "3d3f2751da931b7bc919ad72f3e7e62caf0ec57031a95f70194544dc90a6ddb4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/historical_PN_context.py": "4d903f7d2bba88b88cb707aaef3cf4ddbc0cfa96ad7b0e0a3d84d5cfaf8e9aa9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/historical_PN_lineage.py": "fc208337dd4a897ecfe8b9fc237232b45b9906104ba3fa669a92d429c7af7fc7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/independent_limit_foundation.py": "5b7d581eb5bec2a44a38d7e83040befba2d58d8dff7fea1c5c038e7f4060fc67",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/level_discovery.py": "7613a7fe6d60e0734bcfb94a55154fba264204b3c129e8f8e2f89c8b40b969bd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/level_evidence_strength.py": "2e551a2dece2607e3cc879bc7904fbd0d83d982c019b31b14befef061eea6e11",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/level_history.py": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/level_origin_context.py": "d82be3fb58d3a5963b1e18b843413af27f60c18cb098278c5685a755fea70b2f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/level_selection.py": "09bdd825618d2f0f9b45e7db72c6eb759788995b714aea6d9518c4156aeb04b7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/level_structure.py": "dbe306af6ff3c11c9ce4519b7d39ec2d9146880b3d8a8f356ce1f78f56e3acf8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/local_chop_selection.py": "9a76f6c96f54ab5ad248005e33d628423a160395b41d121191b739d2e96e45a7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/neighbor_spacing.py": "0f92fbe3cf005a3c920ba4eff21b585f22453ff6131338a1829fff278341a42f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/scn002_strict_kb_backtest.py": "baa6736b1d37d3bb94751e22c2f8bb9895f72f9449dddde9d9a5851b88d9a3c6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/candidate/engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/report.json": "99e7c827d214231dafe06bcad8498b4ce75172f4099df660ff43f34420d876ac",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/summarize.py": "e01619dbd0bc6e96f957bc06b3fe01a2a1c37649d3100adf2ff095c65a390f6e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/review.py": "0eb39d8aed018e2c40a4212dd87c6390c13cb566da3f57245b6932d542c4ba31",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/april_remainder/review.json": "cf04d6aa1231810b7ecc5977b03aad1a01fec580db30613f525824d3a684b3f6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/result/snapshot.json": "fa9482631b58c19b191af2b0c8faea515448bbd1fa22f140f82e9b498ded4f46",
+    "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+    "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+    "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_local_strength_20261019/author_reply.json": "9e98dbd64bcbfe1d400fea6a48a5177d16bbd93a7e5aebf82568a29836a98875",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/confirmed_limit_strength_20261019/author_reply.json": "5bcb79e6603b0c477abe386e4c424bd9fc4e653d90b66fbb4c8ac6cefc61bec3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/breakout_strength_attribution_20261020/author_reply.json": "245ff11a0b78e0385f36fe959463cc58accdb010f23d10023fd5bfb84a1ffcc3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foreign_contact_scope_20261014/author_instruction.json": "df810518f7a032513611baa74b7a5efe07b899fa90a33880be17e54b0e0d6246",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_180/summary.json": "9a02307d9f588fc11a349ff8bddf53dd55a25a813c76dd115a58ee4801454991",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_180/snapshot.json": "60574f590c4f769a8704072ef04d311bcb53d0e7e45a4c73d6eea89633171077",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_180/preselection.json": "63a67b988a3701f7bde8e8f4dfc7ff2ca736b9605602cfd4d67c4e1c6fc63c9e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_180/historical_PN_context.json": "a531711ce907bc2a7fe12eb18c19ee7a2c1f2863fcf81f91577ae5a3003e7a20",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_180/all_PN_calls.json": "eea6be4414f0ac4610041af5ca3ce046fb79786b0bd3d911f6ec5e57f8362b54",
+    "knowledge_bot/__init__.py": "d1af89598a707c9f651fc873537dde100b1c6b8fdafee4f226a2b1019660b6ef",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_context_20261014/candidate/engine/scn002_strict_kb_backtest.py": "baa6736b1d37d3bb94751e22c2f8bb9895f72f9449dddde9d9a5851b88d9a3c6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_context_20261014/historical_protection.py": "42e1c59a4e7e635e33fb3884c02c11b24b310c4654d90ee383a856f65c431c57",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_context_20261014/candidate/pn.py": "52e66552496b6828e111b6cd7fa8440d034ac348b1b7ee83bfe44c1e2284e827",
+    "knowledge_bot/paranormal_scale.py": "0780c47a1c7ac74af7ff766504ec67194bf33874080f854a88528e293196abdd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_context_20261014/automatic_PN_origins.py": "3ff4f91ec0f67c5d1a01e32b74e10e2d5d68766d6d2d54abadf09774d27b6ee9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_context_20261014/candidate/__init__.py": "76af2cc49c8bf854010174baa627bc0c2a343d410aee368110a01dae09545cfc",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_context_20261014/chop_context.py": "b87eba34d6ce904ab799b634da660bdff90f1c66df26089926aeb7c60888dde5",
+    "knowledge_bot/false_breakout_context.py": "1607b77c7b7279b38962e758c574404b745c4341ba46afa35bed0561f1ccf8bd",
+    "knowledge_bot/scenario_author_piercing.py": "0780608ef870fb23fef570736260249a47c61fb9a7455acd517fc88c63c91999",
+    "knowledge_bot/scenario_author_atr.py": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f",
+    "knowledge_bot/detector_prototype.py": "bf4a3ff2f68f3900d3b8827a7efcb1509005399596589449d329740ea80be2cd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_context_20261014/candidate/author_scale.py": "d7b18cf5c2adb8da2820421d2ed143da380c9e6c5df5fd8aeaf077d3f33b64e7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_context_20261014/candidate/engine/level_structure.py": "919ecc3837f6cbd161a17b76d6744c853a2b2a14bbd0ed0021883fd420fe7504",
+    "knowledge_bot/author_bar_progression.py": "01ed8e861a3a06b15a91e22e027c4b5f03c6e5278cc323b763b9e66aec24e159",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_context_20261014/own_mirror_foundation.py": "6c3ccaf2e315cd7faeb13fcd5132db4df800ec08003e7eb3908fc09f890f79b4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_context_20261014/candidate/engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_180/structural_certificates.json": "a559fe6cd9f677f60bf8dd3d86eb3a7fb134bab4fe2522481f2297f4d935b8e2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_405/summary.json": "a05198f4973cf97213d1252e0947570222c63c24cead20eadd3214aa50b56838",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_405/snapshot.json": "bf6503122dbe911d4eef93bc1ea34a004b8f4089809f11637e6a876e4adb2141",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_405/preselection.json": "11b2ea3b77c1c567b1c5d2a1d4aa4c32858841af33343ecc4551e3e6077248a8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_405/historical_PN_context.json": "9cfb805bef0be6bf89808dc342cf706aa3c0e297b75b09de08d7df6b9387363d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_405/all_PN_calls.json": "d8ae882b167a0c277f8a6f1b1f3c0c94def6919e2654579378d67e3037904f34",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_405/structural_certificates.json": "9cb89cc6b7670daa5354d42893ffcd19914750d2f5312bbf21795072c784f46e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_331/summary.json": "ceb409848bd15b5dbd30c72834bfb8d8ee521f728dc4d324e043c0a7d22f1af7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_331/snapshot.json": "e5bc72d52edbac020b5146efcd0fe2471922820bea97ac8d997a7248a8adb0c8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_331/preselection.json": "d95ef56aafcb5d1341434f1d380ce184e2393cb2386560b747a13256567c8dad",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_331/historical_PN_context.json": "e4dfdefc59128d04d6ea834481c3a82ad47549ea85575e3a1ec9a771f8769de7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_331/all_PN_calls.json": "0084dbcca2bc7c19405aac5f00898231029941876ff7e8e5d177b3ddad6c5bd8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/prefix_331/structural_certificates.json": "3c81c3e9e87ef940baa33a82979eebcb8476b10e09b9577a73dd630bd6fe8362",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/prefix_boundaries/certificates.json": "2286f7cb98f0c21ad0fd01abfc9a5092bb4a1cddca07337cb6fb19e67f488da0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/confirmed_limit_strength_20261019/mechanism_experiment.py": "2593aec8de471de2daec14bb981ca68259facbbcee5c91452dc58fe3ea3b5d5f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/result/preselection.json": "420ae9d578b42fb5dfc602609300c7f6f0d34e7a7ada3d6bf318625561358eeb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_breakout_attribution_20261021/result/historical_PN_context.json": "1f0cc4ec33950ba41dd0f0ba3d423c584ed79d7bed50e184b0775c8f854a10fa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/sept20_breakout_attribution_20261021/source_preferences_v28.json": "2aada12bb18c2ad0178ffccf9a07badf17a2c5b0f52e7964e24964804247b7e7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/proposal/recovery_observer.py": "fd8efa534a292914b2db909f32d570e4ee9d3365bb47b048f91bfade16b8e397",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/directional_reaction_resume_20261020/causal_replay/run_replay.py": "3c13b7a58263910a9adfb5eda3109901432d2dbef1aeccb09974cc7257a93600",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_strength_review_20261020/evaluate_working_targets.py": "10de573dec99f229b9ec9d80f79baebe02e416b9b18e1a22fcc08375dfd4c59e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/experiment/author_evaluation.json": "00268c8069ecef43d6308282193898e64a418bb8e8efe4ff799483f5d9d9a51c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/experiment/preselection.json": "420ae9d578b42fb5dfc602609300c7f6f0d34e7a7ada3d6bf318625561358eeb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/experiment/snapshot.json": "c17313e66f5ba073f9968ef1358c6e60d7b1f56d4e4dbf306ae6518fe20873e5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/experiment/working_selection.json": "e282f3a2b6a6b0767e3b467fae54503a77035526d7d7bceb45b57546e8b45c58",
+    "_knowledge_base/user_level_feedback.jsonl": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/btc_historical_confirmations_20261013/author_instruction.json": "5f52e0443c2f1e98ade95281bc0c470ac537f8f58a8ce8f0ef11c27adfce3ad8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_origin_stop_20261014/author_instruction.json": "12c5145336375ba59709c8a0d85b24acb64dd4355607d127141773e9c4fb2528",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/origin_followthrough_20261015/author_instruction.json": "a6a68f301341be427ecafab01095bc23eee39ffb85e068af10e7910f78e8f9d4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/close_based_inflection_20261015/author_rule.json": "1d3ad45b48592c09e4dcb9ad914d32995e189dc2c1b4d267eae716f9e1d1d778",
+    "_knowledge_base/manual_reviews/anchor_size_review_20260925/review.json": "9f118893afb08628ac0def3422fd4507ce4800b80735c27c983d16ee7b0287c7",
+    "_knowledge_base/manual_reviews/user_corrections_20260924/review.json": "45f2ccddd0f72f9cd3e5e7d7ef7a583b9364bb879de57c93e908a5aaf659050c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/author_neighbor_reaffirmation.json": "1003116357887b395d18decf26a081ff1da9ec4b3fc1af0301fd8bb2c6567e5c",
+    "_knowledge_base/manual_reviews/channel_review_20260922/review.json": "579af1158a76bd040d372157d1039a8f1c437b704872e595c19ff72b53362346",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/author_Aug13_confirmation.json": "479f30cabe86e404175f5937addd765abaa02a885a17a71f4efddf5a65f872d9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/prior_wick_stop_20261014/author_instruction.json": "7e0b2e77c9a07ba264ac18e2782eaf502bbd1a45d57b14a933581dd4269405f4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/countertrend_origin_20261014/author_instruction.json": "439cd6487b02d3471c6c34935baf2dab68aeb3ab462ced9bffd73ce0fb25fa4b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/neighbor_spacing_20261015/author_question_resolution.json": "6d81658c11b1b8b269ecc9c4986612b29226606314e487c49e316898b0ccd7e6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/origin_channel_role_20261015/author_instruction.json": "3b314f85a40011e2627cd9238471c68b5974e62f3723846ac5e0e6428cb35eca",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/author_followup.json": "6d520950010ef0c9dfca874301645cd1f77ef1945fb16d104c58d0e18e14e0ad",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_reaction_priority_20261016/author_instruction.json": "17304a4eb6cecce04f1dcc03fa2f1138fb1456797789e2d5595d8c27b441183a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90025_review_20261019/author_reply.json": "e6d561d0dbed22fc0d8ce35273bf44b314fdb4f379552f19a1c17fdb6c0fa759",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/contact_density_review_20261020/author_reply.json": "3fbe743e06cc2f174e5c4ec4b73f2714618cfd1c2c5cfffa5294e5448a27e8aa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_level_revision_20261020/author_reply.json": "93a0368b00141e5f29eff881901e1b5315add8b497062d0236675cbc667e94e4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/causal_strength_resume_20261020/historical_J237_source.json": "e686d0937b22b32b319a298b451d012dd72b98a64d8a0ce25f683e6b10b85b24",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/weak_68839_continuation_20261020/author_reply.json": "9fa265eb13a348941b67ff2add60e90c939b63d73940de1c110267ee7a5d45f8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/sept20_breakout_attribution_20261021/author_reply.json": "2b442d714f51de16ff22cc43b2e9d1f853b1b43c41d26b8b28f2b1756d26eb50",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_review_resume_20261015/author_120321_removal.json": "15ada20be3e387716f9cd846c9bef650876044f9225bb642bacc46eac94faf93",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_strength_review_20261020/evaluate_selection_overrides.py": "c468113616c63266798c374cc7e1fb2a154a46a1d14c1f351057c1a27e8d233d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_strength_review_20261020/prepare.py": "173302bb2ce43430ad579b47a407a37469c8dd042774d48791bebfaf899e4aa5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/confirmed_limit_strength_20261019/evaluate_working_targets.py": "34eb8db1cf66b2a3ab5e4fbd1e6ec963f6c29a0b8782a8631de870790b541033",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90025_review_20261019/evaluate_working_targets.py": "5d0680ce29dcd1f856a116a157109262d74a1b58f364fca43450f394cf012d76",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_local_strength_20261019/evaluate_author_working_labels.py": "8bd57a57b698ea423d23d5307afea88ad81e487e720f2ab95d90f13a40792fbf",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/runtime_before.json": "06a6368fda23cbb30c4c370f0e54f093e2d2f03581a8bb5276a14d663194d4d4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/active_inputs_before.json": "8f37b1707b94e8ae70480c979816b417738866ad62251434a982ecbfb672fe35",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/experiment/partitions.json": "35bcc4a7ca3da3e2d04c8e68af7ca68a586789671fe72498359a699e0dec78de",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/experiment/protected_subjects.json": "4149865095a5acbaae3255e424bb18eda790d6c5b9e11a907a65caf1f0678e36",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/same_bar_recovery_20261021/experiment/audit_global.json": "56c51358808cf7536975124c536f772fbb5a0e05e9ea03f3567b4ac9b0944a32"
+  },
+  "counts": {
+    "raw": 598,
+    "before": 22,
+    "after": 21,
+    "changed_audits": 8
+  },
+  "removed": [
+    83774.3
+  ],
+  "added": [],
+  "failed_author_constraints": [],
+  "subject_case": {
+    "before": {
+      "price": 83774.3,
+      "bsu_index": 166,
+      "bsu_time": "2025-04-06T00:00:00+00:00",
+      "decision": "kept",
+      "reasons": [],
+      "strength_score": 12.375485252038096,
+      "reaction_episodes": [
+        {
+          "index": 180,
+          "end_index": 182,
+          "best": {
+            "index": 180,
+            "known_index": 182,
+            "kind": "L",
+            "distance_atr": 5.149195446569946,
+            "efficiency": 1.0,
+            "quality": 4.0,
+            "stopping_context": {
+              "basis": "rejection_tail",
+              "tail_atr": 0.6236358967775081,
+              "arrival_atr": -0.07596182650746777,
+              "hold_indices": [],
+              "known_index": 180,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        },
+        {
+          "index": 405,
+          "end_index": 407,
+          "best": {
+            "index": 405,
+            "known_index": 407,
+            "kind": "L",
+            "distance_atr": 4.026750642802711,
+            "efficiency": 1.0,
+            "quality": 4.0,
+            "stopping_context": {
+              "basis": "rejection_tail",
+              "tail_atr": 1.042219784085297,
+              "arrival_atr": 0.2249181316426403,
+              "hold_indices": [],
+              "known_index": 405,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        }
+      ],
+      "clean_contact_count": 3,
+      "min_distance_percent": 1.5,
+      "confirmed_inflection": false,
+      "interaction_chopping": {
+        "runs": [
+          {
+            "indices": [
+              395,
+              396
+            ],
+            "kind": "L",
+            "role": "repeated_wick_sweeps"
+          },
+          {
+            "indices": [
+              464,
+              465
+            ],
+            "kind": "L",
+            "role": "repeated_wick_sweeps"
+          }
+        ],
+        "crossing_count": 4,
+        "interaction_count": 21,
+        "fraction": 0.19047619047619047
+      },
+      "origin_evidence": {
+        "valid": true,
+        "bsu_body_atr": 1.768431667794829,
+        "dense_group": null,
+        "original_foundation_valid": false,
+        "own_mirror_research_route": true,
+        "own_mirror_witness": {
+          "schema": "research_own_ordinary_mirror_witness_v1",
+          "origin_index": 166,
+          "origin_kind": "H",
+          "price": 83774.3,
+          "origin_is_participant": true,
+          "indices": [
+            166,
+            180
+          ],
+          "contacts": [
+            {
+              "index": 166,
+              "kind": "H",
+              "price": 83774.3,
+              "role": "touch",
+              "known_index": 166,
+              "contact_rule": "close_wick",
+              "atr": 2895.5599999999977,
+              "gap_atr": 0.0,
+              "distance_limit_atr": 0.08,
+              "distance_limit_price_fraction": 0.0015
+            },
+            {
+              "index": 180,
+              "kind": "L",
+              "price": 83882.7,
+              "role": "near_touch",
+              "known_index": 180,
+              "contact_rule": "close_wick",
+              "atr": 1869.3600000000006,
+              "gap_atr": 0.05798776051696524,
+              "distance_limit_atr": 0.08,
+              "distance_limit_price_fraction": 0.0015
+            }
+          ],
+          "ordinary_close_cross": {
+            "index": 177,
+            "close": 84906.5,
+            "wick_side": "H",
+            "known_at_ms": 1744934400000
+          },
+          "known_index": 180,
+          "known_at_ms": 1745193600000,
+          "precision_tag": false,
+          "prefix_checks": [
+            {
+              "closed_count": 29,
+              "known_at_ms": 1745193600000,
+              "contacts_confirmed": true
+            }
+          ],
+          "fresh_prefix_validated": true,
+          "earliest_availability_claimed": false,
+          "future_aggregate_strength_used": false,
+          "LP_positive_strength_contribution": false,
+          "own_reaction_fabricated": false,
+          "research_admission_evidence_only": true,
+          "score_change_authorized": false,
+          "selected_origin_reassigned": false,
+          "global_origin_exclusion_authorized": false,
+          "production_promoted": false,
+          "source_binding": {
+            "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_causal_lineage_20261014/source_107432_origin.json",
+            "sha256": "00e2fcede77c0d7f522375ebed78a8784d609296efb0c85d592144785aff08b7",
+            "scope": "ordinary own-participating mirror; research admission evidence only"
+          }
+        },
+        "confirmed_PN_research_route": false,
+        "PN_route_known_index": null,
+        "PN_route_is_subset_not_universal_rule": true,
+        "own_reactions": [],
+        "stopped_movements": [
+          {
+            "index": 180,
+            "known_index": 182,
+            "body_atr": 0.051889416698763194,
+            "arrival_atr": 0.0,
+            "magnitude": 0.0
+          },
+          {
+            "index": 405,
+            "known_index": 407,
+            "body_atr": 1.7020661814588092,
+            "arrival_atr": 0.2249181316426403,
+            "magnitude": 0.2249181316426403
+          }
+        ],
+        "stopped_movement_score": 0.2249181316426403,
+        "density_score": 0.0,
+        "arrival_strength_score": 0.2249181316426403,
+        "body_strength_evidence": [
+          {
+            "index": 180,
+            "known_index": 182,
+            "body_atr": 0.051889416698763194,
+            "weight": 0.08359071229627993,
+            "sources": [
+              "ordinary_reaction"
+            ],
+            "contributes_to_score": true
+          },
+          {
+            "index": 405,
+            "known_index": 407,
+            "body_atr": 1.7020661814588092,
+            "weight": 1.3288811700039376,
+            "sources": [
+              "ordinary_reaction"
+            ],
+            "contributes_to_score": true
+          }
+        ],
+        "body_strength_score": 1.4124718823002176,
+        "body_strength_rule": "2.5 * body_atr / (body_atr + 1.5); top 2 distinct ordinary bars",
+        "strength_bonus": 1.6373900139428579
+      },
+      "type_confluence": {
+        "types": [
+          "limit_level",
+          "mirror_level",
+          "paranormal_bar"
+        ],
+        "type_count": 3,
+        "strength_bonus": 1.0
+      },
+      "stopping_contacts": [
+        {
+          "index": 166,
+          "kind": "H",
+          "basis": null,
+          "tail_atr": 0.0958709196148607,
+          "arrival_atr": 0.11103206288248224,
+          "hold_indices": [],
+          "known_index": 166,
+          "formation_chop": []
+        },
+        {
+          "index": 180,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 0.6236358967775081,
+          "arrival_atr": -0.07596182650746777,
+          "hold_indices": [],
+          "known_index": 180,
+          "formation_chop": []
+        },
+        {
+          "index": 405,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 1.042219784085297,
+          "arrival_atr": 0.2249181316426403,
+          "hold_indices": [],
+          "known_index": 405,
+          "formation_chop": []
+        }
+      ],
+      "neighbor_ATR_postfilter": {
+        "rule": "research_monotone_stronger_neighbor_under_one_author_D1_ATR",
+        "proximity_ATR": 1.0,
+        "author_ATR": 1370.5799999999958,
+        "scale": "author_prior_closed_D1_ATR5",
+        "subject_index": 700,
+        "ATR_known_at_ms": 1790035200000,
+        "ATR_known_at_UTC": "2026-09-22T00:00:00+00:00",
+        "ATR_latest_input_index": 699,
+        "ATR_latest_input_close_ms": 1790035200000,
+        "evidence_available_after_last_bar_close_ms": 1790121600000,
+        "evidence_available_after_last_bar_close_UTC": "2026-09-23T00:00:00+00:00",
+        "snapshot_as_of_may_be_later_than_last_closed_D1": true,
+        "bar_index_scope": "input_bar_sequence_rebased_by_snapshot_finalizer",
+        "scope": "current_closed_history_subset_only_not_historical_backdating",
+        "source_scope_transfer": "KB_trade_room_to_working_selection_engineering_hypothesis",
+        "universal_author_numeric_rule": false,
+        "foundation_unchanged": true,
+        "previous_spacing_and_local_chop_filters_preserved": true,
+        "decision": "kept"
+      }
+    },
+    "after": {
+      "price": 83774.3,
+      "bsu_index": 166,
+      "bsu_time": "2025-04-06T00:00:00+00:00",
+      "decision": "rejected",
+      "reasons": [
+        "no_fast_strong_reaction"
+      ],
+      "strength_score": 1.9380952380952383,
+      "reaction_episodes": [],
+      "clean_contact_count": 3,
+      "min_distance_percent": 1.5,
+      "confirmed_inflection": false,
+      "interaction_chopping": {
+        "runs": [
+          {
+            "indices": [
+              395,
+              396
+            ],
+            "kind": "L",
+            "role": "repeated_wick_sweeps"
+          },
+          {
+            "indices": [
+              464,
+              465
+            ],
+            "kind": "L",
+            "role": "repeated_wick_sweeps"
+          }
+        ],
+        "crossing_count": 4,
+        "interaction_count": 21,
+        "fraction": 0.19047619047619047
+      },
+      "origin_evidence": {
+        "valid": true,
+        "bsu_body_atr": 1.768431667794829,
+        "dense_group": null,
+        "original_foundation_valid": false,
+        "own_mirror_research_route": true,
+        "own_mirror_witness": {
+          "schema": "research_own_ordinary_mirror_witness_v1",
+          "origin_index": 166,
+          "origin_kind": "H",
+          "price": 83774.3,
+          "origin_is_participant": true,
+          "indices": [
+            166,
+            180
+          ],
+          "contacts": [
+            {
+              "index": 166,
+              "kind": "H",
+              "price": 83774.3,
+              "role": "touch",
+              "known_index": 166,
+              "contact_rule": "close_wick",
+              "atr": 2895.5599999999977,
+              "gap_atr": 0.0,
+              "distance_limit_atr": 0.08,
+              "distance_limit_price_fraction": 0.0015
+            },
+            {
+              "index": 180,
+              "kind": "L",
+              "price": 83882.7,
+              "role": "near_touch",
+              "known_index": 180,
+              "contact_rule": "close_wick",
+              "atr": 1869.3600000000006,
+              "gap_atr": 0.05798776051696524,
+              "distance_limit_atr": 0.08,
+              "distance_limit_price_fraction": 0.0015
+            }
+          ],
+          "ordinary_close_cross": {
+            "index": 177,
+            "close": 84906.5,
+            "wick_side": "H",
+            "known_at_ms": 1744934400000
+          },
+          "known_index": 180,
+          "known_at_ms": 1745193600000,
+          "precision_tag": false,
+          "prefix_checks": [
+            {
+              "closed_count": 29,
+              "known_at_ms": 1745193600000,
+              "contacts_confirmed": true
+            }
+          ],
+          "fresh_prefix_validated": true,
+          "earliest_availability_claimed": false,
+          "future_aggregate_strength_used": false,
+          "LP_positive_strength_contribution": false,
+          "own_reaction_fabricated": false,
+          "research_admission_evidence_only": true,
+          "score_change_authorized": false,
+          "selected_origin_reassigned": false,
+          "global_origin_exclusion_authorized": false,
+          "production_promoted": false,
+          "source_binding": {
+            "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_causal_lineage_20261014/source_107432_origin.json",
+            "sha256": "00e2fcede77c0d7f522375ebed78a8784d609296efb0c85d592144785aff08b7",
+            "scope": "ordinary own-participating mirror; research admission evidence only"
+          }
+        },
+        "confirmed_PN_research_route": false,
+        "PN_route_known_index": null,
+        "PN_route_is_subset_not_universal_rule": true,
+        "own_reactions": [],
+        "stopped_movements": [],
+        "stopped_movement_score": 0,
+        "density_score": 0.0,
+        "arrival_strength_score": 0,
+        "body_strength_evidence": [],
+        "body_strength_score": 0,
+        "body_strength_rule": "2.5 * body_atr / (body_atr + 1.5); top 2 distinct ordinary bars",
+        "strength_bonus": 0.0
+      },
+      "type_confluence": {
+        "types": [
+          "limit_level",
+          "mirror_level",
+          "paranormal_bar"
+        ],
+        "type_count": 3,
+        "strength_bonus": 1.0
+      },
+      "stopping_contacts": [
+        {
+          "index": 166,
+          "kind": "H",
+          "basis": null,
+          "tail_atr": 0.0958709196148607,
+          "arrival_atr": 0.11103206288248224,
+          "hold_indices": [],
+          "known_index": 166,
+          "formation_chop": []
+        },
+        {
+          "index": 180,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 0.6236358967775081,
+          "arrival_atr": -0.07596182650746777,
+          "hold_indices": [],
+          "known_index": 180,
+          "formation_chop": []
+        },
+        {
+          "index": 405,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 1.042219784085297,
+          "arrival_atr": 0.2249181316426403,
+          "hold_indices": [],
+          "known_index": 405,
+          "formation_chop": []
+        }
+      ]
+    }
+  },
+  "changed_prices": [
+    83755.3,
+    84244.0,
+    83882.7,
+    83774.3,
+    83637.5,
+    83677.4,
+    82953.1,
+    83518.5
+  ],
+  "scope": {
+    "verified_prefixes": [
+      180,
+      331,
+      405
+    ],
+    "all598_reselected": true,
+    "all598_reaction_dates_covered": false,
+    "full_discovery_rerun": false,
+    "causal_prefixes_precomputed_not_integrated": true
+  },
+  "general_promotion_allowed": false,
+  "active_candidate_switch_allowed": false,
+  "production_promoted": false,
+  "complete_fix_claimed": false
+}

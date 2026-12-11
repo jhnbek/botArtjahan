@@ -16,7 +16,7 @@ from typing import Any
 
 from detector_prototype import (
     BREAKOUT_CLOSE_NEAR_LEVEL_ATR,
-    is_paranormal_body,
+    is_paranormal_range,
     contact_tolerance,
     detect_breakout_preconditions,
     detect_false_breakout_reversal,
@@ -25,6 +25,7 @@ from detector_prototype import (
 from level_discovery import DiscoveryParams, Level, build_report, discover_levels
 from scn002_strict_kb_backtest import Bar, atr_at, load_history
 from trend_direction import TrendParams, build_trend_context, nearest_working_level
+from paranormal_scale import prior_author_atr_observation
 
 
 SOURCE_SPECS = [
@@ -188,7 +189,8 @@ def approach_motion(bars: list[Bar], level_price: float, atr: float,
         start_index = index
 
     latest = bars[-1]
-    paranormal = is_paranormal_body(latest.open, latest.close, atr)
+    pn_scale = prior_author_atr_observation(bars,len(bars)-1)
+    paranormal = is_paranormal_range(latest.high,latest.low,pn_scale['value'])
     travelled = abs(latest.close - bars[start_index].close)
     near_window = bars[max(0, len(bars) - params.no_consolidation_lookback - 1):len(bars) - 1]
     near_closes = sum(
@@ -201,6 +203,7 @@ def approach_motion(bars: list[Bar], level_price: float, atr: float,
         "distance_travelled_toward_level": travelled,
         "atr_consumed_before_level": travelled / atr,
         "paranormal_bar_to_level": paranormal,
+        "paranormal_ATR_observation": pn_scale,
         "sharp_approach": approach_bars <= 3 or paranormal,
         "near_level_close_count_last_10": near_closes,
         "no_consolidation_at_level": near_closes < params.no_consolidation_min_near_closes,

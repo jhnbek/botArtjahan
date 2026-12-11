@@ -1,0 +1,1102 @@
+{
+  "states": 2433,
+  "cases": 404,
+  "scores": {
+    "previous": {
+      "states": 2433,
+      "positive_states": 393,
+      "correct": 34,
+      "opposite": 0,
+      "unknown_not_scored": 1920,
+      "wait_targets": 120,
+      "signals_on_wait": 2
+    },
+    "current": {
+      "states": 2433,
+      "positive_states": 393,
+      "correct": 34,
+      "opposite": 0,
+      "unknown_not_scored": 1920,
+      "wait_targets": 120,
+      "signals_on_wait": 1
+    }
+  },
+  "changed_states": [
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752145200000,
+      "label": "unlabelled",
+      "split": "train",
+      "previous": {
+        "action": "short",
+        "predicted_direction": "short",
+        "chosen_direction": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "execution_signal": true,
+        "setup_cycle": "1752019200000:0x1.5ca2cf1869c80p+11:short",
+        "setup_expiry": {
+          "rule_version": "scenario_entry_expires_after_30h_v2",
+          "setup_cycle": "1752019200000:0x1.5ca2cf1869c80p+11:short",
+          "setup_known_at_ms": 1752105600000,
+          "deadline_ms": 1752213600000,
+          "observed_at_ms": 1752145200000,
+          "lifetime_ms": 108000000,
+          "expired": false,
+          "active": true,
+          "remaining_ms": 68400000,
+          "confirmation_or_zone_resets_clock": false,
+          "existing_positions_closed": false
+        }
+      },
+      "current": {
+        "action": "wait",
+        "predicted_direction": "short",
+        "chosen_direction": "long",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "H1_entry_opposes_source_reviewed_hourly_direction",
+        "execution_signal": false,
+        "setup_cycle": "1752019200000:0x1.5ca2cf1869c80p+11:short",
+        "setup_expiry": {
+          "rule_version": "scenario_entry_expires_after_30h_v2",
+          "setup_cycle": "1752019200000:0x1.5ca2cf1869c80p+11:short",
+          "setup_known_at_ms": 1752105600000,
+          "deadline_ms": 1752213600000,
+          "observed_at_ms": 1752145200000,
+          "lifetime_ms": 108000000,
+          "expired": false,
+          "active": true,
+          "remaining_ms": 68400000,
+          "confirmation_or_zone_resets_clock": false,
+          "existing_positions_closed": false
+        }
+      },
+      "daily_facts": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "long",
+          "confirmed": true
+        },
+        {
+          "prerequisite_id": "D1.parabolic_rounding",
+          "direction": "long",
+          "confirmed": true
+        },
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "short",
+          "confirmed": true
+        },
+        {
+          "prerequisite_id": "D1.long_uninterrupted_approach",
+          "direction": "short",
+          "confirmed": true
+        }
+      ],
+      "daily_counts": {
+        "long": 2,
+        "short": 2
+      },
+      "entry_family_evidence": null,
+      "hourly_direction_guard": {
+        "rule_version": "source_reviewed_H1_context_direction_filter_v1",
+        "status": "reviewed_H1_context_available",
+        "applied": true,
+        "blocked_existing_signal": true,
+        "confirmed_hourly_direction": "long",
+        "hourly_prerequisites": [
+          {
+            "prerequisite_id": "H1.adhesion",
+            "name": "Прилипание к уровню после закрытия дневки",
+            "direction": "long",
+            "timeframe": "H1",
+            "confirmed": true,
+            "known_at_ms": 1752130800000,
+            "explicit_author_supervision": true,
+            "evidence": {
+              "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+              "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+              "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+              "automatic_detector": false
+            }
+          },
+          {
+            "prerequisite_id": "H1.no_reaction_to_false_breakout",
+            "name": "Отсутствие хорошей реакции на часовой ложный пробой",
+            "direction": "long",
+            "timeframe": "H1",
+            "confirmed": true,
+            "known_at_ms": 1752130800000,
+            "explicit_author_supervision": true,
+            "evidence": {
+              "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+              "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+              "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+              "automatic_detector": false
+            }
+          },
+          {
+            "prerequisite_id": "H1.nearby_retest_after_false_breakout",
+            "name": "Ближний ретест через ложный пробой",
+            "direction": "long",
+            "timeframe": "H1",
+            "confirmed": true,
+            "known_at_ms": 1752130800000,
+            "explicit_author_supervision": true,
+            "evidence": {
+              "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+              "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+              "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+              "automatic_detector": false,
+              "variant": "nearby_retest_via_false_breakout",
+              "relative_strength": "stronger_than_plain_nearby_retest",
+              "numeric_weight_not_specified": true
+            }
+          }
+        ],
+        "hourly_assessment": {
+          "schema": "distinct_confirmed_prerequisite_majority_v1",
+          "cutoff_ms": 1752145200000,
+          "counts": {
+            "long": 3,
+            "short": 0
+          },
+          "chosen_direction": "long",
+          "action": "long",
+          "status": "strict_prerequisite_majority",
+          "votes": [
+            {
+              "prerequisite_id": "H1.adhesion",
+              "name": "Прилипание к уровню после закрытия дневки",
+              "direction": "long",
+              "timeframe": "H1",
+              "confirmed": true,
+              "known_at_ms": 1752130800000,
+              "explicit_author_supervision": true,
+              "evidence": {
+                "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+                "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+                "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+                "automatic_detector": false
+              }
+            },
+            {
+              "prerequisite_id": "H1.nearby_retest_after_false_breakout",
+              "name": "Ближний ретест через ложный пробой",
+              "direction": "long",
+              "timeframe": "H1",
+              "confirmed": true,
+              "known_at_ms": 1752130800000,
+              "explicit_author_supervision": true,
+              "evidence": {
+                "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+                "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+                "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+                "automatic_detector": false,
+                "variant": "nearby_retest_via_false_breakout",
+                "relative_strength": "stronger_than_plain_nearby_retest",
+                "numeric_weight_not_specified": true
+              }
+            },
+            {
+              "prerequisite_id": "H1.no_reaction_to_false_breakout",
+              "name": "Отсутствие хорошей реакции на часовой ложный пробой",
+              "direction": "long",
+              "timeframe": "H1",
+              "confirmed": true,
+              "known_at_ms": 1752130800000,
+              "explicit_author_supervision": true,
+              "evidence": {
+                "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+                "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+                "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+                "automatic_detector": false
+              }
+            }
+          ],
+          "counted_distinct_prerequisites": 3,
+          "ignored_future_facts": 0,
+          "ignored_unconfirmed_facts": 0,
+          "duplicate_facts_not_counted": 0,
+          "all_prerequisites_equal_weight": true,
+          "tie_policy_is_conservative_implementation": true,
+          "registry_completeness_established": false,
+          "entry_permission_granted": false
+        },
+        "observation": {
+          "status": "reviewed_H1_context_available",
+          "first_opposite_H1_LP": {
+            "kind": "false_breakout",
+            "bars": [
+              {
+                "open_time_ms": 1752112800000,
+                "close_time_ms": 1752116400000,
+                "open_time": "2025-07-10T02:00:00Z",
+                "close_time": "2025-07-10T03:00:00Z",
+                "open": 2773.72,
+                "high": 2797.94,
+                "low": 2773.0,
+                "close": 2782.75,
+                "volume": 83015.08,
+                "turnover": 231162676.0781
+              }
+            ],
+            "known_at_ms": 1752116400000
+          },
+          "opposite_LP_direction": "short",
+          "LP_extreme": 2797.94,
+          "LP_extreme_field": "high",
+          "retouch_bar": {
+            "open_time_ms": 1752127200000,
+            "close_time_ms": 1752130800000,
+            "open_time": "2025-07-10T06:00:00Z",
+            "close_time": "2025-07-10T07:00:00Z",
+            "open": 2780.95,
+            "high": 2799.98,
+            "low": 2779.0,
+            "close": 2794.4,
+            "volume": 64670.56,
+            "turnover": 180413460.8354
+          },
+          "known_at_ms": 1752130800000,
+          "retouch_is_strictly_later_bar": true,
+          "equality_at_extreme_is_retouch": true,
+          "H1_LP_geometry_scale_method": "author_prior_closed_D1_ATR5"
+        },
+        "source_review": {
+          "market_symbol": "ETHUSDT",
+          "market_category": "linear",
+          "level": 2789.0877801958122,
+          "level_bounds": [
+            2787.7989865832233,
+            2790.3771696149774
+          ],
+          "signal_daily_bar": {
+            "open_time_ms": 1752019200000,
+            "close_time_ms": 1752105600000,
+            "open": 2614.43,
+            "high": 2795.19,
+            "low": 2588.66,
+            "close": 2768.01
+          },
+          "daily_known_at_ms": 1752105600000,
+          "schema": "source_reviewed_H1_direction_context_v1",
+          "scope": "source_reviewed_original_D1_H1_episode",
+          "direction": "long",
+          "explicit_author_supervision": true,
+          "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+          "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+          "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+          "confirmed_prerequisites": [
+            {
+              "prerequisite_id": "H1.adhesion",
+              "name": "Прилипание к уровню после закрытия дневки"
+            },
+            {
+              "prerequisite_id": "H1.no_reaction_to_false_breakout",
+              "name": "Отсутствие хорошей реакции на часовой ложный пробой"
+            },
+            {
+              "prerequisite_id": "H1.nearby_retest_after_false_breakout",
+              "name": "Ближний ретест через ложный пробой"
+            }
+          ]
+        },
+        "original_D1_known_at_ms": 1752105600000,
+        "deadline_ms": 1752213600000,
+        "observed_at_ms": 1752145200000,
+        "source_bytes_verification_required_by_caller": true,
+        "explicit_author_supervision": true,
+        "registry_completeness_established": false,
+        "automatic_qualitative_context_detector": false,
+        "availability_is_sufficient_binding_not_universal_earliest_confirmation": true,
+        "context_lifecycle": "source_reviewed_original_D1_episode_until_original_30h_expiry",
+        "context_lifecycle_is_engineering_review_binding": true,
+        "universal_market_invalidation_rule_implemented": false,
+        "future_qualitative_context_changes_require_new_source_review": true,
+        "opposing_ATR_quote_alone_does_not_erase_source_premises": true,
+        "all_H1_entry_families": true,
+        "final_D1_direction_guard_required": true,
+        "D1_votes_changed": false,
+        "model_prediction_changed": false,
+        "creates_entry_from_WAIT": false,
+        "setup_cycle_changed": false,
+        "expiry_clock_reset": false,
+        "exact_fill_assumed": false,
+        "automatic_order_execution_allowed": false,
+        "original_action": "short",
+        "original_execution_signal": true,
+        "original_reason": "closed_full_H1_ended_chop",
+        "original_selected_setup": "post_chop_full_bar_confirmation",
+        "original_execution_condition": {
+          "trigger": "full_closed_H1_ending_chop",
+          "execution_signal": true,
+          "confirmation_known_at_ms": 1752145200000,
+          "observed_price": 2784.16,
+          "exact_fill_assumed": false
+        }
+      }
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752163200000,
+      "label": "wait",
+      "split": "train",
+      "previous": {
+        "action": "short",
+        "predicted_direction": "short",
+        "chosen_direction": "short",
+        "selected_setup": "automatic_tied_D1_chop_ATR",
+        "reason": "observed_one_H1_ATR_after_chop",
+        "execution_signal": true,
+        "setup_cycle": "1752019200000:0x1.5ca2cf1869c80p+11:short",
+        "setup_expiry": {
+          "rule_version": "scenario_entry_expires_after_30h_v2",
+          "setup_cycle": "1752019200000:0x1.5ca2cf1869c80p+11:short",
+          "setup_known_at_ms": 1752105600000,
+          "deadline_ms": 1752213600000,
+          "observed_at_ms": 1752163200000,
+          "lifetime_ms": 108000000,
+          "expired": false,
+          "active": true,
+          "remaining_ms": 50400000,
+          "confirmation_or_zone_resets_clock": false,
+          "existing_positions_closed": false
+        }
+      },
+      "current": {
+        "action": "wait",
+        "predicted_direction": "short",
+        "chosen_direction": "long",
+        "selected_setup": "automatic_tied_D1_chop_ATR",
+        "reason": "H1_entry_opposes_source_reviewed_hourly_direction",
+        "execution_signal": false,
+        "setup_cycle": "1752019200000:0x1.5ca2cf1869c80p+11:short",
+        "setup_expiry": {
+          "rule_version": "scenario_entry_expires_after_30h_v2",
+          "setup_cycle": "1752019200000:0x1.5ca2cf1869c80p+11:short",
+          "setup_known_at_ms": 1752105600000,
+          "deadline_ms": 1752213600000,
+          "observed_at_ms": 1752163200000,
+          "lifetime_ms": 108000000,
+          "expired": false,
+          "active": true,
+          "remaining_ms": 50400000,
+          "confirmation_or_zone_resets_clock": false,
+          "existing_positions_closed": false
+        }
+      },
+      "daily_facts": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "long",
+          "confirmed": true
+        },
+        {
+          "prerequisite_id": "D1.parabolic_rounding",
+          "direction": "long",
+          "confirmed": true
+        },
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "short",
+          "confirmed": true
+        },
+        {
+          "prerequisite_id": "D1.long_uninterrupted_approach",
+          "direction": "short",
+          "confirmed": true
+        }
+      ],
+      "daily_counts": {
+        "long": 2,
+        "short": 2
+      },
+      "entry_family_evidence": null,
+      "hourly_direction_guard": {
+        "rule_version": "source_reviewed_H1_context_direction_filter_v1",
+        "status": "reviewed_H1_context_available",
+        "applied": true,
+        "blocked_existing_signal": true,
+        "confirmed_hourly_direction": "long",
+        "hourly_prerequisites": [
+          {
+            "prerequisite_id": "H1.adhesion",
+            "name": "Прилипание к уровню после закрытия дневки",
+            "direction": "long",
+            "timeframe": "H1",
+            "confirmed": true,
+            "known_at_ms": 1752130800000,
+            "explicit_author_supervision": true,
+            "evidence": {
+              "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+              "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+              "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+              "automatic_detector": false
+            }
+          },
+          {
+            "prerequisite_id": "H1.no_reaction_to_false_breakout",
+            "name": "Отсутствие хорошей реакции на часовой ложный пробой",
+            "direction": "long",
+            "timeframe": "H1",
+            "confirmed": true,
+            "known_at_ms": 1752130800000,
+            "explicit_author_supervision": true,
+            "evidence": {
+              "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+              "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+              "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+              "automatic_detector": false
+            }
+          },
+          {
+            "prerequisite_id": "H1.nearby_retest_after_false_breakout",
+            "name": "Ближний ретест через ложный пробой",
+            "direction": "long",
+            "timeframe": "H1",
+            "confirmed": true,
+            "known_at_ms": 1752130800000,
+            "explicit_author_supervision": true,
+            "evidence": {
+              "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+              "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+              "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+              "automatic_detector": false,
+              "variant": "nearby_retest_via_false_breakout",
+              "relative_strength": "stronger_than_plain_nearby_retest",
+              "numeric_weight_not_specified": true
+            }
+          }
+        ],
+        "hourly_assessment": {
+          "schema": "distinct_confirmed_prerequisite_majority_v1",
+          "cutoff_ms": 1752163200000,
+          "counts": {
+            "long": 3,
+            "short": 0
+          },
+          "chosen_direction": "long",
+          "action": "long",
+          "status": "strict_prerequisite_majority",
+          "votes": [
+            {
+              "prerequisite_id": "H1.adhesion",
+              "name": "Прилипание к уровню после закрытия дневки",
+              "direction": "long",
+              "timeframe": "H1",
+              "confirmed": true,
+              "known_at_ms": 1752130800000,
+              "explicit_author_supervision": true,
+              "evidence": {
+                "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+                "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+                "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+                "automatic_detector": false
+              }
+            },
+            {
+              "prerequisite_id": "H1.nearby_retest_after_false_breakout",
+              "name": "Ближний ретест через ложный пробой",
+              "direction": "long",
+              "timeframe": "H1",
+              "confirmed": true,
+              "known_at_ms": 1752130800000,
+              "explicit_author_supervision": true,
+              "evidence": {
+                "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+                "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+                "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+                "automatic_detector": false,
+                "variant": "nearby_retest_via_false_breakout",
+                "relative_strength": "stronger_than_plain_nearby_retest",
+                "numeric_weight_not_specified": true
+              }
+            },
+            {
+              "prerequisite_id": "H1.no_reaction_to_false_breakout",
+              "name": "Отсутствие хорошей реакции на часовой ложный пробой",
+              "direction": "long",
+              "timeframe": "H1",
+              "confirmed": true,
+              "known_at_ms": 1752130800000,
+              "explicit_author_supervision": true,
+              "evidence": {
+                "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+                "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+                "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+                "automatic_detector": false
+              }
+            }
+          ],
+          "counted_distinct_prerequisites": 3,
+          "ignored_future_facts": 0,
+          "ignored_unconfirmed_facts": 0,
+          "duplicate_facts_not_counted": 0,
+          "all_prerequisites_equal_weight": true,
+          "tie_policy_is_conservative_implementation": true,
+          "registry_completeness_established": false,
+          "entry_permission_granted": false
+        },
+        "observation": {
+          "status": "reviewed_H1_context_available",
+          "first_opposite_H1_LP": {
+            "kind": "false_breakout",
+            "bars": [
+              {
+                "open_time_ms": 1752112800000,
+                "close_time_ms": 1752116400000,
+                "open_time": "2025-07-10T02:00:00Z",
+                "close_time": "2025-07-10T03:00:00Z",
+                "open": 2773.72,
+                "high": 2797.94,
+                "low": 2773.0,
+                "close": 2782.75,
+                "volume": 83015.08,
+                "turnover": 231162676.0781
+              }
+            ],
+            "known_at_ms": 1752116400000
+          },
+          "opposite_LP_direction": "short",
+          "LP_extreme": 2797.94,
+          "LP_extreme_field": "high",
+          "retouch_bar": {
+            "open_time_ms": 1752127200000,
+            "close_time_ms": 1752130800000,
+            "open_time": "2025-07-10T06:00:00Z",
+            "close_time": "2025-07-10T07:00:00Z",
+            "open": 2780.95,
+            "high": 2799.98,
+            "low": 2779.0,
+            "close": 2794.4,
+            "volume": 64670.56,
+            "turnover": 180413460.8354
+          },
+          "known_at_ms": 1752130800000,
+          "retouch_is_strictly_later_bar": true,
+          "equality_at_extreme_is_retouch": true,
+          "H1_LP_geometry_scale_method": "author_prior_closed_D1_ATR5"
+        },
+        "source_review": {
+          "market_symbol": "ETHUSDT",
+          "market_category": "linear",
+          "level": 2789.0877801958122,
+          "level_bounds": [
+            2787.7989865832233,
+            2790.3771696149774
+          ],
+          "signal_daily_bar": {
+            "open_time_ms": 1752019200000,
+            "close_time_ms": 1752105600000,
+            "open": 2614.43,
+            "high": 2795.19,
+            "low": 2588.66,
+            "close": 2768.01
+          },
+          "daily_known_at_ms": 1752105600000,
+          "schema": "source_reviewed_H1_direction_context_v1",
+          "scope": "source_reviewed_original_D1_H1_episode",
+          "direction": "long",
+          "explicit_author_supervision": true,
+          "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/h1_direction38_resume_20261009/author_instruction.json",
+          "source_sha256": "f36ae90aa59e7a6265f9a93b745af437806e1f1caedad04daab7665eccf908ca",
+          "source_quote": "после лп на часовике там нету хорошей реакции (это признак отсутсвтия реакции на лп). Это есть в базе даннных. Также после закрытия дневки при первом лп мы видим возвращение обратно черех несколько баров (это ближний ретест через ложный пробой, это предпосылка в лонг). Всё это есть в базе данных",
+          "confirmed_prerequisites": [
+            {
+              "prerequisite_id": "H1.adhesion",
+              "name": "Прилипание к уровню после закрытия дневки"
+            },
+            {
+              "prerequisite_id": "H1.no_reaction_to_false_breakout",
+              "name": "Отсутствие хорошей реакции на часовой ложный пробой"
+            },
+            {
+              "prerequisite_id": "H1.nearby_retest_after_false_breakout",
+              "name": "Ближний ретест через ложный пробой"
+            }
+          ]
+        },
+        "original_D1_known_at_ms": 1752105600000,
+        "deadline_ms": 1752213600000,
+        "observed_at_ms": 1752163200000,
+        "source_bytes_verification_required_by_caller": true,
+        "explicit_author_supervision": true,
+        "registry_completeness_established": false,
+        "automatic_qualitative_context_detector": false,
+        "availability_is_sufficient_binding_not_universal_earliest_confirmation": true,
+        "context_lifecycle": "source_reviewed_original_D1_episode_until_original_30h_expiry",
+        "context_lifecycle_is_engineering_review_binding": true,
+        "universal_market_invalidation_rule_implemented": false,
+        "future_qualitative_context_changes_require_new_source_review": true,
+        "opposing_ATR_quote_alone_does_not_erase_source_premises": true,
+        "all_H1_entry_families": true,
+        "final_D1_direction_guard_required": true,
+        "D1_votes_changed": false,
+        "model_prediction_changed": false,
+        "creates_entry_from_WAIT": false,
+        "setup_cycle_changed": false,
+        "expiry_clock_reset": false,
+        "exact_fill_assumed": false,
+        "automatic_order_execution_allowed": false,
+        "original_action": "short",
+        "original_execution_signal": true,
+        "original_reason": "observed_one_H1_ATR_after_chop",
+        "original_selected_setup": "automatic_tied_D1_chop_ATR",
+        "original_execution_condition": {
+          "rule_version": "automatic_positive_D1_tie_chop_observed_H1_ATR_v2",
+          "applies": true,
+          "execution_signal": true,
+          "original_D1_known_at_ms": 1752105600000,
+          "deadline_ms": 1752213600000,
+          "observed_at_ms": 1752163200000,
+          "entry_family": "observed_one_H1_ATR_after_chop",
+          "direction": "short",
+          "source": {
+            "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/author_general_chop_rule.json",
+            "sha256": "2fef717ff6bd3a4cf2962bdeb56e8829f847f15de9ec6d413360c53730480331",
+            "scope": "confirmed_general_author_rule"
+          },
+          "scope_application_source": {
+            "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/general_scope_application.json",
+            "sha256": "7e795cecffc8c9b6eaae389597756ba0337212ffd34829f372cb02bb125d81ad"
+          },
+          "application_scope": "positive_D1_tie_post_D1_chop_and_observed_one_H1_ATR_in_price_direction",
+          "original_LP_or_return_loss_required": false,
+          "prerequisite_counts": {
+            "long": 2,
+            "short": 2
+          },
+          "prerequisite_votes_changed": false,
+          "previous_action": "wait",
+          "previous_selected_setup": "wait",
+          "previous_predicted_direction": "short",
+          "automatic_family_selection": true,
+          "per_case_family_review_required": false,
+          "additional_no_reaction_or_nearby_retest_classification_required": false,
+          "final_daily_direction_guard_required": true,
+          "attempt_policy": "unchanged_consume_once",
+          "expiry_clock_reset": false,
+          "exact_fill_assumed": false,
+          "automatic_order_execution_allowed": false,
+          "market_observation": {
+            "schema": "closed_post_D1_directional_chop_observation_v1",
+            "direction": "short",
+            "observed_price_direction": "short",
+            "cutoff_ms": 1752163200000,
+            "original_D1_close_time_ms": 1752105600000,
+            "level": 2789.0877801958122,
+            "level_bounds": [
+              2787.7989865832233,
+              2790.3771696149774
+            ],
+            "first_contact": {
+              "bar_open_time_ms": 1752130800000,
+              "known_at_ms": 1752134400000,
+              "origin": {
+                "price": 2794.4,
+                "time_ms": 1752130800000,
+                "atr": 19.260000000000126,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 0.27581618921016754,
+              "skipped": false
+            },
+            "first_post_D1_chop_known_at_ms": 1752138000000,
+            "first_post_D1_chop": {
+              "known_at_ms": 1752138000000,
+              "bar_open_time_ms": 1752134400000,
+              "range_low": 2782.95,
+              "range_high": 2797.07,
+              "first_contact": {
+                "bar_open_time_ms": 1752130800000,
+                "known_at_ms": 1752134400000,
+                "origin": {
+                  "price": 2794.4,
+                  "time_ms": 1752130800000,
+                  "atr": 19.260000000000126,
+                  "established_by": "opposite_bar_half_atr"
+                },
+                "initial_distance_atr": 0.27581618921016754,
+                "skipped": false
+              },
+              "exact_intrabar_time_unknown": true
+            },
+            "chop_latched_within_original_D1_lifetime": true,
+            "current_breakout_state": {
+              "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+              "direction": "short",
+              "level": 2789.0877801958122,
+              "decision_time_ms": 1752163200000,
+              "blocked": false,
+              "status": "closed_full_bar_confirmation",
+              "approach_origin": {
+                "price": 2794.4,
+                "time_ms": 1752130800000,
+                "atr": 19.260000000000126,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 0.27581618921016754,
+              "first_contact": {
+                "bar_open_time_ms": 1752130800000,
+                "known_at_ms": 1752134400000,
+                "origin": {
+                  "price": 2794.4,
+                  "time_ms": 1752130800000,
+                  "atr": 19.260000000000126,
+                  "established_by": "opposite_bar_half_atr"
+                },
+                "initial_distance_atr": 0.27581618921016754,
+                "skipped": false
+              },
+              "qualifying_pullback": null,
+              "chop_active": false,
+              "chop_end_time_ms": null,
+              "full_bar_confirmation_time_ms": 1752163200000,
+              "repeat_touch_armed": false,
+              "trigger_armed": false,
+              "last_contact_known_at_ms": 1752138000000,
+              "events": [
+                {
+                  "event": "first_contact_observed",
+                  "bar_open_time_ms": 1752130800000,
+                  "known_at_ms": 1752134400000,
+                  "origin": {
+                    "price": 2794.4,
+                    "time_ms": 1752130800000,
+                    "atr": 19.260000000000126,
+                    "established_by": "opposite_bar_half_atr"
+                  },
+                  "initial_distance_atr": 0.27581618921016754,
+                  "skipped": false
+                },
+                {
+                  "event": "later_contact_observed",
+                  "bar_open_time_ms": 1752134400000,
+                  "known_at_ms": 1752138000000,
+                  "qualified_before_bar": false,
+                  "exact_intrabar_time_unknown": true
+                },
+                {
+                  "event": "chop_ended_with_full_bar_confirmation",
+                  "known_at_ms": 1752145200000
+                },
+                {
+                  "event": "chop_ended_with_full_bar_confirmation",
+                  "known_at_ms": 1752163200000
+                }
+              ],
+              "pullback_measure": "body",
+              "pullback_threshold_atr": 0.5,
+              "extended_threshold_atr": 1.0,
+              "origin_is_exact_author_accumulation_boundary": false,
+              "exact_intrabar_execution_known": false
+            },
+            "current_closed_H1_author_ATR": {
+              "method": "author_pine_5_150_50_last_closed_bar_v1",
+              "value": 20.418000000000028,
+              "interval_ms": 3600000,
+              "timeframe": "1H",
+              "as_of_close_time_ms": 1752163200000,
+              "evaluated_bar_open_time_ms": 1752159600000,
+              "evaluation": "last_closed_bar_not_next_unfinished_bar",
+              "period": 5,
+              "filter_lower": 0.5,
+              "filter_upper": 1.5,
+              "filter_enabled": true,
+              "branch": "previous_filter_failed_use_current_raw_mean",
+              "raw_last_five_mean": 20.418000000000028,
+              "slots": [
+                {
+                  "slot": 1,
+                  "nominal_bar_open_time_ms": 1752145200000,
+                  "selected_bar_open_time_ms": 1752145200000,
+                  "selected_bar_close_time_ms": 1752148800000,
+                  "range": 12.599999999999909,
+                  "replacement": false,
+                  "selected_bar_filter_passed": true
+                },
+                {
+                  "slot": 2,
+                  "nominal_bar_open_time_ms": 1752148800000,
+                  "selected_bar_open_time_ms": 1752148800000,
+                  "selected_bar_close_time_ms": 1752152400000,
+                  "range": 12.940000000000055,
+                  "replacement": false,
+                  "selected_bar_filter_passed": true
+                },
+                {
+                  "slot": 3,
+                  "nominal_bar_open_time_ms": 1752152400000,
+                  "selected_bar_open_time_ms": 1752152400000,
+                  "selected_bar_close_time_ms": 1752156000000,
+                  "range": 22.800000000000182,
+                  "replacement": false,
+                  "selected_bar_filter_passed": true
+                },
+                {
+                  "slot": 4,
+                  "nominal_bar_open_time_ms": 1752156000000,
+                  "selected_bar_open_time_ms": 1752156000000,
+                  "selected_bar_close_time_ms": 1752159600000,
+                  "range": 35.13999999999987,
+                  "replacement": false,
+                  "selected_bar_filter_passed": false
+                },
+                {
+                  "slot": 5,
+                  "nominal_bar_open_time_ms": 1752159600000,
+                  "selected_bar_open_time_ms": 1752159600000,
+                  "selected_bar_close_time_ms": 1752163200000,
+                  "range": 18.610000000000127,
+                  "replacement": false,
+                  "selected_bar_filter_passed": true
+                }
+              ],
+              "selected_bar_open_times_ms": [
+                1752145200000,
+                1752148800000,
+                1752152400000,
+                1752156000000,
+                1752159600000
+              ],
+              "selected_bar_ranges": [
+                12.599999999999909,
+                12.940000000000055,
+                22.800000000000182,
+                35.13999999999987,
+                18.610000000000127
+              ],
+              "source_history_open_times_ms": [
+                1752127200000,
+                1752130800000,
+                1752134400000,
+                1752138000000,
+                1752141600000,
+                1752145200000,
+                1752148800000,
+                1752152400000,
+                1752156000000,
+                1752159600000
+              ],
+              "filter_observations": [
+                {
+                  "bar_open_time_ms": 1752141600000,
+                  "range": 14.88000000000011,
+                  "own_five_range_mean": 20.814000000000032,
+                  "passed": true
+                },
+                {
+                  "bar_open_time_ms": 1752145200000,
+                  "range": 12.599999999999909,
+                  "own_five_range_mean": 19.138000000000012,
+                  "passed": true
+                },
+                {
+                  "bar_open_time_ms": 1752148800000,
+                  "range": 12.940000000000055,
+                  "own_five_range_mean": 14.058000000000083,
+                  "passed": true
+                },
+                {
+                  "bar_open_time_ms": 1752152400000,
+                  "range": 22.800000000000182,
+                  "own_five_range_mean": 15.79400000000005,
+                  "passed": true
+                },
+                {
+                  "bar_open_time_ms": 1752156000000,
+                  "range": 35.13999999999987,
+                  "own_five_range_mean": 19.672000000000025,
+                  "passed": false
+                },
+                {
+                  "bar_open_time_ms": 1752159600000,
+                  "range": 18.610000000000127,
+                  "own_five_range_mean": 20.418000000000028,
+                  "passed": true
+                }
+              ],
+              "source": {
+                "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+                "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+                "author": "dmdman",
+                "license": "MPL-2.0",
+                "kind": "author_supplied_Pine_v4_defaults"
+              },
+              "positive_warmup": {
+                "required_closed_bars": 10,
+                "used_closed_bars": 10,
+                "consecutive": true,
+                "all_ranges_positive": true,
+                "startup_or_zero_range_fallback_supported": false
+              },
+              "unrounded_value": true,
+              "stop_multiplier_applied": false
+            },
+            "prior_ATR_chop": {
+              "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+              "direction": "short",
+              "daily_close_time_ms": 1752105600000,
+              "decision_time_ms": 1752163200000,
+              "applies": false,
+              "block_ATR_entry": false,
+              "episode_start_ms": null,
+              "approach": null,
+              "prior_ATR_hits": [],
+              "prior_ATR_reached": false,
+              "unresolved_chop_at_D1": false,
+              "extended_approach": false,
+              "released_at_ms": null,
+              "release_side": null,
+              "level_bounds": [
+                2787.7989865832233,
+                2790.3771696149774
+              ],
+              "context_frozen_at_D1": true,
+              "previous_ATR_recalculated_with_later_value": false,
+              "episode_boundary_is_research_convention": true,
+              "exact_intrabar_hit_time_known": false,
+              "automatic_order_execution_allowed": false,
+              "episode_boundary": {
+                "bar_open_time_ms": 1752102000000,
+                "known_at_ms": 1752105600000,
+                "side": "outgoing"
+              },
+              "status": "earlier_full_H1_already_discharged_approach"
+            },
+            "measurement_only": true,
+            "authorizes_entry": false,
+            "original_LP_or_return_loss_used_as_entry_gate": false
+          },
+          "quote_comparison": {
+            "observed_at_ms": 1752163200000,
+            "observed_price": 2768.31,
+            "observed_price_direction": "short",
+            "H1_ATR": 20.418000000000028,
+            "H1_ATR_known_at_ms": 1752163200000,
+            "signed_distance": 20.777780195812284,
+            "distance_H1_ATR": 1.0176207363998557,
+            "threshold_price": 2768.669780195812,
+            "threshold_met": true,
+            "band_held": true,
+            "exact_fill_assumed": false,
+            "measurement_only": true,
+            "authorizes_entry": false
+          },
+          "ongoing_H1_high_low_used_for_signal": false,
+          "original_LP_trigger_reused": false,
+          "daily_scale_method": "author_prior_closed_D1_ATR5",
+          "trigger": "observed_one_H1_ATR_after_chop",
+          "status": "observed_one_H1_ATR_after_chop",
+          "setup_cycle": "1752019200000:0x1.5ca2cf1869c80p+11:short"
+        }
+      }
+    }
+  ],
+  "changed_scenario_ids": [
+    38
+  ],
+  "other403_cases_unchanged": true,
+  "old_review_controls": [
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752105600000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752109200000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752112800000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752116400000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752120000000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752123600000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752127200000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752130800000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752134400000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752138000000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752141600000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752145200000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752148800000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752152400000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752156000000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752159600000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752163200000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752166800000,
+      "without_hourly_direction_review_output_unchanged": true
+    },
+    {
+      "scenario_id": 38,
+      "cutoff_ms": 1752170400000,
+      "without_hourly_direction_review_output_unchanged": true
+    }
+  ],
+  "labels_changed": false,
+  "model_weights_changed": false,
+  "scores_are_not_winrate": true,
+  "case38_historical_WAIT_labels_unchanged": true
+}

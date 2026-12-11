@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "source": "Explicit author replies in the current conversation, 2026-10-01",
+  "answers": {
+    "95": "В 03:00 после закрепления",
+    "195": "здесь было длинное безоткатное движение ,поэтому не заходим сразу, а ждём пока один из баром закрептся над уровнем",
+    "145": "не заходим сразу после закрытие дневки т.к. большое расстояние до уровня, другая причина  - это подход к уровню бдинным безоткатным движением и как доказательство этому - после открытия дневки на часовике у нас первый бар был красным ,т.е. при длинном безоктатном двжиние возможен откат назад. \n\nПосле того как карсный бар показал ложный пробой, он тем самым усиил направление и ещё раз доказал что цена смотрит в лонг"
+  },
+  "accepted_first_entry_windows": [
+    {
+      "scenario_id": 95,
+      "start_ms": 1768359600000,
+      "end_ms_exclusive": 1768363200000,
+      "direction": "long",
+      "exact_confirmation_time_ms": 1768359600000,
+      "execution_timing": "Immediately at03:00 UTC after the02:00-03:00 H1 fully confirms above the level"
+    }
+  ],
+  "exact_state_overrides": [
+    {
+      "scenario_id": 145,
+      "cutoff_ms": 1757203200000,
+      "label": "wait",
+      "reason": "At D1 close, distance3.2percent and a long uninterrupted approach prohibit immediate entry"
+    }
+  ],
+  "required_families": {
+    "195": {
+      "family": "full_H1",
+      "intrabar_one_H1_ATR_does_not_replace_full_confirmation": true,
+      "reason": "Long uninterrupted approach",
+      "general_observable_discriminator_from_173_unresolved": true
+    },
+    "145": {
+      "immediate_D1_prohibited": true,
+      "reasons": ["far_from_level", "long_uninterrupted_approach"],
+      "closed_H1_false_breakout_confirms_long_direction": true,
+      "future_red_colour_is_not_a_feature_at_D1_close": true,
+      "false_breakout_strengthens_direction_not_level": true,
+      "new_universal_distance_threshold_authorized": false
+    }
+  },
+  "original_labels_unchanged": true,
+  "runtime_uses_scenario_ids": false,
+  "weights_retrained": false,
+  "automatic_order_execution_allowed": false
+}

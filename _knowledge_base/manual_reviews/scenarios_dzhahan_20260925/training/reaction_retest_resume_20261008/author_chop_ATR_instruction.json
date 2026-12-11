@@ -1,0 +1,37 @@
+{
+  "schema": "author185_307_chop_one_H1_ATR_clarification_v1",
+  "author_question": "Уточню подтверждение отсутствия реакции на ЛП. В №185 (DOGE, 16 марта 2026) первый H1 закрывается выше уровня в 01:00 UTC, следующий возвращается под уровень, а в 03:00 закрытие снова выше. В №307 (TAO, 20 апреля 2025) аналогичные закрытия происходят в 04:00, 05:00 и 06:00. Можно ли уже после первого закрытия над уровнем ждать входа при прохождении 1 H1 ATR, или нужен повторный возврат над уровень / другой признак? Сам вход раньше 1 ATR не предлагаю.",
+  "author_answer": "у нас там начался распил, поэтому ждём прохождения 1 атр и заходим в сделку",
+  "source_kind": "direct_user_answer_this_session",
+  "scenario_ids": [
+    185,
+    307
+  ],
+  "interpretation": "For these author-reviewed LP/chop contexts, observe chop causally and wait for an actual quote one closed-H1 ATR beyond the level. Do not require assistant-chosen03:00/06:00 or a second above-level close as an additional timer.",
+  "superseded": "The hardcoded3/6-hour H1 review prefix in direction_entry_260_307_20261007/build_review_inputs.py is no longer the arming gate.",
+  "runtime_chop_detector": "existing replay_breakout_state with body pullback measure; no newly invented duration or proximity threshold",
+  "general_family_selector_automated": false,
+  "reviewed_family_scope_not_a_new_D1_vote": true,
+  "preserves": [
+    "original30h expiry",
+    "author ATR",
+    "195 prior-ATR/full-H1/zone restrictions",
+    "307 explicit D1 LONG guard",
+    "260 exclusion"
+  ],
+  "not_inferred": [
+    "automatic no-reaction classifier",
+    "universal impulse/extreme anchor",
+    "new daily direction vote",
+    "all D1 false breakouts may reverse after one ATR",
+    "intrabar fill from completed H1 high/low"
+  ],
+  "supporting_sources": {
+    "direction_entry_260_307_20261007/source_review_185.json": "04b89bffe6bcb56a94b8f11a1519ceda1ce17e649f5380806a1639ee82ba35b9",
+    "direction_entry_260_307_20261007/source_review_307.json": "a84859c9c01bd68e115a58103f9434b3fdc7474a1e9d0ec5a6527a1c942a3a2f",
+    "author_h1_atr_corrections_20260928.json": "2817a3315287995e7fa70f2ececf7e0a08680728546405e579e5fc3ae5040513",
+    "compression215_resume_20261008/author_307_D1_long_context.json": "ad3c515a6838d140f1552e1cf87a4a835d7cbb578ec1d451c204e9ed16ac2e67",
+    "reaction_retest_resume_20261008/source185_review.json": "efbed25d4fcaffa4b59eb8f9455ebc21cf65e0a60e92163e0b10cfe44db25bde",
+    "reaction_retest_resume_20261008/source307_review.json": "1598d8935ac62fd45ad38c07f618a13e0412b5fa53644662b053243877d07abc"
+  }
+}

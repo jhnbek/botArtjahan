@@ -109,8 +109,11 @@ class SyntheticDistanceTests(unittest.TestCase):
 
     def test_small_rounding_penetration_is_kept_and_real_false_breakout_is_entry_only(self):
         for high,role in [(100.005,'touch'),(100.05,'false_breakout')]:
-            events=level_events(self.bars(high=high),100,atrs=[1,1])
-            event=next(e for e in events if e['index']==0 and e['kind']=='H')
+            # LP needs an observed, non-crossing bar before its first bar.
+            bars=[Bar(0,98,99,97,98,1)]+[replace(b,open_time=b.open_time+86400000)
+                                        for b in self.bars(high=high)]
+            events=level_events(bars,100,atrs=[1]*len(bars))
+            event=next(e for e in events if e['index']==1 and e['kind']=='H')
             self.assertEqual(event['role'],role)
             self.assertEqual(event['confirms_level'],role=='touch')
 

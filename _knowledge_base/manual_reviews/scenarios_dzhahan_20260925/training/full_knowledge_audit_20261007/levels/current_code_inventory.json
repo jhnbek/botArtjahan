@@ -1,0 +1,2799 @@
+[
+  {
+    "path": "knowledge_bot/level_discovery.py",
+    "sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+    "bytes": 73686,
+    "literal_assignments": [
+      {
+        "name": "SOURCE_SPECS",
+        "line": 58,
+        "value": [
+          "_knowledge_base/rulebook/level_selection_strength.md",
+          "_knowledge_base/detector_specs/level_selection_strength_spec.md"
+        ]
+      },
+      {
+        "name": "BASIS_EXPLANATIONS",
+        "line": 63,
+        "value": {
+          "inflection": {
+            "summary": "уровень излома: сильное движение остановили и цена сильно ушла обратно",
+            "source": "level_selection_strength: lec_010_de07310a_0034"
+          },
+          "mirror_level": {
+            "summary": "зеркальный уровень: касания с двух сторон в одну цену с допустимым люфтом",
+            "source": "level_selection_strength: lec_010_de07310a_0033, lec_015_26f6fc9d_0012"
+          },
+          "paranormal_bar": {
+            "summary": "уровень по паранормальному бару: тело |Close − Open| не менее 1,6 ATR",
+            "source": "user clarification 2026-09-25: real body >= 1.6 ATR"
+          },
+          "two_bar_limit": {
+            "summary": "два бара/экстремума бьют в одну цену, уровень подтвержден точностью касаний",
+            "source": "detector_casebook: level_pass_mirror_two_bar_limit_001"
+          },
+          "limit_level": {
+            "summary": "лимитное подтверждение: повторный подход к хвосту БСУ с допустимым недоходом",
+            "source": "manual_reviews/channel_review_20260922; explicit touch evidence"
+          },
+          "post_chop_acceptance": {
+            "summary": "после распила уровень снова приняли и подтвердили реакцией",
+            "source": "level_selection_strength: lec_060_90f233eb_0008, lec_058_0cb17e41_0000"
+          },
+          "strong_movement_stop": {
+            "summary": "точка остановки сильного движения, историческая БСУ-основа уровня",
+            "source": "level_selection_strength: lec_011_6a80276d_0011, lec_068_ac7d233c_0015"
+          },
+          "round_number": {
+            "summary": "круглая цифра усиливает уровень, но не является уровнем без структуры",
+            "source": "level_selection_strength_spec.md; lec_015_26f6fc9d_0012"
+          }
+        }
+      },
+      {
+        "name": "REJECT_EXPLANATIONS",
+        "line": 98,
+        "value": {
+          "no_structural_level_basis": "нет структурной основы уровня; круглая цифра или случайная цена не подходят",
+          "not_nearest_working_level": "не ближайший рабочий уровень для текущей цены/сценария",
+          "level_inside_channel": "уровень внутри канала/локального шума между основными границами",
+          "short_tail_without_confirmation": "короткий хвост ЛП без подтверждения вторым касанием",
+          "level_chopped_without_winner": "уровень распилен закрытиями с обеих сторон без победителя"
+        }
+      },
+      {
+        "name": "excluded_level_prices",
+        "line": 112,
+        "value": []
+      },
+      {
+        "name": "working_selection",
+        "line": 113,
+        "value": true
+      },
+      {
+        "name": "min_level_distance_fraction",
+        "line": 114,
+        "value": 0.015
+      },
+      {
+        "name": "working_reaction_bars",
+        "line": 115,
+        "value": 10
+      },
+      {
+        "name": "working_min_reaction_atr",
+        "line": 116,
+        "value": 2.0
+      },
+      {
+        "name": "working_min_reaction_efficiency",
+        "line": 117,
+        "value": 0.55
+      },
+      {
+        "name": "working_stop_lookback",
+        "line": 119,
+        "value": 3
+      },
+      {
+        "name": "working_min_arrival_atr",
+        "line": 120,
+        "value": 0.5
+      },
+      {
+        "name": "working_rejection_tail_atr",
+        "line": 121,
+        "value": 0.2
+      },
+      {
+        "name": "working_hold_max_gap",
+        "line": 122,
+        "value": 3
+      },
+      {
+        "name": "working_reaction_start_bars",
+        "line": 123,
+        "value": 3
+      },
+      {
+        "name": "working_reaction_start_atr",
+        "line": 124,
+        "value": 0.5
+      },
+      {
+        "name": "working_formation_chop_bars",
+        "line": 125,
+        "value": 5
+      },
+      {
+        "name": "working_interaction_chop_penalty",
+        "line": 126,
+        "value": 4.0
+      },
+      {
+        "name": "pivot_wing",
+        "line": 127,
+        "value": 3
+      },
+      {
+        "name": "atr_period",
+        "line": 128,
+        "value": 14
+      },
+      {
+        "name": "cluster_luft_atr",
+        "line": 129,
+        "value": 0.08
+      },
+      {
+        "name": "contact_tol_atr",
+        "line": 130,
+        "value": 0.06
+      },
+      {
+        "name": "mirror_luft_atr",
+        "line": 131,
+        "value": 0.04
+      },
+      {
+        "name": "two_bar_luft_atr",
+        "line": 132,
+        "value": 0.04
+      },
+      {
+        "name": "false_breakout_luft_atr",
+        "line": 133,
+        "value": 0.02
+      },
+      {
+        "name": "min_false_breakout_tail_atr",
+        "line": 134,
+        "value": 0.08
+      },
+      {
+        "name": "min_false_breakout_tail_ratio",
+        "line": 135,
+        "value": 0.35
+      },
+      {
+        "name": "min_touches",
+        "line": 136,
+        "value": 2
+      },
+      {
+        "name": "strong_move_atr",
+        "line": 137,
+        "value": 1.5
+      },
+      {
+        "name": "inflection_move_atr",
+        "line": 138,
+        "value": 2.5
+      },
+      {
+        "name": "inflection_min_efficiency",
+        "line": 139,
+        "value": 0.55
+      },
+      {
+        "name": "inflection_context_lookback",
+        "line": 140,
+        "value": 60
+      },
+      {
+        "name": "inflection_replacement_window",
+        "line": 141,
+        "value": 40
+      },
+      {
+        "name": "inflection_replacement_distance_atr",
+        "line": 142,
+        "value": 1.0
+      },
+      {
+        "name": "reversal_lookahead",
+        "line": 143,
+        "value": 20
+      },
+      {
+        "name": "paranormal_lookback",
+        "line": 144,
+        "value": 20
+      },
+      {
+        "name": "chop_window",
+        "line": 145,
+        "value": 40
+      },
+      {
+        "name": "chop_cross_ratio",
+        "line": 146,
+        "value": 0.3
+      },
+      {
+        "name": "post_chop_reaction_atr",
+        "line": 147,
+        "value": 0.25
+      },
+      {
+        "name": "mtf_luft_atr",
+        "line": 148,
+        "value": 0.15
+      },
+      {
+        "name": "nearest_window_atr",
+        "line": 149,
+        "value": 3.0
+      },
+      {
+        "name": "round_step",
+        "line": 150,
+        "value": 0.0
+      },
+      {
+        "name": "excluded_contacts",
+        "line": 151,
+        "value": []
+      },
+      {
+        "name": "automatic_origin_exclusions",
+        "line": 152,
+        "value": []
+      },
+      {
+        "name": "automatic_origin_events",
+        "line": 153,
+        "value": []
+      },
+      {
+        "name": "touch_count",
+        "line": 173,
+        "value": 0
+      },
+      {
+        "name": "false_breakout_count",
+        "line": 174,
+        "value": 0
+      },
+      {
+        "name": "inside_channel",
+        "line": 176,
+        "value": false
+      },
+      {
+        "name": "local_noise",
+        "line": 177,
+        "value": false
+      },
+      {
+        "name": "short_tail_without_confirmation",
+        "line": 178,
+        "value": false
+      },
+      {
+        "name": "repeated_chop",
+        "line": 179,
+        "value": false
+      },
+      {
+        "name": "post_chop_acceptance",
+        "line": 180,
+        "value": false
+      },
+      {
+        "name": "higher_timeframe_confirmed",
+        "line": 181,
+        "value": false
+      },
+      {
+        "name": "higher_timeframe",
+        "line": 182,
+        "value": ""
+      },
+      {
+        "name": "scope",
+        "line": 183,
+        "value": "local"
+      },
+      {
+        "name": "source",
+        "line": 184,
+        "value": "auto_discovery"
+      },
+      {
+        "name": "distance_atr",
+        "line": 185,
+        "value": 0.0
+      },
+      {
+        "name": "atr",
+        "line": 186,
+        "value": 0.0
+      },
+      {
+        "name": "exact_touch_count",
+        "line": 187,
+        "value": 0
+      },
+      {
+        "name": "touch_error_atr",
+        "line": 188,
+        "value": 0.0
+      },
+      {
+        "name": "touch_quality",
+        "line": 189,
+        "value": "unknown"
+      },
+      {
+        "name": "close_side_switches",
+        "line": 190,
+        "value": 0
+      },
+      {
+        "name": "close_balance_ratio",
+        "line": 191,
+        "value": 0.0
+      },
+      {
+        "name": "active_after_last_touch",
+        "line": 192,
+        "value": false
+      },
+      {
+        "name": "last_reaction_atr",
+        "line": 193,
+        "value": 0.0
+      },
+      {
+        "name": "automation_confidence",
+        "line": 194,
+        "value": 0.0
+      },
+      {
+        "name": "kb_status",
+        "line": 196,
+        "value": ""
+      },
+      {
+        "name": "kb_score",
+        "line": 197,
+        "value": 0.0
+      },
+      {
+        "name": "out",
+        "line": 217,
+        "value": []
+      },
+      {
+        "name": "anchors",
+        "line": 320,
+        "value": {}
+      },
+      {
+        "name": "touches",
+        "line": 424,
+        "value": []
+      },
+      {
+        "name": "touches",
+        "line": 597,
+        "value": 0
+      },
+      {
+        "name": "idxs",
+        "line": 598,
+        "value": []
+      },
+      {
+        "name": "in_contact",
+        "line": 599,
+        "value": false
+      },
+      {
+        "name": "states",
+        "line": 633,
+        "value": []
+      },
+      {
+        "name": "event_indices",
+        "line": 665,
+        "value": []
+      },
+      {
+        "name": "short_tail_seen",
+        "line": 666,
+        "value": false
+      },
+      {
+        "name": "in_event",
+        "line": 667,
+        "value": false
+      },
+      {
+        "name": "exact_hits",
+        "line": 698,
+        "value": 0
+      },
+      {
+        "name": "score",
+        "line": 756,
+        "value": 0.0
+      },
+      {
+        "name": "order",
+        "line": 777,
+        "value": [
+          "inflection",
+          "limit_level",
+          "mirror_level",
+          "paranormal_bar",
+          "two_bar_limit",
+          "post_chop_acceptance",
+          "strong_movement_stop",
+          "round_number"
+        ]
+      },
+      {
+        "name": "raw",
+        "line": 905,
+        "value": []
+      },
+      {
+        "name": "clusters",
+        "line": 914,
+        "value": []
+      },
+      {
+        "name": "levels",
+        "line": 921,
+        "value": []
+      },
+      {
+        "name": "unique",
+        "line": 1034,
+        "value": {}
+      },
+      {
+        "name": "basis",
+        "line": 1178,
+        "value": []
+      },
+      {
+        "name": "evidence",
+        "line": 1270,
+        "value": []
+      },
+      {
+        "name": "items",
+        "line": 1318,
+        "value": []
+      },
+      {
+        "name": "touches",
+        "line": 504,
+        "value": []
+      },
+      {
+        "name": "later_rejections",
+        "line": 505,
+        "value": []
+      },
+      {
+        "name": "quality",
+        "line": 620,
+        "value": "tight"
+      },
+      {
+        "name": "basis",
+        "line": 971,
+        "value": []
+      },
+      {
+        "name": "short_tail_without_confirmation",
+        "line": 1002,
+        "value": false
+      },
+      {
+        "name": "side",
+        "line": 1171,
+        "value": "mirror"
+      },
+      {
+        "name": "chopped",
+        "line": 1194,
+        "value": true
+      },
+      {
+        "name": "false_breakouts",
+        "line": 354,
+        "value": []
+      },
+      {
+        "name": "retests",
+        "line": 355,
+        "value": []
+      },
+      {
+        "name": "in_contact",
+        "line": 605,
+        "value": true
+      },
+      {
+        "name": "quality",
+        "line": 622,
+        "value": "acceptable"
+      },
+      {
+        "name": "quality",
+        "line": 624,
+        "value": "loose"
+      },
+      {
+        "name": "in_event",
+        "line": 688,
+        "value": true
+      },
+      {
+        "name": "holds",
+        "line": 750,
+        "value": true
+      },
+      {
+        "name": "side",
+        "line": 952,
+        "value": "mirror"
+      },
+      {
+        "name": "chopped",
+        "line": 993,
+        "value": true
+      },
+      {
+        "name": "side",
+        "line": 1173,
+        "value": "support"
+      },
+      {
+        "name": "side",
+        "line": 1175,
+        "value": "resistance"
+      },
+      {
+        "name": "in_contact",
+        "line": 607,
+        "value": false
+      },
+      {
+        "name": "short_tail_seen",
+        "line": 690,
+        "value": true
+      },
+      {
+        "name": "side",
+        "line": 954,
+        "value": "resistance"
+      },
+      {
+        "name": "side",
+        "line": 956,
+        "value": "support"
+      },
+      {
+        "name": "in_event",
+        "line": 692,
+        "value": false
+      }
+    ],
+    "functions": [
+      {
+        "name": "structure_params",
+        "line": 156,
+        "end_line": 160
+      },
+      {
+        "name": "bar_time",
+        "line": 211,
+        "end_line": 212
+      },
+      {
+        "name": "swing_pivots",
+        "line": 215,
+        "end_line": 226
+      },
+      {
+        "name": "avg_range",
+        "line": 229,
+        "end_line": 234
+      },
+      {
+        "name": "is_paranormal",
+        "line": 237,
+        "end_line": 238
+      },
+      {
+        "name": "strong_move_into",
+        "line": 241,
+        "end_line": 253
+      },
+      {
+        "name": "strong_reversal_after",
+        "line": 256,
+        "end_line": 268
+      },
+      {
+        "name": "historical_mirror_confirmation",
+        "line": 271,
+        "end_line": 291
+      },
+      {
+        "name": "_two_bar_rejection",
+        "line": 294,
+        "end_line": 311
+      },
+      {
+        "name": "inflection_anchors",
+        "line": 314,
+        "end_line": 413
+      },
+      {
+        "name": "historical_boundary_confirmation",
+        "line": 416,
+        "end_line": 464
+      },
+      {
+        "name": "inflection_context",
+        "line": 467,
+        "end_line": 488
+      },
+      {
+        "name": "annotate_inflection_lifecycle",
+        "line": 491,
+        "end_line": 552
+      },
+      {
+        "name": "apply_confirmed_inflections",
+        "line": 555,
+        "end_line": 592
+      },
+      {
+        "name": "count_touches",
+        "line": 595,
+        "end_line": 608
+      },
+      {
+        "name": "touch_quality_metrics",
+        "line": 611,
+        "end_line": 625
+      },
+      {
+        "name": "close_side_metrics",
+        "line": 628,
+        "end_line": 646
+      },
+      {
+        "name": "upper_tail",
+        "line": 649,
+        "end_line": 650
+      },
+      {
+        "name": "lower_tail",
+        "line": 653,
+        "end_line": 654
+      },
+      {
+        "name": "range_of",
+        "line": 657,
+        "end_line": 658
+      },
+      {
+        "name": "false_breakout_events",
+        "line": 661,
+        "end_line": 693
+      },
+      {
+        "name": "has_two_bar_limit",
+        "line": 696,
+        "end_line": 703
+      },
+      {
+        "name": "has_post_chop_acceptance",
+        "line": 706,
+        "end_line": 729
+      },
+      {
+        "name": "reaction_after_last_touch",
+        "line": 732,
+        "end_line": 752
+      },
+      {
+        "name": "automation_confidence_for_level",
+        "line": 755,
+        "end_line": 773
+      },
+      {
+        "name": "ordered_basis",
+        "line": 776,
+        "end_line": 788
+      },
+      {
+        "name": "is_chopped",
+        "line": 791,
+        "end_line": 803
+      },
+      {
+        "name": "round_number_step",
+        "line": 806,
+        "end_line": 817
+      },
+      {
+        "name": "near_round_number",
+        "line": 820,
+        "end_line": 824
+      },
+      {
+        "name": "entry_event_records",
+        "line": 830,
+        "end_line": 844
+      },
+      {
+        "name": "discover_levels",
+        "line": 847,
+        "end_line": 871
+      },
+      {
+        "name": "_discover_levels_in_window",
+        "line": 874,
+        "end_line": 1146
+      },
+      {
+        "name": "build_drawn_level_candidate",
+        "line": 1149,
+        "end_line": 1255
+      },
+      {
+        "name": "level_decision",
+        "line": 1261,
+        "end_line": 1266
+      },
+      {
+        "name": "level_evidence",
+        "line": 1269,
+        "end_line": 1307
+      },
+      {
+        "name": "level_rejections",
+        "line": 1310,
+        "end_line": 1314
+      },
+      {
+        "name": "level_manual_review",
+        "line": 1317,
+        "end_line": 1333
+      },
+      {
+        "name": "level_report",
+        "line": 1336,
+        "end_line": 1382
+      },
+      {
+        "name": "build_report",
+        "line": 1385,
+        "end_line": 1401
+      },
+      {
+        "name": "print_levels",
+        "line": 1404,
+        "end_line": 1453
+      },
+      {
+        "name": "main",
+        "line": 1456,
+        "end_line": 1488
+      }
+    ]
+  },
+  {
+    "path": "knowledge_bot/level_structure.py",
+    "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+    "bytes": 32558,
+    "literal_assignments": [
+      {
+        "name": "atr_period",
+        "line": 18,
+        "value": 14
+      },
+      {
+        "name": "paranormal_lookback",
+        "line": 19,
+        "value": 20
+      },
+      {
+        "name": "touch_atr",
+        "line": 20,
+        "value": 0.08
+      },
+      {
+        "name": "touch_price_fraction",
+        "line": 21,
+        "value": 0.0015
+      },
+      {
+        "name": "penetration_atr",
+        "line": 22,
+        "value": 0.01
+      },
+      {
+        "name": "confirmed_near_touch_atr",
+        "line": 23,
+        "value": 0.06
+      },
+      {
+        "name": "confirmed_near_price_fraction",
+        "line": 24,
+        "value": 0.002
+      },
+      {
+        "name": "confirmed_near_tail_min_atr",
+        "line": 25,
+        "value": 0.2
+      },
+      {
+        "name": "reaction_bars",
+        "line": 26,
+        "value": 15
+      },
+      {
+        "name": "strong_reaction_atr",
+        "line": 27,
+        "value": 1.5
+      },
+      {
+        "name": "precision_atr",
+        "line": 28,
+        "value": 0.02
+      },
+      {
+        "name": "mirror_pair_precision_atr",
+        "line": 29,
+        "value": 0.02
+      },
+      {
+        "name": "mirror_overlap_range_fraction",
+        "line": 30,
+        "value": 0.025
+      },
+      {
+        "name": "clean_limit_precision_atr",
+        "line": 31,
+        "value": 0.02
+      },
+      {
+        "name": "clean_limit_price_fraction",
+        "line": 32,
+        "value": 0.001
+      },
+      {
+        "name": "merge_atr",
+        "line": 33,
+        "value": 0.15
+      },
+      {
+        "name": "chop_window",
+        "line": 34,
+        "value": 40
+      },
+      {
+        "name": "chop_side_atr",
+        "line": 35,
+        "value": 0.08
+      },
+      {
+        "name": "chop_min_bars",
+        "line": 36,
+        "value": 2
+      },
+      {
+        "name": "channel_windows",
+        "line": 37,
+        "value": [
+          30,
+          60,
+          90
+        ]
+      },
+      {
+        "name": "channel_min_inside",
+        "line": 38,
+        "value": 0.6
+      },
+      {
+        "name": "excluded_contacts",
+        "line": 39,
+        "value": []
+      },
+      {
+        "name": "automatic_origin_exclusions",
+        "line": 40,
+        "value": []
+      },
+      {
+        "name": "automatic_origin_events",
+        "line": 41,
+        "value": []
+      },
+      {
+        "name": "maximum",
+        "line": 104,
+        "value": 0.0
+      },
+      {
+        "name": "result",
+        "line": 154,
+        "value": []
+      },
+      {
+        "name": "candidates",
+        "line": 348,
+        "value": []
+      },
+      {
+        "name": "failures",
+        "line": 439,
+        "value": []
+      },
+      {
+        "name": "episodes",
+        "line": 443,
+        "value": []
+      },
+      {
+        "name": "seeds",
+        "line": 487,
+        "value": {}
+      },
+      {
+        "name": "profiles",
+        "line": 496,
+        "value": []
+      },
+      {
+        "name": "selected",
+        "line": 512,
+        "value": []
+      },
+      {
+        "name": "selected_channels",
+        "line": 617,
+        "value": []
+      },
+      {
+        "name": "current",
+        "line": 235,
+        "value": []
+      },
+      {
+        "name": "current",
+        "line": 330,
+        "value": []
+      },
+      {
+        "name": "group",
+        "line": 352,
+        "value": []
+      },
+      {
+        "name": "candidates",
+        "line": 567,
+        "value": []
+      },
+      {
+        "name": "episodes",
+        "line": 607,
+        "value": []
+      },
+      {
+        "name": "role",
+        "line": 276,
+        "value": "false_breakout_two_bar"
+      },
+      {
+        "name": "contacts",
+        "line": 578,
+        "value": []
+      },
+      {
+        "name": "visits",
+        "line": 588,
+        "value": []
+      }
+    ],
+    "functions": [
+      {
+        "name": "time_of",
+        "line": 44,
+        "end_line": 45
+      },
+      {
+        "name": "exact_price",
+        "line": 48,
+        "end_line": 50
+      },
+      {
+        "name": "round_price_context",
+        "line": 53,
+        "end_line": 62
+      },
+      {
+        "name": "atr_series",
+        "line": 65,
+        "end_line": 68
+      },
+      {
+        "name": "penetration_limit",
+        "line": 71,
+        "end_line": 93
+      },
+      {
+        "name": "reaction_after",
+        "line": 96,
+        "end_line": 133
+      },
+      {
+        "name": "contact_is_excluded",
+        "line": 136,
+        "end_line": 145
+      },
+      {
+        "name": "contextual_entry_events",
+        "line": 148,
+        "end_line": 175
+      },
+      {
+        "name": "confirming_contact",
+        "line": 178,
+        "end_line": 218
+      },
+      {
+        "name": "repeated_wick_sweeps",
+        "line": 221,
+        "end_line": 238
+      },
+      {
+        "name": "level_events",
+        "line": 241,
+        "end_line": 306
+      },
+      {
+        "name": "chopping_runs",
+        "line": 309,
+        "end_line": 338
+      },
+      {
+        "name": "clean_limit_group",
+        "line": 341,
+        "end_line": 368
+      },
+      {
+        "name": "paranormal_bar",
+        "line": 371,
+        "end_line": 374
+      },
+      {
+        "name": "reinforced_round_origin",
+        "line": 377,
+        "end_line": 397
+      },
+      {
+        "name": "level_profile",
+        "line": 400,
+        "end_line": 480
+      },
+      {
+        "name": "discover_strong_levels",
+        "line": 483,
+        "end_line": 528
+      },
+      {
+        "name": "same_price_zone",
+        "line": 531,
+        "end_line": 540
+      },
+      {
+        "name": "profile_priority",
+        "line": 543,
+        "end_line": 551
+      },
+      {
+        "name": "attach_channels",
+        "line": 554,
+        "end_line": 627
+      },
+      {
+        "name": "channel_overlap",
+        "line": 630,
+        "end_line": 632
+      },
+      {
+        "name": "boundary_contact",
+        "line": 561,
+        "end_line": 562
+      }
+    ]
+  },
+  {
+    "path": "knowledge_bot/level_selection.py",
+    "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+    "bytes": 18945,
+    "literal_assignments": [
+      {
+        "name": "types",
+        "line": 20,
+        "value": []
+      },
+      {
+        "name": "selected",
+        "line": 48,
+        "value": []
+      },
+      {
+        "name": "audit",
+        "line": 49,
+        "value": []
+      },
+      {
+        "name": "contexts",
+        "line": 77,
+        "value": {}
+      },
+      {
+        "name": "result",
+        "line": 147,
+        "value": []
+      },
+      {
+        "name": "episodes",
+        "line": 206,
+        "value": []
+      },
+      {
+        "name": "records",
+        "line": 240,
+        "value": {}
+      },
+      {
+        "name": "eligible",
+        "line": 241,
+        "value": []
+      },
+      {
+        "name": "scores",
+        "line": 242,
+        "value": {}
+      },
+      {
+        "name": "profiles",
+        "line": 243,
+        "value": {}
+      },
+      {
+        "name": "holds",
+        "line": 89,
+        "value": []
+      },
+      {
+        "name": "hold_ready",
+        "line": 90,
+        "value": {}
+      },
+      {
+        "name": "path",
+        "line": 158,
+        "value": 0.0
+      },
+      {
+        "name": "entry_gain",
+        "line": 160,
+        "value": 0.0
+      },
+      {
+        "name": "started",
+        "line": 162,
+        "value": false
+      },
+      {
+        "name": "reasons",
+        "line": 263,
+        "value": []
+      },
+      {
+        "name": "started",
+        "line": 190,
+        "value": true
+      }
+    ],
+    "functions": [
+      {
+        "name": "level_type_confluence",
+        "line": 12,
+        "end_line": 36
+      },
+      {
+        "name": "enforce_minimum_spacing",
+        "line": 39,
+        "end_line": 65
+      },
+      {
+        "name": "stopping_contexts",
+        "line": 68,
+        "end_line": 120
+      },
+      {
+        "name": "interaction_chopping",
+        "line": 123,
+        "end_line": 139
+      },
+      {
+        "name": "ordinary_departures",
+        "line": 142,
+        "end_line": 213
+      },
+      {
+        "name": "unresolved_chopping",
+        "line": 216,
+        "end_line": 231
+      },
+      {
+        "name": "select_working_levels",
+        "line": 234,
+        "end_line": 336
+      }
+    ]
+  },
+  {
+    "path": "knowledge_bot/level_origin_context.py",
+    "sha256": "445c7f141a312a48c28ebc522bb2b2dd84156c2832f142d304359e5743085cd7",
+    "bytes": 10086,
+    "literal_assignments": [
+      {
+        "name": "origins",
+        "line": 20,
+        "value": {}
+      },
+      {
+        "name": "role",
+        "line": 154,
+        "value": "false_breakout_two_bar"
+      }
+    ],
+    "functions": [
+      {
+        "name": "pending_reversal_origins",
+        "line": 11,
+        "end_line": 116
+      },
+      {
+        "name": "prior_origin_false_breakouts",
+        "line": 119,
+        "end_line": 185
+      }
+    ]
+  },
+  {
+    "path": "knowledge_bot/level_evidence_strength.py",
+    "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+    "bytes": 8634,
+    "literal_assignments": [
+      {
+        "name": "evidence",
+        "line": 29,
+        "value": {}
+      },
+      {
+        "name": "groups",
+        "line": 62,
+        "value": []
+      },
+      {
+        "name": "movements",
+        "line": 124,
+        "value": []
+      },
+      {
+        "name": "body_sources",
+        "line": 125,
+        "value": []
+      },
+      {
+        "name": "group",
+        "line": 64,
+        "value": []
+      },
+      {
+        "name": "origin_ready",
+        "line": 144,
+        "value": []
+      }
+    ],
+    "functions": [
+      {
+        "name": "progressive_body_strength",
+        "line": 10,
+        "end_line": 18
+      },
+      {
+        "name": "body_strength_evidence",
+        "line": 21,
+        "end_line": 53
+      },
+      {
+        "name": "dense_stopping_group",
+        "line": 56,
+        "end_line": 87
+      },
+      {
+        "name": "origin_evidence",
+        "line": 90,
+        "end_line": 164
+      }
+    ]
+  },
+  {
+    "path": "knowledge_bot/level_history.py",
+    "sha256": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d",
+    "bytes": 5892,
+    "literal_assignments": [
+      {
+        "name": "DAY_MS",
+        "line": 19,
+        "value": 86400000
+      },
+      {
+        "name": "DAILY_LEVEL_MONTHS",
+        "line": 20,
+        "value": 18
+      }
+    ],
+    "functions": [
+      {
+        "name": "rebase_bar_indices",
+        "line": 23,
+        "end_line": 34
+      },
+      {
+        "name": "subtract_calendar_months",
+        "line": 37,
+        "end_line": 44
+      },
+      {
+        "name": "_open_time_ms",
+        "line": 47,
+        "end_line": 54
+      },
+      {
+        "name": "_is_daily",
+        "line": 57,
+        "end_line": 66
+      },
+      {
+        "name": "daily_level_history",
+        "line": 69,
+        "end_line": 131
+      }
+    ]
+  },
+  {
+    "path": "knowledge_bot/chart_level_modes.py",
+    "sha256": "49517071c69917043da05119a69d0c407a327e68a2e460bfd422c238da083e8a",
+    "bytes": 21216,
+    "literal_assignments": [
+      {
+        "name": "MODE_LABELS",
+        "line": 12,
+        "value": {
+          "all_levels": "Все рабочие уровни",
+          "inflection": "Изломы тренда",
+          "mirror_limit": "Зеркальные и лимитные уровни",
+          "paranormal": "Уровни паранормального бара",
+          "matched_review": "15 совпавших уровней · разбор 23.09.2026",
+          "manual_candidates": "Кандидаты рядом с моими уровнями (±1%)",
+          "working_31_review": "31 уровень робота · сохранённый расчёт"
+        }
+      },
+      {
+        "name": "MODE_TAGS",
+        "line": 74,
+        "value": {
+          "all_levels": [
+            "inflection",
+            "limit_level",
+            "mirror_level",
+            "paranormal_bar",
+            "two_bar_limit"
+          ],
+          "mirror_limit": [
+            "limit_level",
+            "mirror_level",
+            "two_bar_limit"
+          ],
+          "paranormal": [
+            "paranormal_bar"
+          ]
+        }
+      },
+      {
+        "name": "EVENT_LABELS",
+        "line": 79,
+        "value": {
+          "touch": "Касание",
+          "near_touch": "Подход с допустимым недоходом",
+          "long_tail_rejection": "Отбой длинным хвостом",
+          "false_breakout": "Ложный пробой одним баром · контекст входа",
+          "false_breakout_two_bar": "Ложный пробой двумя барами · контекст входа"
+        }
+      },
+      {
+        "name": "WHOLE_LEVEL_REVIEW_MODES",
+        "line": 205,
+        "value": [
+          "manual_candidates",
+          "working_31_review"
+        ]
+      },
+      {
+        "name": "levels",
+        "line": 50,
+        "value": []
+      },
+      {
+        "name": "expired",
+        "line": 51,
+        "value": []
+      },
+      {
+        "name": "active",
+        "line": 90,
+        "value": {}
+      },
+      {
+        "name": "result",
+        "line": 114,
+        "value": []
+      },
+      {
+        "name": "active",
+        "line": 180,
+        "value": {}
+      },
+      {
+        "name": "result",
+        "line": 280,
+        "value": []
+      },
+      {
+        "name": "points",
+        "line": 316,
+        "value": {}
+      },
+      {
+        "name": "result",
+        "line": 377,
+        "value": []
+      },
+      {
+        "name": "recorded",
+        "line": 169,
+        "value": "inflection"
+      },
+      {
+        "name": "names",
+        "line": 290,
+        "value": {
+          "inflection": "излом тренда",
+          "paranormal_bar": "паранормальный бар",
+          "strong_movement_stop": "остановка движения",
+          "mirror_level": "зеркальный",
+          "limit_level": "лимитный",
+          "two_bar_limit": "лимитный двумя барами",
+          "round_number": "круглая цена"
+        }
+      },
+      {
+        "name": "names",
+        "line": 393,
+        "value": []
+      }
+    ],
+    "functions": [
+      {
+        "name": "working_31_review_snapshot",
+        "line": 23,
+        "end_line": 32
+      },
+      {
+        "name": "matched_review_snapshot",
+        "line": 35,
+        "end_line": 73
+      },
+      {
+        "name": "active_bsu_rejections",
+        "line": 88,
+        "end_line": 109
+      },
+      {
+        "name": "rejected_contact_constraints",
+        "line": 112,
+        "end_line": 119
+      },
+      {
+        "name": "closed_candle_rows",
+        "line": 122,
+        "end_line": 139
+      },
+      {
+        "name": "marker_tooltip",
+        "line": 142,
+        "end_line": 155
+      },
+      {
+        "name": "feedback_applies_to_mode",
+        "line": 158,
+        "end_line": 170
+      },
+      {
+        "name": "rejected_level_prices",
+        "line": 173,
+        "end_line": 201
+      },
+      {
+        "name": "reviewed_level_rejections",
+        "line": 208,
+        "end_line": 223
+      },
+      {
+        "name": "working_rejected_level_prices",
+        "line": 226,
+        "end_line": 239
+      },
+      {
+        "name": "active_manual_prices",
+        "line": 242,
+        "end_line": 262
+      },
+      {
+        "name": "manual_candidate_levels",
+        "line": 265,
+        "end_line": 307
+      },
+      {
+        "name": "evidence_markers",
+        "line": 310,
+        "end_line": 363
+      },
+      {
+        "name": "typed_review_levels",
+        "line": 366,
+        "end_line": 405
+      },
+      {
+        "name": "add",
+        "line": 318,
+        "end_line": 330
+      }
+    ]
+  },
+  {
+    "path": "knowledge_bot/detector_prototype.py",
+    "sha256": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+    "bytes": 108366,
+    "literal_assignments": [
+      {
+        "name": "NEAR_RETEST_BARS",
+        "line": 12,
+        "value": 10
+      },
+      {
+        "name": "STRONG_NEAR_RETEST_BARS",
+        "line": 13,
+        "value": 5
+      },
+      {
+        "name": "IDEAL_NEAR_RETEST_BARS",
+        "line": 14,
+        "value": 3
+      },
+      {
+        "name": "FAR_RETEST_BARS",
+        "line": 15,
+        "value": 30
+      },
+      {
+        "name": "VERY_FAR_RETEST_BARS",
+        "line": 16,
+        "value": 60
+      },
+      {
+        "name": "MIN_DEPARTURE_BARS",
+        "line": 17,
+        "value": 2
+      },
+      {
+        "name": "CONTACT_TOLERANCE_ATR",
+        "line": 18,
+        "value": 0.02
+      },
+      {
+        "name": "DEPARTURE_DISTANCE_ATR",
+        "line": 19,
+        "value": 0.2
+      },
+      {
+        "name": "CALCULATED_STOP_ATR",
+        "line": 20,
+        "value": 0.1
+      },
+      {
+        "name": "WARNING_STOP_ATR",
+        "line": 21,
+        "value": 0.1
+      },
+      {
+        "name": "MAX_STOP_ATR",
+        "line": 22,
+        "value": 0.13
+      },
+      {
+        "name": "MIN_TARGET_R",
+        "line": 23,
+        "value": 3.0
+      },
+      {
+        "name": "PREFERRED_TARGET_R",
+        "line": 24,
+        "value": 4.0
+      },
+      {
+        "name": "FIXATION_LUFT_ATR",
+        "line": 25,
+        "value": 0.01
+      },
+      {
+        "name": "FIXATION_RETURN_TOLERANCE_ATR",
+        "line": 26,
+        "value": 0.03
+      },
+      {
+        "name": "VOLATILITY_FADE_RANGE_MULTIPLIER",
+        "line": 27,
+        "value": 0.7
+      },
+      {
+        "name": "VOLATILITY_FADE_TWO_BAR_MULTIPLIER",
+        "line": 28,
+        "value": 0.8
+      },
+      {
+        "name": "BSU_BPU_LUFT_STOP_MULTIPLIER",
+        "line": 29,
+        "value": 0.2
+      },
+      {
+        "name": "BSU_BPU_LUFT_ATR_FALLBACK",
+        "line": 30,
+        "value": 0.02
+      },
+      {
+        "name": "BSU_BPU_MAX_DRIFT_ATR",
+        "line": 31,
+        "value": 0.2
+      },
+      {
+        "name": "BREAKOUT_CLOSE_NEAR_LEVEL_ATR",
+        "line": 32,
+        "value": 0.5
+      },
+      {
+        "name": "BREAKOUT_CLOSE_VERY_NEAR_LEVEL_ATR",
+        "line": 33,
+        "value": 0.1
+      },
+      {
+        "name": "CLOSE_AT_EXTREME_FRACTION",
+        "line": 34,
+        "value": 0.2
+      },
+      {
+        "name": "CONSOLIDATION_LOOKBACK",
+        "line": 35,
+        "value": 5
+      },
+      {
+        "name": "FALSE_BREAKOUT_LUFT_ATR",
+        "line": 36,
+        "value": 0.02
+      },
+      {
+        "name": "PARANORMAL_BODY_ATR",
+        "line": 37,
+        "value": 1.6
+      },
+      {
+        "name": "candles",
+        "line": 122,
+        "value": []
+      },
+      {
+        "name": "clusters",
+        "line": 160,
+        "value": []
+      },
+      {
+        "name": "index",
+        "line": 161,
+        "value": 0
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 256,
+        "value": [
+          "level_quality",
+          "prior_contact_meaningfulness"
+        ]
+      },
+      {
+        "name": "weaknesses",
+        "line": 257,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 258,
+        "value": []
+      },
+      {
+        "name": "parsed",
+        "line": 440,
+        "value": []
+      },
+      {
+        "name": "hard_rejects",
+        "line": 489,
+        "value": []
+      },
+      {
+        "name": "hard_rejects",
+        "line": 518,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 519,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 520,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 521,
+        "value": [
+          "same_price_quality",
+          "visual_level_contamination"
+        ]
+      },
+      {
+        "name": "score",
+        "line": 544,
+        "value": 0.0
+      },
+      {
+        "name": "hard_rejects",
+        "line": 637,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 638,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 639,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 640,
+        "value": [
+          "global_swing_structure",
+          "nearest_level_quality"
+        ]
+      },
+      {
+        "name": "hard_rejects",
+        "line": 725,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 726,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 727,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 728,
+        "value": [
+          "daily_scenario_quality",
+          "stop_structure_quality"
+        ]
+      },
+      {
+        "name": "hard_rejects",
+        "line": 832,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 833,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 834,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 835,
+        "value": [
+          "formation_visual_quality",
+          "level_quality"
+        ]
+      },
+      {
+        "name": "hard_rejects",
+        "line": 924,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 925,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 926,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 927,
+        "value": [
+          "tail_size_quality",
+          "limit_context_quality"
+        ]
+      },
+      {
+        "name": "hard_rejects",
+        "line": 1029,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 1030,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 1031,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 1032,
+        "value": [
+          "level_quality",
+          "visual_rounding",
+          "market_leader_context"
+        ]
+      },
+      {
+        "name": "score",
+        "line": 1056,
+        "value": 0.0
+      },
+      {
+        "name": "hard_rejects",
+        "line": 1188,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 1189,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 1190,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 1191,
+        "value": [
+          "level_strength",
+          "sweep_meaningfulness",
+          "hidden_accumulation"
+        ]
+      },
+      {
+        "name": "score",
+        "line": 1215,
+        "value": 0.0
+      },
+      {
+        "name": "hard_rejects",
+        "line": 1336,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 1337,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 1338,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 1339,
+        "value": [
+          "return_attempt_meaningfulness",
+          "stop_structure_quality"
+        ]
+      },
+      {
+        "name": "volatility_fade",
+        "line": 1392,
+        "value": false
+      },
+      {
+        "name": "zones",
+        "line": 1483,
+        "value": []
+      },
+      {
+        "name": "opposite_planes",
+        "line": 1514,
+        "value": false
+      },
+      {
+        "name": "hard_rejects",
+        "line": 1594,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 1595,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 1596,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 1597,
+        "value": [
+          "bsu_level_quality",
+          "same_price_zone_quality"
+        ]
+      },
+      {
+        "name": "reject_reasons",
+        "line": 1773,
+        "value": []
+      },
+      {
+        "name": "warnings",
+        "line": 1774,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 1775,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 1776,
+        "value": [
+          "technical_stop_structure",
+          "next_level_quality"
+        ]
+      },
+      {
+        "name": "room_rejects",
+        "line": 1887,
+        "value": []
+      },
+      {
+        "name": "missing_inputs",
+        "line": 1891,
+        "value": []
+      },
+      {
+        "name": "hard_rejects",
+        "line": 1892,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 1893,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 1894,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 1895,
+        "value": [
+          "visual_level_clarity",
+          "plan_change_emotion",
+          "homework_or_in_play"
+        ]
+      },
+      {
+        "name": "hard_rejects",
+        "line": 1987,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 1988,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 1989,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 1990,
+        "value": [
+          "large_player_intent",
+          "accumulation_or_distribution",
+          "forced_pressure_quality"
+        ]
+      },
+      {
+        "name": "hard_rejects",
+        "line": 2075,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 2076,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 2077,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 2078,
+        "value": [
+          "reversal_fuel",
+          "normal_retest_or_true_invalidation"
+        ]
+      },
+      {
+        "name": "stop_behind_reaction",
+        "line": 2157,
+        "value": false
+      },
+      {
+        "name": "room_rejects",
+        "line": 2170,
+        "value": []
+      },
+      {
+        "name": "hard_rejects",
+        "line": 2176,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 2177,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 2178,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 2179,
+        "value": [
+          "first_impulse_quality",
+          "secondary_movement_statistics",
+          "reaction_quality"
+        ]
+      },
+      {
+        "name": "hard_rejects",
+        "line": 2251,
+        "value": []
+      },
+      {
+        "name": "strength_factors",
+        "line": 2252,
+        "value": []
+      },
+      {
+        "name": "weakness_factors",
+        "line": 2253,
+        "value": []
+      },
+      {
+        "name": "manual_review_needed",
+        "line": 2254,
+        "value": [
+          "example_quality",
+          "ambiguous_rule_labels",
+          "data_mining_risk"
+        ]
+      },
+      {
+        "name": "bias",
+        "line": 311,
+        "value": "breakout"
+      },
+      {
+        "name": "status",
+        "line": 323,
+        "value": "reject"
+      },
+      {
+        "name": "hard_rejects",
+        "line": 324,
+        "value": [
+          "invalid_chop"
+        ]
+      },
+      {
+        "name": "required_passed",
+        "line": 325,
+        "value": false
+      },
+      {
+        "name": "bias",
+        "line": 326,
+        "value": "manual/reject"
+      },
+      {
+        "name": "status",
+        "line": 328,
+        "value": "candidate"
+      },
+      {
+        "name": "hard_rejects",
+        "line": 329,
+        "value": []
+      },
+      {
+        "name": "required_passed",
+        "line": 330,
+        "value": true
+      },
+      {
+        "name": "status",
+        "line": 569,
+        "value": "reject"
+      },
+      {
+        "name": "status",
+        "line": 677,
+        "value": "reject"
+      },
+      {
+        "name": "status",
+        "line": 791,
+        "value": "reject"
+      },
+      {
+        "name": "bias",
+        "line": 867,
+        "value": "breakout"
+      },
+      {
+        "name": "status",
+        "line": 878,
+        "value": "reject"
+      },
+      {
+        "name": "bias",
+        "line": 943,
+        "value": "short"
+      },
+      {
+        "name": "status",
+        "line": 961,
+        "value": "reject"
+      },
+      {
+        "name": "status",
+        "line": 1430,
+        "value": "reject"
+      },
+      {
+        "name": "status",
+        "line": 1680,
+        "value": "reject"
+      },
+      {
+        "name": "status",
+        "line": 1826,
+        "value": "reject"
+      },
+      {
+        "name": "status",
+        "line": 571,
+        "value": "pass"
+      },
+      {
+        "name": "status",
+        "line": 573,
+        "value": "warn"
+      },
+      {
+        "name": "status",
+        "line": 679,
+        "value": "warn"
+      },
+      {
+        "name": "status",
+        "line": 681,
+        "value": "pass"
+      },
+      {
+        "name": "status",
+        "line": 793,
+        "value": "warn"
+      },
+      {
+        "name": "status",
+        "line": 795,
+        "value": "pass"
+      },
+      {
+        "name": "bias",
+        "line": 851,
+        "value": "breakout"
+      },
+      {
+        "name": "bias",
+        "line": 855,
+        "value": "false_breakout"
+      },
+      {
+        "name": "status",
+        "line": 880,
+        "value": "warn"
+      },
+      {
+        "name": "status",
+        "line": 882,
+        "value": "pass"
+      },
+      {
+        "name": "bias",
+        "line": 946,
+        "value": "long"
+      },
+      {
+        "name": "bias",
+        "line": 949,
+        "value": "unknown"
+      },
+      {
+        "name": "status",
+        "line": 963,
+        "value": "warn"
+      },
+      {
+        "name": "status",
+        "line": 965,
+        "value": "pass"
+      },
+      {
+        "name": "status",
+        "line": 1432,
+        "value": "trigger"
+      },
+      {
+        "name": "opposite_planes",
+        "line": 1530,
+        "value": true
+      },
+      {
+        "name": "status",
+        "line": 1682,
+        "value": "trigger"
+      },
+      {
+        "name": "status",
+        "line": 1828,
+        "value": "warn"
+      },
+      {
+        "name": "status",
+        "line": 1830,
+        "value": "pass"
+      },
+      {
+        "name": "status",
+        "line": 1434,
+        "value": "setup"
+      },
+      {
+        "name": "status",
+        "line": 1436,
+        "value": "candidate"
+      },
+      {
+        "name": "reset_reason",
+        "line": 1540,
+        "value": "old_bpu1_invalid"
+      },
+      {
+        "name": "stop_on_correct_side",
+        "line": 1645,
+        "value": true
+      },
+      {
+        "name": "status",
+        "line": 1684,
+        "value": "setup"
+      },
+      {
+        "name": "status",
+        "line": 1686,
+        "value": "candidate"
+      }
+    ],
+    "functions": [
+      {
+        "name": "is_paranormal_body",
+        "line": 40,
+        "end_line": 52
+      },
+      {
+        "name": "configure_stdio",
+        "line": 96,
+        "end_line": 99
+      },
+      {
+        "name": "default_root",
+        "line": 102,
+        "end_line": 103
+      },
+      {
+        "name": "as_float",
+        "line": 106,
+        "end_line": 109
+      },
+      {
+        "name": "optional_float",
+        "line": 112,
+        "end_line": 115
+      },
+      {
+        "name": "parse_candles",
+        "line": 118,
+        "end_line": 141
+      },
+      {
+        "name": "contact_tolerance",
+        "line": 144,
+        "end_line": 148
+      },
+      {
+        "name": "candle_contacts_level",
+        "line": 151,
+        "end_line": 156
+      },
+      {
+        "name": "build_contact_clusters",
+        "line": 159,
+        "end_line": 171
+      },
+      {
+        "name": "has_valid_departure",
+        "line": 174,
+        "end_line": 186
+      },
+      {
+        "name": "find_retest_pair",
+        "line": 189,
+        "end_line": 197
+      },
+      {
+        "name": "classify_retest",
+        "line": 200,
+        "end_line": 211
+      },
+      {
+        "name": "is_invalid_chop",
+        "line": 214,
+        "end_line": 230
+      },
+      {
+        "name": "detect_far_to_near_exception",
+        "line": 233,
+        "end_line": 240
+      },
+      {
+        "name": "detect_retest",
+        "line": 243,
+        "end_line": 358
+      },
+      {
+        "name": "fixation_luft",
+        "line": 361,
+        "end_line": 365
+      },
+      {
+        "name": "full_bar_beyond_level",
+        "line": 368,
+        "end_line": 373
+      },
+      {
+        "name": "detect_return_attempt",
+        "line": 376,
+        "end_line": 404
+      },
+      {
+        "name": "candle_range",
+        "line": 407,
+        "end_line": 408
+      },
+      {
+        "name": "average",
+        "line": 411,
+        "end_line": 414
+      },
+      {
+        "name": "median",
+        "line": 417,
+        "end_line": 424
+      },
+      {
+        "name": "optional_int",
+        "line": 427,
+        "end_line": 432
+      },
+      {
+        "name": "string_list",
+        "line": 435,
+        "end_line": 445
+      },
+      {
+        "name": "close_at_direction_extreme",
+        "line": 448,
+        "end_line": 454
+      },
+      {
+        "name": "range_compression",
+        "line": 457,
+        "end_line": 464
+      },
+      {
+        "name": "closes_consolidate_near_level",
+        "line": 467,
+        "end_line": 472
+      },
+      {
+        "name": "directional_pressure",
+        "line": 475,
+        "end_line": 485
+      },
+      {
+        "name": "room_to_target",
+        "line": 488,
+        "end_line": 504
+      },
+      {
+        "name": "validate_level_strength",
+        "line": 507,
+        "end_line": 603
+      },
+      {
+        "name": "local_zone_from_price",
+        "line": 606,
+        "end_line": 613
+      },
+      {
+        "name": "validate_trend_context",
+        "line": 616,
+        "end_line": 708
+      },
+      {
+        "name": "validate_tbx_entry_model",
+        "line": 711,
+        "end_line": 821
+      },
+      {
+        "name": "validate_v_u_formation",
+        "line": 824,
+        "end_line": 909
+      },
+      {
+        "name": "validate_tail_bars",
+        "line": 912,
+        "end_line": 991
+      },
+      {
+        "name": "detect_breakout_preconditions",
+        "line": 994,
+        "end_line": 1127
+      },
+      {
+        "name": "false_breakout_luft",
+        "line": 1130,
+        "end_line": 1134
+      },
+      {
+        "name": "detect_sweep",
+        "line": 1137,
+        "end_line": 1146
+      },
+      {
+        "name": "detect_false_breakout_reversal",
+        "line": 1149,
+        "end_line": 1287
+      },
+      {
+        "name": "has_volatility_fade",
+        "line": 1290,
+        "end_line": 1308
+      },
+      {
+        "name": "detect_fixation",
+        "line": 1311,
+        "end_line": 1468
+      },
+      {
+        "name": "bsu_bpu_luft",
+        "line": 1471,
+        "end_line": 1479
+      },
+      {
+        "name": "bpu_candidate_zones",
+        "line": 1482,
+        "end_line": 1488
+      },
+      {
+        "name": "breaks_bpu_zone",
+        "line": 1491,
+        "end_line": 1494
+      },
+      {
+        "name": "bpu_touch_distance",
+        "line": 1497,
+        "end_line": 1500
+      },
+      {
+        "name": "choose_bpu_zone",
+        "line": 1503,
+        "end_line": 1506
+      },
+      {
+        "name": "find_bpu_sequence",
+        "line": 1509,
+        "end_line": 1561
+      },
+      {
+        "name": "detect_bsu_bpu",
+        "line": 1564,
+        "end_line": 1731
+      },
+      {
+        "name": "target_price",
+        "line": 1734,
+        "end_line": 1737
+      },
+      {
+        "name": "validate_risk",
+        "line": 1740,
+        "end_line": 1864
+      },
+      {
+        "name": "validate_hard_gate",
+        "line": 1867,
+        "end_line": 1969
+      },
+      {
+        "name": "validate_market_mechanics",
+        "line": 1972,
+        "end_line": 2041
+      },
+      {
+        "name": "detect_breakout_failure",
+        "line": 2044,
+        "end_line": 2130
+      },
+      {
+        "name": "detect_rebound_model",
+        "line": 2133,
+        "end_line": 2239
+      },
+      {
+        "name": "validate_workflow_review",
+        "line": 2242,
+        "end_line": 2310
+      },
+      {
+        "name": "load_input",
+        "line": 2313,
+        "end_line": 2318
+      },
+      {
+        "name": "build_output",
+        "line": 2321,
+        "end_line": 2459
+      },
+      {
+        "name": "parse_args",
+        "line": 2462,
+        "end_line": 2469
+      },
+      {
+        "name": "main",
+        "line": 2472,
+        "end_line": 2489
+      }
+    ]
+  },
+  {
+    "path": "knowledge_bot/build_level_feedback_statistics.py",
+    "sha256": "867b2891b2e81e1e80899d660b12f9cfb0dfb24ee4401a3a91eb0dcae28e008c",
+    "bytes": 12358,
+    "literal_assignments": [
+      {
+        "name": "LEVEL_TYPES",
+        "line": 22,
+        "value": {
+          "излом_тренда": "inflection",
+          "паранормальный_бар": "paranormal_bar",
+          "лимитный": "limit_level",
+          "ранее_встречавшийся": "historical_level",
+          "зеркальный": "mirror_level"
+        }
+      },
+      {
+        "name": "records",
+        "line": 68,
+        "value": []
+      },
+      {
+        "name": "active",
+        "line": 97,
+        "value": {}
+      }
+    ],
+    "functions": [
+      {
+        "name": "compare_inflection_feedback",
+        "line": 29,
+        "end_line": 62
+      },
+      {
+        "name": "read_records",
+        "line": 65,
+        "end_line": 76
+      },
+      {
+        "name": "_key",
+        "line": 79,
+        "end_line": 85
+      },
+      {
+        "name": "_reason_codes",
+        "line": 88,
+        "end_line": 93
+      },
+      {
+        "name": "_active_labels",
+        "line": 96,
+        "end_line": 126
+      },
+      {
+        "name": "build_statistics",
+        "line": 129,
+        "end_line": 191
+      },
+      {
+        "name": "render_report",
+        "line": 194,
+        "end_line": 223
+      },
+      {
+        "name": "build",
+        "line": 226,
+        "end_line": 232
+      },
+      {
+        "name": "main",
+        "line": 235,
+        "end_line": 249
+      },
+      {
+        "name": "matches",
+        "line": 48,
+        "end_line": 50
+      }
+    ]
+  },
+  {
+    "path": "knowledge_bot/scenario_level_band.py",
+    "sha256": "1df4a24a073a43919e922004db164a4736d1ea0da24b3e5991e64c7fc8b2a33a",
+    "bytes": 7060,
+    "literal_assignments": [],
+    "functions": [
+      {
+        "name": "_unavailable",
+        "line": 21,
+        "end_line": 24
+      },
+      {
+        "name": "_finite_number",
+        "line": 27,
+        "end_line": 29
+      },
+      {
+        "name": "level_band_from_alignment",
+        "line": 32,
+        "end_line": 139
+      }
+    ]
+  }
+]

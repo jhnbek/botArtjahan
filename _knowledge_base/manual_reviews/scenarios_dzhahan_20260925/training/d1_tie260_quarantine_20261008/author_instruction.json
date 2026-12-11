@@ -1,0 +1,54 @@
+{
+  "schema": "author260_D1_tie_no_reaction_and_conditional_exclusion_v1",
+  "recorded_at_utc": "2026-10-08T06:31:22.047013+00:00",
+  "author_quotes": [
+    "если на дневке у нас равенство шорт и лонг, то здесь уже опираемся на часовик, а не на дневку, т.к на дневке у нас равенство",
+    "сделаю пояснение: в 260 после закрытия дневки мы должны смотреть в какую сторону идет движение, а не заходить в сделку сразу. После закрытия дневки мы видим что первые три бара показывают отсутствие реакции на ложный пробой",
+    "на самом деле ситуация там довольно таки сложная т.к. потом идет распил уровня и точка входа может очень часто закрываться по стопам, причем как в сторону шорта, так и в сторону лонга. МОжно будет убрать этот пример из сценария, если обработка является очень сложной"
+  ],
+  "author_permission_is_conditional": true,
+  "engineering_decision": "Use the permitted exclusion because later two-sided chop has no unambiguous actionable target. Quarantine all case260 action/direction-entry supervision as a unit, retaining source data and diagnostic predictions.",
+  "reason_not_based_on_trade_PnL": "Original LONG14 target is explicitly a pre-hour proxy; author describes ambiguous later chop. Do not choose SHORT or delete only the adverse prediction to improve a score.",
+  "confirmed_context_retained": [
+    "D1 positive prerequisite tie uses H1",
+    "Wait after D1 close; first three H1 show no reaction to daily false breakout in this example",
+    "Previously permitted early LONG remains a historical approved observation, not a whole-day direction lock",
+    "Four closed D1 compression bars remain a prerequisite annotation"
+  ],
+  "no_universal_three_bar_wait_or_no_reaction_threshold_inferred": true,
+  "no_runtime_id_or_symbol_exclusion": true,
+  "no_runtime_long_lock": true,
+  "no_new_short_or_wait_training_label": true,
+  "original_images_histories_and_models_preserved": true,
+  "pending_specific_1400_entry_question": "superseded_by_author_context_and_permitted_quarantine; do not repeat to force an entry",
+  "KB_sources": [
+    {
+      "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0001.md",
+      "sha256": "cd885fa7cc73ea54a1db9308c133f543dbcbc16da59dfa6c1ff8ebec6ad9fd6e",
+      "context_lines": [
+        [
+          385,
+          415
+        ],
+        [
+          565,
+          625
+        ]
+      ]
+    },
+    {
+      "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0003.md",
+      "sha256": "1e199f9ec75942f3c5b85fac5f9e8766c080880c4d5e0384a6cee6e39a66f8a6",
+      "context_lines": [
+        [
+          413,
+          469
+        ],
+        [
+          585,
+          622
+        ]
+      ]
+    }
+  ]
+}

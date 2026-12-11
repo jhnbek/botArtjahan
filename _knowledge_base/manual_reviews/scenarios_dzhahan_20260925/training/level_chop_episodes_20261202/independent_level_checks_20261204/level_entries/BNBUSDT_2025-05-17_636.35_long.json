@@ -1,0 +1,88 @@
+{
+  "job": {
+    "key": "BNBUSDT_2025-05-17_636.35_long",
+    "local": false,
+    "role": "autonomous_working_price_after_D1_LP",
+    "market": "BNBUSDT",
+    "level": 636.35,
+    "side": "long",
+    "permission": 1747526400000,
+    "start": 1747526400000,
+    "end": 1747634400000,
+    "daily": "training/bybit_history/bybit_linear_BNBUSDT_1d_1704067200000_1790467200000.json",
+    "daily_digest": "335696d9a127561ee294b3ae26b81fb5cd633db2bd3914fc2864b59eb1cc73d0",
+    "hourly": "training/bybit_history/bybit_linear_BNBUSDT_1h_1745452800000_1750032000000.json",
+    "hourly_digest": "97995ff35205c3e5c1592b58ec8cd04c7ab47e23f41a17812f99b78cd528b3d6",
+    "clock": "BNBUSDT_2025-05-17",
+    "scenario_ids": [
+      271
+    ],
+    "origin": "2025-01-27",
+    "methods": [
+      "native",
+      "qualified_combined"
+    ],
+    "day": "2025-05-17",
+    "D1_evidence": [
+      {
+        "code": "false_breakout",
+        "dates": [
+          "2025-05-17"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "minutes": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/independent_level_checks_20261204/market/bybit_linear_BNBUSDT_1m_1747526340000_1747634400000.json",
+      "sha256": "c477377972d37d0a8d68f19d9e3e28e71492a7631b8ed21dd6915032ca18bc22"
+    },
+    "hourly": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BNBUSDT_1h_1745452800000_1750032000000.json",
+      "sha256": "97995ff35205c3e5c1592b58ec8cd04c7ab47e23f41a17812f99b78cd528b3d6"
+    },
+    "daily": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BNBUSDT_1d_1704067200000_1790467200000.json",
+      "sha256": "335696d9a127561ee294b3ae26b81fb5cd633db2bd3914fc2864b59eb1cc73d0"
+    }
+  },
+  "checked_minute_opens": 1800,
+  "public_checks": 60,
+  "prerequisite_counts": {
+    "long": 1,
+    "short": 1
+  },
+  "original_cycle_deadline_utc": "2025-05-19T06:00:00+00:00",
+  "first_signal": null,
+  "first_same_side": null,
+  "first_observed_prices_in_cap": [
+    {
+      "utc": "2025-05-18T19:54:00+00:00",
+      "price": 637.8,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "no_strict_prerequisite_majority"
+    },
+    {
+      "utc": "2025-05-18T19:55:00+00:00",
+      "price": 637.9,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "no_strict_prerequisite_majority"
+    },
+    {
+      "utc": "2025-05-18T19:59:00+00:00",
+      "price": 637.8,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "no_strict_prerequisite_majority"
+    }
+  ],
+  "in_cap_prices_on_original_side": 80,
+  "wait_reasons": {
+    "daily_LP_waiting_for_level_proximity": 1722,
+    "no_strict_prerequisite_majority": 18,
+    "joint_model_entry_readiness": 60
+  },
+  "stops": {}
+}

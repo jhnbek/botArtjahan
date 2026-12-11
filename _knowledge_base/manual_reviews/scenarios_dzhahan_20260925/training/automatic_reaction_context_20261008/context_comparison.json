@@ -1,0 +1,1678 @@
+{
+  "schema": "reaction_context_source_measurement_comparison_v1",
+  "records": [
+    {
+      "scenario_id": 37,
+      "market_symbol": "ETHUSDT",
+      "split": "train",
+      "level": 3395.6134570423897,
+      "source_caption_date": "16 ИЮЛЯ 2025",
+      "original_D1_close_utc": "2025-07-17T00:00:00+00:00",
+      "D1_votes": {
+        "long": [
+          {
+            "id": "D1.compression",
+            "name_ru": "Поджатие снизу (D1)"
+          }
+        ],
+        "short": [
+          {
+            "id": "D1.false_breakout",
+            "name_ru": "Ложный пробой вверх с возвратом под уровень (D1)"
+          }
+        ]
+      },
+      "D1_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "D1_chosen_direction": null,
+      "reviewed_D1_direction": null,
+      "first_chop_utc": "2025-07-17T02:00:00+00:00",
+      "first_chop_known_at_ms": 1752717600000,
+      "first_raw_H1_close_quote_at_least_one_ATR": {
+        "hour": 7,
+        "cutoff_ms": 1752735600000,
+        "utc": "2025-07-17T07:00:00+00:00",
+        "price": 3441.36,
+        "distance_H1_ATR": 1.3297640531832609,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 3370.63,
+          "direction": "short",
+          "amount": 60.470000000000255,
+          "fraction_of_level": 0.017808269629332362,
+          "in_frozen_H1_ATR": 1.158384736217011,
+          "ATR_known_at_ms": 1752710400000,
+          "known_at_ms": 1752735600000
+        }
+      },
+      "first_H1_close_quote_matching_all_broad_conditions": {
+        "hour": 7,
+        "cutoff_ms": 1752735600000,
+        "utc": "2025-07-17T07:00:00+00:00",
+        "price": 3441.36,
+        "distance_H1_ATR": 1.3297640531832609,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 3370.63,
+          "direction": "short",
+          "amount": 60.470000000000255,
+          "fraction_of_level": 0.017808269629332362,
+          "in_frozen_H1_ATR": 1.158384736217011,
+          "ATR_known_at_ms": 1752710400000,
+          "known_at_ms": 1752735600000
+        }
+      },
+      "close_quote_semantics": "First sampled H1 CLOSE satisfying broad scan conditions; not first intrabar crossing, emitted trade, or fill.",
+      "opposite_breakout_direction": "long",
+      "original_caption_entry_type_ru": "Пробой в ЛОНГ; отдельно описан повторный вход через ЛП",
+      "latest_source_interpretation": "No decline after LP, nearby retest and a separate repeated entry. Multiple episodes must not be collapsed.",
+      "caption_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/visual_analysis/scenario_analysis.jsonl",
+          "sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+          "jsonl_scenario_id": 37,
+          "json_pointer_in_record": "/daily_pattern",
+          "quote": "Дневной подход к верхней линии с аргументами и за пробой, и за ЛП.",
+          "source_kind": "stored_assistant_visual_transcription_not_chat_verbatim"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/visual_analysis/scenario_analysis.jsonl",
+          "sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+          "jsonl_scenario_id": 37,
+          "json_pointer_in_record": "/hourly_entry",
+          "quote": "После отсутствия снижения от ЛП — ближний ретест и пробой в лонг; повторный вход через нижний тест линии.",
+          "source_kind": "stored_assistant_visual_transcription_not_chat_verbatim"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/visual_analysis/scenario_analysis.jsonl",
+          "sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+          "jsonl_scenario_id": 37,
+          "json_pointer_in_record": "/annotations",
+          "quote": [
+            "Автор за пробой: закрытие возле уровня, поджатие снизу; за ЛП: ПН, закрытие выше 50% ATR; итог смотреть часовик.",
+            "Час: следующие 4 бара прилипли; ближний ретест; повторный вход через ЛП."
+          ],
+          "source_kind": "stored_assistant_visual_transcription_not_chat_verbatim"
+        }
+      ],
+      "latest_author_override": null,
+      "historical_author_corrections": [],
+      "current_public_decision_at_this_quote": {
+        "action": "wait",
+        "selected_setup": "learned_rejection_or_continuation_readiness",
+        "reason": "joint_model_entry_readiness",
+        "execution_signal": false
+      },
+      "current_decision_semantics": "Independent public prediction at this one H1 close; no consume_once replay and no first-session signal assertion.",
+      "limitations_ru": "Несколько эпизодов: пробой и повторный вход через ЛП; единая автоматическая метка не установлена. Время1ATR — закрытие H1, не первая внутрибараовая ТВХ и не исполненный ордер.",
+      "automatic_family_permission": null,
+      "action_supervision_created": false
+    },
+    {
+      "scenario_id": 38,
+      "market_symbol": "ETHUSDT",
+      "split": "train",
+      "level": 2789.0877801958122,
+      "source_caption_date": "9 июля 2025",
+      "original_D1_close_utc": "2025-07-10T00:00:00+00:00",
+      "D1_votes": {
+        "long": [
+          {
+            "id": "D1.compression",
+            "name_ru": "Поджатие снизу (D1)"
+          }
+        ],
+        "short": [
+          {
+            "id": "D1.false_breakout",
+            "name_ru": "Ложный пробой вверх с возвратом под уровень (D1)"
+          }
+        ]
+      },
+      "D1_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "D1_chosen_direction": null,
+      "reviewed_D1_direction": null,
+      "first_chop_utc": "2025-07-10T04:00:00+00:00",
+      "first_chop_known_at_ms": 1752120000000,
+      "first_raw_H1_close_quote_at_least_one_ATR": {
+        "hour": 17,
+        "cutoff_ms": 1752166800000,
+        "utc": "2025-07-10T17:00:00+00:00",
+        "price": 2807.26,
+        "distance_H1_ATR": 1.0619576790666143,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 2768.01,
+          "direction": "short",
+          "amount": 13.580000000000382,
+          "fraction_of_level": 0.004868975475216838,
+          "in_frozen_H1_ATR": 0.425545249435961,
+          "ATR_known_at_ms": 1752105600000,
+          "known_at_ms": 1752166800000
+        }
+      },
+      "first_H1_close_quote_matching_all_broad_conditions": {
+        "hour": 17,
+        "cutoff_ms": 1752166800000,
+        "utc": "2025-07-10T17:00:00+00:00",
+        "price": 2807.26,
+        "distance_H1_ATR": 1.0619576790666143,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 2768.01,
+          "direction": "short",
+          "amount": 13.580000000000382,
+          "fraction_of_level": 0.004868975475216838,
+          "in_frozen_H1_ATR": 0.425545249435961,
+          "ATR_known_at_ms": 1752105600000,
+          "known_at_ms": 1752166800000
+        }
+      },
+      "close_quote_semantics": "First sampled H1 CLOSE satisfying broad scan conditions; not first intrabar crossing, emitted trade, or fill.",
+      "opposite_breakout_direction": "long",
+      "original_caption_entry_type_ru": "После закрепления полного H1 над уровнем",
+      "latest_source_interpretation": "Explicit no-LP-reaction context with full-H1 entry. ATR alternative is unmentioned, not forbidden.",
+      "caption_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/policy_supervision_20261002/reviewed_caption_policy_labels.json",
+          "sha256": "b968610395af32a25fde2e8b2ddb5b357c0995d7f7f5906ff3bb6b7715582f03",
+          "json_record_scenario_id": 38,
+          "quotes": [
+            "1) ОТСУТСТВИЕ РЕАКЦИИ НА ЛП",
+            "2) ПРИЛИПАНИЕ К УРОВНЮ",
+            "3) ПРОТОРГОВКА ВОЗЛЕ УРОВНЯ",
+            "3) ЗАКРЕПЛЕНИЕ БАРА НАД УРОВНЕМ (ОТТУДА ЗАХОДИМ В ЛОНГ)",
+            "ТВХ: КАК ТОЛЬКО бар закрепился над уровнем",
+            "ЗАКРЫТИЕ ДНЕВКИ"
+          ],
+          "source_kind": "prior_original_image_view_transcription",
+          "allowed_alternatives": [
+            {
+              "family": "full_H1",
+              "execution_policy": "at_confirmation",
+              "description": "Enter as soon as the hourly bar fixes above the level after no false-breakout reaction and trading around the level."
+            }
+          ],
+          "source_image": {
+            "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_38.jpg",
+            "sha256": "4ee89b25881c7c10fe4aefdd3eb3282e6741a03f09260f060865232b57d9549d"
+          }
+        }
+      ],
+      "latest_author_override": null,
+      "historical_author_corrections": [],
+      "current_public_decision_at_this_quote": {
+        "action": "wait",
+        "selected_setup": "wait",
+        "reason": "learned_wait",
+        "execution_signal": false
+      },
+      "current_decision_semantics": "Independent public prediction at this one H1 close; no consume_once replay and no first-session signal assertion.",
+      "limitations_ru": "Подпись выбирает полный H1; непомянутый ATR-вариант неизвестен, а не запрещён. Время1ATR — закрытие H1, не первая внутрибараовая ТВХ и не исполненный ордер.",
+      "automatic_family_permission": null,
+      "action_supervision_created": false
+    },
+    {
+      "scenario_id": 185,
+      "market_symbol": "DOGEUSDT",
+      "split": "train",
+      "level": 0.09791392365024373,
+      "source_caption_date": "15 марта 2026",
+      "original_D1_close_utc": "2026-03-16T00:00:00+00:00",
+      "D1_votes": {
+        "long": [
+          {
+            "id": "D1.compression",
+            "name_ru": "Поджатие снизу (D1)"
+          }
+        ],
+        "short": [
+          {
+            "id": "D1.false_breakout",
+            "name_ru": "Ложный пробой вверх с возвратом под уровень (D1)"
+          }
+        ]
+      },
+      "D1_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "D1_chosen_direction": null,
+      "reviewed_D1_direction": null,
+      "first_chop_utc": "2026-03-16T02:00:00+00:00",
+      "first_chop_known_at_ms": 1773626400000,
+      "first_raw_H1_close_quote_at_least_one_ATR": {
+        "hour": 4,
+        "cutoff_ms": 1773633600000,
+        "utc": "2026-03-16T04:00:00+00:00",
+        "price": 0.09998,
+        "distance_H1_ATR": 1.644965246621225,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.09735,
+          "direction": "short",
+          "amount": 0.00034000000000000696,
+          "fraction_of_level": 0.0034724377016543,
+          "in_frozen_H1_ATR": 0.25954198473283024,
+          "ATR_known_at_ms": 1773619200000,
+          "known_at_ms": 1773633600000
+        }
+      },
+      "first_H1_close_quote_matching_all_broad_conditions": {
+        "hour": 4,
+        "cutoff_ms": 1773633600000,
+        "utc": "2026-03-16T04:00:00+00:00",
+        "price": 0.09998,
+        "distance_H1_ATR": 1.644965246621225,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.09735,
+          "direction": "short",
+          "amount": 0.00034000000000000696,
+          "fraction_of_level": 0.0034724377016543,
+          "in_frozen_H1_ATR": 0.25954198473283024,
+          "ATR_known_at_ms": 1773619200000,
+          "known_at_ms": 1773633600000
+        }
+      },
+      "close_quote_semantics": "First sampled H1 CLOSE satisfying broad scan conditions; not first intrabar crossing, emitted trade, or fill.",
+      "opposite_breakout_direction": "long",
+      "original_caption_entry_type_ru": "После прохождения 1 ATR на H1",
+      "latest_source_interpretation": "Latest author removes invented03:00 arming; causal chop and an observed quote one H1 ATR are required.",
+      "caption_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/visual_analysis/scenario_analysis.jsonl",
+          "sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+          "jsonl_scenario_id": 185,
+          "json_pointer_in_record": "/daily_pattern",
+          "quote": "Поджатие снизу и закрытие у верхней линии после её небольшого прокола.",
+          "source_kind": "stored_assistant_visual_transcription_not_chat_verbatim"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/visual_analysis/scenario_analysis.jsonl",
+          "sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+          "jsonl_scenario_id": 185,
+          "json_pointer_in_record": "/hourly_entry",
+          "quote": "После роста нет заметного отката; накопление у линии, вход при прохождении 1 часового ATR.",
+          "source_kind": "stored_assistant_visual_transcription_not_chat_verbatim"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/visual_analysis/scenario_analysis.jsonl",
+          "sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+          "jsonl_scenario_id": 185,
+          "json_pointer_in_record": "/annotations",
+          "quote": [
+            "Автор: если завтра не будет реакции на ЛП, берём в лонг.",
+            "Час: нет отката после сильного роста, накопление возле уровня."
+          ],
+          "source_kind": "stored_assistant_visual_transcription_not_chat_verbatim"
+        }
+      ],
+      "latest_author_override": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/reaction_retest_resume_20261008/author_chop_ATR_instruction.json",
+          "sha256": "fa5304ffef21286cec3ef5bc8276710bc16eca293024e2bd5cc9911b7e7750e9",
+          "json_pointer": "/author_answer",
+          "quote": "у нас там начался распил, поэтому ждём прохождения 1 атр и заходим в сделку",
+          "source_value_substring_offsets": [
+            0,
+            75
+          ],
+          "source_kind": "saved_author_wording"
+        }
+      ],
+      "historical_author_corrections": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_h1_atr_corrections_20260928.json",
+          "sha256": "2817a3315287995e7fa70f2ececf7e0a08680728546405e579e5fc3ae5040513",
+          "json_pointer": "/instructions/4/author_text",
+          "quote": "твх после того как будет пройден 1атр(часовика) после пробития уровня в лонг",
+          "source_value_substring_offsets": [
+            0,
+            76
+          ],
+          "source_kind": "saved_author_wording",
+          "registry_group": "A10",
+          "source_applies_to_scenarios": [
+            185
+          ],
+          "scope": "individual_case_instruction"
+        }
+      ],
+      "current_public_decision_at_this_quote": {
+        "action": "long",
+        "selected_setup": "reviewed_chop_ATR",
+        "reason": "observed_one_H1_ATR_after_chop",
+        "execution_signal": true
+      },
+      "current_decision_semantics": "Independent public prediction at this one H1 close; no consume_once replay and no first-session signal assertion.",
+      "limitations_ru": "Семейство подтверждено автором. Ранний реальный M1-сигнал03:22 не заменять показанным H1-закрытием04:00. Время1ATR — закрытие H1, не первая внутрибараовая ТВХ и не исполненный ордер.",
+      "automatic_family_permission": null,
+      "action_supervision_created": false
+    },
+    {
+      "scenario_id": 190,
+      "market_symbol": "DOGEUSDT",
+      "split": "train",
+      "level": 0.2784403491696665,
+      "source_caption_date": "12 СЕНТЯБРЯ 2025",
+      "original_D1_close_utc": "2025-09-13T00:00:00+00:00",
+      "D1_votes": {
+        "long": [
+          {
+            "id": "D1.compression",
+            "name_ru": "Поджатие снизу (D1)"
+          }
+        ],
+        "short": [
+          {
+            "id": "D1.false_breakout",
+            "name_ru": "Ложный пробой вверх с возвратом под уровень (D1)"
+          }
+        ]
+      },
+      "D1_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "D1_chosen_direction": null,
+      "reviewed_D1_direction": null,
+      "first_chop_utc": "2025-09-13T03:00:00+00:00",
+      "first_chop_known_at_ms": 1757732400000,
+      "first_raw_H1_close_quote_at_least_one_ATR": {
+        "hour": 5,
+        "cutoff_ms": 1757739600000,
+        "utc": "2025-09-13T05:00:00+00:00",
+        "price": 0.28431,
+        "distance_H1_ATR": 1.4130117550152963,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.2755,
+          "direction": "short",
+          "amount": 0.002850000000000019,
+          "fraction_of_level": 0.010235585497931491,
+          "in_frozen_H1_ATR": 0.7956448911222818,
+          "ATR_known_at_ms": 1757721600000,
+          "known_at_ms": 1757739600000
+        }
+      },
+      "first_H1_close_quote_matching_all_broad_conditions": {
+        "hour": 5,
+        "cutoff_ms": 1757739600000,
+        "utc": "2025-09-13T05:00:00+00:00",
+        "price": 0.28431,
+        "distance_H1_ATR": 1.4130117550152963,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.2755,
+          "direction": "short",
+          "amount": 0.002850000000000019,
+          "fraction_of_level": 0.010235585497931491,
+          "in_frozen_H1_ATR": 0.7956448911222818,
+          "ATR_known_at_ms": 1757721600000,
+          "known_at_ms": 1757739600000
+        }
+      },
+      "close_quote_semantics": "First sampled H1 CLOSE satisfying broad scan conditions; not first intrabar crossing, emitted trade, or fill.",
+      "opposite_breakout_direction": "long",
+      "original_caption_entry_type_ru": "Сразу после пробития уровня: дневка закрылась очень близко",
+      "latest_source_interpretation": "Original caption permits immediate upward breakout. An existing runtime full-H1 route is not the author's caption.",
+      "caption_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_190.jpg",
+          "sha256": "8340db5fa7f573878171ef783a00f766bc830f8e63a52b144e37e4d4c08f9a33",
+          "timeframe": "1H",
+          "quotes": [
+            "ТВХ: СРАЗУ ПОСЛЕ ПРОБИТИЯ УРОВНЯ Т.К. ЗАКРЫЛИСЬ ОЧЕНЬ БЛИЗКО К УРОВНЮ"
+          ],
+          "source_kind": "original_image_caption_viewed_in_this_review",
+          "transcription_normalization": "linebreaks collapsed; wording retained; casing may be normalized"
+        }
+      ],
+      "latest_author_override": null,
+      "historical_author_corrections": [],
+      "current_public_decision_at_this_quote": {
+        "action": "long",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "execution_signal": true
+      },
+      "current_decision_semantics": "Independent public prediction at this one H1 close; no consume_once replay and no first-session signal assertion.",
+      "limitations_ru": "Исходная подпись требует пробой; текущая ветка full-H1 не является исходной формулировкой автора. Время1ATR — закрытие H1, не первая внутрибараовая ТВХ и не исполненный ордер.",
+      "automatic_family_permission": null,
+      "action_supervision_created": false
+    },
+    {
+      "scenario_id": 201,
+      "market_symbol": "ADAUSDT",
+      "split": "train",
+      "level": 0.6270916196964715,
+      "source_caption_date": "29 октября 2025",
+      "original_D1_close_utc": "2025-10-30T00:00:00+00:00",
+      "D1_votes": {
+        "long": [
+          {
+            "id": "D1.false_breakout",
+            "name_ru": "Ложный пробой вниз с возвратом над уровнем (D1)"
+          }
+        ],
+        "short": [
+          {
+            "id": "D1.compression",
+            "name_ru": "Поджатие сверху (D1)"
+          }
+        ]
+      },
+      "D1_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "D1_chosen_direction": null,
+      "reviewed_D1_direction": null,
+      "first_chop_utc": "2025-10-30T06:00:00+00:00",
+      "first_chop_known_at_ms": 1761804000000,
+      "first_raw_H1_close_quote_at_least_one_ATR": {
+        "hour": 13,
+        "cutoff_ms": 1761829200000,
+        "utc": "2025-10-30T13:00:00+00:00",
+        "price": 0.6186,
+        "distance_H1_ATR": 1.3829999505653927,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.6397,
+          "direction": "long",
+          "amount": 0.008599999999999941,
+          "fraction_of_level": 0.013714104494272404,
+          "in_frozen_H1_ATR": 0.972850678733027,
+          "ATR_known_at_ms": 1761782400000,
+          "known_at_ms": 1761829200000
+        }
+      },
+      "first_H1_close_quote_matching_all_broad_conditions": {
+        "hour": 13,
+        "cutoff_ms": 1761829200000,
+        "utc": "2025-10-30T13:00:00+00:00",
+        "price": 0.6186,
+        "distance_H1_ATR": 1.3829999505653927,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.6397,
+          "direction": "long",
+          "amount": 0.008599999999999941,
+          "fraction_of_level": 0.013714104494272404,
+          "in_frozen_H1_ATR": 0.972850678733027,
+          "ATR_known_at_ms": 1761782400000,
+          "known_at_ms": 1761829200000
+        }
+      },
+      "close_quote_semantics": "First sampled H1 CLOSE satisfying broad scan conditions; not first intrabar crossing, emitted trade, or fill.",
+      "opposite_breakout_direction": "short",
+      "original_caption_entry_type_ru": "После прохождения 1 ATR на H1 вниз",
+      "latest_source_interpretation": "Explicit absence of reaction to lower LP; SHORT ATR continuation is captioned.",
+      "caption_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_201.jpg",
+          "sha256": "2cd9482fe856928cd006eef4e5b5e85c38f577ade568e40b194791a49609735d",
+          "timeframe": "1H",
+          "quotes": [
+            "отсутствие реакции на лп",
+            "твх: после того как будет пройден 1 атр на часовике"
+          ],
+          "source_kind": "original_image_caption_viewed_in_this_review",
+          "transcription_normalization": "linebreaks collapsed; wording retained; casing may be normalized"
+        }
+      ],
+      "latest_author_override": null,
+      "historical_author_corrections": [],
+      "current_public_decision_at_this_quote": {
+        "action": "wait",
+        "selected_setup": "learned_rejection_or_continuation_readiness",
+        "reason": "joint_model_entry_readiness",
+        "execution_signal": false
+      },
+      "current_decision_semantics": "Independent public prediction at this one H1 close; no consume_once replay and no first-session signal assertion.",
+      "limitations_ru": "Подпись1ATR подтверждает вариант входа, но не универсальный критерий отсутствия реакции. Время1ATR — закрытие H1, не первая внутрибараовая ТВХ и не исполненный ордер.",
+      "automatic_family_permission": null,
+      "action_supervision_created": false
+    },
+    {
+      "scenario_id": 202,
+      "market_symbol": "ADAUSDT",
+      "split": "train",
+      "level": 0.6270141582497469,
+      "source_caption_date": "9 июля 2025",
+      "original_D1_close_utc": "2025-07-10T00:00:00+00:00",
+      "D1_votes": {
+        "long": [
+          {
+            "id": "D1.compression",
+            "name_ru": "Поджатие снизу (D1)"
+          }
+        ],
+        "short": [
+          {
+            "id": "D1.false_breakout",
+            "name_ru": "Ложный пробой вверх с возвратом под уровень (D1)"
+          }
+        ]
+      },
+      "D1_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "D1_chosen_direction": null,
+      "reviewed_D1_direction": null,
+      "first_chop_utc": "2025-07-10T09:00:00+00:00",
+      "first_chop_known_at_ms": 1752138000000,
+      "first_raw_H1_close_quote_at_least_one_ATR": {
+        "hour": 17,
+        "cutoff_ms": 1752166800000,
+        "utc": "2025-07-10T17:00:00+00:00",
+        "price": 0.6389,
+        "distance_H1_ATR": 1.6835469901208344,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.6222,
+          "direction": "short",
+          "amount": 0.005099999999999993,
+          "fraction_of_level": 0.008133787623290964,
+          "in_frozen_H1_ATR": 0.6948228882833745,
+          "ATR_known_at_ms": 1752105600000,
+          "known_at_ms": 1752166800000
+        }
+      },
+      "first_H1_close_quote_matching_all_broad_conditions": {
+        "hour": 17,
+        "cutoff_ms": 1752166800000,
+        "utc": "2025-07-10T17:00:00+00:00",
+        "price": 0.6389,
+        "distance_H1_ATR": 1.6835469901208344,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.6222,
+          "direction": "short",
+          "amount": 0.005099999999999993,
+          "fraction_of_level": 0.008133787623290964,
+          "in_frozen_H1_ATR": 0.6948228882833745,
+          "ATR_known_at_ms": 1752105600000,
+          "known_at_ms": 1752166800000
+        }
+      },
+      "close_quote_semantics": "First sampled H1 CLOSE satisfying broad scan conditions; not first intrabar crossing, emitted trade, or fill.",
+      "opposite_breakout_direction": "long",
+      "original_caption_entry_type_ru": "После полного H1 над уровнем ИЛИ прохождения 1 ATR",
+      "latest_source_interpretation": "LP no-reaction plus adhesion; both entries explicitly allowed.",
+      "caption_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/visual_analysis/scenario_analysis.jsonl",
+          "sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+          "jsonl_scenario_id": 202,
+          "json_pointer_in_record": "/daily_pattern",
+          "quote": "Дневной рост к уровню и закрытие около него; лонг условен отсутствием реакции на ЛП.",
+          "source_kind": "stored_assistant_visual_transcription_not_chat_verbatim"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/visual_analysis/scenario_analysis.jsonl",
+          "sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+          "jsonl_scenario_id": 202,
+          "json_pointer_in_record": "/hourly_entry",
+          "quote": "Прилипание около линии без выраженного снижения; вход после закрепления выше либо прохождения часового ATR.",
+          "source_kind": "stored_assistant_visual_transcription_not_chat_verbatim"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/visual_analysis/scenario_analysis.jsonl",
+          "sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+          "jsonl_scenario_id": 202,
+          "json_pointer_in_record": "/annotations",
+          "quote": [
+            "Автор: если завтра не будет реакции на ЛП, берём в лонг.",
+            "Час: прилипание к уровню и отсутствие реакции на ЛП."
+          ],
+          "source_kind": "stored_assistant_visual_transcription_not_chat_verbatim"
+        }
+      ],
+      "latest_author_override": null,
+      "historical_author_corrections": [],
+      "current_public_decision_at_this_quote": {
+        "action": "wait",
+        "selected_setup": "learned_rejection_or_continuation_readiness",
+        "reason": "joint_model_entry_readiness",
+        "execution_signal": false
+      },
+      "current_decision_semantics": "Independent public prediction at this one H1 close; no consume_once replay and no first-session signal assertion.",
+      "limitations_ru": "Сохранить ИЛИ: полный H1 и ATR являются разрешёнными альтернативами. Время1ATR — закрытие H1, не первая внутрибараовая ТВХ и не исполненный ордер.",
+      "automatic_family_permission": null,
+      "action_supervision_created": false
+    },
+    {
+      "scenario_id": 219,
+      "market_symbol": "1000PEPEUSDT",
+      "split": "validation",
+      "level": 0.004585098120968155,
+      "source_caption_date": "30 января 2026",
+      "original_D1_close_utc": "2026-01-31T00:00:00+00:00",
+      "D1_votes": {
+        "long": [
+          {
+            "id": "D1.false_breakout",
+            "name_ru": "Ложный пробой вниз с возвратом над уровнем (D1)"
+          }
+        ],
+        "short": [
+          {
+            "id": "D1.compression",
+            "name_ru": "Поджатие сверху (D1)"
+          }
+        ]
+      },
+      "D1_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "D1_chosen_direction": null,
+      "reviewed_D1_direction": null,
+      "first_chop_utc": "2026-01-31T03:00:00+00:00",
+      "first_chop_known_at_ms": 1769828400000,
+      "first_raw_H1_close_quote_at_least_one_ATR": {
+        "hour": 7,
+        "cutoff_ms": 1769842800000,
+        "utc": "2026-01-31T07:00:00+00:00",
+        "price": 0.00449,
+        "distance_H1_ATR": 2.5564011012944907,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.004636,
+          "direction": "long",
+          "amount": 1.999999999999398e-06,
+          "fraction_of_level": 0.0004361956815827298,
+          "in_frozen_H1_ATR": 0.026178010471196403,
+          "ATR_known_at_ms": 1769817600000,
+          "known_at_ms": 1769842800000
+        }
+      },
+      "first_H1_close_quote_matching_all_broad_conditions": {
+        "hour": 7,
+        "cutoff_ms": 1769842800000,
+        "utc": "2026-01-31T07:00:00+00:00",
+        "price": 0.00449,
+        "distance_H1_ATR": 2.5564011012944907,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.004636,
+          "direction": "long",
+          "amount": 1.999999999999398e-06,
+          "fraction_of_level": 0.0004361956815827298,
+          "in_frozen_H1_ATR": 0.026178010471196403,
+          "ATR_known_at_ms": 1769817600000,
+          "known_at_ms": 1769842800000
+        }
+      },
+      "close_quote_semantics": "First sampled H1 CLOSE satisfying broad scan conditions; not first intrabar crossing, emitted trade, or fill.",
+      "opposite_breakout_direction": "short",
+      "original_caption_entry_type_ru": "После закрепления полного H1 под уровнем",
+      "latest_source_interpretation": "Post-D1 LP no-reaction/adhesion; original H1 explicitly asks for a bar below the level.",
+      "caption_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/policy_supervision_20261002/reviewed_caption_policy_labels.json",
+          "sha256": "b968610395af32a25fde2e8b2ddb5b357c0995d7f7f5906ff3bb6b7715582f03",
+          "json_record_scenario_id": 219,
+          "quotes": [
+            "закрытие дневки",
+            "1) прилипание к уровню после закрытия дневки",
+            "2) отсутствие реакции на лп",
+            "твх: после того как бар закрепится под уровнем"
+          ],
+          "source_kind": "prior_original_image_view_transcription",
+          "allowed_alternatives": [
+            {
+              "family": "full_H1",
+              "execution_policy": "at_confirmation",
+              "description": "Below-level H1 confirmation permits short entry after post-D1 sticking to the line without false-breakout reaction."
+            }
+          ],
+          "source_image": {
+            "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_219.jpg",
+            "sha256": "79f3ac558da4583039c65034c3e6301683db6b89babbd21ef85ca00db03763d3"
+          }
+        }
+      ],
+      "latest_author_override": null,
+      "historical_author_corrections": [],
+      "current_public_decision_at_this_quote": {
+        "action": "wait",
+        "selected_setup": "full_bar_confirmation",
+        "reason": "causal_full_bar_beyond_level",
+        "execution_signal": false
+      },
+      "current_decision_semantics": "Independent public prediction at this one H1 close; no consume_once replay and no first-session signal assertion.",
+      "limitations_ru": "Подпись выбирает полный H1; отсутствие ATR-подписи не является отрицательной меткой. Время1ATR — закрытие H1, не первая внутрибараовая ТВХ и не исполненный ордер.",
+      "automatic_family_permission": null,
+      "action_supervision_created": false
+    },
+    {
+      "scenario_id": 239,
+      "market_symbol": "ENAUSDT",
+      "split": "validation",
+      "level": 0.07881978016842392,
+      "source_caption_date": "9 июня 2026",
+      "original_D1_close_utc": "2026-06-10T00:00:00+00:00",
+      "D1_votes": {
+        "long": [
+          {
+            "id": "D1.false_breakout",
+            "name_ru": "Ложный пробой вниз с возвратом над уровнем (D1)"
+          }
+        ],
+        "short": [
+          {
+            "id": "D1.compression",
+            "name_ru": "Поджатие сверху (D1)"
+          }
+        ]
+      },
+      "D1_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "D1_chosen_direction": null,
+      "reviewed_D1_direction": null,
+      "first_chop_utc": "2026-06-10T07:00:00+00:00",
+      "first_chop_known_at_ms": 1781074800000,
+      "first_raw_H1_close_quote_at_least_one_ATR": {
+        "hour": 12,
+        "cutoff_ms": 1781092800000,
+        "utc": "2026-06-10T12:00:00+00:00",
+        "price": 0.07717,
+        "distance_H1_ATR": 1.0349938321354573,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.08027,
+          "direction": "long",
+          "amount": 0.0007700000000000068,
+          "fraction_of_level": 0.00976912138494491,
+          "in_frozen_H1_ATR": 0.4818523153942472,
+          "ATR_known_at_ms": 1781049600000,
+          "known_at_ms": 1781092800000
+        }
+      },
+      "first_H1_close_quote_matching_all_broad_conditions": {
+        "hour": 12,
+        "cutoff_ms": 1781092800000,
+        "utc": "2026-06-10T12:00:00+00:00",
+        "price": 0.07717,
+        "distance_H1_ATR": 1.0349938321354573,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.08027,
+          "direction": "long",
+          "amount": 0.0007700000000000068,
+          "fraction_of_level": 0.00976912138494491,
+          "in_frozen_H1_ATR": 0.4818523153942472,
+          "ATR_known_at_ms": 1781049600000,
+          "known_at_ms": 1781092800000
+        }
+      },
+      "close_quote_semantics": "First sampled H1 CLOSE satisfying broad scan conditions; not first intrabar crossing, emitted trade, or fill.",
+      "opposite_breakout_direction": "short",
+      "original_caption_entry_type_ru": "После прохождения 1 ATR на H1 вниз",
+      "latest_source_interpretation": "Post-D1 no LP reaction and adhesion; repeated crossings accompany ATR entry.",
+      "caption_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_239.jpg",
+          "sha256": "c00e0164f4b9ef51c22a225c46a98bf9908619e2eabaa0aaf9fba0e7bfc2d1b9",
+          "timeframe": "1H",
+          "quotes": [
+            "1) отсутствие реакции на ЛП после закрытия дневки",
+            "2) прилипание к уровню",
+            "3) твх: после того как будет пройден 1 атр на часовике"
+          ],
+          "source_kind": "original_image_caption_viewed_in_this_review",
+          "transcription_normalization": "linebreaks collapsed; wording retained; casing may be normalized"
+        }
+      ],
+      "latest_author_override": null,
+      "historical_author_corrections": [],
+      "current_public_decision_at_this_quote": {
+        "action": "short",
+        "selected_setup": "post_chop_full_bar_confirmation",
+        "reason": "closed_full_H1_ended_chop",
+        "execution_signal": true
+      },
+      "current_decision_semantics": "Independent public prediction at this one H1 close; no consume_once replay and no first-session signal assertion.",
+      "limitations_ru": "Подпись1ATR; текущий публичный сигнал в этом снимке приходит из full-H1. Нельзя считать это первым входом дня. Время1ATR — закрытие H1, не первая внутрибараовая ТВХ и не исполненный ордер.",
+      "automatic_family_permission": null,
+      "action_supervision_created": false
+    },
+    {
+      "scenario_id": 307,
+      "market_symbol": "TAOUSDT",
+      "split": "test",
+      "level": 298.5215256361096,
+      "source_caption_date": "19 апреля 2025",
+      "original_D1_close_utc": "2025-04-20T00:00:00+00:00",
+      "D1_votes": {
+        "long": [
+          {
+            "id": "D1.compression",
+            "name_ru": "Поджатие снизу (D1)"
+          }
+        ],
+        "short": [
+          {
+            "id": "D1.false_breakout",
+            "name_ru": "Ложный пробой вверх с возвратом под уровень (D1)"
+          }
+        ]
+      },
+      "D1_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "D1_chosen_direction": null,
+      "reviewed_D1_direction": "long",
+      "first_chop_utc": "2025-04-20T04:00:00+00:00",
+      "first_chop_known_at_ms": 1745121600000,
+      "first_raw_H1_close_quote_at_least_one_ATR": {
+        "hour": 7,
+        "cutoff_ms": 1745132400000,
+        "utc": "2025-04-20T07:00:00+00:00",
+        "price": 305.57,
+        "distance_H1_ATR": 1.0910951027694165,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 290.22,
+          "direction": "short",
+          "amount": 1.9300000000000068,
+          "fraction_of_level": 0.006465195418948212,
+          "in_frozen_H1_ATR": 0.3198541597613533,
+          "ATR_known_at_ms": 1745107200000,
+          "known_at_ms": 1745132400000
+        }
+      },
+      "first_H1_close_quote_matching_all_broad_conditions": {
+        "hour": 7,
+        "cutoff_ms": 1745132400000,
+        "utc": "2025-04-20T07:00:00+00:00",
+        "price": 305.57,
+        "distance_H1_ATR": 1.0910951027694165,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 290.22,
+          "direction": "short",
+          "amount": 1.9300000000000068,
+          "fraction_of_level": 0.006465195418948212,
+          "in_frozen_H1_ATR": 0.3198541597613533,
+          "ATR_known_at_ms": 1745107200000,
+          "known_at_ms": 1745132400000
+        }
+      },
+      "close_quote_semantics": "First sampled H1 CLOSE satisfying broad scan conditions; not first intrabar crossing, emitted trade, or fill.",
+      "opposite_breakout_direction": "long",
+      "original_caption_entry_type_ru": "После прохождения 1 ATR на H1 в ЛОНГ",
+      "latest_source_interpretation": "Latest D1 LONG applies across H1 families. Latest chop instruction removes invented06:00 arming; no universal wick ratio supplied.",
+      "caption_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/visual_analysis/scenario_analysis.jsonl",
+          "sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+          "jsonl_scenario_id": 307,
+          "json_pointer_in_record": "/daily_pattern",
+          "quote": "Зелёный дневной бар после длинного подъёма прокалывает средний синий уровень и закрывается под ним; автор перечисляет аргументы в обе стороны.",
+          "source_kind": "stored_assistant_visual_transcription_not_chat_verbatim"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/visual_analysis/scenario_analysis.jsonl",
+          "sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+          "jsonl_scenario_id": 307,
+          "json_pointer_in_record": "/hourly_entry",
+          "quote": "H1 после закрытия дневки быстро возвращается к линии после отката, дуга отмечает ретест; long после 1 ATR на часовике.",
+          "source_kind": "stored_assistant_visual_transcription_not_chat_verbatim"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/visual_analysis/scenario_analysis.jsonl",
+          "sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+          "jsonl_scenario_id": 307,
+          "json_pointer_in_record": "/annotations",
+          "quote": [
+            "Автор в лонг: «поджатие снизу», «закрытие возле уровня»",
+            "Автор в шорт: «ложный пробой», «длинное безоткатное движение»",
+            "Автор: «итог: принимаем решение на основе часовика»",
+            "H1: «нету реакции на ложный пробой», «ближний ретест через лп»",
+            "H1: «ТВХ В ЛОНГ: после того как будет пройден 1 атр на часовике»"
+          ],
+          "source_kind": "stored_assistant_visual_transcription_not_chat_verbatim"
+        }
+      ],
+      "latest_author_override": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/reaction_retest_resume_20261008/author_chop_ATR_instruction.json",
+          "sha256": "fa5304ffef21286cec3ef5bc8276710bc16eca293024e2bd5cc9911b7e7750e9",
+          "json_pointer": "/author_answer",
+          "quote": "у нас там начался распил, поэтому ждём прохождения 1 атр и заходим в сделку",
+          "source_value_substring_offsets": [
+            0,
+            75
+          ],
+          "source_kind": "saved_author_wording"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/author_307_D1_long_context.json",
+          "sha256": "ad3c515a6838d140f1552e1cf87a4a835d7cbb578ec1d451c204e9ed16ac2e67",
+          "json_pointer": "/author_quote",
+          "quote": "вспомни правило из базы данных, предпосылка в лонг на дневке не должна открывать шорт на часовике, поэтому в 307 шорт не открываем",
+          "source_value_substring_offsets": [
+            0,
+            130
+          ],
+          "source_kind": "saved_author_wording"
+        }
+      ],
+      "historical_author_corrections": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_h1_atr_corrections_20260928.json",
+          "sha256": "2817a3315287995e7fa70f2ececf7e0a08680728546405e579e5fc3ae5040513",
+          "json_pointer": "/instructions/7/author_text",
+          "quote": "твх после того как будет пройден 1атр(часовика) после пробития уровня в лонг",
+          "source_value_substring_offsets": [
+            0,
+            76
+          ],
+          "source_kind": "saved_author_wording",
+          "registry_group": "A10",
+          "source_applies_to_scenarios": [
+            307
+          ],
+          "scope": "individual_case_instruction"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_307_rejection.json",
+          "sha256": "0a89e4337b6936c812f7997be363d51c5a4844ff032f38c984501332f268878c",
+          "json_pointer": "/author_text",
+          "quote": "нет, его за шорт не берем т.к. там на картинке написано, что работают другие правила - там ближний ретест через лп (читай информацию в базе данных и у нас очень большой хвост для лп, такой ложный пробой опасно торговать в шорт",
+          "source_value_substring_offsets": [
+            0,
+            226
+          ],
+          "source_kind": "saved_author_wording",
+          "registry_group": "A25",
+          "source_applies_to_scenarios": [
+            307
+          ],
+          "scope": "individual_case_instruction"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_307_rejection.json",
+          "sha256": "0a89e4337b6936c812f7997be363d51c5a4844ff032f38c984501332f268878c",
+          "json_pointer": "/author_followup",
+          "quote": "это про 307 я напиал только что",
+          "source_value_substring_offsets": [
+            0,
+            31
+          ],
+          "source_kind": "saved_author_wording",
+          "registry_group": "A25",
+          "source_applies_to_scenarios": [
+            307
+          ],
+          "scope": "individual_case_instruction"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_h1_atr_corrections_20260928.json",
+          "sha256": "2817a3315287995e7fa70f2ececf7e0a08680728546405e579e5fc3ae5040513",
+          "json_pointer": "/instructions/7/author_text",
+          "quote": "твх после того как будет пройден 1атр(часовика) после пробития уровня в лонг",
+          "source_value_substring_offsets": [
+            0,
+            76
+          ],
+          "source_kind": "saved_author_wording",
+          "registry_group": "A25",
+          "source_applies_to_scenarios": [
+            307
+          ],
+          "scope": "individual_case_instruction"
+        }
+      ],
+      "current_public_decision_at_this_quote": {
+        "action": "long",
+        "selected_setup": "reviewed_chop_ATR",
+        "reason": "observed_one_H1_ATR_after_chop",
+        "execution_signal": true
+      },
+      "current_decision_semantics": "Independent public prediction at this one H1 close; no consume_once replay and no first-session signal assertion.",
+      "limitations_ru": "Автор отдельно выбрал D1ЛОНГ: H1ШОРТ запрещён. Реальный M1-сигнал06:01 не заменять H1-закрытием07:00. Время1ATR — закрытие H1, не первая внутрибараовая ТВХ и не исполненный ордер.",
+      "automatic_family_permission": null,
+      "action_supervision_created": false
+    },
+    {
+      "scenario_id": 311,
+      "market_symbol": "TAOUSDT",
+      "split": "test",
+      "level": 242.7397332305631,
+      "source_caption_date": "28 МАРТА 2025",
+      "original_D1_close_utc": "2025-03-29T00:00:00+00:00",
+      "D1_votes": {
+        "long": [
+          {
+            "id": "D1.false_breakout",
+            "name_ru": "Ложный пробой вниз с возвратом над уровнем (D1)"
+          }
+        ],
+        "short": [
+          {
+            "id": "D1.compression",
+            "name_ru": "Поджатие сверху (D1)"
+          }
+        ]
+      },
+      "D1_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "D1_chosen_direction": null,
+      "reviewed_D1_direction": null,
+      "first_chop_utc": "2025-03-29T02:00:00+00:00",
+      "first_chop_known_at_ms": 1743213600000,
+      "first_raw_H1_close_quote_at_least_one_ATR": {
+        "hour": 7,
+        "cutoff_ms": 1743231600000,
+        "utc": "2025-03-29T07:00:00+00:00",
+        "price": 236.76,
+        "distance_H1_ATR": 1.8331493655926157,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 244.27,
+          "direction": "long",
+          "amount": 1.0,
+          "fraction_of_level": 0.004119638703937123,
+          "in_frozen_H1_ATR": 0.27012425715829297,
+          "ATR_known_at_ms": 1743206400000,
+          "known_at_ms": 1743231600000
+        }
+      },
+      "first_H1_close_quote_matching_all_broad_conditions": {
+        "hour": 7,
+        "cutoff_ms": 1743231600000,
+        "utc": "2025-03-29T07:00:00+00:00",
+        "price": 236.76,
+        "distance_H1_ATR": 1.8331493655926157,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 244.27,
+          "direction": "long",
+          "amount": 1.0,
+          "fraction_of_level": 0.004119638703937123,
+          "in_frozen_H1_ATR": 0.27012425715829297,
+          "ATR_known_at_ms": 1743206400000,
+          "known_at_ms": 1743231600000
+        }
+      },
+      "close_quote_semantics": "First sampled H1 CLOSE satisfying broad scan conditions; not first intrabar crossing, emitted trade, or fill.",
+      "opposite_breakout_direction": "short",
+      "original_caption_entry_type_ru": "После окончания распила; автор уточнил: полный шестой H1, вход с начала седьмого",
+      "latest_source_interpretation": "Author explicitly resolves chop by the sixth full H1 without touching tails, entry at start of seventh.",
+      "caption_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_311.jpg",
+          "sha256": "9b9b67dfe3f48a88eb2789509a37858d7fcc33254fdf53ddfc9bcbac28b5dd79",
+          "timeframe": "1H",
+          "quotes": [
+            "ОТСУТСТВИЕ РЕАКЦИИ НА ЛП",
+            "ТВХ: ПОСЛЕ ТОГО КАК ЗАКОНЧИТСЯ РАСПИЛ УРОВНЯ"
+          ],
+          "source_kind": "original_image_caption_viewed_in_this_review",
+          "transcription_normalization": "linebreaks collapsed; wording retained; casing may be normalized"
+        }
+      ],
+      "latest_author_override": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_final_entry_corrections_20260929.json",
+          "sha256": "6384f97543eac7f6c9203b5b75b5d7616e796ce2e80a39facd64f97e35d16bd9",
+          "json_pointer": "/instructions/6/author_text",
+          "quote": "распил уровня заканчивается тогда - когда один из баров полностью закрепится над или под уровнем и его хвосты не будут касаться уровня. В данном случае это после закрытия дневки - это 6 бар, твх - начало открытия 7-го бара",
+          "source_value_substring_offsets": [
+            0,
+            222
+          ],
+          "source_kind": "saved_author_wording"
+        }
+      ],
+      "historical_author_corrections": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_final_entry_corrections_20260929.json",
+          "sha256": "6384f97543eac7f6c9203b5b75b5d7616e796ce2e80a39facd64f97e35d16bd9",
+          "json_pointer": "/instructions/6/author_text",
+          "quote": "распил уровня заканчивается тогда - когда один из баров полностью закрепится над или под уровнем и его хвосты не будут касаться уровня. В данном случае это после закрытия дневки - это 6 бар, твх - начало открытия 7-го бара",
+          "source_value_substring_offsets": [
+            0,
+            222
+          ],
+          "source_kind": "saved_author_wording",
+          "registry_group": "A11",
+          "source_applies_to_scenarios": [
+            311
+          ],
+          "scope": "individual_case_instruction"
+        }
+      ],
+      "current_public_decision_at_this_quote": {
+        "action": "wait",
+        "selected_setup": "full_bar_confirmation",
+        "reason": "causal_full_bar_beyond_level",
+        "execution_signal": false
+      },
+      "current_decision_semantics": "Independent public prediction at this one H1 close; no consume_once replay and no first-session signal assertion.",
+      "limitations_ru": "Прямой ответ автора про полный H1 сохраняет приоритет; наличие структурного ATR-совпадения не отменяет его. Время1ATR — закрытие H1, не первая внутрибараовая ТВХ и не исполненный ордер.",
+      "automatic_family_permission": null,
+      "action_supervision_created": false
+    },
+    {
+      "scenario_id": 329,
+      "market_symbol": "UNIUSDT",
+      "split": "train",
+      "level": 3.0881637955604737,
+      "source_caption_date": "27 мая 2026",
+      "original_D1_close_utc": "2026-05-28T00:00:00+00:00",
+      "D1_votes": {
+        "long": [
+          {
+            "id": "D1.false_breakout",
+            "name_ru": "Ложный пробой вниз с возвратом над уровнем (D1)"
+          }
+        ],
+        "short": [
+          {
+            "id": "D1.compression",
+            "name_ru": "Поджатие сверху (D1)"
+          }
+        ]
+      },
+      "D1_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "D1_chosen_direction": null,
+      "reviewed_D1_direction": null,
+      "first_chop_utc": "2026-05-28T02:00:00+00:00",
+      "first_chop_known_at_ms": 1779933600000,
+      "first_raw_H1_close_quote_at_least_one_ATR": {
+        "hour": 7,
+        "cutoff_ms": 1779951600000,
+        "utc": "2026-05-28T07:00:00+00:00",
+        "price": 3.037,
+        "distance_H1_ATR": 1.0232759112094723,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 3.089,
+          "direction": "long",
+          "amount": 0.02499999999999991,
+          "fraction_of_level": 0.008095425519831482,
+          "in_frozen_H1_ATR": 0.8741258741258723,
+          "ATR_known_at_ms": 1779926400000,
+          "known_at_ms": 1779951600000
+        }
+      },
+      "first_H1_close_quote_matching_all_broad_conditions": {
+        "hour": 7,
+        "cutoff_ms": 1779951600000,
+        "utc": "2026-05-28T07:00:00+00:00",
+        "price": 3.037,
+        "distance_H1_ATR": 1.0232759112094723,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 3.089,
+          "direction": "long",
+          "amount": 0.02499999999999991,
+          "fraction_of_level": 0.008095425519831482,
+          "in_frozen_H1_ATR": 0.8741258741258723,
+          "ATR_known_at_ms": 1779926400000,
+          "known_at_ms": 1779951600000
+        }
+      },
+      "close_quote_semantics": "First sampled H1 CLOSE satisfying broad scan conditions; not first intrabar crossing, emitted trade, or fill.",
+      "opposite_breakout_direction": "short",
+      "original_caption_entry_type_ru": "В ШОРТ после закрепления бара под уровнем",
+      "latest_source_interpretation": "No strong pullback and accumulation; no explicit no-reaction-to-LP label. Structural match is not a new caption.",
+      "caption_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_329.jpg",
+          "sha256": "cf46c22b1921f5da3dc98e66beb42eedafd40bad07c5a16a531f4fc31ebd7b95",
+          "timeframe": "1H",
+          "quotes": [
+            "после закрытия дневки видим на следующих 2-3 барах, что нету сильного отката.",
+            "твх в шорт: после того как бар закрепится под уровнем"
+          ],
+          "source_kind": "original_image_caption_viewed_in_this_review",
+          "transcription_normalization": "linebreaks collapsed; wording retained; casing may be normalized"
+        }
+      ],
+      "latest_author_override": null,
+      "historical_author_corrections": [],
+      "current_public_decision_at_this_quote": {
+        "action": "wait",
+        "selected_setup": "full_bar_confirmation",
+        "reason": "causal_full_bar_beyond_level",
+        "execution_signal": false
+      },
+      "current_decision_semantics": "Independent public prediction at this one H1 close; no consume_once replay and no first-session signal assertion.",
+      "limitations_ru": "Описаны отсутствие сильного отката и накопление; нет прямой подписи отсутствия реакции на D1ЛП. Время1ATR — закрытие H1, не первая внутрибараовая ТВХ и не исполненный ордер.",
+      "automatic_family_permission": null,
+      "action_supervision_created": false
+    },
+    {
+      "scenario_id": 376,
+      "market_symbol": "XLMUSDT",
+      "split": "validation",
+      "level": 0.18239803158013662,
+      "source_caption_date": "24 июня 2026",
+      "original_D1_close_utc": "2026-06-25T00:00:00+00:00",
+      "D1_votes": {
+        "long": [
+          {
+            "id": "D1.false_breakout",
+            "name_ru": "Ложный пробой вниз с возвратом над уровнем (D1)"
+          }
+        ],
+        "short": [
+          {
+            "id": "D1.compression",
+            "name_ru": "Поджатие сверху (D1)"
+          }
+        ]
+      },
+      "D1_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "D1_chosen_direction": null,
+      "reviewed_D1_direction": null,
+      "first_chop_utc": "2026-06-25T12:00:00+00:00",
+      "first_chop_known_at_ms": 1782388800000,
+      "first_raw_H1_close_quote_at_least_one_ATR": {
+        "hour": 14,
+        "cutoff_ms": 1782396000000,
+        "utc": "2026-06-25T14:00:00+00:00",
+        "price": 0.17453,
+        "distance_H1_ATR": 2.0970233422538933,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.18543,
+          "direction": "long",
+          "amount": 0.0046599999999999975,
+          "fraction_of_level": 0.02554852132794331,
+          "in_frozen_H1_ATR": 1.418137553256238,
+          "ATR_known_at_ms": 1782345600000,
+          "known_at_ms": 1782396000000
+        }
+      },
+      "first_H1_close_quote_matching_all_broad_conditions": {
+        "hour": 14,
+        "cutoff_ms": 1782396000000,
+        "utc": "2026-06-25T14:00:00+00:00",
+        "price": 0.17453,
+        "distance_H1_ATR": 2.0970233422538933,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.18543,
+          "direction": "long",
+          "amount": 0.0046599999999999975,
+          "fraction_of_level": 0.02554852132794331,
+          "in_frozen_H1_ATR": 1.418137553256238,
+          "ATR_known_at_ms": 1782345600000,
+          "known_at_ms": 1782396000000
+        }
+      },
+      "close_quote_semantics": "First sampled H1 CLOSE satisfying broad scan conditions; not first intrabar crossing, emitted trade, or fill.",
+      "opposite_breakout_direction": "short",
+      "original_caption_entry_type_ru": "В ШОРТ после прохождения 1 ATR; предыдущий ЛОНГ пропущен из-за расстояния",
+      "latest_source_interpretation": "Some LONG reaction occurred but was too far in the caption; SHORT after ATR. Does not mean literally zero reaction.",
+      "caption_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_376.jpg",
+          "sha256": "d982302d8cac28ca945c8a27a2996cdbb1be3cc05ecc825193a540ad731fa93d",
+          "timeframe": "1H",
+          "quotes": [
+            "ТВХ: ПОСЛЕ ПРОХОЖДЕНИЯ 1 АТР НА ЧАСОВИКЕ"
+          ],
+          "source_kind": "original_image_caption_viewed_in_this_review",
+          "transcription_normalization": "linebreaks collapsed; wording retained; casing may be normalized"
+        }
+      ],
+      "latest_author_override": null,
+      "historical_author_corrections": [],
+      "current_public_decision_at_this_quote": {
+        "action": "wait",
+        "selected_setup": "learned_rejection_or_continuation_readiness",
+        "reason": "joint_model_entry_readiness",
+        "execution_signal": false
+      },
+      "current_decision_semantics": "Independent public prediction at this one H1 close; no consume_once replay and no first-session signal assertion.",
+      "limitations_ru": "В подписи небольшая реакция в ЛОНГ была; её пропустили из-за расстояния. Не подменять это буквальным отсутствием реакции. Время1ATR — закрытие H1, не первая внутрибараовая ТВХ и не исполненный ордер.",
+      "automatic_family_permission": null,
+      "action_supervision_created": false
+    },
+    {
+      "scenario_id": 387,
+      "market_symbol": "XLMUSDT",
+      "split": "validation",
+      "level": 0.30555555092812275,
+      "source_caption_date": "10 июля 2025",
+      "original_D1_close_utc": "2025-07-11T00:00:00+00:00",
+      "D1_votes": {
+        "long": [
+          {
+            "id": "D1.compression",
+            "name_ru": "Поджатие снизу (D1)"
+          }
+        ],
+        "short": [
+          {
+            "id": "D1.false_breakout",
+            "name_ru": "Ложный пробой вверх с возвратом под уровень (D1)"
+          }
+        ]
+      },
+      "D1_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "D1_chosen_direction": null,
+      "reviewed_D1_direction": null,
+      "first_chop_utc": "2025-07-11T04:00:00+00:00",
+      "first_chop_known_at_ms": 1752206400000,
+      "first_raw_H1_close_quote_at_least_one_ATR": {
+        "hour": 10,
+        "cutoff_ms": 1752228000000,
+        "utc": "2025-07-11T10:00:00+00:00",
+        "price": 0.31128,
+        "distance_H1_ATR": 1.5769832153931762,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.30285,
+          "direction": "short",
+          "amount": 0.005330000000000001,
+          "fraction_of_level": 0.01744363662780848,
+          "in_frozen_H1_ATR": 1.3638689866939575,
+          "ATR_known_at_ms": 1752192000000,
+          "known_at_ms": 1752228000000
+        }
+      },
+      "first_H1_close_quote_matching_all_broad_conditions": {
+        "hour": 10,
+        "cutoff_ms": 1752228000000,
+        "utc": "2025-07-11T10:00:00+00:00",
+        "price": 0.31128,
+        "distance_H1_ATR": 1.5769832153931762,
+        "original_LP_return_lost": true,
+        "D1_votes_allow_opposite": true,
+        "first_chop_already_observed": true,
+        "prior_ATR_or_reviewed_zone_obligation": false,
+        "broad_geometry_matches": true,
+        "not_authorized_entry": true,
+        "signal_D1_extreme_updated": false,
+        "reaction_from_D1_close": {
+          "anchor": "signal_D1_close",
+          "anchor_price": 0.30285,
+          "direction": "short",
+          "amount": 0.005330000000000001,
+          "fraction_of_level": 0.01744363662780848,
+          "in_frozen_H1_ATR": 1.3638689866939575,
+          "ATR_known_at_ms": 1752192000000,
+          "known_at_ms": 1752228000000
+        }
+      },
+      "close_quote_semantics": "First sampled H1 CLOSE satisfying broad scan conditions; not first intrabar crossing, emitted trade, or fill.",
+      "opposite_breakout_direction": "long",
+      "original_caption_entry_type_ru": "После прохождения 1 ATR на H1",
+      "latest_source_interpretation": "No pullback after PN is captioned, not an explicit absence-of-LP-reaction label.",
+      "caption_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_387.jpg",
+          "sha256": "9ac657da048b4969e966f2b520ba0a26f8373be884a4090e08c2ea64ea94f934",
+          "timeframe": "1H",
+          "quotes": [
+            "твх: после как будет пройдено 1 атр на часовике"
+          ],
+          "source_kind": "original_image_caption_viewed_in_this_review",
+          "transcription_normalization": "linebreaks collapsed; wording retained; casing may be normalized"
+        }
+      ],
+      "latest_author_override": null,
+      "historical_author_corrections": [],
+      "current_public_decision_at_this_quote": {
+        "action": "wait",
+        "selected_setup": "learned_rejection_or_continuation_readiness",
+        "reason": "joint_model_entry_readiness",
+        "execution_signal": false
+      },
+      "current_decision_semantics": "Independent public prediction at this one H1 close; no consume_once replay and no first-session signal assertion.",
+      "limitations_ru": "Подпись1ATR есть; описано отсутствие отката после ПН, но не явно отсутствие реакции на D1ЛП. Время1ATR — закрытие H1, не первая внутрибараовая ТВХ и не исполненный ордер.",
+      "automatic_family_permission": null,
+      "action_supervision_created": false
+    }
+  ],
+  "case_count": 13,
+  "excluded_scenario_ids": [
+    260
+  ],
+  "baseline_ATR_caption_comparisons": [
+    201,
+    239,
+    376
+  ],
+  "source_scope": "Only 13 non-quarantined structural candidates from the frozen404-case scan, not all source-confirmed nearby retests.",
+  "unknown_is_not_negative": true,
+  "no_trade_or_fill_count_produced": true,
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/scan_verification.json": "4c663ca0c758e67eb00411b0080391729966ea8cbc7161b7e1e437dfb924231a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/LP_context_measurements.json": "3271321513bff8a2120744e324c035384ce8b47b39353627a8735cfcce02f63e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/broad_geometry_matches.json": "4e22d65ff04fedd91a73229daf8ddc449455cfa3aca1df75a6755e12332255b4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/scan_lp_contexts.py": "7a25c618902d04baa66a57ed2aa024ff6c3ea3f0512555e49201a38667effcac",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/context_label_inventory.json": "25d0840ef32e0bacfa82ebce74b10f9d0b3a9defc6a4d6fe218c01ea41e03022",
+    "knowledge_bot/scenario_reviewed_chop_atr.py": "3e7e45ce228ef8dba409983ee706b8c3f86e0ecbc23c44abbac6dc699492d5da",
+    "knowledge_bot/scenario_breakout_state.py": "5dabd90b3a84b66b2e63a6cd2e8d066300a3a9ac4396adff7517c8057e7dca38",
+    "knowledge_bot/prepare_market_training.py": "f13f4649560c1d63f1bd6312df447194f0e817b65148d725d8f8d6543c36c853",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/market_v2/cases.jsonl": "e644575264c74bb021461b50119ef0304f88847de6dac0870968de3da40e8ccf",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ETHUSDT_1h_1751846400000_1754179200000.json": "fb594863d24342e462f808823fe4e15de4533f978dd3920d9dc97be6f8b4067b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ETHUSDT_1d_1704067200000_1790467200000.json": "41ef483701fe357c03d74bb32d14598043baa65d940f3bd1fcff7216b1fc0ee9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ETHUSDT_1h_1749772800000_1752969600000.json": "685451a4213c19ccf2dd0547b7724ff65f975b76025156db2fb695707ddbd394",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_DOGEUSDT_1h_1771977600000_1775174400000.json": "21d9a81ee3e1e3a583dd5080adeb91bd641f8d20a2bd1fda896d8f3fea9dc603",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_DOGEUSDT_1d_1704067200000_1790467200000.json": "a356b8f58b44efb8fd7dbf9f4e7ce1a126fb5516cbb36ed63d4662f41bffc6fa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_DOGEUSDT_1h_1753920000000_1758844800000.json": "4a11d79f3cde42ad9e84434cec76617e2e8f5795e1aae7fdd4bc903f1f023de0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ADAUSDT_1h_1759881600000_1762473600000.json": "b17dd425cbcdc1928f05c69652e2699e229a78cdab454e0478131213d61d05ad",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ADAUSDT_1d_1704067200000_1790467200000.json": "584c7dd97df75c466ddab0928ffd749aad1106d5190509209d4974bcbac5113c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ADAUSDT_1h_1749168000000_1752537600000.json": "e91c259fa6d541529d08f1887e44ace0126243ec8fa274b99e3389cf5fed684f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_1000PEPEUSDT_1h_1766793600000_1772582400000.json": "a87bf8a1a0df04374f402cae5f69aa9817d5cebf685494156c22eedb7b828afd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_1000PEPEUSDT_1d_1704067200000_1790467200000.json": "00a5cbf222c1227ca6d36d49d97a166c86c8b7f330fed88e882f52d2b53c1753",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ENAUSDT_1h_1778976000000_1782864000000.json": "a7b6ac0cff096c27baad1c99cf69c38e743128fb5ebd024db9ba52dcb75b9f56",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ENAUSDT_1d_1704067200000_1790467200000.json": "c3de55f6154a9b3220be9b6817eb2b65f5dd4ed9a5738230d587562965526149",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_TAOUSDT_1h_1742947200000_1745971200000.json": "91d2d3bd7f82ce9568f46c039bc657e396871f6ea40e672a918136fd28e2d5c9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_TAOUSDT_1d_1704067200000_1790467200000.json": "cd5e033a13f419572db615def126c6db17b8337e67777fe03dcfc9c4d0931e5c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_TAOUSDT_1h_1741651200000_1745366400000.json": "fda525b2c238a12beccf1eca5228b687cc0ae324b0bd9471b5105e236a39506a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_UNIUSDT_1h_1777593600000_1780876800000.json": "a33cc371a848cae135bdd146aa2fba5a0c86be55fb0828ec88edb5e3df625bfb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_UNIUSDT_1d_1704067200000_1790467200000.json": "cb182ed806c265a973ccc5b6e4c7e0059c3e31bc59f0c62cd616fdfc92f2d94f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_XLMUSDT_1h_1780617600000_1783987200000.json": "55b3972389cc9fae33f207bcbf5be8f04e6c0c3b43979f28465b9063b2cc8398",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_XLMUSDT_1d_1704067200000_1790467200000.json": "c5839a59f3a722780650e0ba23fd4fbe44b4eb78a9197bd1c88651b91e65b689",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_XLMUSDT_1h_1750377600000_1752624000000.json": "ba204b9c8b825c87dfe6dee33631e7e2ce07dcd247486e0373a5a1d60e2252db"
+  },
+  "reproduction_script_sha256": "6f8be55a57a34c5935dc9d4d9f38c3ecec9fc4ebcb0172c1f579c4c456a8f250"
+}

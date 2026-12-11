@@ -1,0 +1,2283 @@
+{
+  "schema": "intraday_accumulation_label_candidate_inventory_v1",
+  "created_date": "2026-10-05",
+  "purpose": "Source-bound candidate mining beyond known 273 positive and 145 negative, without fitting or generalizing an accumulation detector.",
+  "existing_author_anchor_ids": {
+    "positive": [
+      273
+    ],
+    "negative": [
+      145
+    ]
+  },
+  "test_policy": "TEST cases were excluded from evidence output and all fitting; no thresholds were fitted.",
+  "source_metadata": {
+    "visual_analysis_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+    "hourly_alignment_path": "training/market_hourly_alignment.jsonl",
+    "hourly_alignment_sha256": "86d3d2bf99c36cc0e15d9ad1f7c53e9f9487381ab471b8afdf6e3c0131818c76"
+  },
+  "summary": {
+    "non_test_candidate_cases": 60,
+    "split_counts": {
+      "train": 49,
+      "validation": 11
+    },
+    "focused_visual_inspections": [
+      12,
+      24,
+      127,
+      247,
+      274,
+      327
+    ],
+    "additional_signal_D1_PN_candidates": [
+      327
+    ],
+    "additional_explicit_signal_D1_PN_validation_positive_labels_found": 0,
+    "additional_accepted_binary_labels": 0
+  },
+  "interpretation_limits": [
+    "A daily accumulation/channel annotation is not an H1 accumulation label.",
+    "Long uninterrupted D1 movement is not proof of absence of accumulation inside the D1.",
+    "Author PN labels may refer to H1 approach bars or earlier D1 bars, not the current signal D1.",
+    "Full-image accumulation after the signal D1 close cannot confirm a prerequisite at that earlier close.",
+    "All additional cases remain candidates, not definitive training labels.",
+    "Body/ATR values use the existing prepared-case prior-TR convention."
+  ],
+  "candidate_cases": [
+    {
+      "scenario_id": 1,
+      "split": "train",
+      "market_symbol": "BTCUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1778457600000,
+      "signal_daily_open_utc": "2026-05-11T00:00:00Z",
+      "signal_daily_close_utc": "2026-05-12T00:00:00Z",
+      "prepared_decision_utc": "2026-05-12T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.24127835272668338,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 1,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "annotations": [
+          "Автор: ложный пробой двумя барами, накопление, уровень излома тренда."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_1.jpg": "de67c1bf8dd2a57fbc48a8f0fcb672c41210843542b0d7522883ad57488a1707",
+        "images/1H_1.jpg": "0c0e76e527439a0a99d218ec9a3b98b7a9b61b028b8340f3c7760b89e4af5b01"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_BTCUSDT_1h_1776816000000_1780012800000.json",
+      "source_hourly_cache_sha256": "ccb5cbfb0c8ea9ea608556a845d20539ec491023981b94006f749fe9099950fd",
+      "source_review_file": "training/anchor_reviews_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 2,
+      "split": "train",
+      "market_symbol": "BTCUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1778198400000,
+      "signal_daily_open_utc": "2026-05-08T00:00:00Z",
+      "signal_daily_close_utc": "2026-05-09T00:00:00Z",
+      "prepared_decision_utc": "2026-05-09T10:00:00Z",
+      "signal_D1_body_prior_ATR": 0.09418462070972304,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 2,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "annotations": [
+          "Автор: ложный пробой, накопление.",
+          "Час: отсутствие импульса после пробоя, выкупной бар, возвращение над уровнем."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_2.jpg": "3dfbb688b85611cf683a686e89eb9ed59288a57b58d6befb39b2641e3f4fda20",
+        "images/1H_2.jpg": "23587d7b6571b4dd1b981d5a9cec81ad168ec70e3d19e59017957ee90290367e"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_BTCUSDT_1h_1776124800000_1779062400000.json",
+      "source_hourly_cache_sha256": "9c7e73dc574db9fabb537518e406104dd27f52714ac727b70cc0b8edf0a47dee",
+      "source_review_file": "training/anchor_reviews_expansion_20260927.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 3,
+      "split": "train",
+      "market_symbol": "BTCUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1777766400000,
+      "signal_daily_open_utc": "2026-05-03T00:00:00Z",
+      "signal_daily_close_utc": "2026-05-04T00:00:00Z",
+      "prepared_decision_utc": "2026-05-04T14:00:00Z",
+      "signal_D1_body_prior_ATR": 0.05965963240300078,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 3,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Первый ТВХ над линией после накопления; повторный ТВХ после возврата из глубокого ухода под уровень.",
+        "annotations": [
+          "Автор: поджатие, накопление, обновление лоев.",
+          "Час: сложный ложный пробой, повторный ТВХ; отмечено закрытие дневки."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_3.jpg": "ab41adc343a0922ea11503c748a7a2538faa2d00c20afe82c4231791f735d029",
+        "images/1H_3.jpg": "c9135e4a8babae303100f2ce1d81c9a016e5e27e483034cd238ea0151892f55a"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_BTCUSDT_1h_1775865600000_1779062400000.json",
+      "source_hourly_cache_sha256": "7ea0ab1c46533005277a6e5c12bffd83816c24406c4a8bcc1614a09a06f216b8",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 6,
+      "split": "train",
+      "market_symbol": "BTCUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1775865600000,
+      "signal_daily_open_utc": "2026-04-11T00:00:00Z",
+      "signal_daily_close_utc": "2026-04-12T00:00:00Z",
+      "prepared_decision_utc": "2026-04-12T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.04003021619563371,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 6,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "annotations": [
+          "Автор: ложный пробой; отсутствие пробоя несмотря на накопление и поджатие.",
+          "Час: не обновили лои после ЛП."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_6.jpg": "337831a3741a88eed4b27c3a235143b975b1d6a3e262319646fa02b6dd477b45",
+        "images/1H_6.jpg": "fbff480757d6698e12e00fdcd03272e798568464b4d37189dbab4dc0f0ab2cb5"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_BTCUSDT_1h_1774396800000_1776816000000.json",
+      "source_hourly_cache_sha256": "626b0da4a996c51d712ad94b0a9acb681a61a2f398ec9438141c7aa0cc120146",
+      "source_review_file": "training/anchor_reviews_expansion_20260927.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 9,
+      "split": "train",
+      "market_symbol": "BTCUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1772928000000,
+      "signal_daily_open_utc": "2026-03-08T00:00:00Z",
+      "signal_daily_close_utc": "2026-03-09T00:00:00Z",
+      "prepared_decision_utc": "2026-03-09T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.3584079093836164,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 9,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Возврат от нижней границы накопления между синими линиями.",
+        "annotations": [
+          "Автор: ложный пробой, накопление в канале.",
+          "Час: большой объем у ЛП; подход ПН баром; визуально высокий красный столбец объема."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_9.jpg": "76eda8a9a6f0001bc98c97ba06bb157d9b35f4a48fb44acef1307233268737e9",
+        "images/1H_9.jpg": "3735cdc2228bc7e982e6b488cfbd99e4f3ecb2a4f623f4876456f116e2dc2c6e"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_BTCUSDT_1h_1770422400000_1774742400000.json",
+      "source_hourly_cache_sha256": "589f7faadfdd1c89db1621c28f6c7e4cf277525237313b3c5886c14ec1ca48e6",
+      "source_review_file": "training/anchor_reviews_expansion_20260927.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 11,
+      "split": "train",
+      "market_symbol": "ETHUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1780704000000,
+      "signal_daily_open_utc": "2026-06-06T00:00:00Z",
+      "signal_daily_close_utc": "2026-06-07T00:00:00Z",
+      "prepared_decision_utc": "2026-06-07T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.14151932818113677,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 11,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "После двух отмеченных тестов и накопления выше линии вход сразу после закрытия дневки."
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_11.jpg": "28b0623cf1692e4acc738619720d12162ce0262d363a5996175402c48ff126cd",
+        "images/1H_11.jpg": "e430676a3e889ed776bdf27b4536d03e6ea0ba93cb69434f9975e57a41392513"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_ETHUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "41ef483701fe357c03d74bb32d14598043baa65d940f3bd1fcff7216b1fc0ee9",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ETHUSDT_1h_1778371200000_1781481600000.json",
+      "source_hourly_cache_sha256": "5b8486670d74dc709ddaddd35345b7b4a0eb8383a9f48cff6d42018b37a4ca43",
+      "source_review_file": "training/anchor_reviews_expansion_20260927.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 12,
+      "split": "train",
+      "market_symbol": "ETHUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1778889600000,
+      "signal_daily_open_utc": "2026-05-16T00:00:00Z",
+      "signal_daily_close_utc": "2026-05-17T00:00:00Z",
+      "prepared_decision_utc": "2026-05-17T23:00:00Z",
+      "signal_D1_body_prior_ATR": 0.6049204336586765,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 12,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Стрелка у выхода из второго накопления перед пересечением синей линии вниз.",
+        "annotations": [
+          "Автор: пробой уровня, поджатие сверху, последние 6 баров с понижающимися хаями, закругление сверху.",
+          "Час: два накопления обведены овалом и прямоугольником."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_12.jpg": "6f387866d210028d5a75c8c5eb382ecbbeea40869d1db8bbdd7c92aca75936f8",
+        "images/1H_12.jpg": "c1fab8a620ba42c69b156ee180052bccd3cf515bac5037162ac4022f28ab97cd"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_ETHUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "41ef483701fe357c03d74bb32d14598043baa65d940f3bd1fcff7216b1fc0ee9",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ETHUSDT_1h_1776297600000_1780358400000.json",
+      "source_hourly_cache_sha256": "09975db85d991db2d91b6311969eb20fe8c43c874206cd7b60b264779a55dab5",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false,
+      "focused_visual_review": {
+        "image_verified": true,
+        "polarity": "positive_candidate",
+        "caption_source": "H1 author labels two accumulation regions",
+        "within_D1_status": "Both annotated regions overlap the signal D1; the later rectangle extends well after its close. Use only closed in-D1 bars; do not use whole pictured rectangles.",
+        "numeric_PN_applicable": false,
+        "horizontal_annotation_envelopes_px": [
+          [
+            171,
+            304
+          ],
+          [
+            339,
+            597
+          ]
+        ],
+        "horizontal_envelope_market_mapping": [
+          {
+            "x_min": 171,
+            "x_max": 304,
+            "first_detected_stem_open_utc": "2026-05-15T13:00:00Z",
+            "last_detected_stem_close_utc": "2026-05-16T07:00:00Z",
+            "detected_stems": 18,
+            "detected_stems_closed_inside_signal_D1": 7,
+            "caveat": "Horizontal envelope only: includes stems not contained vertically in box and transition bars; not exact accumulation span labels."
+          },
+          {
+            "x_min": 339,
+            "x_max": 597,
+            "first_detected_stem_open_utc": "2026-05-16T12:00:00Z",
+            "last_detected_stem_close_utc": "2026-05-17T22:00:00Z",
+            "detected_stems": 34,
+            "detected_stems_closed_inside_signal_D1": 12,
+            "caveat": "Horizontal envelope only: includes stems not contained vertically in box and transition bars; not exact accumulation span labels."
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": 22,
+      "split": "train",
+      "market_symbol": "ETHUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1771891200000,
+      "signal_daily_open_utc": "2026-02-24T00:00:00Z",
+      "signal_daily_close_utc": "2026-02-25T00:00:00Z",
+      "prepared_decision_utc": "2026-02-25T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.04202136002623696,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 22,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "annotations": [
+          "Автор: ЛП, выкупной бар.",
+          "Час: первый ЛП и сработал стоп; ЛП двумя барами; отсутствие импульса, накопление возле уровня."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_22.jpg": "877bc8a993250e1c0a9582d1150188cdf5223177e819dd76e945d729884a8de6",
+        "images/1H_22.jpg": "c7233033fcb18d1147c60f21bd5cc6bac1c7a29d47b357b7f822bbd4bdc01d63"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_ETHUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "41ef483701fe357c03d74bb32d14598043baa65d940f3bd1fcff7216b1fc0ee9",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ETHUSDT_1h_1769904000000_1773532800000.json",
+      "source_hourly_cache_sha256": "e1e953ec354e28f239ed2fcddd89afcd2f5ec87f62c00da7df5dbe9f2070b346",
+      "source_review_file": "training/anchor_reviews_expansion_20260927.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 24,
+      "split": "train",
+      "market_symbol": "ETHUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1769299200000,
+      "signal_daily_open_utc": "2026-01-25T00:00:00Z",
+      "signal_daily_close_utc": "2026-01-26T00:00:00Z",
+      "prepared_decision_utc": "2026-01-26T00:00:00Z",
+      "signal_D1_body_prior_ATR": 1.0460215289380688,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 24,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "annotations": [
+          "Автор: ЛП, подход ПН баром, закрытие дня более 50% ATR.",
+          "Час: подход ПН барами и без накопления."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_24.jpg": "e4ca1fdc2366eda47a3e694784f9a73c5aa9e173acbedbad9b4ee3e2137f4fc5",
+        "images/1H_24.jpg": "a493ee20a0c405a4f548e911b25d5a2c7feeace58e4652957248f36cd091c582"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_ETHUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "41ef483701fe357c03d74bb32d14598043baa65d940f3bd1fcff7216b1fc0ee9",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ETHUSDT_1h_1767398400000_1770422400000.json",
+      "source_hourly_cache_sha256": "2b206ab2b547bddc805f6e5f338a9ee21386fbb102018d951033192371e723aa",
+      "source_review_file": "training/anchor_reviews_expansion_20260927.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false,
+      "focused_visual_review": {
+        "image_verified": true,
+        "polarity": "explicit_negative_candidate",
+        "caption_source": "H1 author explicitly says approach by PN bars without accumulation",
+        "within_D1_status": "Negative approach occurs before the labelled D1 close at x348; exact approach start is not labelled.",
+        "numeric_PN_applicable": false,
+        "H1_PN_approach_is_not_signal_D1_PN": true
+      }
+    },
+    {
+      "scenario_id": 27,
+      "split": "train",
+      "market_symbol": "ETHUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1764547200000,
+      "signal_daily_open_utc": "2025-12-01T00:00:00Z",
+      "signal_daily_close_utc": "2025-12-02T00:00:00Z",
+      "prepared_decision_utc": "2025-12-02T00:00:00Z",
+      "signal_D1_body_prior_ATR": 1.1487703047904192,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 27,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "ТВХ при возврате над линию после многобарного накопления ниже."
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_27.jpg": "225927c859dae28dde2dbdce4573176a8f06abb2405a46756143d00dfcf19239",
+        "images/1H_27.jpg": "7697182772d2cc76cc13cbcf195fce56071bfe95aa4d3a1021d5379b9a088247"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_ETHUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "41ef483701fe357c03d74bb32d14598043baa65d940f3bd1fcff7216b1fc0ee9",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ETHUSDT_1h_1763078400000_1766448000000.json",
+      "source_hourly_cache_sha256": "d3caba8b9da62d1567d4fa6440a2fe46fc0eeffe6159f98118b8dddfe63ee292",
+      "source_review_file": "training/user_scope.json",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 33,
+      "split": "train",
+      "market_symbol": "ETHUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1755043200000,
+      "signal_daily_open_utc": "2025-08-13T00:00:00Z",
+      "signal_daily_close_utc": "2025-08-14T00:00:00Z",
+      "prepared_decision_utc": "2025-08-14T02:00:00Z",
+      "signal_D1_body_prior_ATR": 0.7056949498212316,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 33,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Вход отложен из-за накопления у линии до полного закрепления часового бара под ней."
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_33.jpg": "e14d4e61bb5a01615ba4526ca611dd7a1d6173270d8b65427c04ef67cf1ce4bd",
+        "images/1H_33.jpg": "8522d2c1a2128646d7139dc37b52972d8e92bf69f3b9e420c9b48ff3553442f6"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_ETHUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "41ef483701fe357c03d74bb32d14598043baa65d940f3bd1fcff7216b1fc0ee9",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ETHUSDT_1h_1754352000000_1757030400000.json",
+      "source_hourly_cache_sha256": "517cf4147c60d22b63c57620163b697e53c6292171f9dba6fff01b0e9d41cdb1",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 38,
+      "split": "train",
+      "market_symbol": "ETHUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1752019200000,
+      "signal_daily_open_utc": "2025-07-09T00:00:00Z",
+      "signal_daily_close_utc": "2025-07-10T00:00:00Z",
+      "prepared_decision_utc": "2025-07-10T18:00:00Z",
+      "signal_D1_body_prior_ATR": 1.4815131261627545,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 38,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "annotations": [
+          "Автор: за пробой закрытие на хаях, поджатие, закругление; за разворот ПН и ЛП.",
+          "Час: прилипание, проторговка, закрепление бара над уровнем."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_38.jpg": "ac2d9dfce1ed369beb1b342c69f928e045141c17fd3cdd3d5f88e573252b021a",
+        "images/1H_38.jpg": "4ee89b25881c7c10fe4aefdd3eb3282e6741a03f09260f060865232b57d9549d"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_ETHUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "41ef483701fe357c03d74bb32d14598043baa65d940f3bd1fcff7216b1fc0ee9",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ETHUSDT_1h_1749772800000_1752969600000.json",
+      "source_hourly_cache_sha256": "685451a4213c19ccf2dd0547b7724ff65f975b76025156db2fb695707ddbd394",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 39,
+      "split": "train",
+      "market_symbol": "ETHUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1751328000000,
+      "signal_daily_open_utc": "2025-07-01T00:00:00Z",
+      "signal_daily_close_utc": "2025-07-02T00:00:00Z",
+      "prepared_decision_utc": "2025-07-02T01:00:00Z",
+      "signal_D1_body_prior_ATR": 0.6075606930186204,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 39,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Возврат к средней линии после более раннего пробоя и накопления; отскок через нижний прокол.",
+        "annotations": [
+          "Автор: подход ПН баром, накопление после пробоя; на следующий день откат и лонг через ЛП.",
+          "Час: подходили заряженными барами, сделали ЛП и пошли в лонг."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_39.jpg": "13a79abe68c5d9e693f61803018025a99bce45cc88df8be2f5f85506e247189c",
+        "images/1H_39.jpg": "6be07df10c5a32f6578dfd11244bcbdbde3be41e6bd09cdfd64af1648e3f5da2"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_ETHUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "41ef483701fe357c03d74bb32d14598043baa65d940f3bd1fcff7216b1fc0ee9",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ETHUSDT_1h_1748995200000_1752451200000.json",
+      "source_hourly_cache_sha256": "816a02aa740fb900c89201a55da7f5db388665bf6151ef3809d92f25de2b66bf",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 44,
+      "split": "train",
+      "market_symbol": "ETHUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1743033600000,
+      "signal_daily_open_utc": "2025-03-27T00:00:00Z",
+      "signal_daily_close_utc": "2025-03-28T00:00:00Z",
+      "prepared_decision_utc": "2025-03-28T04:00:00Z",
+      "signal_D1_body_prior_ATR": 0.07117184996579252,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 44,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Часовое накопление над линией с понижением максимумов; стрелка на пробойном красном баре.",
+        "annotations": [
+          "Автор: поджатие сверху; после ПН нет отката; хороший запас хода с открытия дня.",
+          "Час: накопление возле уровня, поджатие сверху."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_44.jpg": "1e75211a07965f696f5147d26f75e14fea4b1b6d84f6193ba896816a27b5e754",
+        "images/1H_44.jpg": "fd69d41cc5a116c57ac49165eac62d43beaa28d5cf2bb692f8a6ef57cd1c1bba"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_ETHUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "41ef483701fe357c03d74bb32d14598043baa65d940f3bd1fcff7216b1fc0ee9",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ETHUSDT_1h_1741219200000_1744156800000.json",
+      "source_hourly_cache_sha256": "513778dd51db144c0435f6dc551375187a1b9a6660c252caacb3eba6ecce06fe",
+      "source_review_file": "training/user_scope.json",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 58,
+      "split": "train",
+      "market_symbol": "BTCUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1754438400000,
+      "signal_daily_open_utc": "2025-08-06T00:00:00Z",
+      "signal_daily_close_utc": "2025-08-07T00:00:00Z",
+      "prepared_decision_utc": "2025-08-07T10:00:00Z",
+      "signal_D1_body_prior_ATR": 0.3353986598038246,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 58,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Два накопления в прямоугольниках; после отката/закругления цена пробивает нижнюю линию.",
+        "annotations": [
+          "Автор: поджатие снизу, закрытие возле уровня, расстояние <50% ATR; итог пробой.",
+          "Час: поджатие снизу, накопление."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_58.jpg": "25881aaf7eb31536889f3522e79eb3b24503b634874ea75c4ac725e587f9f525",
+        "images/1H_58.jpg": "f5f43e7d55b8e05bad3ef265bde3a67fdd0ccda7030fd54f4639ee313fd3f981"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_BTCUSDT_1h_1752364800000_1755907200000.json",
+      "source_hourly_cache_sha256": "5c98fb98a189244e8d7e52c19abed16350955cdfb2d8a282414d2e8deb97514e",
+      "source_review_file": "training/user_scope.json",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 61,
+      "split": "train",
+      "market_symbol": "BTCUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1749340800000,
+      "signal_daily_open_utc": "2025-06-08T00:00:00Z",
+      "signal_daily_close_utc": "2025-06-09T00:00:00Z",
+      "prepared_decision_utc": "2025-06-09T09:00:00Z",
+      "signal_D1_body_prior_ATR": 0.061975143631271004,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 61,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Два накопления выделены прямоугольниками, V-формация, закругление; ТВХ сразу после пробоя вверх.",
+        "annotations": [
+          "Автор: поджатие, после ПН нет отката.",
+          "Час: накопление, V-формация, поджатие и закругление перед пробоем."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_61.jpg": "cbc61e1cee46b6e5b071ba8969e4765d09b2362c27723da8d665e45a001a575f",
+        "images/1H_61.jpg": "beb7f96f9c7d707806cce79c2178c2ab5a4e8969ce15d83f0c59ae9689284d3d"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_BTCUSDT_1h_1747440000000_1751328000000.json",
+      "source_hourly_cache_sha256": "c794a964b5a9fa073a85cf091530b84bbe27227b77ba9e63597af74c3fe56ec2",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 65,
+      "split": "train",
+      "market_symbol": "BTCUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1746576000000,
+      "signal_daily_open_utc": "2025-05-07T00:00:00Z",
+      "signal_daily_close_utc": "2025-05-08T00:00:00Z",
+      "prepared_decision_utc": "2025-05-08T01:00:00Z",
+      "signal_D1_body_prior_ATR": 0.08402043860484561,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 65,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Два накопления ниже линии, отсутствие реакции на ЛП; вход сразу за уровнем после указанного ЛП.",
+        "annotations": [
+          "Автор: после ПН нет отката, закрытие возле уровня, не обновляет лои.",
+          "Час: отсутствие реакции на ЛП, накопление перед пробоем, после ПН нет отката."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_65.jpg": "41e8175073be8aec5a166b009467dee9d2439a143e9d8ec1da6916f210bcd4ba",
+        "images/1H_65.jpg": "c3ba38b1c9b0e705206d2421097eaecb97a4c6e8aab9581e2514c8396d17cf11"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_BTCUSDT_1h_1745107200000_1747612800000.json",
+      "source_hourly_cache_sha256": "2fdff7e2752a7b1000f94b6758f2f3b25af571e5e9bcd65a846bb5ef34cb8afb",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 68,
+      "split": "train",
+      "market_symbol": "BTCUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1738454400000,
+      "signal_daily_open_utc": "2025-02-02T00:00:00Z",
+      "signal_daily_close_utc": "2025-02-03T00:00:00Z",
+      "prepared_decision_utc": "2025-02-03T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.6311851412010479,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 68,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Вход сразу после закрытия дневки; до него накопление и понижающиеся хаи, помеченные черными штрихами.",
+        "annotations": [
+          "Автор: «поджатие снизу», закрытие за уровнем, итог пробой в шорт; тейк взяли до выкупа хвоста.",
+          "Час: не обновляют хаи, накопление в прямоугольнике."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_68.jpg": "dbcc8f368a0fc4dee125820b8f172af7e81aa5546ddc776be1b2b8a1e8d6cd9c",
+        "images/1H_68.jpg": "c250af382cc8aee463291f8d40113677d521a6dfe08993842c477a2bef8cee56"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_BTCUSDT_1h_1736640000000_1739836800000.json",
+      "source_hourly_cache_sha256": "a32bab2e57e619dc5544b55e23a442fb7d8104f120b171bc1a0b18399e8ef506",
+      "source_review_file": "training/user_scope.json",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 69,
+      "split": "train",
+      "market_symbol": "SOLUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1780704000000,
+      "signal_daily_open_utc": "2026-06-06T00:00:00Z",
+      "signal_daily_close_utc": "2026-06-07T00:00:00Z",
+      "prepared_decision_utc": "2026-06-07T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.3486590038314191,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 69,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "После нескольких тестов/накопления у нижней линии ТВХ сразу после закрытия дневки."
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_69.jpg": "a0ff88f94d2058af6278265c59a11145a12cb27457ffd3cd2cb39699df9e0b9e",
+        "images/1H_69.jpg": "8d5c5922c7614b7dcf1b935dd3097e4139c77d42aa655e03fd259a9002036024"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_SOLUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "ea784aa71d878e5f713c1995daee8d690e0344150cb95a99599ec71a37305069",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_SOLUSDT_1h_1777248000000_1781913600000.json",
+      "source_hourly_cache_sha256": "56ed8720adcd3fba7ab18ae8de389cda62076899194dd813a47f7bce8694bedc",
+      "source_review_file": "training/user_scope.json",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 70,
+      "split": "train",
+      "market_symbol": "SOLUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1780272000000,
+      "signal_daily_open_utc": "2026-06-01T00:00:00Z",
+      "signal_daily_close_utc": "2026-06-02T00:00:00Z",
+      "prepared_decision_utc": "2026-06-02T18:00:00Z",
+      "signal_D1_body_prior_ATR": 0.4002907681124276,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 70,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Накопление выше единственной линии, затем пробой вниз.",
+        "annotations": [
+          "Автор: накопление возле уровня, большая вероятность пробоя.",
+          "Час: не обновляет хаи (черные черточки), поджатие сверху, накопление."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_70.jpg": "1bec5ac411507b9d8f56a7c8a81d96f0344c9a2e3e16b378d002aabb933f3ba4",
+        "images/1H_70.jpg": "fab839a9c2616bb0bb3a8f83109f3721802b647d74d39b687a3c422968416100"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_SOLUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "ea784aa71d878e5f713c1995daee8d690e0344150cb95a99599ec71a37305069",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_SOLUSDT_1h_1777680000000_1781049600000.json",
+      "source_hourly_cache_sha256": "b0aa31eede0461094083c870cf0c580ba2c864ec743ef61d3e319475f4e440dd",
+      "source_review_file": "training/anchor_reviews_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 83,
+      "split": "train",
+      "market_symbol": "SOLUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1740268800000,
+      "signal_daily_open_utc": "2025-02-23T00:00:00Z",
+      "signal_daily_close_utc": "2025-02-24T00:00:00Z",
+      "prepared_decision_utc": "2025-02-24T04:00:00Z",
+      "signal_D1_body_prior_ATR": 0.3594665337155681,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 83,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Накопление и близкий повторный тест верхней рабочей линии, затем пробой вниз.",
+        "annotations": [
+          "Автор: «поджатие снизу», ближний ретест, накопление возле уровня; стрелка пробоя."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_83.jpg": "219c3975fe62b5368eb9c85ebf7402cc2e813ba92496314c18a2c6665a778fd3",
+        "images/1H_83.jpg": "e4913ac08925dde808decc696e4c0f4733faaef45e7858d471228b1f6231dd70"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_SOLUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "ea784aa71d878e5f713c1995daee8d690e0344150cb95a99599ec71a37305069",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_SOLUSDT_1h_1738368000000_1741824000000.json",
+      "source_hourly_cache_sha256": "a0cef78a14455d6dad35c5ddb1f4b7cd683b65ded0cde42f6b800e14427470ea",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 94,
+      "split": "train",
+      "market_symbol": "HYPEUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1768953600000,
+      "signal_daily_open_utc": "2026-01-21T00:00:00Z",
+      "signal_daily_close_utc": "2026-01-22T00:00:00Z",
+      "prepared_decision_utc": "2026-01-22T17:00:00Z",
+      "signal_D1_body_prior_ATR": 0.34055562940316325,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 94,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "annotations": [
+          "Автор: ЛП, подход ПН, долгое безоткатное движение вниз.",
+          "Час: на закрытии около 3% от уровня; хороший вариант около 0.7–1%, ТВХ после зеленого бара."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_94.jpg": "786fcf737b63d5d65efb0f8694f0f344ecd783243c6b5f07e5a77286b8fb705b",
+        "images/1H_94.jpg": "5dbd6cf44379d72b099138ca96644da868639dca2e8c44b7deb915b7c2953797"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_HYPEUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "d3dd027aa7ede30152d55192ac36b0399eac0af651c792d55fd6f3cda846bb14",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_HYPEUSDT_1h_1767139200000_1769731200000.json",
+      "source_hourly_cache_sha256": "bc7a4f72c0ceada8e4589242c04a9975a7838f8659762a53755d641ede31a49d",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 103,
+      "split": "train",
+      "market_symbol": "HYPEUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1749427200000,
+      "signal_daily_open_utc": "2025-06-09T00:00:00Z",
+      "signal_daily_close_utc": "2025-06-10T00:00:00Z",
+      "prepared_decision_utc": "2025-06-10T03:00:00Z",
+      "signal_D1_body_prior_ATR": 1.2419923933464716,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 103,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Накопление перед линией выделено прямоугольником; после дневки ТВХ после закрытия отмеченного бара над линией.",
+        "annotations": [
+          "Автор: поджатие снизу, закрытие на уровне; одновременно подпись «пробой в шорт».",
+          "Час: накопление; ТВХ сразу после закрытия этого бара."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_103.jpg": "183d143d15aef549bfe6534a730202364177641aac3fa6f716afe2636e96e3d7",
+        "images/1H_103.jpg": "1f3b66074c6d60c56ec9b3f5e752dc822815a9b193e17e006155b1cb9d902391"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_HYPEUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "d3dd027aa7ede30152d55192ac36b0399eac0af651c792d55fd6f3cda846bb14",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_HYPEUSDT_1h_1747699200000_1750464000000.json",
+      "source_hourly_cache_sha256": "c5a609344b928c66fd339c37d343a5a9ca5da78156f69517473d368021de590f",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 108,
+      "split": "train",
+      "market_symbol": "XRPUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1771027200000,
+      "signal_daily_open_utc": "2026-02-14T00:00:00Z",
+      "signal_daily_close_utc": "2026-02-15T00:00:00Z",
+      "prepared_decision_utc": "2026-02-15T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.6880154328430185,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 108,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Вход сразу за уровнем после ступенчатого роста; две базы выделены прямоугольниками.",
+        "annotations": [
+          "Автор: накопление, закругление возле уровня, поджатие снизу.",
+          "Автор: тейк 2%, возможен повторный вход на красном баре с ЛП."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_108.jpg": "8dd20707f4c43e9028d4aaaf6bf0b361442752ffa723a97f03c84f6a76a3afe5",
+        "images/1H_108.jpg": "1c099a091ed3df41156c2b433c8398a6e251156f82f24cec61000ebca728f186"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_XRPUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "b532f8d094bd2c1cd0a2f2db534ee2af6d8b525c92da4e6b4791ac031831f7f5",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_XRPUSDT_1h_1770076800000_1772755200000.json",
+      "source_hourly_cache_sha256": "295f2866fe843ccad6df6088eb521a46b7f628a018e3e88b10ccf72d68801f01",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 110,
+      "split": "train",
+      "market_symbol": "XRPUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1767225600000,
+      "signal_daily_open_utc": "2026-01-01T00:00:00Z",
+      "signal_daily_close_utc": "2026-01-02T00:00:00Z",
+      "prepared_decision_utc": "2026-01-02T09:00:00Z",
+      "signal_D1_body_prior_ATR": 0.5679758308157111,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 110,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Прямоугольником выделено накопление под уровнем; вход сразу после пробития вверх.",
+        "annotations": [
+          "Автор: отсутствие реакции на ЛП, прилипание к уровню, нет верхнего хвоста, закрытие рядом.",
+          "На часе отмечены закрытие дневки и последующий пробой базы."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_110.jpg": "1e3abcd7af3b458631363058ce568beb5568ef5410d83954b921ea6b323591f3",
+        "images/1H_110.jpg": "3193e00a26dd776b84426b4680ae2cda5286b46f5a5d818d0d66f8c44550454a"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_XRPUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "b532f8d094bd2c1cd0a2f2db534ee2af6d8b525c92da4e6b4791ac031831f7f5",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_XRPUSDT_1h_1764979200000_1767916800000.json",
+      "source_hourly_cache_sha256": "5061ad616fba405f79712dc99adb234dfba83d16936809054cebafd4bbd51881",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 127,
+      "split": "train",
+      "market_symbol": "XRPUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1736812800000,
+      "signal_daily_open_utc": "2025-01-14T00:00:00Z",
+      "signal_daily_close_utc": "2025-01-15T00:00:00Z",
+      "prepared_decision_utc": "2025-01-15T01:00:00Z",
+      "signal_D1_body_prior_ATR": 0.8936566337160314,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 127,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Подход с тремя выделенными прямоугольниками накопления; вход сразу после пробоя линии вверх.",
+        "annotations": [
+          "Автор: выкупной бар и закрытие возле уровня.",
+          "Часовая подпись: подход к уровню с накоплением."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_127.jpg": "1d86d0abff0ab438e27e5868c892c61997fa7c9270bae34906bb1a796bbac459",
+        "images/1H_127.jpg": "8c8c94ded62a0549cec04b610269ef335e7699c1999f48b4f30b649bc270abb8"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_XRPUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "b532f8d094bd2c1cd0a2f2db534ee2af6d8b525c92da4e6b4791ac031831f7f5",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_XRPUSDT_1h_1735516800000_1737763200000.json",
+      "source_hourly_cache_sha256": "3124c62be3ae8efc870cb446ad0942a5d157cbc986e5ed26b50cbf8cf16802ee",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false,
+      "focused_visual_review": {
+        "image_verified": true,
+        "polarity": "positive_candidate",
+        "caption_source": "H1 author explicitly labels approach with accumulation in rectangles",
+        "within_D1_status": "Middle rectangle is fully before D1 close; first and last horizontal envelopes overlap D1 boundaries. No independent D1-close marker; use prepared market alignment.",
+        "numeric_PN_applicable": false,
+        "horizontal_annotation_envelopes_px": [
+          [
+            528,
+            638
+          ],
+          [
+            617,
+            733
+          ],
+          [
+            678,
+            780
+          ]
+        ],
+        "horizontal_envelope_market_mapping": [
+          {
+            "x_min": 528,
+            "x_max": 638,
+            "first_detected_stem_open_utc": "2025-01-13T20:00:00Z",
+            "last_detected_stem_close_utc": "2025-01-14T09:00:00Z",
+            "detected_stems": 13,
+            "detected_stems_closed_inside_signal_D1": 9,
+            "caveat": "Horizontal envelope only: includes stems not contained vertically in box and transition bars; not exact accumulation span labels."
+          },
+          {
+            "x_min": 617,
+            "x_max": 733,
+            "first_detected_stem_open_utc": "2025-01-14T07:00:00Z",
+            "last_detected_stem_close_utc": "2025-01-14T21:00:00Z",
+            "detected_stems": 14,
+            "detected_stems_closed_inside_signal_D1": 14,
+            "caveat": "Horizontal envelope only: includes stems not contained vertically in box and transition bars; not exact accumulation span labels."
+          },
+          {
+            "x_min": 678,
+            "x_max": 780,
+            "first_detected_stem_open_utc": "2025-01-14T14:00:00Z",
+            "last_detected_stem_close_utc": "2025-01-15T03:00:00Z",
+            "detected_stems": 13,
+            "detected_stems_closed_inside_signal_D1": 10,
+            "caveat": "Horizontal envelope only: includes stems not contained vertically in box and transition bars; not exact accumulation span labels."
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": 131,
+      "split": "train",
+      "market_symbol": "ZECUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1775433600000,
+      "signal_daily_open_utc": "2026-04-06T00:00:00Z",
+      "signal_daily_close_utc": "2026-04-07T00:00:00Z",
+      "prepared_decision_utc": "2026-04-07T04:00:00Z",
+      "signal_D1_body_prior_ATR": 0.35253947930004315,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 131,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "annotations": [
+          "Автор: отсутствие реакции на ЛП на часе и после закрытия дневки; прилипание, накопление у уровня.",
+          "ТВХ: как будет пройден 1 ATR на часовике."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_131.jpg": "0c9ad1b5b921eea4034d83dc4983de863b0c39ad1cc0cea205298c20a0ace033",
+        "images/1H_131.jpg": "0f270a324621054cb5443959b4a93089eb1936e2d20d7534f3470aedc69b0af2"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_ZECUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "4188e08d90d4729c97738d579962511672d64290d454f12bf78dfc3f40d55dab",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ZECUSDT_1h_1773100800000_1776038400000.json",
+      "source_hourly_cache_sha256": "8e7f48796aaf0aaf289458231c572f152dcb8fce00e776d02a8b6e670977dd23",
+      "source_review_file": "training/anchor_reviews_market_001_153.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 185,
+      "split": "train",
+      "market_symbol": "DOGEUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1773532800000,
+      "signal_daily_open_utc": "2026-03-15T00:00:00Z",
+      "signal_daily_close_utc": "2026-03-16T00:00:00Z",
+      "prepared_decision_utc": "2026-03-16T03:00:00Z",
+      "signal_D1_body_prior_ATR": 0.22346498893161074,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 185,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "После роста нет заметного отката; накопление у линии, вход при прохождении 1 часового ATR.",
+        "annotations": [
+          "Автор: если завтра не будет реакции на ЛП, берём в лонг.",
+          "Час: нет отката после сильного роста, накопление возле уровня."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_185.jpg": "ce03818669f4ea999934af37472c260a05d67a556115d77112bfa441a9648afe",
+        "images/1H_185.jpg": "4f2c74ae23a450015340e7cc31b6a3086ea2801239a5306c2b4c41fcae03d9b0"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_DOGEUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "a356b8f58b44efb8fd7dbf9f4e7ce1a126fb5516cbb36ed63d4662f41bffc6fa",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_DOGEUSDT_1h_1771977600000_1775174400000.json",
+      "source_hourly_cache_sha256": "21d9a81ee3e1e3a583dd5080adeb91bd641f8d20a2bd1fda896d8f3fea9dc603",
+      "source_review_file": "training/user_scope.json",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 191,
+      "split": "train",
+      "market_symbol": "DOGEUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1748476800000,
+      "signal_daily_open_utc": "2025-05-29T00:00:00Z",
+      "signal_daily_close_utc": "2025-05-30T00:00:00Z",
+      "prepared_decision_utc": "2025-05-30T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.396589479569492,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 191,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Дневное накопление в прямоугольнике над поддержкой, поджатие сверху и закрытие на линии.",
+        "annotations": [
+          "Автор: накопление возле уровня, закрытие на уровне, поджатие сверху.",
+          "На часе за отмеченным закрытием следует резкое снижение."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_191.jpg": "7a95a376256531c578d3c987afe0d76165f7127da27f08898e2a6204b955727b",
+        "images/1H_191.jpg": "f5af1b3bb45d59aec907dde809c9440d00fd526586b605b192f8b6f49b6bc814"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_DOGEUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "a356b8f58b44efb8fd7dbf9f4e7ce1a126fb5516cbb36ed63d4662f41bffc6fa",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_DOGEUSDT_1h_1746489600000_1748995200000.json",
+      "source_hourly_cache_sha256": "efdf95a21ff8fa38b1f7e39ca0d49b7d9f16cd640e859074c98f5d26453c2321",
+      "source_review_file": "training/anchor_reviews_154_305.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 200,
+      "split": "train",
+      "market_symbol": "ADAUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1767484800000,
+      "signal_daily_open_utc": "2026-01-04T00:00:00Z",
+      "signal_daily_close_utc": "2026-01-05T00:00:00Z",
+      "prepared_decision_utc": "2026-01-05T15:00:00Z",
+      "signal_D1_body_prior_ATR": 0.5269065698250257,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 200,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Прямоугольником отмечено накопление под линией; вход после заявленного 1 часового ATR вверх.",
+        "annotations": [
+          "Автор: после ПН бара нет отката.",
+          "На часе отмечены накопление и закрытие дневки."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_200.jpg": "20640da7f7f0c329a612d1b2106c75cd3654e2cd0b9e50422691956e07630740",
+        "images/1H_200.jpg": "c9f09de946eab356aa8240ab736240d9296bce8b49dfde68768530e4934b6cda"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_ADAUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "584c7dd97df75c466ddab0928ffd749aad1106d5190509209d4974bcbac5113c",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ADAUSDT_1h_1765411200000_1770076800000.json",
+      "source_hourly_cache_sha256": "8c8c165cbd82549e962acb0550f54662191e0d14662fec4ad9bbbeec796c17a9",
+      "source_review_file": "training/user_scope.json",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 207,
+      "split": "train",
+      "market_symbol": "AAVEUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1777852800000,
+      "signal_daily_open_utc": "2026-05-04T00:00:00Z",
+      "signal_daily_close_utc": "2026-05-05T00:00:00Z",
+      "prepared_decision_utc": "2026-05-05T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.05291700903862048,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 207,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Накопление между синими линиями; сигнальный дневной бар прокалывает нижнюю границу и возвращается выше.",
+        "annotations": [
+          "Автор: ложный пробой и накопление в канале.",
+          "Стрелка закрытия дневки находится над нижней синей линией."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_207.jpg": "63c9e43bccef289a9f6e9180a5154c0c1a20454766d2a3d885f96c202cf5eb4e",
+        "images/1H_207.jpg": "d4d0bbc4dc3ecea60d1fe906d5c2ff63c33a86e8bf4606835c9ee1fbaa9e5986"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_AAVEUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "69824f2fb0723ca1441af45f7dfb8fb8e74762e4f06fc11f8d61d55428a0c88c",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_AAVEUSDT_1h_1775865600000_1779753600000.json",
+      "source_hourly_cache_sha256": "7927bd4b3572bff3521e908086a54beb0b2e431d04f2695b25b4748dd408dbf4",
+      "source_review_file": "training/anchor_reviews_expansion_20260927.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 208,
+      "split": "train",
+      "market_symbol": "AAVEUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1777248000000,
+      "signal_daily_open_utc": "2026-04-27T00:00:00Z",
+      "signal_daily_close_utc": "2026-04-28T00:00:00Z",
+      "prepared_decision_utc": "2026-04-28T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.13794845881758316,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 208,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Накопление в диапазоне; дневной растущий бар прокалывает среднюю линию и закрывается ниже.",
+        "annotations": [
+          "Автор: ложный пробой и накопление в канале."
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_208.jpg": "82321a867e9ef9774986312573ef4552c7ac71205e1bf98939cbedc47ce2621f",
+        "images/1H_208.jpg": "8adad32b90902c36cdce69c7023d0589c9da0133e1b01548ed32398783c96bc6"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_AAVEUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "69824f2fb0723ca1441af45f7dfb8fb8e74762e4f06fc11f8d61d55428a0c88c",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_AAVEUSDT_1h_1775088000000_1779148800000.json",
+      "source_hourly_cache_sha256": "e8196eeef1fb041538ae24e085d68eb0f1d43cc6c14a1299fe4c2d26dbdb2209",
+      "source_review_file": "training/anchor_reviews_expansion_20260927.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 220,
+      "split": "validation",
+      "market_symbol": "1000PEPEUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1756684800000,
+      "signal_daily_open_utc": "2025-09-01T00:00:00Z",
+      "signal_daily_close_utc": "2025-09-02T00:00:00Z",
+      "prepared_decision_utc": "2025-09-02T01:00:00Z",
+      "signal_D1_body_prior_ATR": 0.25419757907067614,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 220,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "annotations": [
+          "Автор: «накопление в канале», «ложный пробой»",
+          "H1: стрелки закрытия дневки и ТВХ"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_220.jpg": "595fcb9e7189088fd83f5507a33892177c69e81eef597aad994fb7506731e14c",
+        "images/1H_220.jpg": "66fe2fe70e0611d8df3acb41af034be32e423a299c640dd301fdaf7753b7a192"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_1000PEPEUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "00a5cbf222c1227ca6d36d49d97a166c86c8b7f330fed88e882f52d2b53c1753",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_1000PEPEUSDT_1h_1754265600000_1760140800000.json",
+      "source_hourly_cache_sha256": "f5d9572ca08638829ec305c9d294db25dc61aa5ea0ebdc993a4821abc007e8b5",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 223,
+      "split": "train",
+      "market_symbol": "NEARUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1775088000000,
+      "signal_daily_open_utc": "2026-04-02T00:00:00Z",
+      "signal_daily_close_utc": "2026-04-03T00:00:00Z",
+      "prepared_decision_utc": "2026-04-03T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.48958206409163185,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 223,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "После снижения и короткой базы красный дневной бар касается/слегка прокалывает нижний синий уровень и закрывается выше."
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_223.jpg": "08dd19eafe2158ff4b137eb13da99ac17ed7f6a40dcded2617be412f66b5b443",
+        "images/1H_223.jpg": "2cf0d34a46feca9f702f91b45f9e3eb307b9ef930247a8e9933b9445759d81be"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_NEARUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "5e7b92e7d63ecad887c9e7044ec3c7e9d7505d8902e8f1036e3b6708b509e02d",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_NEARUSDT_1h_1773273600000_1776729600000.json",
+      "source_hourly_cache_sha256": "a0e8ea39dfbeb2195948a17ddbde0d770144ed55045b00f76ec79dfb3db6761d",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 230,
+      "split": "train",
+      "market_symbol": "NEARUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1764374400000,
+      "signal_daily_open_utc": "2025-11-29T00:00:00Z",
+      "signal_daily_close_utc": "2025-11-30T00:00:00Z",
+      "prepared_decision_utc": "2025-11-30T23:00:00Z",
+      "signal_D1_body_prior_ATR": 0.14842862552063626,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 230,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "После закрытия дневки продолжительная база над линией; ТВХ при пробое вниз после прохождения 1 ATR на H1."
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_230.jpg": "fee270e3b763054f4a9487abf404aee47a5226dbb58a79ec7996f0b25132f5b5",
+        "images/1H_230.jpg": "d886ed465a908c8978d9c339eeb4612729d61d26d3b0c7f7c2477437d388db4e"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_NEARUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "5e7b92e7d63ecad887c9e7044ec3c7e9d7505d8902e8f1036e3b6708b509e02d",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_NEARUSDT_1h_1763164800000_1765238400000.json",
+      "source_hourly_cache_sha256": "046e9f83cfac52de908a2256da0f958ff8b5dce608ac79495dd15ecc91624e41",
+      "source_review_file": "training/anchor_reviews_resume_20260927.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 235,
+      "split": "train",
+      "market_symbol": "SUIUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1773446400000,
+      "signal_daily_open_utc": "2026-03-14T00:00:00Z",
+      "signal_daily_close_utc": "2026-03-15T00:00:00Z",
+      "prepared_decision_utc": "2026-03-15T22:00:00Z",
+      "signal_D1_body_prior_ATR": 0.07468198604841997,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 235,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "После закрытия дневки база у линии; ТВХ на пробое вверх после авторского условия 1 ATR H1."
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_235.jpg": "fc2ef7df3c7553a636c68aaab2dcba1135640b85c03dac5b55d1edab2f8b5045",
+        "images/1H_235.jpg": "cf110787793918456a26f60a61fd2def45c0be13d645a36bcf0ef275a079403d"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_SUIUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "4596930b7d205a5ccb42b22bdb2fcc129fec95b443b80e21a4f9ffc6b4168613",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_SUIUSDT_1h_1771372800000_1774396800000.json",
+      "source_hourly_cache_sha256": "80c43e49b2e8517c9cdb67b93f7be97a09c83b5fa5aef24f423ec099826a896b",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 244,
+      "split": "validation",
+      "market_symbol": "ENAUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1762214400000,
+      "signal_daily_open_utc": "2025-11-04T00:00:00Z",
+      "signal_daily_close_utc": "2025-11-05T00:00:00Z",
+      "prepared_decision_utc": "2025-11-05T01:00:00Z",
+      "signal_D1_body_prior_ATR": 0.3544303797468355,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 244,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "annotations": [
+          "Автор: «длинное безоткатное движение», «уровень отката»",
+          "H1: «очень хорошие выкупные бары»",
+          "H1: «ТВХ, когда до уровня останется менее 1%»"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_244.jpg": "c0609b4d6ffd7b531d04b6c00fefff79549e566f172c4ff800889229ef4604ab",
+        "images/1H_244.jpg": "c39f7a89c446a19ef81c8a9da5f4596271bc3f69c6f25aa3dbb2cd1a757a9a3e"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_ENAUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "c3de55f6154a9b3220be9b6817eb2b65f5dd4ed9a5738230d587562965526149",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ENAUSDT_1h_1760313600000_1764028800000.json",
+      "source_hourly_cache_sha256": "e7281563e197d195b2e3f9e94e0383cdb1e71d479ea962c3b244d88061d747ae",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 247,
+      "split": "validation",
+      "market_symbol": "ENAUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1752019200000,
+      "signal_daily_open_utc": "2025-07-09T00:00:00Z",
+      "signal_daily_close_utc": "2025-07-10T00:00:00Z",
+      "prepared_decision_utc": "2025-07-10T16:00:00Z",
+      "signal_D1_body_prior_ATR": 1.1345801246791325,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 247,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Зелёный дневной бар из длительной базы поднимается и закрывается чуть ниже синего уровня, следующий проходит вверх.",
+        "hourly_entry": "На H1 прямоугольником выделено накопление под уровнем после закрытия дневки; затем пробой вверх. Отдельной ТВХ нет.",
+        "annotations": [
+          "Автор: «закрытие возле уровня», «поджатие снизу»",
+          "H1: «накопление возле уровня (очень хороший сигнал на пробой)»",
+          "H1: прямоугольник вокруг узкого диапазона под линией"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_247.jpg": "41f5ae4dcd3d33600f7a08d18f46dc8f1592ddc6d8e104d54e7401a2bf15bd8e",
+        "images/1H_247.jpg": "a17b833a643657be46267f1007302354a0f0ac2ad059cc3d6afdfaf6e5fe9055"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_ENAUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "c3de55f6154a9b3220be9b6817eb2b65f5dd4ed9a5738230d587562965526149",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ENAUSDT_1h_1749772800000_1753228800000.json",
+      "source_hourly_cache_sha256": "d068acb903a6786dc14295869d8db1fc0df932aa55675cab9619008413cf8c65",
+      "source_review_file": "training/user_scope.json",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false,
+      "focused_visual_review": {
+        "image_verified": true,
+        "polarity": "positive_candidate_incomplete_at_D1_close",
+        "caption_source": "H1 author calls boxed range accumulation near level",
+        "within_D1_status": "Rectangle straddles D1 close at x404. At most four detected stems lie in its horizontal envelope before close; most boxed accumulation occurs afterwards. Not a confirmed completed-D1 accumulation label.",
+        "numeric_PN_applicable": false,
+        "horizontal_annotation_envelopes_px": [
+          [
+            364,
+            550
+          ]
+        ],
+        "use_for_fitting": false,
+        "horizontal_envelope_market_mapping": [
+          {
+            "x_min": 364,
+            "x_max": 550,
+            "first_detected_stem_open_utc": "2025-07-09T20:00:00Z",
+            "last_detected_stem_close_utc": "2025-07-10T13:00:00Z",
+            "detected_stems": 17,
+            "detected_stems_closed_inside_signal_D1": 4,
+            "caveat": "Horizontal envelope only: includes stems not contained vertically in box and transition bars; not exact accumulation span labels."
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": 264,
+      "split": "train",
+      "market_symbol": "BNBUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1776729600000,
+      "signal_daily_open_utc": "2026-04-21T00:00:00Z",
+      "signal_daily_close_utc": "2026-04-22T00:00:00Z",
+      "prepared_decision_utc": "2026-04-22T02:00:00Z",
+      "signal_D1_body_prior_ATR": 0.12078019504875995,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 264,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "После закрытия дневки короткая база под уровнем и выход вверх; авторский вход после 1 ATR на H1."
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_264.jpg": "77c44e02eb8be1563995d6c77e048eca467d09940ca56f4ead8d643c3eb721ba",
+        "images/1H_264.jpg": "6c0b928e085b31f17bfe2ba23e2713467287275d130501fcdf60119781c42c2b"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_BNBUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "335696d9a127561ee294b3ae26b81fb5cd633db2bd3914fc2864b59eb1cc73d0",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_BNBUSDT_1h_1775001600000_1778371200000.json",
+      "source_hourly_cache_sha256": "d0eea6cc33e1a2d32d9bba3dfa8a500f432f690fca8365af7a6dc59632107e6d",
+      "source_review_file": "training/user_scope.json",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 267,
+      "split": "train",
+      "market_symbol": "BNBUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1768608000000,
+      "signal_daily_open_utc": "2026-01-17T00:00:00Z",
+      "signal_daily_close_utc": "2026-01-18T00:00:00Z",
+      "prepared_decision_utc": "2026-01-18T16:00:00Z",
+      "signal_D1_body_prior_ATR": 0.3601922533220207,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 267,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "annotations": [
+          "Автор: «ложный пробой», «накопление в канале»",
+          "H1: ТВХ у верхней синей линии"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_267.jpg": "7a58e51a7ff5a909bbfdd805cd11ced2b33ffa7ae4fbf996b35c763978d7faa2",
+        "images/1H_267.jpg": "7b53c787acc707916660423cde7bc8719c3a2fff725513eaa075ab1a2473d910"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_BNBUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "335696d9a127561ee294b3ae26b81fb5cd633db2bd3914fc2864b59eb1cc73d0",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_BNBUSDT_1h_1766793600000_1770508800000.json",
+      "source_hourly_cache_sha256": "3659321e14a868c458824a782fdc52814d190feb097a67139bba25caabd6fc75",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 269,
+      "split": "train",
+      "market_symbol": "BNBUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1766016000000,
+      "signal_daily_open_utc": "2025-12-18T00:00:00Z",
+      "signal_daily_close_utc": "2025-12-19T00:00:00Z",
+      "prepared_decision_utc": "2025-12-19T02:00:00Z",
+      "signal_D1_body_prior_ATR": 0.37518037518037506,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 269,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "annotations": [
+          "Автор: «ложный пробой», «накопление в канале»",
+          "H1: ТВХ на касании нижней линии"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_269.jpg": "45e6c75dba2c499d84c3305d3b0ac5d5b570ad30fbebee0f34cfbf5a734025b0",
+        "images/1H_269.jpg": "77353fd7fe6790705dce282ed73aa5ff4827f5fc99695f4ea408483899eda8e0"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_BNBUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "335696d9a127561ee294b3ae26b81fb5cd633db2bd3914fc2864b59eb1cc73d0",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_BNBUSDT_1h_1764028800000_1768780800000.json",
+      "source_hourly_cache_sha256": "53de54b779f1dff314749154be344ca17c7fcb9f8b135596538d4e7693868a6f",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 274,
+      "split": "train",
+      "market_symbol": "XAUTUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1768003200000,
+      "signal_daily_open_utc": "2026-01-10T00:00:00Z",
+      "signal_daily_close_utc": "2026-01-11T00:00:00Z",
+      "prepared_decision_utc": "2026-01-11T22:00:00Z",
+      "signal_D1_body_prior_ATR": 0.152347393512281,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 274,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "После закрытия дневки долгое накопление короткими H1 барами под уровнем; вход сразу при пробое вверх.",
+        "annotations": [
+          "Автор: «закрытие близко к уровню», «нету отката после прошлого бара», «накопление на часовике около уровня»",
+          "H1: «очень короткие бары около уровня (предвестник сильного движения)»",
+          "H1: «ТВХ: сразу после пробоя уровня т.к. было длительное накопление около уровня»"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_274.jpg": "4da424a4c628e6be805e2af63a82ebdd71241df0cb4645896a923970b38d682d",
+        "images/1H_274.jpg": "8863bdc599e90e83aac622a9c561e9ac3256136457bf17856a926ebffe7afc93"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_XAUTUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "5eec72d934cc6b8831ebf256be194acc14ce5b5a55155956899cc8ff1157eaf5",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_XAUTUSDT_1h_1765238400000_1769385600000.json",
+      "source_hourly_cache_sha256": "61a6e7aa6827e8f503e2b223f165d7cf63325eb5f4522a50e462acb782b97a67",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false,
+      "focused_visual_review": {
+        "image_verified": true,
+        "polarity": "positive_candidate",
+        "caption_source": "H1 author explicitly labels prolonged accumulation and very short bars near level",
+        "within_D1_status": "Accumulation exists on both sides of D1 close x447; entry near x686 is 22 hours later. Do not use after-close portion when assessing signal D1.",
+        "numeric_PN_applicable": false
+      }
+    },
+    {
+      "scenario_id": 277,
+      "split": "train",
+      "market_symbol": "HUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1776902400000,
+      "signal_daily_open_utc": "2026-04-23T00:00:00Z",
+      "signal_daily_close_utc": "2026-04-24T00:00:00Z",
+      "prepared_decision_utc": "2026-04-24T03:00:00Z",
+      "signal_D1_body_prior_ATR": 0.8130582075762236,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 277,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "annotations": [
+          "Автор: «ложный пробой», «длинное безоткатное движение»",
+          "H1: отдельные стрелки «ТВХ» и «тейк»"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_277.jpg": "179b9025a7551ed16d14b68b8b3506c5f777eb2a79505379a640601056dfa627",
+        "images/1H_277.jpg": "97aa7e53185150692a60a939155a65973c265a915cfe3d442fd01de36dc66f8d"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_HUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "3ec49327bfb2cf79f0f2d74eb2bcdc660520944dbf8302dffdd3768cc6c8b612",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_HUSDT_1h_1774915200000_1779840000000.json",
+      "source_hourly_cache_sha256": "5f41ffbe9d05ce8c38cf26f6c2d88bfd3c3ffd63c50503725aa5c6984a995dfb",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 327,
+      "split": "train",
+      "market_symbol": "LITUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1779148800000,
+      "signal_daily_open_utc": "2026-05-19T00:00:00Z",
+      "signal_daily_close_utc": "2026-05-20T00:00:00Z",
+      "prepared_decision_utc": "2026-05-20T05:00:00Z",
+      "signal_D1_body_prior_ATR": 2.22448093128312,
+      "signal_D1_paranormal_numeric": true,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 327,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Закрытие рядом с сопротивлением, ситуация на пробой; автор отмечает ПН подход и безоткатное движение.",
+        "annotations": [
+          "закрытие рядом с уровнем (ситуация на пробой)",
+          "подошли пн баром",
+          "длинное безоткатное движение",
+          "ТВХ после 1 ATR на часовике или закрепления над уровнем"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_327.jpg": "2d67dae91f97258b536b619f2e0cbba1c3508deecaa2a2c3cc9cd14c12afac1a",
+        "images/1H_327.jpg": "297ed75f062e1f6d103a6d0021ea3c25bcf38ead653601b9841636de8373ac57"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_LITUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "e8c66b4afc262a0285c4240994e7747826ae51596f5e03b528e125999b7deaef",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_LITUSDT_1h_1775606400000_1781913600000.json",
+      "source_hourly_cache_sha256": "6cfe433630761cf08b97cefb4eb3c6979091008e19201195fb6c5ef687d56a70",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false,
+      "focused_visual_review": {
+        "image_verified": true,
+        "polarity": "negative_candidate_not_confirmed",
+        "caption_source": "D1 transcription says long uninterrupted move; H1 image shows a strong approach and later pauses",
+        "within_D1_status": "Long approach precedes D1 close x358, later near-level chop is after close. No explicit author claim that ALL signal-D1 H1 accumulation is absent.",
+        "numeric_PN_applicable": true,
+        "usable_as_binary_negative_without_further_review": false
+      }
+    },
+    {
+      "scenario_id": 329,
+      "split": "train",
+      "market_symbol": "UNIUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1779840000000,
+      "signal_daily_open_utc": "2026-05-27T00:00:00Z",
+      "signal_daily_close_utc": "2026-05-28T00:00:00Z",
+      "prepared_decision_utc": "2026-05-28T03:00:00Z",
+      "signal_D1_body_prior_ATR": 0.7501674480910924,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 329,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Автор сопоставляет лонг после безоткатного ПН подхода и шорт при поджатии сверху/закрытии на уровне.",
+        "annotations": [
+          "в лонг: длинное безоткатное движение; подход пн баром",
+          "в шорт: поджатие сверху; закрытие на уровне",
+          "длительное накопление около уровня",
+          "ТВХ в шорт после закрепления под уровнем"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_329.jpg": "5d45c13e156c6966bdedfc9225759eb78183c9d3b0c12e7b4025179e97463027",
+        "images/1H_329.jpg": "cf46c22b1921f5da3dc98e66beb42eedafd40bad07c5a16a531f4fc31ebd7b95"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_UNIUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "cb182ed806c265a973ccc5b6e4c7e0059c3e31bc59f0c62cd616fdfc92f2d94f",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_UNIUSDT_1h_1777593600000_1780876800000.json",
+      "source_hourly_cache_sha256": "a33cc371a848cae135bdd146aa2fba5a0c86be55fb0828ec88edb5e3df625bfb",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 333,
+      "split": "train",
+      "market_symbol": "UNIUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1772928000000,
+      "signal_daily_open_utc": "2026-03-08T00:00:00Z",
+      "signal_daily_close_utc": "2026-03-09T00:00:00Z",
+      "prepared_decision_utc": "2026-03-09T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.3700881162181463,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 333,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "ЛП нижней границы после длинного безоткатного движения.",
+        "annotations": [
+          "ложный пробой",
+          "длинное безоткатное движение",
+          "закрытие дневки",
+          "ТВХ"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_333.jpg": "fcda50b952cf707100253c741a16e826f15ddbad5fc191c6dbeb6a8acb603dac",
+        "images/1H_333.jpg": "deeb0e6c0b8df03d0588f7509d5fa70dea55171e8eab7e3ad2e3835a8ef3892e"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_UNIUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "cb182ed806c265a973ccc5b6e4c7e0059c3e31bc59f0c62cd616fdfc92f2d94f",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_UNIUSDT_1h_1771891200000_1774828800000.json",
+      "source_hourly_cache_sha256": "569cf5ba1c4b23c77b8027d7c38dc414b349a6adca03cdd8cfc37610d1b96889",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 344,
+      "split": "train",
+      "market_symbol": "LTCUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1772236800000,
+      "signal_daily_open_utc": "2026-02-28T00:00:00Z",
+      "signal_daily_close_utc": "2026-03-01T00:00:00Z",
+      "prepared_decision_utc": "2026-03-01T16:00:00Z",
+      "signal_D1_body_prior_ATR": 0.059416445623343556,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 344,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "ЛП поддержки после безоткатного спуска; длинный нижний хвост.",
+        "annotations": [
+          "ложный пробой",
+          "длинное безоткатное движение",
+          "закрытие дневки",
+          "ТВХ"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_344.jpg": "9a01bfb6f5f24c7c9e2445af97a9186923ab86cae6a0939346eeefa2954c9430",
+        "images/1H_344.jpg": "0bf4e21b01767904fd37d5d10a6d57b88d43f0f62fd9c8429cf6430d1a54b723"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_LTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "4e78fd4ad0f911f076155d4ba4a456ff8e230b7c7eb673dd7532e664de572e60",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_LTCUSDT_1h_1770422400000_1774137600000.json",
+      "source_hourly_cache_sha256": "b2827f55ac670dd88e517e180bb88894e4462158a76ec299fa04135844ab5919",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 345,
+      "split": "train",
+      "market_symbol": "LTCUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1771718400000,
+      "signal_daily_open_utc": "2026-02-22T00:00:00Z",
+      "signal_daily_close_utc": "2026-02-23T00:00:00Z",
+      "prepared_decision_utc": "2026-02-23T01:00:00Z",
+      "signal_D1_body_prior_ATR": 0.6112977099236643,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 345,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "После накоплений вход на пробое вниз, когда пройден 1 ATR на H1.",
+        "annotations": [
+          "поджатие сверху",
+          "закрытие возле уровня",
+          "накопление",
+          "ТВХ после того как будет пройден 1 ATR на часовике"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_345.jpg": "2eb4085574eb7721fdd5087454607fd9317e4ccb7776e4de602cca991dce341b",
+        "images/1H_345.jpg": "935acf893d533893f67546b73000d0b2e24295283b12b644b1c34b9dd8da1a94"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_LTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "4e78fd4ad0f911f076155d4ba4a456ff8e230b7c7eb673dd7532e664de572e60",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_LTCUSDT_1h_1770768000000_1773532800000.json",
+      "source_hourly_cache_sha256": "5f55ac7e6c5acebbccae09ba396a8d3506b66ea8c95fe2171f19d5754a2ea756",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 346,
+      "split": "train",
+      "market_symbol": "LTCUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1771372800000,
+      "signal_daily_open_utc": "2026-02-18T00:00:00Z",
+      "signal_daily_close_utc": "2026-02-19T00:00:00Z",
+      "prepared_decision_utc": "2026-02-19T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.16602907421576063,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 346,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Сразу после закрытия дневки после выхода из накопления, ещё до окончательного пробоя поддержки.",
+        "annotations": [
+          "поджатие сверху",
+          "закрытие близко к уровню",
+          "накопление",
+          "ТВХ: сразу после закрытия дневки"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_346.jpg": "ef771286bfe50df7f28bd7f854d1fe812e448d14bcfb7f745370c5a1d401352f",
+        "images/1H_346.jpg": "9dd9cfc9ca7dd76d84057bacaa765cb43a90cdda469ea4252ec7de89954a70ac"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_LTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "4e78fd4ad0f911f076155d4ba4a456ff8e230b7c7eb673dd7532e664de572e60",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_LTCUSDT_1h_1770249600000_1773792000000.json",
+      "source_hourly_cache_sha256": "838d6bb799251042ba8c36f04f63f77626651f93d08b72da02c7c2b2cfe3da27",
+      "source_review_file": "training/anchor_reviews_306_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 347,
+      "split": "train",
+      "market_symbol": "LTCUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1760659200000,
+      "signal_daily_open_utc": "2025-10-17T00:00:00Z",
+      "signal_daily_close_utc": "2025-10-18T00:00:00Z",
+      "prepared_decision_utc": "2025-10-18T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.12533912099837266,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 347,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Глубокий нижний хвост и возврат над поддержкой после безоткатного спуска.",
+        "annotations": [
+          "ложный пробой",
+          "длинное безоткатное движение",
+          "ТВХ: сразу после закрытия дневки"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_347.jpg": "bd83cd4b025595d9186bc42a5c4c4743d30130dbbaf8edd188e44e8095f3ab06",
+        "images/1H_347.jpg": "6b1a544ec6f030b82b6fdaef484ffa0465d5fb40da44b4d64d1b43f9406987b1"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_LTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "4e78fd4ad0f911f076155d4ba4a456ff8e230b7c7eb673dd7532e664de572e60",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_LTCUSDT_1h_1759968000000_1762732800000.json",
+      "source_hourly_cache_sha256": "dfa3a54be536dfb26eb36615c1e469065c88c294c7a2a16ebf85826cd43ed53f",
+      "source_review_file": "training/anchor_reviews_306_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 351,
+      "split": "train",
+      "market_symbol": "LTCUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1751932800000,
+      "signal_daily_open_utc": "2025-07-08T00:00:00Z",
+      "signal_daily_close_utc": "2025-07-09T00:00:00Z",
+      "prepared_decision_utc": "2025-07-09T19:00:00Z",
+      "signal_D1_body_prior_ATR": 0.5471264367816101,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 351,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "hourly_entry": "Плавный подход после дневного закрытия, накопление под линией, ТВХ на выходе вверх.",
+        "annotations": [
+          "ближний ретест через лп",
+          "накопление возле уровня",
+          "ТВХ"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_351.jpg": "87c78583e4bccc549b70a31c8d37dd6d0ba884bcb818e23d6644e3e0a3980338",
+        "images/1H_351.jpg": "d755d3a958e9e5e7acaa0ee150684d3b83b718291ce46ce314773d357f3eba4c"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_LTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "4e78fd4ad0f911f076155d4ba4a456ff8e230b7c7eb673dd7532e664de572e60",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_LTCUSDT_1h_1749945600000_1753056000000.json",
+      "source_hourly_cache_sha256": "d67874d97086a5ab9aa0dca1954c814e89decaf0589db0c58ac6655be10c8596",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 353,
+      "split": "train",
+      "market_symbol": "LTCUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1746835200000,
+      "signal_daily_open_utc": "2025-05-10T00:00:00Z",
+      "signal_daily_close_utc": "2025-05-11T00:00:00Z",
+      "prepared_decision_utc": "2025-05-11T01:00:00Z",
+      "signal_D1_body_prior_ATR": 0.8979427188382405,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 353,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Подход к сопротивлению после безоткатного роста, авторские ПН и ЛП.",
+        "annotations": [
+          "ложный пробой",
+          "длинное безоткатное движение",
+          "подход к уровню пн баром",
+          "закрытие дневки",
+          "ТВХ"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_353.jpg": "72170e353a1f6ebef2a743b334ef31fd9971b13799f6c8ec8f346a4d5f861f46",
+        "images/1H_353.jpg": "eb96cdab16d4b688922a5474134a9cb9de5990c5c65536e7465d546bea006de1"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_LTCUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "4e78fd4ad0f911f076155d4ba4a456ff8e230b7c7eb673dd7532e664de572e60",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_LTCUSDT_1h_1745452800000_1748476800000.json",
+      "source_hourly_cache_sha256": "1b8f9ba2831e4e23d29803b62833fba5ec8658624a8857f3158ee70368d64565",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 359,
+      "split": "validation",
+      "market_symbol": "LDOUSDT",
+      "direction": "short",
+      "signal_daily_open_time_ms": 1780531200000,
+      "signal_daily_open_utc": "2026-06-04T00:00:00Z",
+      "signal_daily_close_utc": "2026-06-05T00:00:00Z",
+      "prepared_decision_utc": "2026-06-05T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.9950980392156883,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 359,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Конфликт: закрытие за уровнем/поджатие сверху в шорт против ПН подхода/безоткатного движения в лонг.",
+        "annotations": [
+          "в шорт: закрытие за уровнем; общая ситуация в шорт; поджатие сверху",
+          "в лонг: длинное безоткатное движение; пн бар",
+          "после распила закрепление под уровнем",
+          "ТВХ сразу после закрытия дневки"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_359.jpg": "d4ad72f744ee27fd4aacbf223af173ed68c95858c08b115c6e0ad53c1dc26c58",
+        "images/1H_359.jpg": "d2fcebc6237b70514813e8c76d9f9bfb2edda97bb8daa242022efd406034d3fb"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_LDOUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "bc823d9e6d86c2db5a106ec61febfb29dc69b65f3e8980c958469c847174fc09",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_LDOUSDT_1h_1778976000000_1783036800000.json",
+      "source_hourly_cache_sha256": "d972785306bf5715f90925319ac77f9617e8d8aef1d8552b1b42a27ffe893330",
+      "source_review_file": "training/anchor_reviews_expansion_20260927.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 360,
+      "split": "validation",
+      "market_symbol": "LDOUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1772928000000,
+      "signal_daily_open_utc": "2026-03-08T00:00:00Z",
+      "signal_daily_close_utc": "2026-03-09T00:00:00Z",
+      "prepared_decision_utc": "2026-03-09T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.15932914046121469,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 360,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "ЛП поддержки нижним хвостом после безоткатного движения.",
+        "annotations": [
+          "ложный пробой",
+          "длинное безоткатное движение",
+          "ТВХ: сразу после закрытия"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_360.jpg": "806be50836777f2900e2dc123c28ff2bcca1fd8a255aeccf984ed57d22111efe",
+        "images/1H_360.jpg": "b95eecab3e46bf89adc9b5d649cab4f7cc2dc4c6d8c7710e94fac6b2ba5caaa0"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_LDOUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "bc823d9e6d86c2db5a106ec61febfb29dc69b65f3e8980c958469c847174fc09",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_LDOUSDT_1h_1771286400000_1775433600000.json",
+      "source_hourly_cache_sha256": "624e59a46678a7bfa73ad530217d2e67c11389e501feae4e443748d314cb5a0c",
+      "source_review_file": "training/anchor_reviews_306_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 367,
+      "split": "validation",
+      "market_symbol": "LDOUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1760659200000,
+      "signal_daily_open_utc": "2025-10-17T00:00:00Z",
+      "signal_daily_close_utc": "2025-10-18T00:00:00Z",
+      "prepared_decision_utc": "2025-10-19T08:00:00Z",
+      "signal_D1_body_prior_ATR": 0.039451547779273455,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 367,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Глубокий нижний хвост после безоткатного движения.",
+        "annotations": [
+          "ложный пробой",
+          "длинное безоткатное движение",
+          "закрытие дневки",
+          "ТВХ"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_367.jpg": "f1a1fcbfa7a887131becd2bf93d7783672c4cb3f8d257e0f2a6ccf0b490ace74",
+        "images/1H_367.jpg": "2ef64c80f25c2ee65c70cdabf8ec07b781082455474dad51e40a8de83a331e58"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_LDOUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "bc823d9e6d86c2db5a106ec61febfb29dc69b65f3e8980c958469c847174fc09",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_LDOUSDT_1h_1759881600000_1763337600000.json",
+      "source_hourly_cache_sha256": "e9bce262e96550331b3ef39bb60dcc1a3bf369957a38e4a00c866c343d5f259b",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 369,
+      "split": "validation",
+      "market_symbol": "LDOUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1754092800000,
+      "signal_daily_open_utc": "2025-08-02T00:00:00Z",
+      "signal_daily_close_utc": "2025-08-03T00:00:00Z",
+      "prepared_decision_utc": "2025-08-03T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.26736111111111177,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 369,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Безоткатный спуск; дневной ЛП автор уточняет на H1 как уровень отката.",
+        "annotations": [
+          "длинное безоткатное движение",
+          "ложный пробой (на часовике выяснится, что это уровень отката)",
+          "закрытие дневки",
+          "ТВХ"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_369.jpg": "3309187166ab63f08d2729b5107116b885f08e9f391bf6e5982d71808ed7abd6",
+        "images/1H_369.jpg": "8b3c23c19f69df16529bb4176b895474e898d653284b43a330d55c9fa1ab54ff"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_LDOUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "bc823d9e6d86c2db5a106ec61febfb29dc69b65f3e8980c958469c847174fc09",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_LDOUSDT_1h_1752537600000_1755129600000.json",
+      "source_hourly_cache_sha256": "729467d8770f6155a7c5be920eb580dee711fa9185fbe898acc41ae48866ae67",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 377,
+      "split": "validation",
+      "market_symbol": "XLMUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1781049600000,
+      "signal_daily_open_utc": "2026-06-10T00:00:00Z",
+      "signal_daily_close_utc": "2026-06-11T00:00:00Z",
+      "prepared_decision_utc": "2026-06-11T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.2807784545512421,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 377,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "ЛП поддержки после длинного безоткатного движения и ПН подхода по подписи.",
+        "annotations": [
+          "ложный пробой",
+          "длинное безоткатное движение",
+          "подход к уровню ПН баром",
+          "ТВХ: сразу после закрытия"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_377.jpg": "f28c48d85f535b8692bd055ebd2f287c123e4f56d1f53ded1fcfaaf9159b28e5",
+        "images/1H_377.jpg": "aee03ad1d3c3d2b8a0c95502e4be02437bec492269e0a89705c988f69e646ad7"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_XLMUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "c5839a59f3a722780650e0ba23fd4fbe44b4eb78a9197bd1c88651b91e65b689",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_XLMUSDT_1h_1779667200000_1783987200000.json",
+      "source_hourly_cache_sha256": "652293897155647c62e0d346a6a9df51bbce29602aa889ea8dcfd8879a297ba1",
+      "source_review_file": "training/anchor_reviews_306_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 384,
+      "split": "validation",
+      "market_symbol": "XLMUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1760659200000,
+      "signal_daily_open_utc": "2025-10-17T00:00:00Z",
+      "signal_daily_close_utc": "2025-10-18T00:00:00Z",
+      "prepared_decision_utc": "2025-10-18T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.09790209790209742,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 384,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Глубокий нижний хвост после длинного безоткатного движения.",
+        "annotations": [
+          "ложный пробой",
+          "длинное безоткатное движение",
+          "ТВХ: сразу после закрытия"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_384.jpg": "be00235228eab26a17ac765d27939beafe6649ada775ef16adcb7a37453fc1f0",
+        "images/1H_384.jpg": "75233181b3edb089832610a2d9bd2385bee5d162b26f2136a1bc64a065f9b025"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_XLMUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "c5839a59f3a722780650e0ba23fd4fbe44b4eb78a9197bd1c88651b91e65b689",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_XLMUSDT_1h_1759708800000_1763164800000.json",
+      "source_hourly_cache_sha256": "d479db105d1e9bf6c81924e7b63ad34450656c369e1de1c6669d04914cafa9c3",
+      "source_review_file": "training/anchor_reviews_306_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 386,
+      "split": "validation",
+      "market_symbol": "XLMUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1754092800000,
+      "signal_daily_open_utc": "2025-08-02T00:00:00Z",
+      "signal_daily_close_utc": "2025-08-03T00:00:00Z",
+      "prepared_decision_utc": "2025-08-03T00:00:00Z",
+      "signal_D1_body_prior_ATR": 0.4774522638017429,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 386,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "ЛП нижней линии после безоткатного снижения; подход ПН по подписи.",
+        "annotations": [
+          "ложный пробой",
+          "подход к уровню ПН баром",
+          "длинное безоткатное движение",
+          "ТВХ: сразу после закрытия дневки"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_386.jpg": "9f3204067954f959e64f20db5c21b820ae9fe924232b1891053ab5bed099622e",
+        "images/1H_386.jpg": "e21349a71adbc8e61a836f6830e588e0eaa38a9b80bf125b1eaecc952c43683f"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_XLMUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "c5839a59f3a722780650e0ba23fd4fbe44b4eb78a9197bd1c88651b91e65b689",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_XLMUSDT_1h_1753228800000_1756252800000.json",
+      "source_hourly_cache_sha256": "87d927a57f9f1db13f48bcce8f5cdc57b20e38621d278d50881cdd77b9a32210",
+      "source_review_file": "training/anchor_reviews_expansion_20260927.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    },
+    {
+      "scenario_id": 390,
+      "split": "validation",
+      "market_symbol": "XLMUSDT",
+      "direction": "long",
+      "signal_daily_open_time_ms": 1741651200000,
+      "signal_daily_open_utc": "2025-03-11T00:00:00Z",
+      "signal_daily_close_utc": "2025-03-12T00:00:00Z",
+      "prepared_decision_utc": "2025-03-12T15:00:00Z",
+      "signal_D1_body_prior_ATR": 0.43651050080775505,
+      "signal_D1_paranormal_numeric": false,
+      "source_path": "visual_analysis/scenario_analysis.jsonl",
+      "source_line": 390,
+      "source_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+      "matched_record_fields": {
+        "daily_pattern": "Двухбарный ЛП: красный закрылся ниже поддержки, зелёный вернулся выше; безоткатный подход и ПН по подписи.",
+        "annotations": [
+          "ложный пробой двумя барами",
+          "длинное безоткатное движение",
+          "подход к уровню пн баром",
+          "закрытие дневки",
+          "ТВХ"
+        ]
+      },
+      "evidence_kind": "assistant_visual_transcription_of_author_images; not a new direct author confirmation",
+      "source_image_sha256": {
+        "images/1D_390.jpg": "88020183847a54b81c5b58814ccc2671cca88565eabea45dde06750184a1a856",
+        "images/1H_390.jpg": "fcdbcaec6aa07869af9f142893db610e672b3507abe543ee484206f1535c3e70"
+      },
+      "source_daily_cache": "training/bybit_history/bybit_linear_XLMUSDT_1d_1704067200000_1790467200000.json",
+      "source_daily_cache_sha256": "c5839a59f3a722780650e0ba23fd4fbe44b4eb78a9197bd1c88651b91e65b689",
+      "source_hourly_cache": "training/bybit_history/bybit_linear_XLMUSDT_1h_1740355200000_1743638400000.json",
+      "source_hourly_cache_sha256": "0d285090f76ef184e6c221ba8601d6d8f7443e08ca78c229c4f31d9ebe253888",
+      "source_review_file": "training/anchor_reviews_market_154_409.jsonl",
+      "label_status": "candidate_only",
+      "general_accumulation_label": null,
+      "use_for_fitting": false
+    }
+  ],
+  "supporting_review_hits": [
+    {
+      "scenario_id": 200,
+      "split": "train",
+      "source_path": "training/anchor_reviews_154_305.jsonl",
+      "source_line": 25,
+      "source_sha256": "217a816831945063239fbabbd3fc82a44101497ff91d02e84eba772962ca6905",
+      "quote": "x539 — только дневное закрытие у накопления. Автор требует 1 ATR, но отдельной ТВХ нет; после первого подхода к уровню следует откат и более поздний пробой, выбор часа без уточнения неоднозначен.",
+      "evidence_kind": "assistant_review_not_direct_author_label"
+    }
+  ]
+}

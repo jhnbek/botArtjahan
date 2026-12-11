@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "source": "Explicit user clarification in this conversation on 2026-09-29",
+  "scenario_id_for_explanation_only": 159,
+  "author_text": "В данном случае не работает правило отката 0.5 АТР. После пробоя уровня мы не заходим сразу в сделку, т.к. было безоткатное движение. Цена прошла больше 1 ATR на часовике, но здесь берется другой алгоритм: заходим в лонг после того, как один из баров закрепится над уровнем. Три подряд безоткатных бара подходят к уровню, третий пробивает уровень, после него следует красный бар, который закрывается над уровнем и полностью находится над уровнем. Сразу после закрытия этого красного бара заходим в сделку.",
+  "requirements": [
+    "Separate full-closed-H1 confirmation setup; no half-ATR pullback prerequisite",
+    "Breakout bar itself is not the entry",
+    "A later closed H1 entirely beyond the supplied level, including wicks, is the trigger",
+    "Confirmation is known at that close; immediate entry is permitted, optional deferred entry is described below",
+    "Red colour describes159; author says one of the bars, no universal red-only filter inferred",
+    "SHORT mirrored under earlier author instruction applying setup rules to both directions"
+  ],
+  "later_author_clarification": "в 159 закрытие красной заметно выше синей линии, поэтому можно дождаться пока цена опустится до уровня 0.2-0.3% от уронвя",
+  "optional_execution_policy": {
+    "name": "wait_for_level_proximity",
+    "confirmation_and_execution_are_separate": true,
+    "long_zone": "0.2-0.3 percent above the supplied level",
+    "short_zone": "0.2-0.3 percent below the supplied level, mirrored under earlier symmetry instruction",
+    "minimum_distance_fraction": 0.002,
+    "maximum_distance_fraction": 0.003,
+    "universal_mandatory_delay": false,
+    "author_confirmation_label_changed": false,
+    "actual_delayed_fill_known": false,
+    "timeout_and_order_consumption_unspecified": true,
+    "research_convention": "Waiting permission is cleared when a later closed H1 returns to or behind the level band edge. This convention is not a new author instruction. Refresh closed history each hour; require an observed price in the zone, never infer a fill from H1 extremes."
+  },
+  "numeric_replay": {
+    "author_entry_UTC": "2026-04-11T17:00:00Z",
+    "label_changed": false,
+    "full_body_size_not_a_gate": true
+  },
+  "evaluation_limits": [
+    "Use frozen model direction, not teacher direction, to evaluate the candidate branch",
+    "Do not select setup by scenario ID or test label",
+    "Evaluate fixed full-bar mode separately across the corpus until causal mode selection is established",
+    "Image-derived blue-line support interval is not a guaranteed statistical price interval"
+  ]
+}

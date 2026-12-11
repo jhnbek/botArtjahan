@@ -1,0 +1,585 @@
+{
+  "schema": "active_native_round_and_strength_contract_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "74900.0_working_score_reproduced": true,
+    "74900.0_native_round_feature_matches_profile": true,
+    "74900.0_default_discovery_uses_same_round_feature": true,
+    "74900.0_round_contribution_once": true,
+    "74900.0_no_channel_multiplier_for_this_case": true,
+    "76053.9_working_score_reproduced": true,
+    "76053.9_native_round_feature_matches_profile": true,
+    "76053.9_default_discovery_uses_same_round_feature": true,
+    "76053.9_round_contribution_once": true,
+    "76053.9_no_channel_multiplier_for_this_case": true,
+    "74900_already_round": true,
+    "76053_9_not_round_under_existing_producer": true,
+    "nearby_quote_not_snapped": true,
+    "explicit_nondefault_step_not_silently_used": true,
+    "working_formula_does_not_add_structural_score": true,
+    "existing_round_feature_is_boolean_not_new_formation": true,
+    "stronger_relation_already_correct": true
+  },
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/level_structure.py": "44b95c85645fca3a8a5b45583d07476537565c64c07cacd004367b9ca5520bf6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/level_discovery.py": "45d8b05e4893204835d207366f3bd386b456bff24f85d7047e463e49477a210b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/level_selection.py": "2d54d6109bd20e867500011595f4f33009b825fe7e10df378c115886f1b23e10",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/result/preselection.json": "f96805cbc34764ec04afff0aae111da458676891169a2d8056e91b089ad589d7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/result/snapshot.json": "3da27866c16dd4d497649160f12720df4388d7133a9db205b7598b5a67c29d18",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/score_contract.py": "76fc5295900ea09272e1542027247a367b427d2fa16ff059a54269cf186d3ef3"
+  },
+  "cases": [
+    {
+      "price": 74900.0,
+      "working_score": 18.791293111786548,
+      "reproduced_score": 18.791293111786548,
+      "structural_score": 11.376439790575917,
+      "structural_score_not_added_to_working": true,
+      "round_price_context": true,
+      "round_number_tag": true,
+      "existing_round_working_contribution": 0.5,
+      "existing_round_expression": "0.5 if profile.get('round_price_context') else 0.0",
+      "score_without_round_same_other_evidence": 18.291293111786548,
+      "existing_default_roundness_method": "three_significant_decimal_places_scale_heuristic",
+      "legacy_unused_round_number_step": 1000.0,
+      "components": [
+        {
+          "expression": "sum(quality[:2])",
+          "value": 7.563475343691857
+        },
+        {
+          "expression": "0.4 * min(len(episodes), 4)",
+          "value": 1.2000000000000002
+        },
+        {
+          "expression": "0.35 * min(profile.get('precise_contact_count', 0), 4)",
+          "value": 1.0499999999999998
+        },
+        {
+          "expression": "1.0 if profile.get('mirror_pair') else 0.0",
+          "value": 1.0
+        },
+        {
+          "expression": "1.0 if profile.get('clean_limit_group') else 0.0",
+          "value": 0.0
+        },
+        {
+          "expression": "1.0 if profile.get('reinforced_round_origin') else 0.0",
+          "value": 0.0
+        },
+        {
+          "expression": "4.0 if inflection else 0.0",
+          "value": 4.0
+        },
+        {
+          "expression": "0.5 if profile.get('round_price_context') else 0.0",
+          "value": 0.5
+        },
+        {
+          "expression": "1.0 if level.higher_timeframe_confirmed else 0.0",
+          "value": 0.0
+        },
+        {
+          "expression": "evidence['strength_bonus']",
+          "value": 3.620674910951834
+        },
+        {
+          "expression": "confluence['strength_bonus']",
+          "value": 1.0
+        }
+      ],
+      "interaction_chop_penalty": 1.1428571428571428,
+      "native_reaction_episodes": [
+        {
+          "index": 510,
+          "end_index": 516,
+          "best": {
+            "index": 510,
+            "known_index": 516,
+            "kind": "H",
+            "distance_atr": 2.7803035153998876,
+            "efficiency": 0.8364476979387395,
+            "quality": 2.325578475027221,
+            "stopping_context": {
+              "basis": "incoming_stop",
+              "tail_atr": 0.02071917964855283,
+              "arrival_atr": 0.8660434142280853,
+              "hold_indices": [],
+              "known_index": 510,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.45422113264848374
+          }
+        },
+        {
+          "index": 554,
+          "end_index": 561,
+          "best": {
+            "index": 554,
+            "known_index": 561,
+            "kind": "L",
+            "distance_atr": 3.7665440963240444,
+            "efficiency": 0.9628740029060252,
+            "quality": 3.62670739114959,
+            "stopping_context": {
+              "basis": "rejection_tail",
+              "tail_atr": 0.49298797109350484,
+              "arrival_atr": 1.3467851384426242,
+              "hold_indices": [],
+              "known_index": 554,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        },
+        {
+          "index": 694,
+          "end_index": 699,
+          "best": {
+            "index": 694,
+            "known_index": 699,
+            "kind": "L",
+            "distance_atr": 4.841167205504436,
+            "efficiency": 0.9841919881355666,
+            "quality": 3.9367679525422665,
+            "stopping_context": {
+              "basis": "rejection_tail",
+              "tail_atr": 0.2518030340711266,
+              "arrival_atr": 0.48951338804609135,
+              "hold_indices": [],
+              "known_index": 694,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        }
+      ],
+      "native_origin_evidence": {
+        "valid": true,
+        "bsu_body_atr": 0.9500635754077509,
+        "dense_group": null,
+        "separated_stopping_group": {
+          "indices": [
+            510,
+            538
+          ],
+          "price_span": 31.80000000000291,
+          "tolerance": 43.727599999999974,
+          "density": 1.1579237258961836,
+          "known_index": 538,
+          "kind": "H",
+          "holding_mode": "separated_ordinary_confirmations",
+          "continuous_holding_required": false,
+          "held_side_verified": false,
+          "independent_stopping_contexts_verified": true,
+          "one_continuous_departure_claimed": false
+        },
+        "original_foundation_valid": true,
+        "own_mirror_research_route": false,
+        "own_mirror_witness": null,
+        "confirmed_PN_research_route": false,
+        "PN_route_known_index": null,
+        "PN_route_is_subset_not_universal_rule": true,
+        "own_reactions": [
+          {
+            "index": 510,
+            "end_index": 516,
+            "best": {
+              "index": 510,
+              "known_index": 516,
+              "kind": "H",
+              "distance_atr": 2.7803035153998876,
+              "efficiency": 0.8364476979387395,
+              "quality": 2.325578475027221,
+              "stopping_context": {
+                "basis": "incoming_stop",
+                "tail_atr": 0.02071917964855283,
+                "arrival_atr": 0.8660434142280853,
+                "hold_indices": [],
+                "known_index": 510,
+                "formation_chop": []
+              },
+              "entry_gain_excluded_atr": 0.45422113264848374
+            }
+          }
+        ],
+        "stopped_movements": [
+          {
+            "index": 510,
+            "known_index": 516,
+            "body_atr": 0.9500635754077509,
+            "arrival_atr": 0.8660434142280853,
+            "magnitude": 0.8660434142280853
+          },
+          {
+            "index": 554,
+            "known_index": 561,
+            "body_atr": 0.3189922165899149,
+            "arrival_atr": 1.3467851384426242,
+            "magnitude": 1.3467851384426242
+          },
+          {
+            "index": 694,
+            "known_index": 699,
+            "body_atr": 0.2329022631186248,
+            "arrival_atr": 0.48951338804609135,
+            "magnitude": 0.48951338804609135
+          }
+        ],
+        "stopped_movement_score": 2.212828552670709,
+        "density_score": 0.0,
+        "arrival_strength_score": 2.212828552670709,
+        "body_strength_evidence": [
+          {
+            "index": 510,
+            "known_index": 516,
+            "body_atr": 0.9500635754077509,
+            "weight": 0.9694274721520613,
+            "sources": [
+              "ordinary_reaction",
+              "price_origin"
+            ],
+            "contributes_to_score": true
+          },
+          {
+            "index": 554,
+            "known_index": 561,
+            "body_atr": 0.3189922165899149,
+            "weight": 0.4384188861290638,
+            "sources": [
+              "ordinary_reaction"
+            ],
+            "contributes_to_score": true
+          },
+          {
+            "index": 694,
+            "known_index": 699,
+            "body_atr": 0.2329022631186248,
+            "weight": 0.3360002870264034,
+            "sources": [
+              "ordinary_reaction"
+            ],
+            "contributes_to_score": false
+          }
+        ],
+        "body_strength_score": 1.4078463582811251,
+        "body_strength_rule": "2.5 * body_atr / (body_atr + 1.5); top 2 distinct ordinary bars",
+        "strength_bonus": 3.620674910951834
+      },
+      "native_stopping_contacts": [
+        {
+          "index": 510,
+          "kind": "H",
+          "basis": "incoming_stop",
+          "tail_atr": 0.02071917964855283,
+          "arrival_atr": 0.8660434142280853,
+          "hold_indices": [],
+          "known_index": 510,
+          "formation_chop": []
+        },
+        {
+          "index": 538,
+          "kind": "H",
+          "basis": "rejection_tail",
+          "tail_atr": 0.22107136338747949,
+          "arrival_atr": -1.0061142544259902,
+          "hold_indices": [],
+          "known_index": 538,
+          "formation_chop": []
+        },
+        {
+          "index": 554,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 0.49298797109350484,
+          "arrival_atr": 1.3467851384426242,
+          "hold_indices": [],
+          "known_index": 554,
+          "formation_chop": []
+        },
+        {
+          "index": 694,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 0.2518030340711266,
+          "arrival_atr": 0.48951338804609135,
+          "hold_indices": [],
+          "known_index": 694,
+          "formation_chop": []
+        }
+      ],
+      "decision": "kept",
+      "reasons": [],
+      "raw_basis_tags": [
+        "limit_level",
+        "mirror_level",
+        "round_number"
+      ],
+      "confirmed_inflection": true,
+      "precise_contact_count": 3,
+      "exact_contact_count": 2
+    },
+    {
+      "price": 76053.9,
+      "working_score": 8.142390135151988,
+      "reproduced_score": 8.142390135151988,
+      "structural_score": 9.447368421052632,
+      "structural_score_not_added_to_working": true,
+      "round_price_context": false,
+      "round_number_tag": false,
+      "existing_round_working_contribution": 0.0,
+      "existing_round_expression": "0.5 if profile.get('round_price_context') else 0.0",
+      "score_without_round_same_other_evidence": 8.142390135151988,
+      "existing_default_roundness_method": "three_significant_decimal_places_scale_heuristic",
+      "legacy_unused_round_number_step": 1000.0,
+      "components": [
+        {
+          "expression": "sum(quality[:2])",
+          "value": 2.9132678267866288
+        },
+        {
+          "expression": "0.4 * min(len(episodes), 4)",
+          "value": 0.4
+        },
+        {
+          "expression": "0.35 * min(profile.get('precise_contact_count', 0), 4)",
+          "value": 1.4
+        },
+        {
+          "expression": "1.0 if profile.get('mirror_pair') else 0.0",
+          "value": 1.0
+        },
+        {
+          "expression": "1.0 if profile.get('clean_limit_group') else 0.0",
+          "value": 0.0
+        },
+        {
+          "expression": "1.0 if profile.get('reinforced_round_origin') else 0.0",
+          "value": 0.0
+        },
+        {
+          "expression": "4.0 if inflection else 0.0",
+          "value": 0.0
+        },
+        {
+          "expression": "0.5 if profile.get('round_price_context') else 0.0",
+          "value": 0.0
+        },
+        {
+          "expression": "1.0 if level.higher_timeframe_confirmed else 0.0",
+          "value": 0.0
+        },
+        {
+          "expression": "evidence['strength_bonus']",
+          "value": 3.262455641698693
+        },
+        {
+          "expression": "confluence['strength_bonus']",
+          "value": 0.5
+        }
+      ],
+      "interaction_chop_penalty": 1.3333333333333333,
+      "native_reaction_episodes": [
+        {
+          "index": 511,
+          "end_index": 516,
+          "best": {
+            "index": 511,
+            "known_index": 516,
+            "kind": "H",
+            "distance_atr": 3.334225075798106,
+            "efficiency": 0.8737466009517328,
+            "quality": 2.9132678267866288,
+            "stopping_context": {
+              "basis": "rejection_tail",
+              "tail_atr": 0.4860807107998109,
+              "arrival_atr": 1.4903043273829786,
+              "hold_indices": [],
+              "known_index": 511,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        }
+      ],
+      "native_origin_evidence": {
+        "valid": true,
+        "bsu_body_atr": 0.40254065534964073,
+        "dense_group": {
+          "indices": [
+            511,
+            539
+          ],
+          "price_span": 43.59999999999127,
+          "tolerance": 49.173200000000016,
+          "density": 1.0600733832616454,
+          "known_index": 539,
+          "kind": "H",
+          "held_side_verified": true
+        },
+        "separated_stopping_group": {
+          "indices": [
+            511,
+            539
+          ],
+          "price_span": 43.59999999999127,
+          "tolerance": 49.173200000000016,
+          "density": 1.0600733832616454,
+          "known_index": 539,
+          "kind": "H",
+          "holding_mode": "separated_ordinary_confirmations",
+          "continuous_holding_required": false,
+          "held_side_verified": false,
+          "independent_stopping_contexts_verified": true,
+          "one_continuous_departure_claimed": false
+        },
+        "original_foundation_valid": true,
+        "own_mirror_research_route": false,
+        "own_mirror_witness": null,
+        "confirmed_PN_research_route": false,
+        "PN_route_known_index": null,
+        "PN_route_is_subset_not_universal_rule": true,
+        "own_reactions": [
+          {
+            "index": 511,
+            "end_index": 516,
+            "best": {
+              "index": 511,
+              "known_index": 516,
+              "kind": "H",
+              "distance_atr": 3.334225075798106,
+              "efficiency": 0.8737466009517328,
+              "quality": 2.9132678267866288,
+              "stopping_context": {
+                "basis": "rejection_tail",
+                "tail_atr": 0.4860807107998109,
+                "arrival_atr": 1.4903043273829786,
+                "hold_indices": [],
+                "known_index": 511,
+                "formation_chop": []
+              },
+              "entry_gain_excluded_atr": 0.0
+            }
+          }
+        ],
+        "stopped_movements": [
+          {
+            "index": 511,
+            "known_index": 516,
+            "body_atr": 0.40254065534964073,
+            "arrival_atr": 1.4903043273829786,
+            "magnitude": 1.4903043273829786
+          }
+        ],
+        "stopped_movement_score": 1.4903043273829786,
+        "density_score": 1.0600733832616454,
+        "arrival_strength_score": 1.4903043273829786,
+        "body_strength_evidence": [
+          {
+            "index": 511,
+            "known_index": 516,
+            "body_atr": 0.40254065534964073,
+            "weight": 0.5289514500225799,
+            "sources": [
+              "ordinary_reaction",
+              "dense_group",
+              "price_origin"
+            ],
+            "contributes_to_score": true
+          },
+          {
+            "index": 539,
+            "known_index": 539,
+            "body_atr": 0.11856051670422096,
+            "weight": 0.1831264810314889,
+            "sources": [
+              "dense_group"
+            ],
+            "contributes_to_score": true
+          }
+        ],
+        "body_strength_score": 0.7120779310540688,
+        "body_strength_rule": "2.5 * body_atr / (body_atr + 1.5); top 2 distinct ordinary bars",
+        "strength_bonus": 3.262455641698693
+      },
+      "native_stopping_contacts": [
+        {
+          "index": 511,
+          "kind": "H",
+          "basis": "rejection_tail",
+          "tail_atr": 0.4860807107998109,
+          "arrival_atr": 1.4903043273829786,
+          "hold_indices": [],
+          "known_index": 511,
+          "formation_chop": []
+        },
+        {
+          "index": 539,
+          "kind": "H",
+          "basis": "rejection_tail",
+          "tail_atr": 0.6615798849779984,
+          "arrival_atr": 0.5580682160201048,
+          "hold_indices": [],
+          "known_index": 539,
+          "formation_chop": []
+        },
+        {
+          "index": 547,
+          "kind": "L",
+          "basis": null,
+          "tail_atr": 0.07210008142719784,
+          "arrival_atr": -0.9360426382411736,
+          "hold_indices": [],
+          "known_index": 547,
+          "formation_chop": [
+            {
+              "indices": [
+                544,
+                545
+              ],
+              "kind": "H",
+              "role": "repeated_wick_sweeps"
+            }
+          ]
+        },
+        {
+          "index": 574,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 0.2864883418736385,
+          "arrival_atr": 0.4668971322561949,
+          "hold_indices": [],
+          "known_index": 574,
+          "formation_chop": []
+        },
+        {
+          "index": 579,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 0.32855836635172353,
+          "arrival_atr": 0.4467134003860582,
+          "hold_indices": [],
+          "known_index": 579,
+          "formation_chop": []
+        }
+      ],
+      "decision": "rejected",
+      "reasons": [
+        "nearby_stronger_level_within_snapshot_author_ATR"
+      ],
+      "raw_basis_tags": [
+        "limit_level",
+        "mirror_level"
+      ],
+      "confirmed_inflection": false,
+      "precise_contact_count": 4,
+      "exact_contact_count": 1
+    }
+  ],
+  "no_runtime_or_candidate_changes": true,
+  "new_round_step": false,
+  "new_bonus": false,
+  "full_market_replay": false,
+  "limitation": "Current code heuristics are reproduced, not declared universal author roundness rules. The source adds a positive qualitative round label for74900; its pre-existing numeric weight is not newly authorized or recalibrated.",
+  "recommendation": "Keep the existing round producer and its single working contribution. Add this regression contract before any comparison/attribution change; do not add another round bonus to repair an unrelated causal decision."
+}

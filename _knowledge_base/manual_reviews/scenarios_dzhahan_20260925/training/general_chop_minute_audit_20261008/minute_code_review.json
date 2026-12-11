@@ -1,0 +1,112 @@
+{
+  "schema": "bounded_minute_replay_independent_code_review_v1",
+  "status": "completed_static_review_no_blocking_findings",
+  "reviewed_file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/minute_replay.py",
+  "reviewed_sha256": "1452b9c6a289bea5dd7cbad36d81724a161b2ff1499e7398ca21226c8f0c1a74",
+  "scope": "Independent read-only code review of the already running six-case before/current M1-open comparison; no new replay or runtime edit.",
+  "checks": [
+    {
+      "topic": "chronological_first_vs_per_side",
+      "code": {
+        "run_case": [
+          244,
+          319
+        ],
+        "main": [
+          370,
+          430
+        ]
+      },
+      "finding": "Bars are asserted to equal the ordered1800-minute range. Signals append in chronological order after consume_once. The overall first signal uses the first item of this complete list, whereas first_signal_per_side is a separate lookup. Opposite-side first signals are not substituted for the first chronological event."
+    },
+    {
+      "topic": "consumption_independence",
+      "code": {
+        "run_case": [
+          244,
+          319
+        ]
+      },
+      "finding": "Separate before/current memories run the existing consume_once; the replay neither fabricates WAIT nor resets memory to manufacture extra entries."
+    },
+    {
+      "topic": "causal_quote_and_closed_context",
+      "code": {
+        "run_case": [
+          244,
+          319
+        ],
+        "targeted": [
+          322,
+          367
+        ]
+      },
+      "finding": "The model receives only observed M1 open as the live price event. decision cutoff is floorH1. Full daily/hourly histories are processed by the actual public closed-prefix APIs; targeted38 poisons future OHLC and requires full-output equality. M1 high/low/close are used only in data-validation aggregates, not as same-minute signal inputs."
+    },
+    {
+      "topic": "source_and_comparison_binding",
+      "code": {
+        "Inputs": [
+          63,
+          145
+        ],
+        "assert_sources": [
+          58,
+          60
+        ]
+      },
+      "finding": "The previous author wrapper is loaded from the U archive and checked against the pre-U state hash. Shared runtime files are verified against frozenU proof; raw sources/model/review refs are hashed and checked again after the run. The active model SHA/schema and absence of legacy fallback are asserted."
+    },
+    {
+      "topic": "expiry_direction_priority",
+      "code": {
+        "check_decision": [
+          223,
+          241
+        ],
+        "targeted": [
+          322,
+          367
+        ]
+      },
+      "finding": "All signals must precede the original D1close+30h deadline; each variant receives an explicit deadline probe. Direction must respect untied D1 majority. Automatic chop requires a positive tie and observed1ATR; targeted195 checks retained full-H1-zone obligations."
+    },
+    {
+      "topic": "old_raw_entry_preservation",
+      "code": {
+        "run_case": [
+          244,
+          319
+        ]
+      },
+      "finding": "Every existing before raw execution is asserted to remain executable on the same side. Consumed signals may differ because the supplement can consume its side-cycle earlier; those changes are separately recorded."
+    },
+    {
+      "topic": "data_identity",
+      "code": {
+        "validate_minutes": [
+          152,
+          172
+        ]
+      },
+      "finding": "Symbol/category/interval/complete timestamp coverage and180 hourly OHLC aggregations are checked. This is a historical observed quote comparison, not a fill model."
+    }
+  ],
+  "blocking_findings": [],
+  "limitations": [
+    "The historical comparison uses an archived wrapper plus common frozen dependencies, not a complete separately booted historical checkout. The verification records this exact comparison scope.",
+    "Sampling actual M1 opens is not every-tick observation; intra-minute touches can be missed.",
+    "Signals are not fills. No execution latency, queue, fees, PnL or profitability is established by this code review.",
+    "This review did not rerun the replay, independently reproduce all results or inspect every emitted artifact; final run verification is recorded separately by the runner.",
+    "Six author-reviewed cases are a targeted causal regression slice, not blind market validation."
+  ],
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/minute_replay.py": "1452b9c6a289bea5dd7cbad36d81724a161b2ff1499e7398ca21226c8f0c1a74",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/source_checkpoint/scenario_author_daily_atr.py": "27265ff30ba2bd29ee854f1d30f2236275a90507549aa291590228fa2f761004",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/source_checkpoint/TRAINING_STATE.json": "ca8e2306800860d337c5fdb32a05e7b097c76ff87f37ebe28c7a414756ebe0bb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/automatic_chop_verification.json": "32a48f00f63e771bc44e38ff34684f99dfb158420a4087d775f4b56445ad0d60",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/minute_data_verification.json": "b77f4de9be3512a580f1b4a795456f6f7b338a7944fa3525c54336e0b5fb1bac"
+  },
+  "runtime_modified": false,
+  "tests_rerun": false
+}

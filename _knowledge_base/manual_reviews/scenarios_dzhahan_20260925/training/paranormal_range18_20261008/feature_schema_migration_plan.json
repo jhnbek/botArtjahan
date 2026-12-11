@@ -1,0 +1,1167 @@
+{
+  "schema": "preimplementation_global_PN_feature_and_loader_migration_plan_v1",
+  "status": "read_only_plan_no_runtime_edit_no_training",
+  "author_source": "paranormal_range18_20261008/author_instruction.json",
+  "current_model": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/model.json",
+    "sha256": "f25776cc4013b8bda642b6c601bf712f889c175c7a4725654c1fea1ee4662bd5",
+    "feature_schema": "joint_closed_context_author_ATR_003percent_v2",
+    "feature_count": 185,
+    "fitted_states": 427,
+    "fitted_scenarios": 328
+  },
+  "main_finding": "No PN classification flag or1.6 threshold occurs in the current185 numerical model descriptors or their reachable rule-feature builders. Changing only the PN classification rule does not itself redefine these185 descriptors.",
+  "numerical_descriptors_not_PN_flags": {
+    "signal_body_atr": "Real-body magnitude remains real-body magnitude; do not rename/recompute it as high-low merely because PN classification changes.",
+    "signal_range_atr": "Already high-low divided by author prior closed H1 ATR.",
+    "impulse_body_atr": "Signed real-body feature is not a PN class.",
+    "whole_approach_skip_if_uninterrupted": "A movement-distance rule; not a PN bar classifier. Its historical threshold must not be changed by matching the wordPN in comments."
+  },
+  "source_functions": [
+    {
+      "path": "knowledge_bot/unified_setup_pipeline.py",
+      "sha256": "1582923c05c9e025ad6e46bd8136fa1a40dab34563d9003b788a224882f34700",
+      "functions": [
+        {
+          "name": "schema_feature_names",
+          "lines": [
+            30,
+            39
+          ]
+        },
+        {
+          "name": "_build_snapshot",
+          "lines": [
+            42,
+            71
+          ]
+        },
+        {
+          "name": "build_inputs",
+          "lines": [
+            74,
+            88
+          ]
+        },
+        {
+          "name": "action_probabilities",
+          "lines": [
+            91,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_author_model_features.py",
+      "sha256": "79ef06f2369fa5a9de288dd3b877aa087347a6e336c05caeeff17fec875dcf33",
+      "functions": [
+        {
+          "name": "_context_frame",
+          "lines": [
+            86,
+            125
+          ]
+        },
+        {
+          "name": "context_features",
+          "lines": [
+            128,
+            140
+          ]
+        },
+        {
+          "name": "_entry_base",
+          "lines": [
+            143,
+            183
+          ]
+        },
+        {
+          "name": "entry_features",
+          "lines": [
+            186,
+            201
+          ]
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/whole_approach_pipeline.py",
+      "sha256": "e8a90d0c3b9b22930b69f014c1f0b16d72f82d6e1c8e159204209007316021c9",
+      "functions": [
+        {
+          "name": "trajectory",
+          "lines": [
+            32,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_breakout_state.py",
+      "sha256": "5dabd90b3a84b66b2e63a6cd2e8d066300a3a9ac4396adff7517c8057e7dca38",
+      "functions": [
+        {
+          "name": "replay_breakout_state",
+          "lines": [
+            18,
+            153
+          ]
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_full_bar_confirmation.py",
+      "sha256": "a57d8124b86357727776b1f76a5afdea5d3ed1e2d9ec2a711f08761725b795b1",
+      "functions": [
+        {
+          "name": "evaluate_full_bar_confirmation",
+          "lines": [
+            16,
+            79
+          ]
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "sha256": "de8a8b41e17c9d7e800a5b7849e60949d979070b401ad44c7970840207e60d3d",
+      "functions": [
+        {
+          "name": "level_events",
+          "lines": [
+            251,
+            316
+          ]
+        },
+        {
+          "name": "chopping_runs",
+          "lines": [
+            319,
+            348
+          ]
+        },
+        {
+          "name": "confirming_contact",
+          "lines": [
+            188,
+            228
+          ]
+        },
+        {
+          "name": "reaction_after",
+          "lines": [
+            96,
+            133
+          ]
+        },
+        {
+          "name": "paranormal_bar",
+          "lines": [
+            381,
+            384
+          ]
+        },
+        {
+          "name": "reinforced_round_origin",
+          "lines": [
+            387,
+            407
+          ]
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/active_scenario_model.py",
+      "sha256": "58af0976ad072e4507758f2758cc17d50b3baa72cdc8dc2b38e7ea3d073df6d8",
+      "functions": [
+        {
+          "name": "_load_active_bundle",
+          "lines": [
+            55,
+            95
+          ]
+        },
+        {
+          "name": "predict_active_scenario",
+          "lines": [
+            104,
+            131
+          ]
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/train_unified_setup_candidate.py",
+      "sha256": "c72c8c2aac9c90756c0e7eb57de6bb63bcf206bbc9d6f8783f71e8876bb7f05e",
+      "functions": [
+        {
+          "name": "fit",
+          "lines": [
+            28,
+            71
+          ]
+        },
+        {
+          "name": "train",
+          "lines": [
+            108,
+            135
+          ]
+        }
+      ]
+    }
+  ],
+  "bounded_call_path_probes": [
+    {
+      "scenario_id": 38,
+      "closed_signal_D1_feature_count": 185,
+      "PN_classification_calls": [],
+      "feature_values_SHA256": "49b79ea537d1b46bb54caa6308d024c88deb226e431e69a98ae53428fbd86393",
+      "root_code_function_calls": [
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "<lambda>"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "chopping_runs"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "confirming_contact"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "contact_is_excluded"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "contextual_entry_events"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "level_events"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "reaction_after"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "repeated_wick_sweeps"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "time_of"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "wick_is_piercing"
+        },
+        {
+          "path": "knowledge_bot/prepare_market_training.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/prepare_market_training.py",
+          "function": "closed_prefix"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "_integer_time"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "_valid_price"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "closed_author_atr"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "<lambda>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_checked"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_context_frame"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_entry_base"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_history"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_positive"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_time"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "context_features"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "entry_features"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_piercing.py",
+          "function": "_price"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_piercing.py",
+          "function": "classify_level_piercing"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_state.py",
+          "function": "replay_breakout_state"
+        },
+        {
+          "path": "knowledge_bot/scenario_full_bar_confirmation.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_full_bar_confirmation.py",
+          "function": "evaluate_full_bar_confirmation"
+        },
+        {
+          "path": "knowledge_bot/scenario_hourly_atr.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_hourly_atr.py",
+          "function": "closed_hourly_atr"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "_build_snapshot"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "build_inputs"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "schema_feature_names"
+        },
+        {
+          "path": "knowledge_bot/whole_approach_pipeline.py",
+          "function": "measurement"
+        },
+        {
+          "path": "knowledge_bot/whole_approach_pipeline.py",
+          "function": "trajectory"
+        }
+      ]
+    },
+    {
+      "scenario_id": 145,
+      "closed_signal_D1_feature_count": 185,
+      "PN_classification_calls": [],
+      "feature_values_SHA256": "eea6d6c13ff3fbe4dd85d26ddbc0c992ffa86afafabaf8c87445bd833db238e5",
+      "root_code_function_calls": [
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "<lambda>"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "chopping_runs"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "confirming_contact"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "contact_is_excluded"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "contextual_entry_events"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "level_events"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "reaction_after"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "repeated_wick_sweeps"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "time_of"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "wick_is_piercing"
+        },
+        {
+          "path": "knowledge_bot/prepare_market_training.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/prepare_market_training.py",
+          "function": "closed_prefix"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "_integer_time"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "_valid_price"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "closed_author_atr"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "<lambda>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_checked"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_context_frame"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_entry_base"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_history"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_positive"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_time"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "context_features"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "entry_features"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_piercing.py",
+          "function": "_price"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_piercing.py",
+          "function": "classify_level_piercing"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_approach.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_approach.py",
+          "function": "assess_long_approach_path"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_approach.py",
+          "function": "assess_long_first_breakout"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_approach.py",
+          "function": "positive_number"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_state.py",
+          "function": "replay_breakout_state"
+        },
+        {
+          "path": "knowledge_bot/scenario_full_bar_confirmation.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_full_bar_confirmation.py",
+          "function": "evaluate_full_bar_confirmation"
+        },
+        {
+          "path": "knowledge_bot/scenario_hourly_atr.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_hourly_atr.py",
+          "function": "closed_hourly_atr"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "_build_snapshot"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "build_inputs"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "schema_feature_names"
+        },
+        {
+          "path": "knowledge_bot/whole_approach_pipeline.py",
+          "function": "measurement"
+        },
+        {
+          "path": "knowledge_bot/whole_approach_pipeline.py",
+          "function": "trajectory"
+        }
+      ]
+    },
+    {
+      "scenario_id": 215,
+      "closed_signal_D1_feature_count": 185,
+      "PN_classification_calls": [],
+      "feature_values_SHA256": "00a39b86e71bb635f04b387f7016e39ea04eab8d64755317c32f43c14c9cfe03",
+      "root_code_function_calls": [
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "<lambda>"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "chopping_runs"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "confirming_contact"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "contact_is_excluded"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "contextual_entry_events"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "level_events"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "repeated_wick_sweeps"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "time_of"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "wick_is_piercing"
+        },
+        {
+          "path": "knowledge_bot/prepare_market_training.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/prepare_market_training.py",
+          "function": "closed_prefix"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "_integer_time"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "_valid_price"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "closed_author_atr"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "<lambda>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_checked"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_context_frame"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_entry_base"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_history"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_positive"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_time"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "context_features"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "entry_features"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_piercing.py",
+          "function": "_price"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_piercing.py",
+          "function": "classify_level_piercing"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_approach.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_approach.py",
+          "function": "assess_long_approach_path"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_approach.py",
+          "function": "assess_long_first_breakout"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_approach.py",
+          "function": "positive_number"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_state.py",
+          "function": "replay_breakout_state"
+        },
+        {
+          "path": "knowledge_bot/scenario_full_bar_confirmation.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_full_bar_confirmation.py",
+          "function": "evaluate_full_bar_confirmation"
+        },
+        {
+          "path": "knowledge_bot/scenario_hourly_atr.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_hourly_atr.py",
+          "function": "closed_hourly_atr"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "_build_snapshot"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "build_inputs"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "schema_feature_names"
+        },
+        {
+          "path": "knowledge_bot/whole_approach_pipeline.py",
+          "function": "measurement"
+        },
+        {
+          "path": "knowledge_bot/whole_approach_pipeline.py",
+          "function": "trajectory"
+        }
+      ]
+    },
+    {
+      "scenario_id": 262,
+      "closed_signal_D1_feature_count": 185,
+      "PN_classification_calls": [],
+      "feature_values_SHA256": "04ad3f80267cb34e81438e9c58bb17fe44708dde2d45d12f221a8edfa4bf5568",
+      "root_code_function_calls": [
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "<lambda>"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "chopping_runs"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "confirming_contact"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "contact_is_excluded"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "contextual_entry_events"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "level_events"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "reaction_after"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "repeated_wick_sweeps"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "time_of"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "wick_is_piercing"
+        },
+        {
+          "path": "knowledge_bot/prepare_market_training.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/prepare_market_training.py",
+          "function": "closed_prefix"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "_integer_time"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "_valid_price"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "closed_author_atr"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "<lambda>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_checked"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_context_frame"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_entry_base"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_history"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_positive"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_time"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "context_features"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "entry_features"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_piercing.py",
+          "function": "_price"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_piercing.py",
+          "function": "classify_level_piercing"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_state.py",
+          "function": "replay_breakout_state"
+        },
+        {
+          "path": "knowledge_bot/scenario_full_bar_confirmation.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_full_bar_confirmation.py",
+          "function": "evaluate_full_bar_confirmation"
+        },
+        {
+          "path": "knowledge_bot/scenario_hourly_atr.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_hourly_atr.py",
+          "function": "closed_hourly_atr"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "_build_snapshot"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "build_inputs"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "schema_feature_names"
+        },
+        {
+          "path": "knowledge_bot/whole_approach_pipeline.py",
+          "function": "measurement"
+        },
+        {
+          "path": "knowledge_bot/whole_approach_pipeline.py",
+          "function": "trajectory"
+        }
+      ]
+    },
+    {
+      "scenario_id": 273,
+      "closed_signal_D1_feature_count": 185,
+      "PN_classification_calls": [],
+      "feature_values_SHA256": "708fa257eda12386c08ecd04fa2c1cc6f68c92c5e5aef4d67872028b4378ec57",
+      "root_code_function_calls": [
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "<lambda>"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "chopping_runs"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "confirming_contact"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "contact_is_excluded"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "contextual_entry_events"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "level_events"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "reaction_after"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "repeated_wick_sweeps"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "time_of"
+        },
+        {
+          "path": "knowledge_bot/level_structure.py",
+          "function": "wick_is_piercing"
+        },
+        {
+          "path": "knowledge_bot/prepare_market_training.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/prepare_market_training.py",
+          "function": "closed_prefix"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "_integer_time"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "_valid_price"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_atr.py",
+          "function": "closed_author_atr"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "<lambda>"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_checked"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_context_frame"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_entry_base"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_history"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_positive"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "_time"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "context_features"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_model_features.py",
+          "function": "entry_features"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_piercing.py",
+          "function": "_price"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_piercing.py",
+          "function": "classify_level_piercing"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_approach.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_approach.py",
+          "function": "assess_long_approach_path"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_approach.py",
+          "function": "assess_long_first_breakout"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_approach.py",
+          "function": "positive_number"
+        },
+        {
+          "path": "knowledge_bot/scenario_breakout_state.py",
+          "function": "replay_breakout_state"
+        },
+        {
+          "path": "knowledge_bot/scenario_full_bar_confirmation.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_full_bar_confirmation.py",
+          "function": "evaluate_full_bar_confirmation"
+        },
+        {
+          "path": "knowledge_bot/scenario_hourly_atr.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/scenario_hourly_atr.py",
+          "function": "closed_hourly_atr"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "<genexpr>"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "_build_snapshot"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "build_inputs"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "function": "schema_feature_names"
+        },
+        {
+          "path": "knowledge_bot/whole_approach_pipeline.py",
+          "function": "measurement"
+        },
+        {
+          "path": "knowledge_bot/whole_approach_pipeline.py",
+          "function": "trajectory"
+        }
+      ]
+    }
+  ],
+  "shared_level_structure_detail": "The model calls level_events/chopping_runs and contact/reaction helpers. Their paths do not call paranormal_bar or reinforced_round_origin. Autonomous level selection does call PN-sensitive origin logic; changing a supplied level can change features indirectly and must be evaluated as a distinct level-selection change.",
+  "recommended_minimal_boundary": [
+    "Introduce one explicit range-based PN classifier with high/low/prior-author-ATR arguments; migrate every current PN caller and diagnostic. Keep frozen historical artifacts separate, not executable current defaults.",
+    "Preserve the185 existing feature names and formulas when only PN classifiers change; prove freshly regenerated feature/snapshot parity before claiming a model-feature migration.",
+    "Version the PN rule/policy provenance and validation report. Do not falsely claim that unchanged numerical model inputs now contain a newly learned PN flag.",
+    "If a dedicated PN model feature is deliberately introduced, create a new schema constant and separate descriptor builder. The new name must explicitly identify range18 semantics; never reuse the old185-name contract for altered meaning.",
+    "For such an actual feature change, preserve oldAUTHOR_ATR_SCHEMA as an explicitly historical schema; route new build_inputs/schema_feature_names through the new schema, and keep past confirmation snapshots on the same new schema.",
+    "At publication only, require the new manifest/model schema and hash in active_scenario_model. The public API still accepts no caller model/schema override, and no fallback to old weights is allowed."
+  ],
+  "refit_plan_if_requested_or_feature_semantics_change": {
+    "source_labels": "Latest effective label view from TRAINING_STATE; preserve all2433keys and groups/splits, case260 all15states unlabelled. Do not restore oldprequarantine labels by copying the historical preparation helper blindly.",
+    "same_label_control": "CurrentQauthorATR185 model/labels as control, not the oldTR14 model. No retuning using heldout test.",
+    "data_preparation": "Recompute closed-history features into a NEW W artifact; source-hash every market cache, level input, producer and rule module. Preserve all original metadata except the explicitly versioned numerical feature/snapshot fields.",
+    "trainer": "train_unified_setup_candidate.train supports named schemas. Copy/adapt verification logic into W; historical compression215 train_author_ATR_model.validate_rows/load_inputs hardcode185 and oldoutputpaths and must not be edited or reused unchanged for a changed dimension.",
+    "fitting": "Train uses known-label train+validation427states/328scenarios in currentQ; verify these counts from the effective input rather than force-fitting. Normalization and regularization selection must exclude heldouttest/unlabelled.",
+    "independence": "Retain full train repetitions after poisoning alltest features/labels and allunlabelled payloads; parameters, normalization and validation search must be exactly unchanged.",
+    "possible_identical_result": "With identical185 inputs, labels, partitions, order and deterministic trainer, a newrefit can be numerically identical. This is valid provenance refresh, not evidence that the model learned a newly added PN descriptor.",
+    "publication": "Only after concrete public runtime/metadata/closed-hour andminute checks, publish new checkpoint and optionalmodel pointer. No automaticpromotion merely because the fit completed."
+  },
+  "test_targets": [
+    "New PN range classifier: exactly1.8; justbelow/above; long/short colorindependence; largewick smallbody; gap excluded from size; malformed/nonfinite/unknownATR.",
+    "Existing tests/test_author_model_features.py andtest_author_model_schema.py: unchanged185 parity unlessexplicitnewdescriptor; positive-market ATR beforeSHORTcanonicalization; futureOHLCpoison; pastconfirmation snapshots.",
+    "tests/test_active_scenario_model.py: newrequired schema/hash ifchanged; nooldschema fallback; no caller weights; manifestscontained withinrepo.",
+    "tests/test_intraday_accumulation_features.py, test_author_direction_tie.py, test_author_no_reaction_atr.py:145/273/264/38 manual context stays distinct fromnumericPN; strict10%wicknotwaived.",
+    "Fullpublic404-case regression and affectedM1 sequences; enumerate actualchanges instead of changing labels to match predictions.",
+    "Autonomouslevels compare separately: changedPNorigins can alterlevels and thereby features, even though the fixed-level185descriptor formula has noPNflag."
+  ],
+  "blockers_for_source_plan": [],
+  "runtime_changed": false,
+  "model_refit_started": false,
+  "source_sha256": {
+    "knowledge_bot/unified_setup_pipeline.py": "1582923c05c9e025ad6e46bd8136fa1a40dab34563d9003b788a224882f34700",
+    "knowledge_bot/scenario_author_model_features.py": "79ef06f2369fa5a9de288dd3b877aa087347a6e336c05caeeff17fec875dcf33",
+    "knowledge_bot/whole_approach_pipeline.py": "e8a90d0c3b9b22930b69f014c1f0b16d72f82d6e1c8e159204209007316021c9",
+    "knowledge_bot/scenario_breakout_state.py": "5dabd90b3a84b66b2e63a6cd2e8d066300a3a9ac4396adff7517c8057e7dca38",
+    "knowledge_bot/scenario_full_bar_confirmation.py": "a57d8124b86357727776b1f76a5afdea5d3ed1e2d9ec2a711f08761725b795b1",
+    "knowledge_bot/level_structure.py": "de8a8b41e17c9d7e800a5b7849e60949d979070b401ad44c7970840207e60d3d",
+    "knowledge_bot/active_scenario_model.py": "58af0976ad072e4507758f2758cc17d50b3baa72cdc8dc2b38e7ea3d073df6d8",
+    "knowledge_bot/train_unified_setup_candidate.py": "c72c8c2aac9c90756c0e7eb57de6bb63bcf206bbc9d6f8783f71e8876bb7f05e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/ACTIVE_SCENARIO_MODEL.json": "7eda54f04c0df2722835ef5ceab01fd41ea431d0c74885c46d32d7d811675cc9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/model.json": "f25776cc4013b8bda642b6c601bf712f889c175c7a4725654c1fea1ee4662bd5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/market_v2/cases.jsonl": "e644575264c74bb021461b50119ef0304f88847de6dac0870968de3da40e8ccf",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ETHUSDT_1d_1704067200000_1790467200000.json": "41ef483701fe357c03d74bb32d14598043baa65d940f3bd1fcff7216b1fc0ee9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ETHUSDT_1h_1749772800000_1752969600000.json": "685451a4213c19ccf2dd0547b7724ff65f975b76025156db2fb695707ddbd394",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ZECUSDT_1d_1704067200000_1790467200000.json": "4188e08d90d4729c97738d579962511672d64290d454f12bf78dfc3f40d55dab",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ZECUSDT_1h_1755302400000_1759104000000.json": "eba0e96a0caa0e79c21ae4a2e708d74d38bd2fe106fdc33308f8bb13e87beff4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_AAVEUSDT_1d_1704067200000_1790467200000.json": "69824f2fb0723ca1441af45f7dfb8fb8e74762e4f06fc11f8d61d55428a0c88c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_AAVEUSDT_1h_1742515200000_1747094400000.json": "e62b647e616f19d5840dddda3686e623e6dd0307e679362fd4ca31f3ebf28d4a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BNBUSDT_1d_1704067200000_1790467200000.json": "335696d9a127561ee294b3ae26b81fb5cd633db2bd3914fc2864b59eb1cc73d0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BNBUSDT_1h_1777075200000_1781654400000.json": "ea3a03585fc6108a74a88afdc2b8b56914e735d2ce2ea3b1f5a65d52f3015daf",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_XAUTUSDT_1d_1704067200000_1790467200000.json": "5eec72d934cc6b8831ebf256be194acc14ce5b5a55155956899cc8ff1157eaf5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_XAUTUSDT_1h_1768003200000_1769817600000.json": "bd782e7e93bc1975c36e6be2c024b0c1ebd30239eccad2b00670ecb5c466e21f",
+    "knowledge_bot/scenario_close_at_extreme.py": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+    "knowledge_bot/scenario_no_reaction_review.py": "05b56c1abc0134bec225c84355595d80c5f22fc115d002cd446f839239270f09",
+    "knowledge_bot/detector_prototype.py": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+    "knowledge_bot/scenario_author_daily_atr.py": "5d6862cfb4345b623a6be45f15cc4f2eac982c7e78ef02b0027d963be6bab87e",
+    "knowledge_bot/scenario_entry_execution.py": "2b9c71ae74954a8d73dee301a61c757e164fe8d224bae616ba0d0c0a44acc102",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/train_author_ATR_model.py": "2f5838477934a87554c8900dd6df5056b614c03712717f07ebba5e94a5ae950a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/compression215_resume_20261008/prepare_author_model_states.py": "8d23f87ad46b116fe40655b1eee820d9635ca19f2029fd2704140d33a8b042fb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/prepare_and_refit.py": "73dd355813891ce09e87b296f94e5e92d94e4873a52892ff9d91e1d49b974150",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/author_instruction.json": "a9d3212f0ca176e4a8e9ec18d65ec9c2f2e3bbc3cbdde3f675d947db150ebb48",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/build_feature_migration_plan.py": "002fc38aebb87a88bbeb5ab1667d451738e833389a42ba86ab45f7b288d4479d"
+  },
+  "automatic_order_execution_allowed": false
+}

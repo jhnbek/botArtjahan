@@ -1,0 +1,107 @@
+{
+  "turns": [
+    {
+      "price": 111950.0,
+      "origin": "2025-08-02",
+      "author": "limit_and_mirror",
+      "available_UTC": "2025-08-11",
+      "native_turn": true,
+      "ordinary_reaction_ATR": 2.12898762107783,
+      "incoming_ATR": 3.0268895620629133,
+      "new_closing_extreme": true,
+      "next_close_extends": false,
+      "previous_mirror_day": "2025-05-22",
+      "wider_range_diagnostic": "local_move_in_broader_range"
+    },
+    {
+      "price": 107432.6,
+      "origin": "2025-08-29",
+      "author": "confirmed_inflection",
+      "available_UTC": "2025-09-12",
+      "native_turn": true,
+      "ordinary_reaction_ATR": 1.8329300514532092,
+      "incoming_ATR": 4.426477541371164,
+      "new_closing_extreme": true,
+      "next_close_extends": false,
+      "previous_mirror_day": "2025-05-20",
+      "wider_range_diagnostic": "local_move_in_broader_range"
+    }
+  ],
+  "local_search": {
+    "source": "visual_analysis/scenario_analysis.jsonl",
+    "archived_records": 409,
+    "eligible_records": 404,
+    "non_BTC_records": 376,
+    "queried_fields": [
+      "daily_pattern",
+      "hourly_entry",
+      "annotations",
+      "ambiguity"
+    ],
+    "pattern": "слаб\\w* (?:дневн\\w* )?(?:уров|лини)|внутренн\\w* (?:уров|лини)|внутри (?:дневн\\w* )?(?:канал|диапазон)|локальн\\w* (?:дневн\\w* )?(?:уров|лини)|(?:уров\\w*|лини\\w*) (?:на [\\w ]+)?локальн",
+    "hits": [
+      {
+        "scenario": 97,
+        "fields": {
+          "hourly_entry": "ТВХ после полного бара за линией вниз либо прохождения 1 часового ATR; до этого верхний выброс у отмеченного локального уровня.",
+          "annotations": [
+            "Автор: поджатие сверху, закрытие возле уровня; пробой в шорт.",
+            "Час: набрали лонгистов, крупняк копит шорт; локальный уровень отмечен стрелкой."
+          ]
+        },
+        "market": "HYPEUSDT"
+      },
+      {
+        "scenario": 137,
+        "fields": {
+          "annotations": [
+            "Автор: поджатие снизу, закрытие над уровнем.",
+            "Стрелка ТВХ/закрытия дневки у бара внутри диапазона выше линии."
+          ]
+        },
+        "market": "ZECUSDT"
+      },
+      {
+        "scenario": 145,
+        "fields": {
+          "daily_pattern": "Дневной бар закрывается выше нижнего из внутренних уровней."
+        },
+        "market": "ZECUSDT"
+      },
+      {
+        "scenario": 220,
+        "fields": {
+          "daily_pattern": "Несколько дневных колебаний внутри синих границ; отмеченный красный бар прокалывает нижнюю и закрывается внутри канала."
+        },
+        "market": "1000PEPEUSDT"
+      },
+      {
+        "scenario": 290,
+        "fields": {
+          "daily_pattern": "Зелёный дневной бар внутри диапазона слегка прокалывает верхнюю синюю линию и закрывается под ней."
+        },
+        "market": "ONDOUSDT"
+      },
+      {
+        "scenario": 400,
+        "fields": {
+          "daily_pattern": "Нижний ЛП поддержки внутри диапазона."
+        },
+        "market": "BCHUSDT"
+      }
+    ],
+    "limits": "Text search of saved descriptions, not visual relabelling of every chart. A bar inside a range does not identify the trading line as a weak local level.",
+    "case145": {
+      "market": "ZECUSDT",
+      "day": "2025-09-06",
+      "estimated_price": 46.08242374919186,
+      "original_images": {
+        "images/1D_145.jpg": "c752ca56db5b6c2a5be007eac5fb27f39091a154b86dc5f65975b760e94d2e33",
+        "images/1H_145.jpg": "0c0baa7a26b6ed4f393e0726715574d2548596a4914ae14492280718f9575a4d"
+      },
+      "verified": "Internal blue daily line and H1 false breakout entry.",
+      "author_role": "working",
+      "source_question": "ZEC_145_local_or_working_D1"
+    }
+  }
+}

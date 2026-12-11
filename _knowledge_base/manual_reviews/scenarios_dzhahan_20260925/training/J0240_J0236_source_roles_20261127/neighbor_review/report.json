@@ -1,0 +1,51 @@
+{
+  "schema": "historical_neighbor_108455_source_review_v1",
+  "scope": "read_only_review_of_existing_selection_and_source_records",
+  "engine_or_preferences_changed": false,
+  "author_label_for_108455": "unknown",
+  "new_negative_label_created": false,
+  "historical_discrepancy": {
+    "snapshot": "2026-01-14",
+    "robot_price": 108455.1,
+    "robot_origin": "Low 2025-07-03",
+    "robot_score": 13.160978198075963,
+    "robot_decision": "kept",
+    "author_price": 107432.6,
+    "author_origin": "Low 2025-08-29",
+    "author_score": 12.462194612889174,
+    "author_decision": "rejected: too_close_to_stronger_level",
+    "interpretation": "Обнаружено отличие отбора на историческом срезе; это само по себе не доказывает ошибку оценки 108455.1."
+  },
+  "comparison_facts": [
+    "Точная геометрическая опора робота — Low 3 июля 2025, 108455.1. Нативные собственные реакции этой опоры отсутствуют; это не является правилом запрета уровня, поскольку есть групповые подтверждения.",
+    "В январском окне робот учитывает High 17 декабря 2024, 108421.6, и реакцию 17–23 декабря. В текущем укороченном окне этот ранний контакт не входит в нативную оценку.",
+    "Ещё учитываются High 5 июля 2025, 108429.2, и близкие Low 25–26 сентября 2025; сентябрьская реакция сохраняется и на текущем срезе.",
+    "У авторского 107432.6 подтверждён самостоятельный излом 29 августа 2025. Прежние ответы о мае, июне и 7 июля нельзя автоматически перенести на группу 108455.1.",
+    "На текущем срезе 108455.1 отклонён по same_area_qualified_origin в пользу 108429.2, а 107432.6 выбран. Это не авторская отрицательная метка для группы 108455.1."
+  ],
+  "source_search": {
+    "direct_author_explanation_found": false,
+    "scope": "knowledge Markdown; training Markdown, preferences, journal, registry, question, feedback and inventory filenames; root user_level_feedback.jsonl; explicit typed/channel/strong feedback files checked separately",
+    "price_and_alias_hits": 52,
+    "price_and_alias_hit_classification": "All found hits are engineering inventories or a rejected historical experiment explanation; no direct author decision for this group.",
+    "dated_phrase_hits": 0,
+    "limitation": "Не утверждается отсутствие любых возможных визуальных/неиндексированных источников. Отсутствие найденного ответа не равно авторскому исключению.",
+    "non_transferable_old_experiment": "general_recovery_20261022 рассматривал 108421.6 как соседнюю границу; опыт не принят и не разрешает удалить историческую реакцию либо августовский излом."
+  },
+  "primary_database_alignment": [
+    "Дополнительные касания, историческая встречаемость и зеркальность усиливают уровень; нельзя удалить старое подтверждение только из-за его возраста без основания.",
+    "Общий контекст и изменение направления важны; одного количества касаний недостаточно.",
+    "Излом требует отличать реальный разворот от локальной остановки. Применение этого различия именно к 108455.1 пока требует ответа автора."
+  ],
+  "question_proposal": "BTC: робот выбирает 108455,1 по минимуму 3 июля 2025 и ставит её выше вашей 107432,6 от 29 августа. Верхнюю линию усиливают максимум 17 декабря 2024 (108421,6), максимум 5 июля и минимумы 25–26 сентября 2025. Какую из этих двух близких линий оставляем рабочей и какой признак решающий?",
+  "question_sent_by_this_agent": false,
+  "chart": "BTC_108455_vs_107432_OHLC.png",
+  "chart_rules": {
+    "real_OHLC_from_frozen_market_snapshot": true,
+    "candlesticks": false,
+    "bar_timezone": "UTC",
+    "historical_lines_displayed_for_price_comparison_not_backdated_eligibility": true,
+    "panels": ["2024-12-08/2025-01-04", "2025-06-25/2025-07-14", "2025-08-20/2025-09-19", "2025-09-20/2025-10-10"]
+  },
+  "next_action": "Получить авторское сравнение групп, сохранив все физические контакты и реакции до ответа. Продолжать независимые guards J0240/J0236 без изменения селектора."
+}

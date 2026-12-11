@@ -1,0 +1,697 @@
+{
+  "schema": "independent_neighbor_spacing_clock_review_v1",
+  "date": "2026-10-28",
+  "scope": "Read-only source/code/saved-result review plus cheap postfilter and evaluator calls. No full OHLC discovery, selector, PN, training, candidate edits, or activation.",
+  "author_reply": {
+    "id": "A20261028_J46_J53_EXCLUDE_CLOSE_TO_OTHER_LEVEL",
+    "date": "2026-10-28",
+    "recorded_utc": "2026-10-28T11:26:14.766520+00:00",
+    "source": "direct_user_message_in_current_conversation",
+    "verified_verbatim_chat": true,
+    "verbatim": "25 июля 2025 исключаем т.к. уровень находится близко к другому уровню, 2 апреля 2025 - исключаем по той же причине",
+    "question_source": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bar_quality_review_20261027/questions.json",
+    "question_source_sha256": "2439d96eb7f087563e09c0032a7353cd8a86ab7b16afd3a97bc790aa11c9050a",
+    "resolved_question_ids": [
+      "BTC_J53_APR02_88560_CHANNEL_QUALITY_DETAIL",
+      "BTC_J46_JUL25_114710_CURRENT_LIMIT_MIRROR_SCOPE"
+    ],
+    "decisions": [
+      {
+        "price": 114710.0,
+        "bsu_date": "2025-07-25",
+        "wick": "L",
+        "working_selection": false,
+        "prior_typed_scope_resolved_for_current_working_group": true
+      },
+      {
+        "price": 88560.1,
+        "bsu_date": "2025-04-02",
+        "wick": "H",
+        "working_selection": false,
+        "prior_rejection_reason_clarified": true
+      }
+    ],
+    "reason": "close_to_another_level",
+    "stronger_neighbor_named": false,
+    "numeric_threshold_changed": false,
+    "ATR_reference_date_specified": false,
+    "geometric_existence_rejected": false,
+    "contact_roles_relabelled": false,
+    "universal_all_context_price_blacklist_authorized": false,
+    "canceled_3_5_percent_rule_revived": false
+  },
+  "later114710_both_neighbors": {
+    "id": "A20261028_114710_COMPARE_BOTH_NEIGHBORS",
+    "date": "2026-10-28",
+    "source": "direct_user_async_question_reply_in_current_conversation",
+    "verified_verbatim_chat": true,
+    "verbatim": "у уровня 114 710 сравнение идет с двумя уровнями, который выше и ниже. Т.к. там примерно одинаковое расстояние друг до друга",
+    "question_context": {
+      "reviewed_price": 114710.0,
+      "reviewed_date": "2025-07-25",
+      "proposed_upper_neighbor": 117896.7,
+      "proposed_lower_neighbor": 111968.0,
+      "other_question_about_88560_neighbor_answered": false
+    },
+    "resolved_interpretation": {
+      "working_exclusion_remains_confirmed": true,
+      "compare_both_neighboring_levels": true,
+      "lower_neighbor": 111968.0,
+      "upper_neighbor": 117896.7,
+      "neighbor_prices_resolved_from_question_and_relative_answer": true,
+      "author_says_distances_approximately_equal": true,
+      "exact_symmetry_tolerance_supplied": false,
+      "ATR_reference_date_supplied": false,
+      "new_global_spacing_threshold_supplied": false,
+      "every_middle_level_rejected": false,
+      "formal_one_ATR_rule_revoked": false
+    }
+  },
+  "current_one_ATR_source": {
+    "id": "A20261026_CONFIRM_ONE_D1_ATR_REMOVE59081",
+    "date": "2026-10-26",
+    "recorded_utc": "2026-10-26T04:43:42.662347+00:00",
+    "verbatim": "да, всё верно, если два уровня находится ближе чем 1 АТР, то убираем более слабый, надо убрать 59 081",
+    "source": "direct_user_message_in_current_conversation",
+    "clarification_context": "Assistant explained existing daily ATR filter and 59081/58042; user explicitly confirmed both general rule and removal.",
+    "status": "explicit_author_confirmation",
+    "rule": {
+      "scope": "daily_working_level_selection",
+      "distance_measure": "absolute_price_gap_divided_by_existing_author_daily_ATR",
+      "threshold_ATR": 1.0,
+      "comparison": "strictly_less_than",
+      "action": "exclude_strictly_weaker_neighbor",
+      "strength_formula_changed": false,
+      "ATR_calculation_changed": false,
+      "exactly_one_ATR_not_removed_by_this_rule": true,
+      "equal_strength_not_weaker": true,
+      "currently_verified_instrument": "BTCUSDT",
+      "currently_verified_interval": "1d"
+    },
+    "selection_decision": {
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "user_rounded_price": 59081,
+      "exact_native_price": 59081.4,
+      "working_selection": false,
+      "stronger_neighbor": 58042.6,
+      "raw_foundation_existence_rejected": false,
+      "origin_BSU_relabelled": false
+    },
+    "supersedes": {
+      "pending_question": "scope_of_prior_minimum_ATR_revocation",
+      "old59081_keep_visible_for_current_working_set": true,
+      "previous_one_ATR_unconfirmed_authority": true,
+      "historical_foundation_and_confirmations": false,
+      "canceled_3_5_percent_rule_revived": false
+    },
+    "existing_candidate": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/limit_group_quality_20261023/candidate",
+    "existing_snapshot": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/limit_group_quality_20261023/result/snapshot.json",
+    "existing_snapshot_sha256": "2259acad1b21df255650a631926f922d71170fd69a8b9481d76cd942d7c604b0"
+  },
+  "source_boundary": "Both current working exclusions are explicit. The later answer resolves114710 comparison against BOTH111968 and117896.7 from the exact question context. The88560 rival remains unnamed. No new distance threshold, ATR reference date, universal price blacklist, or geometric nonexistence was supplied.",
+  "native_observations": [
+    {
+      "price": 114710.0,
+      "date_UTC": "2025-07-25",
+      "global_ordinal": 276,
+      "native_decision": "kept",
+      "native_reasons": [],
+      "native_strength_score": 8.060176479761479,
+      "origin_prior_ATR": 3048.699999999997,
+      "stored_origin_ATR": 3048.699999999997,
+      "current_ATR": 1370.5799999999958,
+      "latest_closed_ATR": 3179.1,
+      "nearest_current_working": [
+        {
+          "price": 111968.0,
+          "date_UTC": "2025-05-22",
+          "native_strength_score": 17.280262768760334,
+          "strictly_stronger_in_current_native_score": true,
+          "gap_price": 2742.0,
+          "gap_percent_of_lower_price": 2.448913975421549,
+          "gap_current_native_prior_ATR": 2.0006128792190228,
+          "gap_ATR_at_subject_origin_prior": 0.8993997441532465,
+          "gap_latest_closed_ATR": 0.8625082570538832
+        },
+        {
+          "price": 117896.7,
+          "date_UTC": "2025-07-10",
+          "native_strength_score": 5.2468305784109734,
+          "strictly_stronger_in_current_native_score": false,
+          "gap_price": 3186.699999999997,
+          "gap_percent_of_lower_price": 2.778048993113065,
+          "gap_current_native_prior_ATR": 2.3250740562389693,
+          "gap_ATR_at_subject_origin_prior": 1.045265195001148,
+          "gap_latest_closed_ATR": 1.0023906136956993
+        },
+        {
+          "price": 107432.6,
+          "date_UTC": "2025-08-29",
+          "native_strength_score": 12.550772701467261,
+          "strictly_stronger_in_current_native_score": true,
+          "gap_price": 7277.399999999994,
+          "gap_percent_of_lower_price": 6.773921509858268,
+          "gap_current_native_prior_ATR": 5.3097228910388425,
+          "gap_ATR_at_subject_origin_prior": 2.3870502181257587,
+          "gap_latest_closed_ATR": 2.289138435406245
+        }
+      ],
+      "nearest_saved_manual": [
+        {
+          "price": 112000.84521756294,
+          "journal_line": 112,
+          "saved_note": "Подтверждения: 22 мая, 9 июля, 2 и 21 августа, 16, 25 и 28 октября 2025.",
+          "gap_price": 2709.1547824370646,
+          "gap_percent_of_lower_price": 2.418869944395955,
+          "gap_current_native_prior_ATR": 1.97664841339949,
+          "gap_ATR_at_subject_origin_prior": 0.8886262283717871,
+          "gap_latest_closed_ATR": 0.8521766482454357
+        },
+        {
+          "price": 117896.72048957765,
+          "journal_line": 244,
+          "saved_note": "",
+          "gap_price": 3186.720489577652,
+          "gap_percent_of_lower_price": 2.7780668551805876,
+          "gap_current_native_prior_ATR": 2.3250890058060545,
+          "gap_ATR_at_subject_origin_prior": 1.045271915760047,
+          "gap_latest_closed_ATR": 1.002397058783194
+        }
+      ],
+      "author_resolved_comparison_prices": [
+        111968.0,
+        117896.7
+      ],
+      "other_geometric_neighbors_not_author_assigned": true,
+      "historical_ATR_ratios_are_not_historical_admission": true
+    },
+    {
+      "price": 88560.1,
+      "date_UTC": "2025-04-02",
+      "global_ordinal": 162,
+      "native_decision": "rejected",
+      "native_reasons": [
+        "same_area_qualified_origin"
+      ],
+      "native_strength_score": 7.433810767614417,
+      "origin_prior_ATR": 2721.6,
+      "stored_origin_ATR": 2721.6,
+      "current_ATR": 1370.5799999999958,
+      "latest_closed_ATR": 3179.1,
+      "nearest_current_working": [
+        {
+          "price": 90025.0,
+          "date_UTC": "2025-11-27",
+          "native_strength_score": 6.720839215246288,
+          "strictly_stronger_in_current_native_score": false,
+          "gap_price": 1464.8999999999942,
+          "gap_percent_of_lower_price": 1.6541309235197275,
+          "gap_current_native_prior_ATR": 1.0688175808781675,
+          "gap_ATR_at_subject_origin_prior": 0.5382495590828903,
+          "gap_latest_closed_ATR": 0.46079078984618105
+        },
+        {
+          "price": 85211.1,
+          "date_UTC": "2025-11-24",
+          "native_strength_score": 4.624151857274948,
+          "strictly_stronger_in_current_native_score": false,
+          "gap_price": 3349.0,
+          "gap_percent_of_lower_price": 3.930239135511688,
+          "gap_current_native_prior_ATR": 2.443491076770426,
+          "gap_ATR_at_subject_origin_prior": 1.2305261610817166,
+          "gap_latest_closed_ATR": 1.0534427982762418
+        },
+        {
+          "price": 94000.0,
+          "date_UTC": "2025-04-22",
+          "native_strength_score": 9.39800070191078,
+          "strictly_stronger_in_current_native_score": true,
+          "gap_price": 5439.899999999994,
+          "gap_percent_of_lower_price": 6.142608240053923,
+          "gap_current_native_prior_ATR": 3.969049599439661,
+          "gap_ATR_at_subject_origin_prior": 1.9987874779541426,
+          "gap_latest_closed_ATR": 1.7111446635840315
+        }
+      ],
+      "nearest_saved_manual": [
+        {
+          "price": 90025,
+          "journal_line": 150,
+          "saved_note": "Подтверждения: 27, 28, 29, 30 ноября 2025, 11 и 12 января 2026. Соседние бары также перечислены как подтверждения. Пользователь исправил цену на 90025.",
+          "gap_price": 1464.8999999999942,
+          "gap_percent_of_lower_price": 1.6541309235197275,
+          "gap_current_native_prior_ATR": 1.0688175808781675,
+          "gap_ATR_at_subject_origin_prior": 0.5382495590828903,
+          "gap_latest_closed_ATR": 0.46079078984618105
+        },
+        {
+          "price": 85211.738329556,
+          "journal_line": 145,
+          "saved_note": "Три близких нижних хвоста: 24 ноября 2025, 16 и 17 декабря 2025. Бары 16 и 17 декабря образуют чёткий лимитный уровень: не пилят цену, касаются без сильного люфта.",
+          "gap_price": 3348.3616704440064,
+          "gap_percent_of_lower_price": 3.9294605838156165,
+          "gap_current_native_prior_ATR": 2.4430253399611965,
+          "gap_ATR_at_subject_origin_prior": 1.2302916190637885,
+          "gap_latest_closed_ATR": 1.0532420088842775
+        }
+      ],
+      "author_resolved_comparison_prices": [],
+      "other_geometric_neighbors_not_author_assigned": true,
+      "historical_ATR_ratios_are_not_historical_admission": true
+    }
+  ],
+  "explanation_114710": "No earlier native rejection. Lower working111968 is stronger, but2742 exceeds current1370.58ATR and the old1.5-percent screen (2.4489percent); upper117896.7 is3186.7 away. Therefore kept under existing code. The author now explicitly compares BOTH sides. Its exclusion is a real v35 behavior mismatch, not evidence of wrong subtraction/comparison. The<1ATR rule is a sufficient weaker-neighbor exclusion, not universal permission to keep every candidate at greater distances.",
+  "explanation_88560": "Rejected by same_area_qualified_origin in favor of88539.9/20Dec2025. That representative passes spacing then is rejected as mirror_alignment_without_salient_own_foundation. Rejected competitors are not restored. Current rejection is not proof that the author's proximity reason is implemented.",
+  "representative_88539": {
+    "price": 88539.9,
+    "bsu_time": "2025-12-20T00:00:00+00:00",
+    "decision": "rejected",
+    "reasons": [
+      "mirror_alignment_without_salient_own_foundation"
+    ],
+    "strength_score": 7.154763128556297,
+    "neighbor_ATR_postfilter": {
+      "rule": "research_monotone_stronger_neighbor_under_one_author_D1_ATR",
+      "proximity_ATR": 1.0,
+      "author_ATR": 1370.5799999999958,
+      "scale": "author_prior_closed_D1_ATR5",
+      "subject_index": 700,
+      "ATR_known_at_ms": 1790035200000,
+      "ATR_known_at_UTC": "2026-09-22T00:00:00+00:00",
+      "ATR_latest_input_index": 699,
+      "ATR_latest_input_close_ms": 1790035200000,
+      "evidence_available_after_last_bar_close_ms": 1790121600000,
+      "evidence_available_after_last_bar_close_UTC": "2026-09-23T00:00:00+00:00",
+      "snapshot_as_of_may_be_later_than_last_closed_D1": true,
+      "bar_index_scope": "input_bar_sequence_rebased_by_snapshot_finalizer",
+      "scope": "current_closed_history_subset_only_not_historical_backdating",
+      "source_scope_transfer": "KB_trade_room_to_working_selection_engineering_hypothesis",
+      "universal_author_numeric_rule": false,
+      "foundation_unchanged": true,
+      "previous_spacing_and_local_chop_filters_preserved": true,
+      "decision": "kept"
+    },
+    "origin_salience_review": {
+      "reason": "mirror_alignment_without_salient_own_foundation",
+      "scope": "working_admission_only",
+      "geometric_mirror_preserved": true,
+      "existing_own_roles_evaluated_before_guard": true,
+      "independently_held_groups_checked": true,
+      "new_body_or_ATR_threshold": false,
+      "numeric_prices_or_dates_used": false,
+      "engineering_hypothesis": true,
+      "previously_rejected_neighbors_not_restored": true
+    }
+  },
+  "ATR_clock_analysis": {
+    "implemented": "prior/exclude-subject: author_atr_series[-1] uses ten bars BEFORE the last closed subject22Sep2026; cutoff22Sep00UTC;1370.58.",
+    "latest_closed_alternative": "The same Pine formula on the last ten closed bars THROUGH22Sep has cutoff23Sep00UTC;3179.1 is available before saved asof23Sep06UTC.",
+    "evidence_clock": "Current quality scores use the full closed history; their availability is23Sep00UTC. They are not available at the historical origin date or ATR prior cutoff.",
+    "historical_values_are_diagnostics_only": "Jul25 prior3048.7 gives2742/3048.7<1, but the Sep17 group prior1769.96 gives>1. Apr2 prior2721.6 puts88560/90025 within1, yet90025's technical Nov27 origin lies in the future relative to Apr2. No historical admissibility inferred.",
+    "proven_arithmetic_bug": false,
+    "unresolved_contract": "The implementation explicitly preserves a prior/exclude-subject convention. The new answer does not identify a replacement clock. Calling the latest-closed alternative a correction requires a separate justified scope decision and regression review.",
+    "existing_source_provenance": {
+      "native_call": "prune_nearby_selected_levels(...,atrs[-1] if atrs else None)",
+      "scale": "author_prior_closed_D1_ATR5",
+      "formula": "Existing author_scale prior closed-window formula, excluding subject bar; helper consumes the supplied ATR and does not compute a new scale.",
+      "availability": "Current level scores remain available only after last closed D1; ATR earlier known time is not used to backdate working selection.",
+      "legacy_frozen_metadata": "Old helper docstring and snapshot universal_author_numeric_rule=false correctly describe their pre-answer provenance. They remain immutable history. Current authority is supplied by the new direct answer/v33 binding; no stale provenance flag is treated as a counter-instruction.",
+      "canceled_percent_floor": "v33 keeps the3.5%revocation unchanged. The new rule is an explicit weaker-neighbor comparison, not restoration of the canceled percent floor or its ATR conversions."
+    },
+    "stale_metadata_scope": "The preserved helper calls the rule an engineering transfer/universal_author_numeric_rule=False; the Oct26 direct source confirms the1ATR rule. Frozen descriptions are historical provenance, not a revocation of that later confirmation."
+  },
+  "sensitivity_input": {
+    "count": 23,
+    "prices": [
+      58042.6,
+      59081.4,
+      62216.4,
+      63770.0,
+      65770.0,
+      67307.3,
+      71805.2,
+      73653.6,
+      74900.0,
+      76200.9,
+      81787.0,
+      85211.1,
+      90025.0,
+      94000.0,
+      97963.2,
+      100688.0,
+      104203.9,
+      107432.6,
+      111968.0,
+      114710.0,
+      117896.7,
+      123742.2,
+      125849.7
+    ],
+    "definition": "Native final kept plus rows whose complete reason is the native ATR proximity rejection. All other native rejections held fixed.",
+    "full_historical_prepostfilter_input_reconstructed": false,
+    "reason_not_complete": "The actual selector applies salience/channel filters after spacing. Their rejected rows were in the historical spacing input but are deliberately NOT restored in this requested diagnostic.",
+    "withheld_later_rejections": [
+      {
+        "price": 88539.9,
+        "reasons": [
+          "mirror_alignment_without_salient_own_foundation"
+        ]
+      },
+      {
+        "price": 83774.3,
+        "reasons": [
+          "mirror_alignment_without_salient_own_foundation"
+        ]
+      },
+      {
+        "price": 70066.0,
+        "reasons": [
+          "weak_channel_interior"
+        ]
+      }
+    ]
+  },
+  "sensitivity": [
+    {
+      "name": "native_prior",
+      "ATR": 1370.5799999999958,
+      "selected_count": 20,
+      "selected_prices": [
+        58042.6,
+        62216.4,
+        63770.0,
+        65770.0,
+        67307.3,
+        71805.2,
+        74900.0,
+        81787.0,
+        85211.1,
+        90025.0,
+        94000.0,
+        97963.2,
+        100688.0,
+        104203.9,
+        107432.6,
+        111968.0,
+        114710.0,
+        117896.7,
+        123742.2,
+        125849.7
+      ],
+      "removed_from_native": [],
+      "added_to_native": [],
+      "all_v35_constraints_pass": false,
+      "v35_failures": {
+        "failed_unary_ids": [],
+        "failed_pair_ids": [],
+        "failed_manual_target_ids": [],
+        "failed_scoped_selection_ids": [
+          "A20261028_J46_JUL25_114710_WORKING_PROXIMITY_REJECTION"
+        ],
+        "failed_selection_override_ids": []
+      },
+      "all687_scores_unchanged": true,
+      "noninput_audit_rows_exact": true,
+      "output_scope": "Diagnostic copies only. Other native rejections stay fixed; full selector/discovery/PN not rerun."
+    },
+    {
+      "name": "latest_closed",
+      "ATR": 3179.1,
+      "selected_count": 14,
+      "selected_prices": [
+        58042.6,
+        62216.4,
+        65770.0,
+        74900.0,
+        81787.0,
+        85211.1,
+        90025.0,
+        94000.0,
+        97963.2,
+        104203.9,
+        107432.6,
+        111968.0,
+        117896.7,
+        123742.2
+      ],
+      "removed_from_native": [
+        {
+          "price": 100688.0,
+          "stronger_price": 97963.2
+        },
+        {
+          "price": 114710.0,
+          "stronger_price": 111968.0
+        },
+        {
+          "price": 125849.7,
+          "stronger_price": 123742.2
+        },
+        {
+          "price": 67307.3,
+          "stronger_price": 65770.0
+        },
+        {
+          "price": 63770.0,
+          "stronger_price": 65770.0
+        },
+        {
+          "price": 71805.2,
+          "stronger_price": 74900.0
+        }
+      ],
+      "added_to_native": [],
+      "all_v35_constraints_pass": true,
+      "v35_failures": {
+        "failed_unary_ids": [],
+        "failed_pair_ids": [],
+        "failed_manual_target_ids": [],
+        "failed_scoped_selection_ids": [],
+        "failed_selection_override_ids": []
+      },
+      "all687_scores_unchanged": true,
+      "noninput_audit_rows_exact": true,
+      "output_scope": "Diagnostic copies only. Other native rejections stay fixed; full selector/discovery/PN not rerun."
+    }
+  ],
+  "pair_only_strength_probes": [
+    {
+      "pair": [
+        114710.0,
+        111968.0
+      ],
+      "scale": "native_current",
+      "ATR": 1370.5799999999958,
+      "survivors": [
+        114710.0,
+        111968.0
+      ],
+      "hypothetical_pair_only": true,
+      "J53_native_admission_not_claimed": true
+    },
+    {
+      "pair": [
+        114710.0,
+        111968.0
+      ],
+      "scale": "subject_origin_prior",
+      "ATR": 3048.699999999997,
+      "survivors": [
+        111968.0
+      ],
+      "hypothetical_pair_only": true,
+      "J53_native_admission_not_claimed": true
+    },
+    {
+      "pair": [
+        114710.0,
+        111968.0
+      ],
+      "scale": "latest_closed",
+      "ATR": 3179.1,
+      "survivors": [
+        111968.0
+      ],
+      "hypothetical_pair_only": true,
+      "J53_native_admission_not_claimed": true
+    },
+    {
+      "pair": [
+        88560.1,
+        90025.0
+      ],
+      "scale": "native_current",
+      "ATR": 1370.5799999999958,
+      "survivors": [
+        88560.1,
+        90025.0
+      ],
+      "hypothetical_pair_only": true,
+      "J53_native_admission_not_claimed": true
+    },
+    {
+      "pair": [
+        88560.1,
+        90025.0
+      ],
+      "scale": "subject_origin_prior",
+      "ATR": 2721.6,
+      "survivors": [
+        88560.1
+      ],
+      "hypothetical_pair_only": true,
+      "J53_native_admission_not_claimed": true
+    },
+    {
+      "pair": [
+        88560.1,
+        90025.0
+      ],
+      "scale": "latest_closed",
+      "ATR": 3179.1,
+      "survivors": [
+        88560.1
+      ],
+      "hypothetical_pair_only": true,
+      "J53_native_admission_not_claimed": true
+    }
+  ],
+  "latest_closed_known_role_evaluation": {
+    "all_checks_passed": false,
+    "checks": {
+      "exact_working_evaluation_snapshot_binding": true,
+      "existing_author_working_constraints_pass": true,
+      "own97963_mirror_and_inflection": true,
+      "exact97963_origin_selected": true,
+      "historical_Nov13_relation_meets_source_role": true,
+      "ordinary_contact_metric_kept_separate": true,
+      "no_historical_LP_bonus": true,
+      "no_earliest_availability_claim": true,
+      "native71805_group_roles_pass": false
+    },
+    "group71805_checks": {
+      "unique_native_group": true,
+      "unique_native_decision": true,
+      "accepted_working_group_selected": false,
+      "mirror_type_present": true,
+      "technical_coordinate_not_unique_author_origin": true,
+      "independent_group_known": true,
+      "2026-02-04_ordinary_formation_contact": true,
+      "2026-03-10_ordinary_formation_contact": true,
+      "2026-03-23_typed_role_and_clock": true,
+      "2026-03-23_native_ordinary_event": true,
+      "2026-03-25_typed_role_and_clock": true,
+      "2026-03-25_no_ordinary_or_invented_PnL": true
+    },
+    "report": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/spacing_review/latest_closed/role_evaluation/report.json"
+  },
+  "full_v35_limit": "The complete existing v35 evaluator passes the14-line diagnostic, but the separate known-role evaluator FAILS accepted71805 working selection. Thus combined source controls reject this simple clock substitution; v35 alone does not cover every accepted group.",
+  "recommendation": {
+    "immediate_source_action": "Keep both exact current working exclusions in v35; do not ask the author to repeat whether to remove them.",
+    "deterministic_behavior_fix_supported_by_saved_sources": false,
+    "no_threshold_or_clock_patch_proposed": true,
+    "why": "A broad latest-closed ATR substitution also removes100688,125849.7,67307.3,63770 and71805.2. For88560/90025 the existing numerical strength ranks88560 higher, so clock expansion alone would eliminate90025 in a hypothetical admitted pair.",
+    "missing_information": [
+      "Which other level the88560 exclusion refers to;114710 rivals are now resolved as111968 and117896.7 and must not be asked again.",
+      "Whether proximity is judged for the current closed-history working map or on a particular historical chart/formation clock.",
+      "A reusable qualitative or measurable rule for insufficient room between both accepted neighbors; approximate equality alone supplies no universal tolerance and does not reject every middle level.",
+      "If90025 is the intended J53 rival, which qualitative strength evidence makes it preferable despite the current native scalar ordering."
+    ],
+    "bounded_next_engineering_step": "After source scope is settled, test a generic neighbor comparison using the specified clock and independently justified strength ordering. Preserve source-specific existence, strict<1ATR, equal-strength nonremoval, and no revival of unrelated rejected origins."
+  },
+  "checks": {
+    "native_working20_and_raw687": true,
+    "exact_requested_input23": true,
+    "only3_original_ATR_rejections_reintroduced": true,
+    "native_prior_ATR_recomputed": true,
+    "origin_ATRs_match_native_profiles": true,
+    "latest_closed_ATR_is_known_before_snapshot": true,
+    "current_scale_reproduces_native_selected_prices": true,
+    "no_other_filter_rejections_resurrected": true,
+    "all_scores_and_noninput_audit_preserved": true,
+    "latest_closed_sensitivity14": true,
+    "current_v35_detects114710": true,
+    "latest_closed_role_evaluator_detects71805_loss": true,
+    "author_did_not_name_rival_or_change_threshold": true,
+    "later114710_reply_resolves_both_sides_without_threshold": true
+  },
+  "all_checks_passed": true,
+  "all_checks_passed_meaning": "Integrity/source and bounded diagnostic checks only; active native v35 compliance is false.",
+  "native_matches_all_v35": false,
+  "proposed_for_activation": false,
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/anchor_size_review_20260925/review.json": "9f118893afb08628ac0def3422fd4507ce4800b80735c27c983d16ee7b0287c7",
+    "_knowledge_base/manual_reviews/channel_review_20260922/review.json": "579af1158a76bd040d372157d1039a8f1c437b704872e595c19ff72b53362346",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_62810_accumulation_20261026/author_reply.json": "33a80345f539cd37a2925bbe9631bf36fca0c340eaf2c9e08beeaac203c86770",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_71805_mirror_20261023/author_reply.json": "73b186e3a0efed86effae5c180f4b821fc24f5e2b573c669acac600c11b0d201",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_71805_mirror_20261023/group_supervision.json": "2c1346657c95b3d882707a787dc063f065da391023004ab0b7c2e11601b10913",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90025_review_20261019/author_reply.json": "e6d561d0dbed22fc0d8ce35273bf44b314fdb4f379552f19a1c17fdb6c0fa759",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_90025_review_20261019/evaluate_working_targets.py": "5d0680ce29dcd1f856a116a157109262d74a1b58f364fca43450f394cf012d76",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/author_instruction.json": "d75cbb6677908b8ac09c056e2c926ea2fe8ebdef99e79174e927e9f67437a750",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/author_neighbor_reaffirmation.json": "1003116357887b395d18decf26a081ff1da9ec4b3fc1af0301fd8bb2c6567e5c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/evaluate_roles.py": "f52ad9cdac1b4763f81dd8683c34bc733c784a6001b0ace82114f462a25fcf88",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/prepare.py": "fee3bad987d9633f8b0592d5e20215323a9b4e014d53d5951ec5e11488f3cf47",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/role_supervision.json": "832fea9feb488bdaa7dbf48730288f7e90ed4a37a9cff1f0465eff289b833ea7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/correction_registry.json": "c52af122f9d81dfa7d79f1c4ed215ae968f58ee1c5ec5fceb683059b0b1e7476",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_local_strength_20261019/author_reply.json": "9e98dbd64bcbfe1d400fea6a48a5177d16bbd93a7e5aebf82568a29836a98875",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_local_strength_20261019/evaluate_author_working_labels.py": "8bd57a57b698ea423d23d5307afea88ad81e487e720f2ab95d90f13a40792fbf",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_mar2_noise_20261023/author_reply.json": "15ca6658e0bd05e98675cbac25ebe5d5d3959aff008d3466c1f84b21316f0019",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/author_114710_both_neighbors.json": "f394613fc2811acf2adf066d1fb8cc376c4fefd2fb21a4f284d449ca16e81bba",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/author_reply.json": "7fefd744f5f6dab5969c28492f5f8d5bbc46bceca16029cb760c24875786aaa1",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/source_preferences_v35.json": "c1e0d6345f4d7f4523e487f4d1f1602f33dcd5373b80ac21bd5c19df68506c99",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/spacing_review/analyze.py": "3c07b60be4d5382bc02cfcbeab324e7027be59272cfd42e0e121e39203a8d347",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/spacing_review/ATR_clock_traces.json": "88fa50811a7896fd767e1365af9c4094b31abdc9abf23de67f98fd9d099ee16b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/spacing_review/latest_closed/author_evaluation_v35.json": "2365b8e0e01cb96174be5461b44f535ae3520050f937ee7a2da3fac0c3376ff6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/spacing_review/latest_closed/role_evaluation/71805_source_group.json": "883c2a2c4d6bfd7bf5a5125d0dfbfec9a1323a319873bf5a3cff96dfd01eb9ee",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/spacing_review/latest_closed/role_evaluation/97963_ordinary_diagnostic.json": "85e731e8427194d3574253a230ab94aaee3c67a819e2b6d1d304d85f0c898adf",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/spacing_review/latest_closed/role_evaluation/report.json": "f63180cc985dbc1589593f8978afc222c812f99f78f1d859651ddf0becd0ab98",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/spacing_review/latest_closed/snapshot.json": "fde24d095d9828504e54a41e059b9b7d0d2cef1b4cedd34578921ba961073d97",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/spacing_review/latest_closed/working_selection.json": "abface0d7c5a6d1d1918b5440452bd2752023ded27f78087220445ba65fa56ef",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/spacing_review/native_prior/author_evaluation_v35.json": "f3f15a5b8b4d8109bdcd19951aca66229aa806e2ab204c8444b4580bf64059f9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/spacing_review/native_prior/snapshot.json": "ded22c486c582bcde72f1c857e725693c1beb67c0628b2c07a611a72af057785",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_neighbor_rejections_20261028/spacing_review/native_prior/working_selection.json": "58e0b61a818f68c6e7fd76c9393147ff989d86d6dc060c0e3882e3196f43e609",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_one_ATR_spacing_20261026/author_confirmation.json": "b54846b1f854f28a33f785c0577c6baf1f61d8b565cf3bdcc33c3d93ba6cba4e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_one_ATR_spacing_20261026/independent_review/review.json": "07f9648e29bc6592d46d9fef63d618bb642ed52520fe5d709483119d672545b8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_one_ATR_spacing_20261026/README.md": "d4a7613877f499dc432b4425b78732411aae580502f620662adfb6471d59c6dc",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_origin_salience_20261022/author_reply.json": "5dbc263fc21f40cc6d1b48ca83c0a1565ed48e2af9dfd2b1e73d886ce2833925",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_origin_stop_20261014/author_instruction.json": "12c5145336375ba59709c8a0d85b24acb64dd4355607d127141773e9c4fb2528",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_reaction_priority_20261016/author_instruction.json": "17304a4eb6cecce04f1dcc03fa2f1138fb1456797789e2d5595d8c27b441183a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/btc_historical_confirmations_20261013/author_instruction.json": "5f52e0443c2f1e98ade95281bc0c470ac537f8f58a8ce8f0ef11c27adfce3ad8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/causal_strength_resume_20261020/historical_J237_source.json": "e686d0937b22b32b319a298b451d012dd72b98a64d8a0ce25f683e6b10b85b24",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/close_based_inflection_20261015/author_rule.json": "1d3ad45b48592c09e4dcb9ad914d32995e189dc2c1b4d267eae716f9e1d1d778",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/confirmed_limit_strength_20261019/author_reply.json": "5bcb79e6603b0c477abe386e4c424bd9fc4e653d90b66fbb4c8ac6cefc61bec3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/confirmed_limit_strength_20261019/evaluate_working_targets.py": "34eb8db1cf66b2a3ab5e4fbd1e6ec963f6c29a0b8782a8631de870790b541033",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/contact_density_review_20261020/author_reply.json": "3fbe743e06cc2f174e5c4ec4b73f2714618cfd1c2c5cfffa5294e5448a27e8aa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/countertrend_origin_20261014/author_instruction.json": "439cd6487b02d3471c6c34935baf2dab68aeb3ab462ced9bffd73ce0fb25fa4b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_quality_20261027/candidate/author_scale.py": "d7b18cf5c2adb8da2820421d2ed143da380c9e6c5df5fd8aeaf077d3f33b64e7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_quality_20261027/candidate/engine/held_boundary_priority.py": "4d6f8a369f5917a34d633d177410f60d3b9bbb7c76256c0b6eb18b3d210e4987",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_quality_20261027/candidate/engine/level_selection.py": "a97f977e4c899d1ad77048e1c6adf63c428b17d2c1e3a6350cdf8e9b3672c201",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_quality_20261027/candidate/engine/neighbor_spacing.py": "0f92fbe3cf005a3c920ba4eff21b585f22453ff6131338a1829fff278341a42f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_quality_20261027/result/preselection.json": "f96805cbc34764ec04afff0aae111da458676891169a2d8056e91b089ad589d7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_quality_20261027/result/snapshot.json": "3f2c9dc46f59a7707789bea77cfb78e2232948c2801019837a8f8805115693af",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_quality_20261027/result/working_selection.json": "028b2451c1343fb0eed5997bb6b44c7c1400ba01ad503cff0fb0c0b99b556475",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_roles_resume_20261023/evaluate_known_roles.py": "65023958cf46a1ae09dcab2185718303cc13ee12051044f5c6b10591e121593d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/author_Aug13_confirmation.json": "479f30cabe86e404175f5937addd765abaa02a885a17a71f4efddf5a65f872d9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate_own/engine/level_history.py": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_review_resume_20261015/author_120321_removal.json": "15ada20be3e387716f9cd846c9bef650876044f9225bb642bacc46eac94faf93",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/author_followup.json": "6d520950010ef0c9dfca874301645cd1f77ef1945fb16d104c58d0e18e14e0ad",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_level_revision_20261020/author_reply.json": "93a0368b00141e5f29eff881901e1b5315add8b497062d0236675cbc667e94e4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_availability_20261016/evaluate_typed_roles.py": "6f1e129e44eb2f1038433422d49e448134fb66450d09fe6c5d411400b9f4b0b2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_availability_20261016/prepare.py": "1542de75163d108fe87742cedda40f24fd2318b82e8068ce360c48a4fdb0aefa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/neighbor_spacing_20261015/author_question_resolution.json": "6d81658c11b1b8b269ecc9c4986612b29226606314e487c49e316898b0ccd7e6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/origin_channel_role_20261015/author_instruction.json": "3b314f85a40011e2627cd9238471c68b5974e62f3723846ac5e0e6428cb35eca",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/origin_followthrough_20261015/author_instruction.json": "a6a68f301341be427ecafab01095bc23eee39ffb85e068af10e7910f78e8f9d4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/prior_wick_stop_20261014/author_instruction.json": "7e0b2e77c9a07ba264ac18e2782eaf502bbd1a45d57b14a933581dd4269405f4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_strength_review_20261020/evaluate_selection_overrides.py": "c468113616c63266798c374cc7e1fb2a154a46a1d14c1f351057c1a27e8d233d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_strength_review_20261020/evaluate_working_targets.py": "10de573dec99f229b9ec9d80f79baebe02e416b9b18e1a22fcc08375dfd4c59e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_strength_review_20261020/prepare.py": "173302bb2ce43430ad579b47a407a37469c8dd042774d48791bebfaf899e4aa5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/sept20_breakout_attribution_20261021/author_reply.json": "2b442d714f51de16ff22cc43b2e9d1f853b1b43c41d26b8b28f2b1756d26eb50",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/weak_68839_continuation_20261020/author_reply.json": "9fa265eb13a348941b67ff2add60e90c939b63d73940de1c110267ee7a5d45f8",
+    "_knowledge_base/manual_reviews/user_corrections_20260924/review.json": "45f2ccddd0f72f9cd3e5e7d7ef7a583b9364bb879de57c93e908a5aaf659050c",
+    "_knowledge_base/user_level_feedback.jsonl": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+    "knowledge_bot/scenario_author_atr.py": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f"
+  }
+}

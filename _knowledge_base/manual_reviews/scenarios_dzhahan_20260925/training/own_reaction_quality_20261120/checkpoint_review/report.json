@@ -1,0 +1,55 @@
+{
+  "schema": "bounded_material_checkpoint_review_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "all_six_required_reports_pass": true,
+    "all_required_report_source_bindings_current": true,
+    "public701_and_raw687_exact": true,
+    "public_PN_and_catalog_unchanged": true,
+    "integration_only114710_clock_scope": true,
+    "author_current_FAIL_explicit": true,
+    "finalizer_preserves_v40_failure": true,
+    "finalizer_updates_candidate_snapshot_selection": true,
+    "finalizer_updates_both_current_evaluation_pointers": true,
+    "finalizer_preserves_runtime_guard": true,
+    "finalizer_preserves_incomplete_goal": true,
+    "question_queue_loaded_at_execution": true,
+    "both_evaluation_pointer_expressions_identical": true
+  },
+  "scope": "Pre-finalize read-only audit of root integration verifier, finalizer and README. No additional engine or full pipeline testing.",
+  "material_findings": [
+    {
+      "id": "stale_combined_author_evaluation_pointer",
+      "observed_old_path": "formation_catalog_20261029/combined_author_evaluation.json",
+      "old_result_passes": true,
+      "current_result_passes": false,
+      "risk": "Leaving a current combined alias at an old PASS contradicts the explicitly current v40 FAIL and can mislead continuation.",
+      "resolved_in_reviewed_finalizer": true,
+      "required_action": "Point both current author-evaluation aliases at this stage candidate_author_evaluation_v40.json; root owns the change."
+    }
+  ],
+  "required_corrections": [],
+  "README_assessment": "Claims match the frozen evidence: availability-only correction,701 closed bars/687 candidates,21 unchanged selections and unchanged scores/PN/catalog. Author rejection116123 remains a model regression,114710 is local only without automatic entry, no retraining/profitability completion is claimed.",
+  "limits": [
+    "This approves the material claims and intended state updates of the reviewed source, not a claim that finalize has already executed.",
+    "The current root questions.json is authoritative for question status. The finalizer reads it at execution and builds pending IDs dynamically; this changing queue is intentionally not hash-bound here. Frozen chart provenance may retain an earlier NOT_ASKED status.",
+    "Previously inherited role/area/causal reports retain their historical bindings. Current clock-only preservation is verified by the new integration/public reports; this review does not silently treat historical reports as fresh evaluations.",
+    "Current author reviewed selection is a separate manual review artifact, not native output. The candidate still contains the known116123 author disagreement."
+  ],
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/finalize.py": "2dea7532f739f711005ec46aa17431462f6ac654505a01050e02091316a74e9e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/verify_integration.py": "9099288fdf7f988a7ec9225c012002810dd4028273bdbfd63ff7d6716e0ddc10",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/README.md": "4cb82b3f4886f46d056a7df7bfa547c9ed5cd410b8338937ffe35e79576ee25a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate_author_evaluation_v40.json": "8469970e7e5fd6272e1ac851b8a058736623d565c76a430a6fede5fbe4a1093e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/source_checkpoint/TRAINING_STATE.json": "985aa4a0c0941590cd23581865a82a83d90a115a0d95ccfc7e38e991c8559802",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/source_checkpoint/NEXT_MODEL_TASKS.json": "8acccb0dc590f0ad57b37f73a5c5b21ecf651b87e4fcf0e7b803063f8245e2fb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/formation_catalog_20261029/combined_author_evaluation.json": "b4e88dbbd4a373d00bb311306011cde5cf87cfe3190e5af8faceac0fbbb38594",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/checkpoint_review/build_review.py": "556f1573f0b6af1a309ee6bd6ebe48e04cf07685e3ef357cb3aadcc59c9f7c9b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/result/verification.json": "2ae2f674c55c0fed9ed7f92afad46fb24ea3db3d7b3bb7ace16b59f3ba37adb4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/public_result/verification.json": "39dfded34cc212fb0e82ddaed75d94c8cbc8494f15c313d3b76b9ac7fb78558c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/integration_verification.json": "9f4c3361153407c05c84443570a71e22d3eb949f4ee873a4a868468512cccc22",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/clock_review/report.json": "f8a2ffee011cb4fc86b12aaa5fecae9f2b430bb6bbb1fffcb9202a01203849c6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/episode_review/report.json": "6c69a928fbf01c06de8cc4c2a5aefc2d68494013dec5fa2a0bd28e8618e073c3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/source_review/report.json": "d515dcc7794cf1225df0381750c2b20a6e2e19f940ae08839efb59dbc177157c"
+  }
+}

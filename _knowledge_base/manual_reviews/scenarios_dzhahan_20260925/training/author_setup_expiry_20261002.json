@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "source": "Explicit user message in the current conversation, 2026-10-02",
+  "author_message": "еще хочу добавить важное правило  ,если после определенного сценария (например ложный пробой, пробой и т.д.). Если после определенного сценария мы не дождались ТВХ в течение 24ч, то больше тздесь ТВХ не появится, т.к. этот сценарий не отработался .",
+  "rule": {
+    "applies_to": "All entry scenario families, including breakout and false breakout",
+    "maximum_wait_ms": 86400000,
+    "start": "Time the scenario becomes confirmed and available",
+    "current_D1_pipeline_start": "signal_D1_open_time_ms + one day: close of the signal D1",
+    "deadline_convention": "Entry requires observed_at_ms < scenario_known_at_ms + 24h; at the deadline the scenario is expired",
+    "H1_confirmation_resets_clock": false,
+    "zone_wait_resets_clock": false,
+    "ATR_observation_resets_clock": false,
+    "same_scenario_can_revive_after_expiry": false,
+    "new_confirmed_scenario_has_own_clock": true,
+    "does_not_close_positions_already_open": true,
+    "long_short_symmetric": true
+  },
+  "implementation": {
+    "function": "knowledge_bot.scenario_setup_expiry.apply_setup_expiry",
+    "integrated_predictor": "knowledge_bot.scenario_confirmation_zone_policy.predict_with_confirmation_zone_policy",
+    "all_execution_policies_checked": true,
+    "runtime_scenario_ID_used": false,
+    "non_D1_scenario_callers_must_supply_their_actual_confirmation_time": true,
+    "weights_retrained": false,
+    "original_labels_preserved_with_expiry_overlay": true,
+    "automatic_order_execution_allowed": false
+  }
+}

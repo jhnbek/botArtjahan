@@ -1,0 +1,3698 @@
+{
+  "schema": "author_direction_corrections_KB_alignment_v1",
+  "priority": "Latest author corrections define intended behavior; KB explains their terms and context. This report does not replace the algorithm with lecture defaults.",
+  "correction_count": 25,
+  "corrections": [
+    {
+      "id": "D01",
+      "cases": [
+        103
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/user_scope.json",
+          "sha256": "ec0f928bcfea07116055d2ae4aa2dbb83af3aab803754fce63b60813b1051cf0",
+          "json_pointer": "direction_override_source",
+          "key_lines": [
+            25
+          ],
+          "quote": "User confirmed on 2026-09-28 that scenario103 is long and the D1 short caption is a typo.",
+          "source_kind": "saved_author_instruction_summary_not_verbatim",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            89
+          ]
+        }
+      ],
+      "primary_context_ids": [],
+      "exact_meaning": "№103 — LONG; подпись SHORT признана опечаткой.",
+      "scope_limits": "Исправление авторской метки одного примера; БД не может заменить автора при исправлении подписи.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/prepare_market_training.py",
+          "sha256": "f13f4649560c1d63f1bd6312df447194f0e817b65148d725d8f8d6543c36c853",
+          "needle": "user_direction=user_contract",
+          "excerpts": [
+            {
+              "line": 239,
+              "text": "            user_direction=user_contract.get('direction_overrides',{}).get(str(sid))"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/user_scope.json",
+          "sha256": "ec0f928bcfea07116055d2ae4aa2dbb83af3aab803754fce63b60813b1051cf0"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/market_v2/cases.jsonl",
+          "sha256": "e644575264c74bb021461b50119ef0304f88847de6dac0870968de3da40e8ccf"
+        }
+      ],
+      "scenario_ids": [
+        103
+      ]
+    },
+    {
+      "id": "D02",
+      "cases": [
+        310
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_daily_false_breakout_20260929.json",
+          "sha256": "408bcd69daf324ae94ab7df0fc8fb7ee2eb823bc45eb1bf88692fe9d35281ad0",
+          "json_pointer": "author_teaching/310",
+          "key_lines": [
+            9
+          ],
+          "quote": "Шорта не должно быть: на дневке чёткий ложный пробой сверху от уровня, значит берём только лонг.",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            96
+          ]
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_entry_followup_20261001.json",
+          "sha256": "1b2e4ae48fb8950e10d7ef03a480a133eb9bf9c1c69e3a2cb39b14e26096b3c3",
+          "json_pointer": "answers/310",
+          "key_lines": [
+            6,
+            9
+          ],
+          "quote": "тогда 310 пропускаем т.к. до уровня далеко",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            42
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "D1_context"
+      ],
+      "exact_meaning": "№310 рассматривается в LONG по авторской интерпретации D1 ЛП; отмеченный вход пропускается из-за расстояния.",
+      "scope_limits": "LONG-направление не разрешает покупку далеко от уровня; поздний WAIT заменяет старую метку ТВХ, не дневную сторону.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_entry_execution.py",
+          "sha256": "9fab996aeeaa13a1f20d34b307fec9ba767183c029c2d84e19b7c8bd9ebadaf8",
+          "needle": "daily_false_breakout",
+          "excerpts": [
+            {
+              "line": 10,
+              "text": "from .daily_false_breakout_pipeline import assess_daily_false_breakout"
+            },
+            {
+              "line": 103,
+              "text": "    lp=assess_daily_false_breakout(daily,hourly,level,cutoff,signal_daily_open,"
+            },
+            {
+              "line": 109,
+              "text": "        rule,setup=lp,'daily_false_breakout'"
+            },
+            {
+              "line": 141,
+              "text": "        daily_false_breakout=lp,daily_breakout_continuation=continuation,"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+          "sha256": "63021ef448cc8cfa41cb61c353284e6e74501447546d105eb3b29cae47a2d2c7",
+          "needle": "def assess_daily_false_breakout",
+          "excerpts": [
+            {
+              "line": 16,
+              "text": "def assess_daily_false_breakout(daily, hourly, level, cutoff, signal_daily_open, *,"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_entry_followup_20261001.json",
+          "sha256": "1b2e4ae48fb8950e10d7ef03a480a133eb9bf9c1c69e3a2cb39b14e26096b3c3"
+        }
+      ],
+      "scenario_ids": [
+        310
+      ]
+    },
+    {
+      "id": "D03",
+      "cases": [
+        "general",
+        260
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "json_pointer": "author_text_verbatim",
+          "key_lines": [
+            4
+          ],
+          "quote": "смотри, что бы выбрать правильное направление мы смотрим на предпосылки, если предпосылок в лонг больше чем в шорт, то открываем в лонг и т.д.\n\nнапример  у нас на графике 10 предпосылок и 7 из них указывают на лонг ,а 3 на шорт. Соответственно в лонг больше предпосылок и поэтому мы выбираем в лонг.",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            299
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "majority"
+      ],
+      "exact_meaning": "Считать различные подтверждённые предпосылки в каждую сторону и сравнивать числа.",
+      "scope_limits": "7:3 — пример, не обязательные10 признаков; одна предпосылка не размножается по барам. Выбор стороны отдельно от ТВХ.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_prerequisite_majority.py",
+          "sha256": "bb3dc6331220fdeae3c0874deac396f30a986ecd7dfa3a9570580b2d31b95d61",
+          "needle": "def count_prerequisites",
+          "excerpts": [
+            {
+              "line": 27,
+              "text": "def count_prerequisites(facts, cutoff_ms):"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "needle": "excluded_derived_votes",
+          "excerpts": [
+            {
+              "line": 125,
+              "text": "        excluded_derived_votes=['mere_close_above_or_below','three_closes_same_side',"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [],
+      "scenario_ids": [
+        260
+      ]
+    },
+    {
+      "id": "D04",
+      "cases": [
+        "general",
+        260
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "json_pointer": "author_text_verbatim",
+          "key_lines": [
+            4
+          ],
+          "quote": "Поджтие снизу - это когда нижние хвосты баров выше предыдущих, но если у одного из баров хвост опустился ниже предыдущего бара, но этот бар закрылся выше предыдущего бара, то поджатие сохраняется .",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            334,
+            531
+          ]
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "json_pointer": "mirror_confirmation_verbatim",
+          "key_lines": [
+            5
+          ],
+          "quote": "то же самое поджатие работает и в шорт, только зеркально",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            56
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "compression"
+      ],
+      "exact_meaning": "LONG: растут минимумы, либо минимум ниже, но закрытие выше предыдущего. SHORT зеркально по максимумам и закрытиям.",
+      "scope_limits": "Равенство экстремумов не оговорено; лимит числа исключений не выдуман. Старое AND-определение лекции не отменяет поправку.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_author_compression.py",
+          "sha256": "18e1f3ddc77c9bb511ee331b18ab9fc61187e1d71a16a7f026ffe9ba3e120109",
+          "needle": "if extreme_progress > 0:",
+          "excerpts": [
+            {
+              "line": 93,
+              "text": "            if extreme_progress > 0:"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/scenario_author_compression.py",
+          "sha256": "18e1f3ddc77c9bb511ee331b18ab9fc61187e1d71a16a7f026ffe9ba3e120109",
+          "needle": "elif extreme_progress < 0 and close_progress > 0:",
+          "excerpts": [
+            {
+              "line": 95,
+              "text": "            elif extreme_progress < 0 and close_progress > 0:"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [],
+      "scenario_ids": [
+        260
+      ]
+    },
+    {
+      "id": "D05",
+      "cases": [
+        260
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "json_pointer": "author_text_verbatim",
+          "key_lines": [
+            4
+          ],
+          "quote": "В данном случае мы видим поджатие 4 бара подряд (послединй бар - это бар с ложным пробоем), 5-й бар не считаем т.к. там мы уже входим в сделку",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            533,
+            675
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "compression"
+      ],
+      "exact_meaning": "В №260 учитываются4 закрытых D1, включая ЛП; пятый день входа исключён.",
+      "scope_limits": "Четыре бара — подтверждённое окно №260. Окно4 в автоматических других случаях остаётся конвенцией, не новым универсальным минимумом.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "needle": "known = signal_daily_open + DAY",
+          "excerpts": [
+            {
+              "line": 33,
+              "text": "    known = signal_daily_open + DAY"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "needle": "observation_window=4",
+          "excerpts": [
+            {
+              "line": 42,
+              "text": "    compression = analyze_author_compression(d, level, observation_window=4)"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [],
+      "scenario_ids": [
+        260
+      ]
+    },
+    {
+      "id": "D06",
+      "cases": [
+        "general"
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_without_extreme_20261002/README.md",
+          "sha256": "0ec60cd657baaea0bd3dbd9d30b2ed66bb6a11aeb6123c3811cc94ebaddd749d",
+          "json_pointer": null,
+          "key_lines": [
+            3
+          ],
+          "quote": "Указание автора: «это не является предпосылкой. Это просто обычный бар. Убери его из алгоритма».",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            96
+          ]
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_extreme_restored_20261002/author_instruction.json",
+          "sha256": "5c2352c4a6ac0e62e0c3c0dfd5ef8769716d57c5bf194f9281c7010026e33df1",
+          "json_pointer": "author_quote",
+          "key_lines": [
+            3
+          ],
+          "quote": "если после убирания этой предпосылки стало больше заблокированных сигналов, то не надо убирать эту предпосылку. Скажи какие бары он считате как закрытие бара возле максима/минимума? назови даты этих баров, я проверю их",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            218
+          ]
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_wick_body_20261002/author_instruction.json",
+          "sha256": "623f796861d2511f2cbcd6c6f15f1a5f098f17ec740a0a92146ccbfb2121f138",
+          "json_pointer": "author_quote",
+          "key_lines": [
+            3
+          ],
+          "quote": "Предпосылка в лонг, это когда бар закрылся на хаях, но длина хвоста сверху не более 10% от тела или же хвост отсутсвтует вовсе. Тоже самое и для шорта, только зеркально. Но, это правило не работает для паранормального бара. Для паранормального бара это работает лишь в том случае, если внутри этого бара было накопление. НАпример, на дневке был параноральный бар ,а на часовике это не был резкий безоткатный рост, а это было постепенное движение с накоплением",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            459
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "extreme"
+      ],
+      "exact_meaning": "Сначала исключение предпосылки, затем её возврат, затем окончательное уточнение:10% тела и особое условие ПН.",
+      "scope_limits": "Архивные12/16 блокировок не причина вернуть10% полного бара после более позднего указания.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_close_at_extreme.py",
+          "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+          "needle": "threshold = .1 * body",
+          "excerpts": [
+            {
+              "line": 78,
+              "text": "    threshold = .1 * body"
+            }
+          ]
+        }
+      ],
+      "alignment": "superseded_earlier_steps_latest_rule_applied",
+      "saved_artifacts": [],
+      "scenario_ids": []
+    },
+    {
+      "id": "D07",
+      "cases": [
+        "general"
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_wick_body_20261002/author_instruction.json",
+          "sha256": "623f796861d2511f2cbcd6c6f15f1a5f098f17ec740a0a92146ccbfb2121f138",
+          "json_pointer": "author_quote",
+          "key_lines": [
+            3
+          ],
+          "quote": "Предпосылка в лонг, это когда бар закрылся на хаях, но длина хвоста сверху не более 10% от тела или же хвост отсутсвтует вовсе. Тоже самое и для шорта, только зеркально.",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            169
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "extreme"
+      ],
+      "exact_meaning": "Закрытие на экстремуме: направленный хвост≤10% тела, нулевой хвост допустим; SHORT зеркально.",
+      "scope_limits": "Для нулевого тела нет направления. Это текущий счётчик; старые замороженные признаки не переименовываются в новую формулу.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_close_at_extreme.py",
+          "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+          "needle": "threshold = .1 * body",
+          "excerpts": [
+            {
+              "line": 78,
+              "text": "    threshold = .1 * body"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/scenario_close_at_extreme.py",
+          "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+          "needle": "boundary_inclusive=True",
+          "excerpts": [
+            {
+              "line": 99,
+              "text": "        maximum_wick_body_fraction=.1, boundary_inclusive=True,"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [],
+      "scenario_ids": []
+    },
+    {
+      "id": "D08",
+      "cases": [
+        "general",
+        145,
+        273
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_wick_body_20261002/author_instruction.json",
+          "sha256": "623f796861d2511f2cbcd6c6f15f1a5f098f17ec740a0a92146ccbfb2121f138",
+          "json_pointer": "author_quote",
+          "key_lines": [
+            3
+          ],
+          "quote": "Но, это правило не работает для паранормального бара. Для паранормального бара это работает лишь в том случае, если внутри этого бара было накопление. НАпример, на дневке был параноральный бар ,а на часовике это не был резкий безоткатный рост, а это было постепенное движение с накоплением",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            170,
+            459
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "small_bars",
+        "relative_size"
+      ],
+      "exact_meaning": "У ПН закрытие у экстремума даёт предпосылку только при накоплении внутри этого же D1 на H1, вместо резкого безоткатного движения.",
+      "scope_limits": "БД объясняет форму движения; универсального автоматического детектора накопления эти слова не задают. Unknown не означает отсутствие.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_close_at_extreme.py",
+          "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+          "needle": "confirmed = None if qualifies and pn",
+          "excerpts": [
+            {
+              "line": 86,
+              "text": "    confirmed = None if qualifies and pn else bool(qualifies)"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/scenario_close_at_extreme.py",
+          "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+          "needle": "intraday_accumulation_detector_implemented=False",
+          "excerpts": [
+            {
+              "line": 105,
+              "text": "        intraday_accumulation_detector_implemented=False,"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [],
+      "scenario_ids": [
+        145,
+        273
+      ]
+    },
+    {
+      "id": "D09",
+      "cases": [
+        273
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_273_accumulation_20261002.json",
+          "sha256": "f10fb301bbb51ffd348211bdc5890a3482d85d0a877993831d548b0db4d3e81e",
+          "json_pointer": "author_quote",
+          "key_lines": [
+            8
+          ],
+          "quote": "273 - там на часовике есть накопление, я показал это на картинках и обвел накопление в прямоугольник",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            100
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "small_bars"
+      ],
+      "exact_meaning": "В №273 автор подтвердил накопление на H1; для его ПН разрешена предпосылка закрытия у максимума.",
+      "scope_limits": "Прямоугольники — авторская разметка этого D1, а не готовая формула новых накоплений; отдельный второй голос не добавляется.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_close_at_extreme.py",
+          "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+          "needle": "confirmed = review['accumulation_present']",
+          "excerpts": [
+            {
+              "line": 93,
+              "text": "        confirmed = review['accumulation_present']"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_accumulation_reviews_20261002/review_inputs.json",
+          "sha256": "7876325e5cfd32582dbff760420c89cf7013e2663506193120a7de6ea808517a"
+        }
+      ],
+      "scenario_ids": [
+        273
+      ]
+    },
+    {
+      "id": "D10",
+      "cases": [
+        145
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_145_accumulation_20261002.json",
+          "sha256": "ee70bb9544b2173061a8ee8c730a8707f9db03ea5892d825a357edf68993c1bb",
+          "json_pointer": "author_quote",
+          "key_lines": [
+            5
+          ],
+          "quote": "в 145 нету накопления",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            21
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "small_bars"
+      ],
+      "exact_meaning": "В №145 накопления нет: закрытие ПН на хаях не даёт этот отдельный голос.",
+      "scope_limits": "Отрицание накопления не отменяет другие предпосылки или поздний H1 ЛП.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_close_at_extreme.py",
+          "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+          "needle": "PN_accumulation_absent_by_author",
+          "excerpts": [
+            {
+              "line": 95,
+              "text": "                  'PN_accumulation_absent_by_author')"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_accumulation_reviews_20261002/review_inputs.json",
+          "sha256": "7876325e5cfd32582dbff760420c89cf7013e2663506193120a7de6ea808517a"
+        }
+      ],
+      "scenario_ids": [
+        145
+      ]
+    },
+    {
+      "id": "D11",
+      "cases": [
+        145
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_145_direction_tie_20261002.json",
+          "sha256": "09e0510944bcc718d94870d080c9873ff99b0a81167d3b0e67e1e18da37eb0d3",
+          "json_pointer": "author_quote",
+          "key_lines": [
+            4
+          ],
+          "quote": "у 145 - предпосылки к пробою: 1) закрытие за уровнем предпосылки в шорт: 1) подход к уровню пн баром поэтому тут ситуация 50 на 50 и смотрим часовик",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            148
+          ]
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_entry_family_followup_20261001.json",
+          "sha256": "d8a7d8c87c225de12bd2da4e062de18539436f9ae15342409384d4b557a2ff90",
+          "json_pointer": "answers/145",
+          "key_lines": [
+            7,
+            34
+          ],
+          "quote": "не заходим сразу после закрытие дневки т.к. большое расстояние до уровня, другая причина  - это подход к уровню бдинным безоткатным движением и как доказательство этому - после открытия дневки на часовике у нас первый бар был красным ,т.е. при длинном безоктатном двжиние возможен откат назад. \n\nПосле того как карсный бар показал ложный пробой, он тем самым усиил направление и ещё раз доказал что цена смотрит в лонг",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            418
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "majority",
+        "D1_context"
+      ],
+      "exact_meaning": "В №145 LONG за закрытие за уровнем, SHORT за ПН-подход:1:1, далее смотреть H1; красный H1 ЛП усиливает LONG.",
+      "scope_limits": "50:50 — равенство голосов, не вероятность исхода. Отдельное H1 подтверждение не подменяет дневное большинство.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_author_direction_review.py",
+          "sha256": "b1f9db12f65b64ecc2e054f093198d4a49a393e94c55fe04043ed239ad091555",
+          "needle": "def reviewed_daily_direction_facts",
+          "excerpts": [
+            {
+              "line": 15,
+              "text": "def reviewed_daily_direction_facts(bar, level, extreme):"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/scenario_author_direction_review.py",
+          "sha256": "b1f9db12f65b64ecc2e054f093198d4a49a393e94c55fe04043ed239ad091555",
+          "needle": "def apply_reviewed_daily_tie",
+          "excerpts": [
+            {
+              "line": 48,
+              "text": "def apply_reviewed_daily_tie(base, ledger, assessment, hourly, level, cutoff,"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [],
+      "scenario_ids": [
+        145
+      ]
+    },
+    {
+      "id": "D12",
+      "cases": [
+        "general",
+        262
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_false_breakout_262_20261005/author_instruction.json",
+          "sha256": "4489611872741feb87e6a30dabe85d4752ce528579eb48b8e43da9d70cf41cef",
+          "json_pointer": "author_text",
+          "key_lines": [
+            4
+          ],
+          "quote": "в 262 ситуация за лонг: 1) ложный пробой 2) длинное безоткатное движение. за шорт: 1) поджатие сверху 2) закрытие близко к уровню в данном случае не работает - потому что у нас тут ложный пробой, а при ложном пробое практически всегда закрытие близко к уровню.",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            260
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "near_close",
+        "no_reaction"
+      ],
+      "exact_meaning": "Близкое закрытие текущего D1 ЛП не является независимым голосом: оно обычно присуще самому ЛП.",
+      "scope_limits": "Это исключение не запрещает отдельное близкое закрытие ПРЕДЫДУЩЕГО ПН-бара №264 и не меняет зону исполнения.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "needle": "excluded_by_false_breakout=has_false_breakout",
+          "excerpts": [
+            {
+              "line": 70,
+              "text": "        excluded_by_false_breakout=has_false_breakout,"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [],
+      "scenario_ids": [
+        262
+      ]
+    },
+    {
+      "id": "D13",
+      "cases": [
+        262
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_false_breakout_262_20261005/author_instruction.json",
+          "sha256": "4489611872741feb87e6a30dabe85d4752ce528579eb48b8e43da9d70cf41cef",
+          "json_pointer": "author_text",
+          "key_lines": [
+            4
+          ],
+          "quote": "в 262 ситуация за лонг: 1) ложный пробой 2) длинное безоткатное движение. за шорт: 1) поджатие сверху 2) закрытие близко к уровню в данном случае не работает - потому что у нас тут ложный пробой, а при ложном пробое практически всегда закрытие близко к уровню.",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            260
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "majority"
+      ],
+      "exact_meaning": "№262 LONG: ЛП и длинный безоткатный подход; SHORT: поджатие сверху. Счёт2:1.",
+      "scope_limits": "Длинный подход подтверждён автором в этом примере; новый универсальный D1 порог не задавался.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_reviewed_approach.py",
+          "sha256": "24064c46478e0fce0569b3f36f56f41c183fb3532aff8067eb0ad76d84b42f68",
+          "needle": "def reviewed_approach_fact",
+          "excerpts": [
+            {
+              "line": 22,
+              "text": "def reviewed_approach_fact(review, bar, level, false_breakout_events, *,"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_false_breakout_262_20261005/direction_review_inputs.json",
+          "sha256": "230bf984d34dbce47f9deed4270ae0e1e42727867f3862f56cba1062d1ca7c5b"
+        }
+      ],
+      "scenario_ids": [
+        262
+      ]
+    },
+    {
+      "id": "D14",
+      "cases": [
+        264
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/no_reaction_264_20261006/author_instruction.json",
+          "sha256": "9bd5c1e0199b25cb5766da49049230587c4c30fa204567f28c55b5997848ab2e",
+          "json_pointer": "author_text",
+          "key_lines": [
+            4
+          ],
+          "quote": "в 264 я ошибся. должно быть в шорт: 1) ложный пробой 2) до лп подошли к уровню пн баром. в лонг: 1) отсутствие отката после подхода к уровню пн баром (на следующий день был лп, но цена не ушла вниз) 2) пн бар закрылся возле уровне (20 апреля).",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            243
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "majority",
+        "near_close",
+        "no_reaction"
+      ],
+      "exact_meaning": "№264 SHORT: ЛП и предшествующий ПН-подход; LONG: отсутствие отката после подхода и близкое закрытие ПН20апреля. Счёт2:2.",
+      "scope_limits": "Близкое закрытие относится20апреля, не к ЛП21апреля. Численный ПН-прокси не воспроизводит эту метку; runtime сохраняет явное авторское подтверждение.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_no_reaction_review.py",
+          "sha256": "6e90995702697aaa2f356c2dd55986f523dcd5e93f8b112df4c2f494a32d9632",
+          "needle": "def validate_no_reaction_review",
+          "excerpts": [
+            {
+              "line": 41,
+              "text": "def validate_no_reaction_review(review, daily, level, signal_daily_open, *,"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_via_explicit_review_PN_proxy_disagreement_preserved",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/no_reaction_264_20261006/review_inputs.json",
+          "sha256": "e9612bc7e3967b1b9baaa99482455c21f6936f936ed27b1b2bc753153d0ba0f0"
+        }
+      ],
+      "scenario_ids": [
+        264
+      ]
+    },
+    {
+      "id": "D15",
+      "cases": [
+        264
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/no_reaction_264_20261006/author_instruction.json",
+          "sha256": "9bd5c1e0199b25cb5766da49049230587c4c30fa204567f28c55b5997848ab2e",
+          "json_pointer": "author_text",
+          "key_lines": [
+            4
+          ],
+          "quote": "поэтому смотрим часовик на следюущий день после лп. Если не будет реакции на лп, то берем в лонг. на следующий день после закрытия дневки видно что следующие два бара прилипли к уровню (прилипание к уровни - это предпосылка к пробою). Прилипание к уровню - это когда несколько баров находятся очень близко к уровню как на нашем примере (первые два бара после закрытия дневки. Соответственно, нету реакции на лп и после пробития уровня должен открываться твх",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            244,
+            701
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "no_reaction",
+        "adhesion",
+        "retest"
+      ],
+      "exact_meaning": "После двух первых закрытых H1 у уровня отсутствие реакции поддерживает LONG; ТВХ при последующем наблюдаемом пробое.",
+      "scope_limits": "Последние слова заменяют старую подпись1ATR только для этого примера;2бара не универсальный срок любого прилипания.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_no_reaction_breakout.py",
+          "sha256": "412cc96481e1b47bbc01e2cebf203ec0fd59161ad6c49b29bb61f3e0b334dd87",
+          "needle": "def apply_reviewed_no_reaction_breakout",
+          "excerpts": [
+            {
+              "line": 14,
+              "text": "def apply_reviewed_no_reaction_breakout(base, ledger, assessment, hourly, level,"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/no_reaction_264_20261006/minute_replay.json",
+          "sha256": "7009e0af5562697a9f9a1919da61b61096e07f94e583ddd157abeb934791119a"
+        }
+      ],
+      "scenario_ids": [
+        264
+      ]
+    },
+    {
+      "id": "D16",
+      "cases": [
+        "general",
+        264
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/no_reaction_264_20261006/author_adhesion_relative_bars.json",
+          "sha256": "caab9e5202a160524df9359a4744cc34d29929d5b7d6a0d735db31818044c611",
+          "json_pointer": "author_text",
+          "key_lines": [
+            3
+          ],
+          "quote": "дело не только в том какой процент от уровня, надо смотреть как эти бары выглядят относительно других баров. Если хочешь найду примеры и покажу это",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            147
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "adhesion",
+        "relative_size"
+      ],
+      "exact_meaning": "Прилипание сравнивается с соседними предшествующими барами; одного процента расстояния недостаточно.",
+      "scope_limits": "Нельзя автоматически принять бары лишь потому, что близко закрылись или совпал процент из №264.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_adhesion_full_range.py",
+          "sha256": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+          "needle": "REFERENCE_LENGTHS",
+          "excerpts": [
+            {
+              "line": 15,
+              "text": "REFERENCE_LENGTHS = (3, 5, 8, 12, 24)"
+            },
+            {
+              "line": 46,
+              "text": "    for count in REFERENCE_LENGTHS:"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/scenario_adhesion_full_range.py",
+          "sha256": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+          "needle": "adhesion_confirmed=None",
+          "excerpts": [
+            {
+              "line": 90,
+              "text": "                adhesion_confirmed=None, numeric_thresholds=None,"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [],
+      "scenario_ids": [
+        264
+      ]
+    },
+    {
+      "id": "D17",
+      "cases": [
+        "general",
+        "ZEC_20260819"
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_full_range_20261007/author_rule.json",
+          "sha256": "0912b03bbbcb96ff9788d19eb4b42e10dc86cf5e09ea409981cf93e6cff3f392",
+          "json_pointer": "author_text",
+          "key_lines": [
+            3
+          ],
+          "quote": "насчёт zec- бары не обязательно должны касаться уровня, основная суть прилипания - это нахождение баров очень близко к уровню и эти бары должны быть намного меньше других баров. Бары в прилипании имеют небольшие размеры (тело+хвосты). Эта информация есть в базе данных, посмотри",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            278
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "adhesion",
+        "relative_size",
+        "small_bars"
+      ],
+      "exact_meaning": "В прилипании мал полный размерHigh−Low с обоими хвостами, относительно предшествующих баров; касание линии необязательно.",
+      "scope_limits": "Касание не veto. Размер одного тела, медиана, перекрытие и близость закрытия по отдельности недостаточны; численные границы не придуманы.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_adhesion_full_range.py",
+          "sha256": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+          "needle": "full_range=high - low",
+          "excerpts": [
+            {
+              "line": 61,
+              "text": "        metrics = dict(full_range=high - low,"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/scenario_adhesion_full_range.py",
+          "sha256": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+          "needle": "level_touch_required=False",
+          "excerpts": [
+            {
+              "line": 83,
+              "text": "                required_author_conditions=dict(level_touch_required=False,"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_current_rule",
+      "saved_artifacts": [],
+      "scenario_ids": []
+    },
+    {
+      "id": "D18",
+      "cases": [
+        "BTC_20260703"
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_examples_20261006/author_examples.json",
+          "sha256": "4d326924f3b049f3f5c6b2f932eebc292c5ddd992da8b4025fda290a739573fb",
+          "json_pointer": "author_text",
+          "key_lines": [
+            3
+          ],
+          "quote": "btc: 3 июля 2026 бары с 18 до 20:00 два бара. Особенно усилило это послежний бар с ложный пробоем (нету реакции на лп). Уровень 62 240",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            134
+          ]
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_examples_20261006/author_examples.json",
+          "sha256": "4d326924f3b049f3f5c6b2f932eebc292c5ddd992da8b4025fda290a739573fb",
+          "json_pointer": "author_timezone_reply",
+          "key_lines": [
+            10
+          ],
+          "quote": "UTC",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            3
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "adhesion",
+        "relative_size"
+      ],
+      "exact_meaning": "BTC3июля18–20UTC,62240; последний ЛП усиливает пример отсутствием реакции.",
+      "scope_limits": "Подтверждено членство2баров данной группы, а не точка входа, прибыль или отрицательные метки всех иных окон.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_adhesion_full_range.py",
+          "sha256": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+          "needle": "selected_bar_count=len(rows)",
+          "excerpts": [
+            {
+              "line": 80,
+              "text": "                level=level, selected_bar_count=len(rows),"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_exact_annotation",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_author_150_197_20261007/training_label_view.json",
+          "sha256": "1dfdd6d49843ec1a05d30723905ee434eb14cb4104aa6f6c6456cdd234bb5dd1"
+        }
+      ],
+      "scenario_ids": []
+    },
+    {
+      "id": "D19",
+      "cases": [
+        "ETH_20260725"
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_examples_20261006/author_examples.json",
+          "sha256": "4d326924f3b049f3f5c6b2f932eebc292c5ddd992da8b4025fda290a739573fb",
+          "json_pointer": "author_text",
+          "key_lines": [
+            3
+          ],
+          "quote": "eth: 25 июля 2026 14:00 - 17:00 три бара. Уровень 1870.28",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            136,
+            193
+          ]
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_examples_20261006/author_correction_ETH.json",
+          "sha256": "a02b21640b843f06bf40084eb34f45d742c6ad0df4eb4633a6172f9615d43360",
+          "json_pointer": "author_text",
+          "key_lines": [
+            3
+          ],
+          "quote": "на примере с eth последний бар действительно можно убрать из за длинного хвоста и брать в пример только два бара вместо трех",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            124
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "adhesion",
+        "relative_size"
+      ],
+      "exact_meaning": "ETH25июля14–16UTC,1870.28: два бара.16–17UTC исключён из группы из-за длинного хвоста.",
+      "scope_limits": "Первоначальные3бара сохранены в исходной цитате; эффективная разметка должна иметь2. Исключённое продолжение не означает отрицательный класс любого окна.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_adhesion_full_range.py",
+          "sha256": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+          "needle": "Every selected bar is retained",
+          "excerpts": [
+            {
+              "line": 23,
+              "text": "    Every selected bar is retained; small median size cannot conceal a large"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_latest_two_bar_annotation",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_author_150_197_20261007/training_label_view.json",
+          "sha256": "1dfdd6d49843ec1a05d30723905ee434eb14cb4104aa6f6c6456cdd234bb5dd1"
+        }
+      ],
+      "scenario_ids": []
+    },
+    {
+      "id": "D20",
+      "cases": [
+        "ZEC_20260819"
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_examples_20261006/author_examples.json",
+          "sha256": "4d326924f3b049f3f5c6b2f932eebc292c5ddd992da8b4025fda290a739573fb",
+          "json_pointer": "author_text",
+          "key_lines": [
+            3
+          ],
+          "quote": "zec: 19 августа 2026 9:00 - 12:00 три бара. Уровень 509.30",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            195,
+            253
+          ]
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_examples_20261006/author_examples.json",
+          "sha256": "4d326924f3b049f3f5c6b2f932eebc292c5ddd992da8b4025fda290a739573fb",
+          "json_pointer": "author_timezone_reply",
+          "key_lines": [
+            10
+          ],
+          "quote": "UTC",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            3
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "adhesion",
+        "relative_size"
+      ],
+      "exact_meaning": "ZEC19августа09–12UTC,509.30; касания линии не требуются.",
+      "scope_limits": "Подтверждено членство3баров данной группы, а не точка входа, прибыль или отрицательные метки всех иных окон.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_adhesion_full_range.py",
+          "sha256": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+          "needle": "selected_bar_count=len(rows)",
+          "excerpts": [
+            {
+              "line": 80,
+              "text": "                level=level, selected_bar_count=len(rows),"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_exact_annotation",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_author_150_197_20261007/training_label_view.json",
+          "sha256": "1dfdd6d49843ec1a05d30723905ee434eb14cb4104aa6f6c6456cdd234bb5dd1"
+        }
+      ],
+      "scenario_ids": []
+    },
+    {
+      "id": "D21",
+      "cases": [
+        "XRP_20260721"
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_examples_20261006/author_examples.json",
+          "sha256": "4d326924f3b049f3f5c6b2f932eebc292c5ddd992da8b4025fda290a739573fb",
+          "json_pointer": "author_text",
+          "key_lines": [
+            3
+          ],
+          "quote": "xrp 21 июля 7:00-12:00 пять баров. Уровень 1,1367",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            255,
+            304
+          ]
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_examples_20261006/author_examples.json",
+          "sha256": "4d326924f3b049f3f5c6b2f932eebc292c5ddd992da8b4025fda290a739573fb",
+          "json_pointer": "author_timezone_reply",
+          "key_lines": [
+            10
+          ],
+          "quote": "UTC",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            3
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "adhesion",
+        "relative_size"
+      ],
+      "exact_meaning": "XRP21июля07–12UTC,1.1367; пять баров;2026 в сохранённой разметке.",
+      "scope_limits": "Подтверждено членство5баров данной группы, а не точка входа, прибыль или отрицательные метки всех иных окон.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_adhesion_full_range.py",
+          "sha256": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+          "needle": "selected_bar_count=len(rows)",
+          "excerpts": [
+            {
+              "line": 80,
+              "text": "                level=level, selected_bar_count=len(rows),"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_exact_annotation",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_author_150_197_20261007/training_label_view.json",
+          "sha256": "1dfdd6d49843ec1a05d30723905ee434eb14cb4104aa6f6c6456cdd234bb5dd1"
+        }
+      ],
+      "scenario_ids": []
+    },
+    {
+      "id": "D22",
+      "cases": [
+        150
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_author_150_197_20261007/author_labels.json",
+          "sha256": "979cde9a6517a12aa73b8a1b7ea84c70be7d2260fed00e7d6f547d8a6852a1e5",
+          "json_pointer": "author_quote",
+          "key_lines": [
+            5
+          ],
+          "quote": "150 - только три бара, последний не берем, он уже вышел за уровень и пошел типо на пробой, лишь начало было под уровнем",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            119
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "adhesion",
+        "relative_size"
+      ],
+      "exact_meaning": "№150:08–11UTC25марта2025,три бара;11–12 уже уходит на пробой и в группу не входит.",
+      "scope_limits": "Отмечена граница группы; разрешение ТВХ и универсальный процент ухода из этого не выводятся.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_adhesion_boundary.py",
+          "sha256": "4e06ef52bc36a1fd4cf23c8f5629b4161755c98fbc928c3b5d4c09095b51516b",
+          "needle": "def ",
+          "excerpts": [
+            {
+              "line": 30,
+              "text": "def _number(value, *, positive=False):"
+            },
+            {
+              "line": 38,
+              "text": "def _numerically_equal(left, right):"
+            },
+            {
+              "line": 42,
+              "text": "def describe_boundary_extension(hourly, level, start_ms, prefix_end_ms, *, cutoff=None):"
+            },
+            {
+              "line": 97,
+              "text": "    def ratio(numerator, denominator, key):"
+            },
+            {
+              "line": 126,
+              "text": "def fit_boundary_limit(samples, *, feature='range_over_prefix_max'):"
+            },
+            {
+              "line": 186,
+              "text": "def score_boundary_extension(description, model):"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_exact_boundary_annotation",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_author_150_197_20261007/training_label_view.json",
+          "sha256": "1dfdd6d49843ec1a05d30723905ee434eb14cb4104aa6f6c6456cdd234bb5dd1"
+        }
+      ],
+      "scenario_ids": [
+        150
+      ]
+    },
+    {
+      "id": "D23",
+      "cases": [
+        197
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_author_150_197_20261007/author_labels.json",
+          "sha256": "979cde9a6517a12aa73b8a1b7ea84c70be7d2260fed00e7d6f547d8a6852a1e5",
+          "json_pointer": "author_quote",
+          "key_lines": [
+            5
+          ],
+          "quote": "197 - всё верно",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            121,
+            136
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "adhesion"
+      ],
+      "exact_meaning": "№197: четыре предложенных бара18–22UTC22февраля2026 подтверждены.",
+      "scope_limits": "«Всё верно» относится показанному окну и не утверждает универсальный детектор или сделку.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_adhesion_boundary.py",
+          "sha256": "4e06ef52bc36a1fd4cf23c8f5629b4161755c98fbc928c3b5d4c09095b51516b",
+          "needle": "def ",
+          "excerpts": [
+            {
+              "line": 30,
+              "text": "def _number(value, *, positive=False):"
+            },
+            {
+              "line": 38,
+              "text": "def _numerically_equal(left, right):"
+            },
+            {
+              "line": 42,
+              "text": "def describe_boundary_extension(hourly, level, start_ms, prefix_end_ms, *, cutoff=None):"
+            },
+            {
+              "line": 97,
+              "text": "    def ratio(numerator, denominator, key):"
+            },
+            {
+              "line": 126,
+              "text": "def fit_boundary_limit(samples, *, feature='range_over_prefix_max'):"
+            },
+            {
+              "line": 186,
+              "text": "def score_boundary_extension(description, model):"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_exact_annotation",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_author_150_197_20261007/training_label_view.json",
+          "sha256": "1dfdd6d49843ec1a05d30723905ee434eb14cb4104aa6f6c6456cdd234bb5dd1"
+        }
+      ],
+      "scenario_ids": [
+        197
+      ]
+    },
+    {
+      "id": "D24",
+      "cases": [
+        260
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_instruction.json",
+          "sha256": "e9d3c1835a33430d02af800b705d8bc12b11230afb100b318fa33500ce55e15e",
+          "json_pointer": "author_text",
+          "key_lines": [
+            3
+          ],
+          "quote": "насчёт 260 - ранний вход разрешен",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            33
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "whole_bar",
+        "D1_context"
+      ],
+      "exact_meaning": "Ранний LONG разрешён после показанного закрытого H1 и цены в ранее заданной зоне.",
+      "scope_limits": "06:01 — первая сохранённая M1котировка зоны после подтверждения06:00, а не дословно заданное автором время или биржевой fill; окноM1 начинается05:00.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_full_h1_zone_tie.py",
+          "sha256": "a7663bc26fbfb0d92d135cfb6a614619f35f12982ebeff2b2ac3685c0b781f51",
+          "needle": "def apply_full_h1_zone_tie",
+          "excerpts": [
+            {
+              "line": 28,
+              "text": "def apply_full_h1_zone_tie(base, daily, hourly, level, cutoff, signal_daily_open, *,"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_author_approved_entry_context",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/false_breakout_retest307_20261007/minute_replay.json",
+          "sha256": "55fa06cb988be60121126def6bfb8f683419953661fa0b9003fb72931a9735f8"
+        }
+      ],
+      "scenario_ids": [
+        260
+      ]
+    },
+    {
+      "id": "D25",
+      "cases": [
+        307
+      ],
+      "author_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_307_rejection.json",
+          "sha256": "0a89e4337b6936c812f7997be363d51c5a4844ff032f38c984501332f268878c",
+          "json_pointer": "author_text",
+          "key_lines": [
+            3
+          ],
+          "quote": "нет, его за шорт не берем т.к. там на картинке написано, что работают другие правила - там ближний ретест через лп (читай информацию в базе данных и у нас очень большой хвост для лп, такой ложный пробой опасно торговать в шорт",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            226
+          ]
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_307_rejection.json",
+          "sha256": "0a89e4337b6936c812f7997be363d51c5a4844ff032f38c984501332f268878c",
+          "json_pointer": "author_followup",
+          "key_lines": [
+            4
+          ],
+          "quote": "это про 307 я напиал только что",
+          "source_kind": "saved_author_quote",
+          "exact_substring_of_source_value": true,
+          "source_value_substring_offsets": [
+            0,
+            31
+          ]
+        }
+      ],
+      "primary_context_ids": [
+        "D1_context",
+        "retest",
+        "no_reaction",
+        "tail",
+        "deep_LP"
+      ],
+      "exact_meaning": "Показанный ранний SHORT не брать: это ближний ретест через ЛП и опасный большой хвост. Этот локальный ЛП нельзя использовать как разрешение SHORT.",
+      "scope_limits": "Отказ не создаёт автоматическийLONG, общий численный фильтр хвостов или запрет любых будущих SHORT. Глубина прокола за линию и большой нижний хвост — разные величины.",
+      "implementation": [
+        {
+          "path": "knowledge_bot/scenario_reviewed_h1_lp_veto.py",
+          "sha256": "c8387de35c4935132109dfd63023d3bdbdffcdd4f000d8b8cea5ecd717943bcd",
+          "needle": "def apply_reviewed_h1_lp_veto",
+          "excerpts": [
+            {
+              "line": 101,
+              "text": "def apply_reviewed_h1_lp_veto(base, daily, hourly, level, cutoff, signal_daily_open, *,"
+            }
+          ]
+        }
+      ],
+      "alignment": "aligned_exact_reviewed_confirmation_veto",
+      "saved_artifacts": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/false_breakout_retest307_20261007/review_inputs.json",
+          "sha256": "470aa0455361a36b0d81c7892c0a9876768d51d01dd84a573fa464b621b633b8"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/false_breakout_retest307_20261007/minute_replay.json",
+          "sha256": "55fa06cb988be60121126def6bfb8f683419953661fa0b9003fb72931a9735f8"
+        }
+      ],
+      "scenario_ids": [
+        307
+      ]
+    }
+  ],
+  "primary_context": {
+    "majority": {
+      "path": "knowledge/catalog/lectures/68b149bb85ef14d2adb891a9a12f82cce9f08c543d98c6abc5d2586d8beec3f4/transcript_segment-0002.md",
+      "sha256": "afaca4781ecde85d8a3b0714119273fcece2438a5c1cbfdc11edf6b4216f104c",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "Several premises and the whole context support direction. The lecture is not the source of the author's exact unweighted7:3 example.",
+      "windows": [
+        {
+          "start": 221,
+          "end": 259,
+          "text": "<a id=\"e-e8dbb87f305e64621bd0a3bbc35eea701b78a13a4acdd9c4f0c45f7dd18185a7\"></a>\n\n## 01:04:51.760 - 01:05:18.320\n\nВторой момент – это закрытие вблизи уровня\\. Мы этот момент рассмотрим именно детально, что значит вблизи уровня и для чего это нужно, и насколько вблизи уровня считается закрытие вблизи уровня\\. Закрытие под самый минимум бара, то есть бар закрылся не вот здесь, а на своих лаях закрылся\\. Это у нас уже первая предпосылка, это ближний ретест, вторая предпосылка\\.\n\n<a id=\"e-9eb35e268ab24820513cadb6b1068cfded362dfdabdff00b2a25822bf8068884\"></a>\n\n## 01:05:18.700 - 01:05:44.930\n\nЭто закрытие вблизи уровня\\. Третья предпосылка закрытие на лоях\\. Четвертая предпосылка это накопление\\. Это четвертая предпосылка\\. Пятая предпосылка это ложный пробой локального уровня\\. Это то, что ведет к пробою\\. Мы это рассмотрим\\. Но я сейчас хочу показать, насколько важно иметь несколько факторов, которые\\.\\.\\.\n\n[Открыть кадр](../../../blobs/ad/ad122e1d6526243703e8d8cdbcf59f5996d25cb02538a74460d60931ba1e8a04)\n\n<a id=\"e-a8bbb48f8ac6716492dfe030c0031aa681827b16ce03da4f854a6b71d5cf6cc7\"></a>\n\n## 01:05:45.930 - 01:06:14.450\n\nкак бы на вашей стороне, не просто один фактор, вот закрытие вблизи уровня, все, надо шарфить\\. Нет, есть моменты, которые надо учитывать, и чтобы в копилке этого графика было больше в пользу того, что здесь должно произойти, например, какое\\-то событие, как шот\\. То пятая предпосылка – это ложный пробой локального уровня и возврат к основному уровню\\. И в целом это ближний ретест\\.\n\n<a id=\"e-df3b6a261edb5c33a8caed7175560521c0ce5e74fbb2a29ce1775bfb414d703c\"></a>\n\n## 01:06:14.830 - 01:06:39.140\n\nто это ведет к пробою тоже\\. Потом, например, шестая предпосылка, это внизу хороший запас хода\\. И это из таких важнейших моментов, это наличие запаса хода\\. Если нету куда идти, и тут сразу же встречается уровень сильный, например, из истории, когда\\-то там взят\\.\n\n[Открыть кадр](../../../blobs/99/99316e7f7cdf2684f0e030bf08d5558615304fded2033730e1ba5f73e74abe69)\n\n<a id=\"e-47da74db69f00bd1e0295d7664a2de8e220ba2c0aa2aa4090113ce111f3d817d\"></a>\n\n## 01:06:39.520 - 01:07:05.360\n\nМы понимаем, что если и будет какое\\-то движение, то максимум сюда\\. И поэтому, видя этот уровень, многие будут закрываться перед ним, и тут вполне выроятен вот такой ложный пробой\\. И поэтому одна предпосылка, она сама по себе будет слабенькой для того, чтобы решить, заходить в сделку или нет\\. Или рассматривать это в лонг или в шот\\. И поэтому нужно иметь несколько предпосылок\\.\n\n<a id=\"e-00486014aec3010d3d5e3a2fff707b6e14bab5d09461e6cac86c69ff1547ee69\"></a>\n\n## 01:07:05.870 - 01:07:33.430\n\nЧем больше будет предпосылок к тому, что здесь должно произойти вот это событие, тем будет сильнее эта сделка\\. И поэтому, просто видя закрытие выше уровня, этого недостаточно\\. Важно рассматривать в целом ситуацию\\. Теперь поговорим про дальний ретест\\. Сейчас мы рассмотрели ближний ретест и рассмотрим дальний ретест, а потом рассмотрим\\.\\.\\."
+        },
+        {
+          "start": 595,
+          "end": 615,
+          "text": "и подошли резко большими барами, это тоже приводит к развороту\\. То есть в совокупности мы уже видим несколько предпосылок, которые в пользу того, чтобы здесь не было пробоя и чтобы здесь ловить ложный пробой\\. И поэтому, когда мы видим, например, вот такую картинку, дальний ретест, пройдено много баров, пока пришли обратно сюда, подходы резкими барами, большими барами, это ведет к развороту, пришли сдалека, то есть\\.\\.\\.\n\n<a id=\"e-e3ef55ad30aaaf1bd98c32c7cf3599e0450ef5959494fcb30dd75aabdd2a74e3\"></a>\n\n## 01:30:38.170 - 01:31:06.800\n\nМного прошли\\. Давно здесь не были\\. Вернулись сюда\\. Много прошли\\. С самого низа идет\\. Без откатов\\. И пришли к сильному уровню\\. Резко подошли\\. Это к ложному пробою\\. И поэтому, если вдруг встретится предпосылка закрытия выше уровня, то эта предпосылка, сама по себе этот кусочек, это продолжение\\. Сам по себе этот фрагмент, этот кусочек\\.\n\n[Открыть кадр](../../../blobs/05/05af013bf5c0efb8b2047104035324be1728a2743aef4daf43dc668581e8dd99)\n\n<a id=\"e-ffbe6c8559624cba63448abb79f0923acd2a8e9d0fa8efe82e6484e0bf733bbe\"></a>\n\n## 01:31:07.150 - 01:31:35.990\n\nто, что закрылись выше уровня, это к тому, что здесь может быть продолжение\\. Это сильная предпосылка к продолжению\\. Но будем ли мы рассматривать это продолжение, когда мы видим, что это дальний ретест, то есть пробили уровень на дальнем ретесте, давно здесь не были, и сдалека пришли, много прошли, резко подошли\\.\n\n<a id=\"e-76b742178790451fd35510313705f3821282090698ceab43d9f05342d615a5e9\"></a>\n\n## 01:31:36.410 - 01:32:06.680\n\nи пробили уровень, то то, что тут закрылись выше уровня, это уже такой фактор, который будет слабее, чем остальные предпосылки\\. Тут больше факторов, которые ведут к развороту\\. И поэтому тут вполне вероятен вот такой сценарий\\. Поэтому важно учитывать несколько факторов\\. И еще последнее на сегодня, то, что мы рассмотрим дальний ретест и ближний ретест в одной картинке\\."
+        }
+      ]
+    },
+    "compression": {
+      "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/transcript_segment-0001.md",
+      "sha256": "c36771673b95897defde7a7c68a664b1d36f30a2539e7763114a09e9203bc2ab",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "Compression is a sequence near a level. The older higher-lows AND higher-closes example is superseded by the author's explicit adverse-wick exception.",
+      "windows": [
+        {
+          "start": 231,
+          "end": 249,
+          "text": "этот бар появился, и видно, что там был рост, вот там можно было зайти\\. Нет, просто вы будете понимать, почему здесь произошло движение\\. И такое можно поймать только у уровня, понять, где будет это движение, и почему именно будет это движение, это только когда есть у нас уровень\\. Если убрать уровень, нет уровня, то вообще просто кардиограмма, просто было движение\\.\n\n[Открыть кадр](../../../blobs/56/567f8cb7178ebff658e5281a70378381e395cd809a8e4855a4b50804ea762f89)\n\n<a id=\"e-b4f5f179ad7feca80968df74c1ca5d59ada65ad0808993a0dbb13b977295d37f\"></a>\n\n## 00:13:43.610 - 00:14:08.890\n\nЕсли уровня нет, то на графике просто кардиограмма\\. Движение вниз, наверх, вниз, и потом тут почему\\-то какое\\-то сильное движение произошло\\. Вот как туда зайти? Если есть уровень, есть понимание уровня, откуда берется уровень, то там можем мы рассматривать такие моменты, как, например, поджатие\\.\n\n[Открыть кадр](../../../blobs/5d/5d937159c3e4b1e11939bd0518814da408ac5aa594bd57effd74706ea879dec9)\n\n[Открыть кадр](../../../blobs/a6/a6bcd588c5ce780e98d224c79e0df5100e37dfc740ad452cdeed5eed121c512f)\n\n<a id=\"e-9f38dda2feb8d24d17bde1dbd1b76872c331541e997d05b0d8026f6835a3d52c\"></a>\n\n## 00:14:14.790 - 00:14:43.140\n\nХаи все выше и выше, вот этот бар, его лоу выше, чем предыдущие, лои восходящие этих баров\\. То есть каждый лоу выше предыдущего лоу бара\\. И каждое закрытие выше предыдущего\\. И такие моменты можно рассматривать только у уровня, а не просто в воздухе\\. То есть здесь это поджатие к уровню\\. Это одна из предпосылок к пробою\\."
+        }
+      ]
+    },
+    "extreme": {
+      "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0002.md",
+      "sha256": "94242b04b92afc05afa54e4d69788f193e7de1b6f5fb4e1482d68dbbbcf92b24",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "Historical10% was measured from full High-Low. The latest author uses body and requires accumulation for PN: the old denominator must not replace that correction.",
+      "windows": [
+        {
+          "start": 139,
+          "end": 223,
+          "text": "## 00:56:30.350 - 00:56:59.080\n\nНет на него реакции, и его выкупают, и идет туда, где были менее чем 10 дней назад, или 10 баров назад\\. То есть вернулся спустя 3 бар\\. Это ближний ретест\\. То есть у нас отсутствие реакции на ложный пробой, ближний ретест, закрытие вблизи уровня, также закрытие на хаях\\. И что же такое закрытие на хаях? Закрытие на хаях – это когда мы берем бар,\n\n<a id=\"e-4c9f8eebabe83bb4308f695cf42ea86f51500b5831d0f438ce0a5bf625c40c13\"></a>\n\n## 00:57:02.760 - 00:57:36.290\n\nИ его расстояние полностью от этой точки, сейчас еще вам кое\\-что интересное покажу, от этой точки до вот этой точки мы берем это расстояние за 100%\\. А закрытие на хаях, это когда точка закрытия откатилась, то есть она не дальше, чем 10% от максимума по отношению\\.\\.\\.\n\n[Открыть кадр](../../../blobs/06/064dab8bd4ef55b3c58cb89e245c0c571276baedcbf27d0236f37fcb4de96b97)\n\n<a id=\"e-7e6ce940156a2dcbb59bf9bc90203a41a8c04fbde7b78d11761956059cea7705\"></a>\n\n## 00:57:36.490 - 00:58:20.300\n\nКо всему бару\\. Давайте я объясню более понятно\\. Уберем сейчас эти картинки\\. И сделаем бар побольше\\. И пусть будет зеленый\\. Наверное, будет привычнее\\. Вот так\\. Вот у нас бар\\. И предположим, его максимум, например, ударил в цену\\. Сейчас это сделаем другим цветом\\. Его максимум ударил в цену, например, 20 долларов\\.\n\n[Открыть кадр](../../../blobs/5a/5a4c962e95264a604f8d8690eca1f7ac730fe7ad0cf4643b7ab6d7ae06777b47)\n\n<a id=\"e-b104ba41378ac9a46e079896580e5548f54905d4bf0ed0910e64b28786d6756f\"></a>\n\n## 00:58:24.280 - 00:58:56.980\n\nМинимум, где были, по какой цене в этом баре, это, например, 19 долларов\\. Это что значит? Это значит, что размер всего этого бара 1 доллар, правильно? То есть максимум был по цене 20 долларов, минимум сегодня был 19 долларов\\. То есть, если взять все расстояние этого дня, его размер этого бара 1 доллар\\. Все, это у нас значение 100%\\.\n\n<a id=\"e-1a43e8055304c8036ca8a3a52b8e1eadfb85abe4f469e31740f8f1770999dfdc\"></a>\n\n## 00:58:59.940 - 00:59:29.500\n\nТеперь, для того, чтобы сказать, что бар закрылся на хаях, то откат от самой максимальной точки, то есть вот это закрытие, должно быть на расстоянии не более чем 10%, вот это не должно быть более чем 10%, расстояние от максимума до закрытия, не более чем 10% от размера всего бара\\. То есть, если, предположим, максимальная точка,\n\n[Открыть кадр](../../../blobs/d5/d5ff48edf49f1ac613abf8f3ed0dc70e667b7cdddc8a425482f7dfe9a2590f82)\n\n<a id=\"e-b6021b57893c1aac1c5cb8456a4a0a8994fe0de5881f4b10866e49a063e99d88\"></a>\n\n## 00:59:29.960 - 01:00:02.530\n\nКуда сегодня дошли этим баром, это была цена 20 долларов\\. Значит, закрытие, например, в пределах до цены 19\\.90, это будет считаться закрытие на хаях\\. То есть закрылись по цене 19\\.90, а максимум были по цене 20 долларов\\. То это 10 центов\\. Вот разница между максимумом от вот этой точки до закрытия, это 10 центов\\.\n\n<a id=\"e-f1df06f829701a6830d5cd470075dc4123f3a75d62c10220b9faf93ab021d41e\"></a>\n\n## 01:00:03.050 - 01:00:30.940\n\nчто является 10% от всего размера бара, то это будет считаться закрытие на хаях\\. Когда откатились не более чем на 10% от размера всего бара и закрылись\\. То есть в пределах этого диапазона\\. Это может быть 10% или может закрылись еще ближе, например, в 19\\.95, это еще лучше\\. Это закрытие на хаях\\.\n\n[Открыть кадр](../../../blobs/7c/7cd432e132f3299ef160b89d26110af928e9f0bcae27844d69700066fd486934)\n\n<a id=\"e-a80a1b750572841ce53a6e22f8c1d2605b757c212a4a04be8dad67e7e9d884ea\"></a>\n\n## 01:00:31.440 - 01:01:03.420\n\nДо 10% от всего бара это закрытие на хаях\\. Та же предпосылка в обратную сторону, это закрытие на лаях\\. То есть бар открылся, пошел наверх, например, в какой\\-то момент потом его продали, и дошли вот до этой точки, попытались чуть\\-чуть выкупить, не получилось, и день закрылся здесь\\. Он закрылся на низах прямо\\. То есть это не обязательно, что он должен закрыться прямо на самых\\-самых лаях\\. Нет\\.\n\n<a id=\"e-a142e7293f36bcb09159028baceb58b0ed186e098dc008087b5a241f158b2627\"></a>\n\n## 01:01:03.850 - 01:01:29.500\n\nВ пределах до 10% от лоев это будет считаться закрытие на лоях\\. То есть закрылись, например, здесь, это будет закрытие на лоях\\. То есть не откатились глубоко по отношению ко всему бару, откатились не более чем на 10% от размера всего бара, это является закрытие на лоях\\. А предпосылка одна и та же\\.\n\n[Открыть кадр](../../../blobs/ba/bae50fee1e6cd4beef3c1e3c1c92a8a11ba80ec13ecb79689a875a6dd55d0c28)\n\n<a id=\"e-48523aa8d006be793fbcdf92d61018c44803b74b2c89fb7d85ea815cdd022699\"></a>\n\n## 01:01:30.180 - 01:01:53.110\n\nзакрытие на лаях или закрытие на хаях, это к продолжению\\. То есть у нас есть, сейчас рассмотрим одинаковые ситуации, просто они зеркальные\\. Вот уровень у нас, закрытие на лаях\\. Шансы на то, что будет пробой, они увеличиваются при таком раскладе закрытия на лаях\\.\n\n<a id=\"e-f3732835fa1d32c479edf65b5449d22922068a5d6b79e4c1656f73405279ed4e\"></a>\n\n## 01:01:53.610 - 01:02:23.340\n\nЭто отдельная предпосылка закрытия на лаях, а отдельная предпосылка закрытия вблизи уровня\\. Это две предпосылки разные\\. Он может закрыться на лаях далеко от уровня\\. Это закрытие на лаях\\. Вот открылись здесь и закрылись здесь\\. Это закрытие на лаях, но далеко от уровня\\. Поэтому это две разные предпосылки\\. Закрытие на лаях и закрытие вблизи уровня\\.\n\n<a id=\"e-c00e6e316898db81098eeadfe3d39fa88425683cad528a0cc173090020aba923\"></a>\n\n## 01:02:23.660 - 01:02:50.970\n\nМы тут уже собрали две предпосылки\\. Это увеличивает шансы на то, что произошел пробой\\. Хорошо\\. Теперь рассмотрим ту же предпосылку, просто в зеркальном виде\\. Это закрытие на хаях\\. То есть вот уровень, закрытие на хаях и закрытие вблизи уровня\\. Результат, то есть последствия\\.\n\n[Открыть кадр](../../../blobs/7a/7a4ad230a67b39d5fbcc007eda5df4356df8b81c477ff4430ffae2b451cb7193)\n\n<a id=\"e-6ae0c131c3fb56b0ad7d70612779da3ba88776d7645dae2bf32fea2070cb0305\"></a>\n\n## 01:02:51.610 - 01:03:28.840"
+        }
+      ]
+    },
+    "near_close": {
+      "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0001.md",
+      "sha256": "cd885fa7cc73ea54a1db9308c133f543dbcbc16da59dfa6c1ff8ebec6ad9fd6e",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "A close near the level is a premise in its context; this does not overrule262 excluding the same LP close, nor264 using a different prior day.",
+      "windows": [
+        {
+          "start": 773,
+          "end": 801,
+          "text": "на расстоянии, например, 20% от АТР\\. Это хорошая ситуация, потому что, дойдя сюда, он еще не сжег большую часть даже своего бензина, энергии за день, это АТР, и у него хватит топлива для того, чтобы пробить уровень\\. А что является открытие вблизи уровня? Открытие вблизи, точнее, закрытие прошлого дня вблизи уровня\\.\n\n[Открыть кадр](../../../blobs/5d/5da07a85f709869254fd962778fb8b4ace0f5531b68d379412849a52d243d543)\n\n<a id=\"e-6f1be2d4eb2db9d54895be05aa0b0c9a691c988a223b6cdfd673e2553f7f3e26\"></a>\n\n## 00:45:09.320 - 00:45:42.250\n\nЭто когда закрылись на расстоянии меньше 50% от АТР\\. То есть вот это расстояние, сейчас его нарисую, от расстояния от закрытия до уровня, вот это расстояние меньше 50% от АТР\\. Когда эта цифра меньше 50% от АТР, закрытие прошлого дня от уровня,\n\n<a id=\"e-ea6b6fca7b5b6f14a79b72249852b56f269e0ed5aa61af85e1376d8ff92e9f0f\"></a>\n\n## 00:45:42.770 - 00:46:04.510\n\nто шансы на пробой, они есть\\. То есть закрытие вблизи уровня, это значит закрытие на расстоянии меньше, чем 50% АТР от уровня\\. Но если закрылись, например, на расстоянии 50% АТР от уровня, это идеальная ситуация для пробоя? Нет, но пробой допустим\\.\n\n[Открыть кадр](../../../blobs/a8/a8ba65c508e1e336da6f68425e6070ce6d1c374cc64604c0d0f8d6d3cb6cc4b8)\n\n<a id=\"e-76a94671cf2b0d9c774fd04ecc70502c2d3891dbc2774f70bb410f73ffa0ff7f\"></a>\n\n## 00:46:04.960 - 00:46:18.560\n\nна расстоянии, закрытие на расстоянии 50% АТР, то пробой допустим\\. Но не идеальная ситуация\\. Потому что чем ближе, тем меньше он энергии потратит для того, чтобы дойти до этого уровня\\.\n\n<a id=\"e-27ea425862c8e7ef48d88c7725709848b4baadaf37bf90a7b93ea7d74535d8ba\"></a>\n\n## 00:46:18.930 - 00:46:44.410\n\nИ тем больше у него энергии хватит на пробой и продолжение еще\\. Надо же не просто пробить уровень, пробой уровня, это тоже на это уходит энергия\\. Кто\\-то начинает продавать, кто\\-то удерживает, пытается выкупить, чтобы пойти дальше и проскочить этот уровень\\. То есть здесь начинается какое\\-то сопротивление противоположных игроков\\. И поэтому\\.\\.\\."
+        }
+      ]
+    },
+    "no_reaction": {
+      "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0001.md",
+      "sha256": "cd885fa7cc73ea54a1db9308c133f543dbcbc16da59dfa6c1ff8ebec6ad9fd6e",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "After LP one expects a reverse response; staying nearby and returning supports breakout.30% here refers to original movement, not ATR or universal adhesion distance.",
+      "windows": [
+        {
+          "start": 381,
+          "end": 411,
+          "text": "<a id=\"e-dab850bb081db2445825a1aabfb66c1527f75676b1b12956798f5b2b035c2fa4\"></a>\n\n## 00:21:59.850 - 00:22:34.880\n\nотсутствие реакции на ложный пробой и насколько эта предпосылка важна\\. Теперь представим, что есть уровень и идет движение к уровню\\. Давайте вот так сделаем, пусть будет покрасивее то, что может привести к продолжению\\. И представим такую ситуацию, здесь происходит ложный пробой\\. Все ожидали тут, например, продолжение пробой и случился ложный пробой\\. То что должно здесь произойти?\n\n[Открыть кадр](../../../blobs/84/8458ec80d6d69aed1fe7cb40a6bbfbc1694c0337a09902a021e871792bbd5f0b)\n\n[Открыть кадр](../../../blobs/9f/9f44a9f1c438cdecc1f2d1feaa5f58809e5b7fbf76f1f1b9bac48774c63bf732)\n\n[Открыть кадр](../../../blobs/25/258758441b47451a97e13a63893a34fa7567e48f6c0efff68008dc43513cb53c)\n\n[Открыть кадр](../../../blobs/d2/d2529895e1cbdaa10b98e2e46e4fc190216a7dc5b891d53d1f9b17ca21dcc62f)\n\n[Открыть кадр](../../../blobs/5c/5c198293c8d55700e06215eef365a5aef254b47e783a9cb0e37d20f2bd5b8e01)\n\n<a id=\"e-12cb70219cc1b0ef671cfb257631da4490c635b8ea6f64c05c1b86fd1ca429ac\"></a>\n\n## 00:22:35.820 - 00:23:04.570\n\nдолжно произойти сильное движение в обратную сторону\\. Это реакция\\. За счет того, что люди начинают закрывать свои лонги, видя, что движение не смогло продолжиться и закрепиться выше уровня\\. А представим такую ситуацию\\. Сделали ложный пробой, но на место того, чтобы произошло вот такое движение после ложного пробоя, он начинает здесь крутиться возле уровня и идти на ближний ретест\\.\n\n<a id=\"e-22918188001ee9612ec97662ea6624a991cb553f8072dde63f83db3399836068\"></a>\n\n## 00:23:05.650 - 00:23:32.020\n\nто это отсутствие реакции на ложный пробой\\. И сейчас рассмотрим, насколько глубоко или неглубоко может считаться, есть реакция или нет реакции\\. Теперь рассмотрим здесь этот момент\\. Почему это ведет к пробою? Ну, во\\-первых, давайте рассмотрим ситуацию вот так\\. Мы понимаем, что здесь люди, которые покупали, они будут выходить\\.\n\n[Открыть кадр](../../../blobs/7b/7bb106c8349c1fb2b0ffc361336cccfbe74bb1d1f099b159db966db8bc20f3b0)\n\n<a id=\"e-72522b9b91387f666173aae14e8a33cf02927089dcdfb6b44d13ac4ade3df223\"></a>"
+        },
+        {
+          "start": 565,
+          "end": 623,
+          "text": "все равно идет разворот, идет в сторону уровня\\. То есть это как раз нет реакции на ложный пробой\\. Это скриншот я сделал сегодня, то есть это свежий график, вы можете сегодня тоже наблюдать, завтра, послезавтра\\. То есть это сегодняшний день, он тусует возле уровня уже несколько часов\\. И поэтому этот график интересный, надо смотреть уже локально, что там будет на часовике, потому что есть другие предпосылки, которые нам подскажут, заходить или нет\\.\n\n[Открыть кадр](../../../blobs/f6/f6d86ebcde25c7f998f4209fdb4d6e08209e875289a2656f4179319a227cd65b)\n\n[Открыть кадр](../../../blobs/af/af56aee97ca004024f6533a592553171707299a734b8898e7c581a246b995067)\n\n<a id=\"e-7081be06949ab22f4ed0a1d7951379017162deecbff9bf97a49540f4b93daff6\"></a>\n\n## 00:32:06.470 - 00:32:38.620\n\nМы их рассмотрим потом\\. Это отсутствие реакции на ложный пробой, это то, что ведет к пробою уровня или к продолжению\\. И теперь рассмотрим это как в комплексе, как это может смотреться\\. И сильная предпосылка или сильная картинка для пробоя, это, например, есть уровень, ложный пробой, неглубокий откат, возврат на ближний ретест\\.\n\n[Открыть кадр](../../../blobs/49/49d2d9a47edf245cee337042c307dc330bc1d96e585e8a898f9c17c38cd93e72)\n\n[Открыть кадр](../../../blobs/a8/a81728488fb238d355aa769635188ee4da2bebaf0a76db0723db6aaefd1732b0)\n\n<a id=\"e-498e41ad8b32c72891e2e7b6654034db6b8bcb5957fb151746ac71fdb03661a7\"></a>\n\n## 00:32:39.220 - 00:33:11.140\n\nто это большая вероятность пробоя\\. То есть это ближний ретест вместе с отсутствием реакции на ложный пробой\\. То есть был ложный пробой, и начинается какой\\-то отскок неглубокий и возвращается на ближний ретест\\. Это уже два в одном\\. Ближний ретест, отсутствие реакции на ложный пробой, это то, что ведет к пробою\\. И пойдем дальше по остальным предпосылкам, какую возьмем\\.\n\n[Открыть кадр](../../../blobs/54/54fa79b3aaa79afd626799b01ed94f13f957126a6ffd303a0f55abe5043eedc4)\n\n<a id=\"e-8d9f4dd72a15440ac17407fb74fcd14ebf13467ac4992ca61196d7295dbf2d6d\"></a>\n\n## 00:33:19.850 - 00:33:46.150\n\nДавайте вот закрытие вблизи уровня\\. Начнем с таких несложных\\. Закрытие вблизи уровня\\. А, и насчет реакции на ложный пробой, сколько это не глубоко\\. Как понять, есть реакция или нет? Ну, по\\-любому начинается какой\\-то откат после ложного пробоя\\. Начинаются какие\\-то, например, продажи, если ложный пробой наверху\\. Как понять?\n\n[Открыть кадр](../../../blobs/7f/7f1f09236c75ff3ad60199b61096737c9f6d963f937f90c4d38885dbaacdf9b5)\n\n[Открыть кадр](../../../blobs/2c/2cfc92a04333787da87b1e7d385205d2cdb96326d4c436d352dc0a323131b164)\n\n<a id=\"e-4cc37b85be623c6a586e9540ad5a5c6713b80bfbc61059c8efaa34e4f6a4dd22\"></a>\n\n## 00:33:46.640 - 00:34:20.520\n\nЭто считается глубокий откат или неглубокий\\. Теперь рассмотрим такую ситуацию\\. Как понять глубокий или неглубокий откат? Предположим, у нас есть уровень и идет какое\\-то движение\\. Если даже это движение просто такое прямое и происходит ложный пробой, то как понять откат? Это считается глубокий, это и есть реакция на ложный пробой\\. Если возвращается, как понять?\n\n<a id=\"e-6138fcc6ca9f5650121ca9b64b2fa76d387a5f12e4a16ff27971a2a1d41195f5\"></a>\n\n## 00:34:20.910 - 00:34:48.640\n\nЭто все\\-таки пошла реакция и просто вернулись обратно спустя какое\\-то время, когда люди уже продали\\. Это понять можно в данной картинке\\. То есть картинки могут быть разные, сейчас рассмотрим несколько\\. То это глубокий откат\\. Почему? Потому что это движение в 100%, а тут продали половину этого движения\\. То логика та же, что и в ближнем ретесте\\.\n\n[Открыть кадр](../../../blobs/02/0215b163389e51d14770eb0041a67ba5c3311f036ea7d4124f5fbd5600bf2502)\n\n<a id=\"e-1dbfe502a342a497977638f61d25d43eff7b9fde22df26efd4209afa94f49293\"></a>\n\n## 00:34:49.980 - 00:35:13.060\n\nнеглубокий откат это то есть в пределах 30 процентов например мы берем вот это движение за сто процентов как и в ближнем ретесте и 30 процентов это где\\-то вот здесь то есть если после ложного пробоя где\\-то здесь начнет разворачиваться найти на ближний ретест это уже отсутствие реакция на ложный пробой это один из вариантов\n\n[Открыть кадр](../../../blobs/82/821afb0979ed40ca0389051de9fc6deb9587a47181b1ffffa3f833fe02c52d7e)\n\n<a id=\"e-87a0fa56eb7dd7672953b542f131622fad91dc864d73ea3d9c2c93f85956ccb2\"></a>\n\n## 00:35:13.520 - 00:35:47.340"
+        }
+      ]
+    },
+    "retest": {
+      "path": "knowledge/catalog/lectures/68b149bb85ef14d2adb891a9a12f82cce9f08c543d98c6abc5d2586d8beec3f4/transcript_segment-0001.md",
+      "sha256": "6c007be9a773e3f6c7225b7e8cb5a1111010980a076b1f6105047ee2764d3916",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "Return to the same region with a shallow pullback explains nearby retest. It does not turn every local LP into an opposite-direction trade.",
+      "windows": [
+        {
+          "start": 91,
+          "end": 107,
+          "text": "ложному пробою или к развороту они одни и те же то есть которые мы будем тут писать и обсуждать это будут одни и те же предпосылки которые могут вести или к ложному пробою или к развороту движения то есть было движение в одну сторону и скорее всего будет это движение развернутого и в другую сторону пойдет теперь рассмотрим первое это ближний ретест сегодня поговорим что такое ретест\n\n[Открыть кадр](../../../blobs/65/65d999aa3c92751f66b00ee6032f844362134f101715cd7861d3a7722706d915)\n\n<a id=\"e-9a62c4b5332b52ff9e193aa045f9a0318bc27532dd9f328ae48ca246145812df\"></a>\n\n## 00:06:20.020 - 00:06:53.790\n\nИз того, что ведет к пробою или к продолжению, это ближний ретест\\. Что такое ретест? Ретест это возврат туда же, где были\\. То есть, если есть какая\\-то ценовая отметка, к примеру, даже если не было уровня, просто были здесь когда\\-то, отскочили, потом затем вернулись туда же, где были ранее\\. То есть, здесь были,\n\n[Открыть кадр](../../../blobs/71/7169dd2cf838f88ea1049c8dcb5a511d47fd621ebb6fa07400c22a1a0d7dac3e)\n\n[Открыть кадр](../../../blobs/69/692b08f5c86b4abf62dc31f5caf97ce37b7839901af9218cb4b9f4eea436d54b)\n\n<a id=\"e-b1a377f7fe347e25ea31593bcb92a6e3f47006674d6c7a694b34eac2f959ce87\"></a>\n\n## 00:06:54.270 - 00:07:30.190"
+        },
+        {
+          "start": 151,
+          "end": 163,
+          "text": "## 00:10:04.850 - 00:10:32.630\n\nА мы видим, что, например, на часовом таймфрейме был резкий подход\\. Это то, что ведет к развороту\\. И потом начинает, например, затухать волатильность\\. И в течение 5 бар, от 10 баров до 10 баров возвращается обратно к уровню\\. То мы уже понимаем, что, скорее всего, в ближайший час будет пробой\\. Потому что вернулись в течение 10 баров до 10 баров\\.\n\n[Открыть кадр](../../../blobs/e4/e4b49f144294f46d5899a08aaf431524a7652a31e7d7cc22e937daf614abed42)\n\n[Открыть кадр](../../../blobs/6e/6ed7f86763f38d2c45c0e701314fb9d6d1ff97f293e91ed9c2e0ed81e5e7c3c8)\n\n<a id=\"e-79a8c871103add66e7a2bd8da0c95fd0bf7957c1404c8b0dbe8b697a8ea948b4\"></a>\n\n## 00:10:34.300 - 00:11:00.180\n\nОдин бар, второй бар, третий бар, четвертый, пятый, шестой\\. Шесть баров, и на седьмой можно ожидать пробой\\. И уже на седьмом баре, когда\\.\\.\\. То есть мы не знаем, это на третьем баре будет, на втором сразу же, или на девятом баре, мы не знаем\\. Мы знаем, что если вернулись в течение десяти баров к уровню, то это уже ведет к пробою\\. Это из предпосылок к пробою\\."
+        },
+        {
+          "start": 211,
+          "end": 229,
+          "text": "## 00:13:38.690 - 00:14:08.350\n\nА что именно входит в ближний ретест, условия ближнего ретеста, это не просто возврат в течение 10 баров, это еще после того, как были до этого\\. То есть первый раз дошли до определенной отметки и сделали паузу, и начали отлипать наверх\\. То возврат к этой же цене, но с условием, что откат был\\.\\.\\.\n\n[Открыть кадр](../../../blobs/7c/7cda10ca36fce7aaeb5a03ab614910bb1f5b813b69cc2a4bfaef0c2754105411)\n\n<a id=\"e-4971bb2ae6fc7fe0f0090b173747e6bc0c100d7d002a72a48a05d92ae3491318\"></a>\n\n## 00:14:08.750 - 00:14:38.940\n\nне глубже, чем 30% от первоначального движения, то есть вот возьмем, что откатились вот до этой отметки\\. То есть было такое движение вниз, и начали отскакивать обратно наверх, и возвращается в течение менее чем 10 баров, вернулись обратно туда же, где были\\. То что мы берем? Мы берем вот это движение, которое было сверху вниз за значение 100%\\.\n\n<a id=\"e-0d24b14dfb6388411470973eed6a20d14d98edb091d19ca201fa74fa62525a7e\"></a>\n\n## 00:14:42.700 - 00:15:18.160\n\nЭто движение 100%\\. То есть, к примеру, началось падение с отметки, например, пусть будет 11 долларов\\. Это цена, откуда началось вот это падение\\. Это цена 11 долларов\\. Хорошо\\. Пришли сюда, и это цена 10 долларов\\. То есть прошли от верха до низа 1 доллар\\. То этот 1 доллар, он берется за движение в 100%\\.\n\n[Открыть кадр](../../../blobs/e2/e26ce896068c6b3b31bc596ca0f770975a605458840d47a8b4d510ac1c66edb4)"
+        },
+        {
+          "start": 349,
+          "end": 369,
+          "text": "[Открыть кадр](../../../blobs/47/47f5378e0e2cff79c947a8e6efb4b9ddfbc427d24ca45e1217224a096c49b689)\n\n[Открыть кадр](../../../blobs/a1/a101ea63a16c20cfdd00a8541fa7f7df4dff5d222830ebde7f98288284f746be)\n\n<a id=\"e-4762aa438934cd6df02cae4c1800848e4e323c8e48d9f59617628037cad657d8\"></a>\n\n## 00:23:11.690 - 00:23:42.980\n\nИ в следующий день открылся сегодняшний\\. И идет туда же, где был вчера\\. Это ближний ретест тоже\\. То есть от одного дня это тоже ближний ретест\\. То есть вчера были, сегодня опять туда идет\\. Это ближний ретест тоже\\. Но до 10 баров\\. Самые сильные ближние ретесты это 2\\-3 бара\\. Например, были здесь какой\\-то день\\. И делает, например, откат\\.\n\n[Открыть кадр](../../../blobs/60/60af6cfb7f233dab499af8fb01f7df80400849b09eaaed836f40afc7e4121a89)\n\n[Открыть кадр](../../../blobs/f1/f1f0c78f827949b8602df871de0d12aecdefca58c6286df5722e0a3122057a61)\n\n[Открыть кадр](../../../blobs/67/672f409d76b0915ca165313f974ec80813191d4359f780de4ac224be45de702b)\n\n<a id=\"e-8dda55237d91fcb7c15f82f8b1fc101bfd9c6994b7853b92f41451b521da7032\"></a>\n\n## 00:23:44.200 - 00:24:14.860\n\nВозвращается и идет в пробой\\. Это сильнее ближний ретест\\. То есть 2\\-3 дня и тут же вернулись\\. Это сильнее ближний ретест\\. То есть тут более выроятен пробой\\. Еще может быть усилим ближний ретест другими моментами, которые мы рассмотрим в будущем\\. Но есть моменты насчет ближнего ретеста\\. Например, был такой бар, который образовал уровень\\. И мы видим, к примеру,"
+        }
+      ]
+    },
+    "adhesion": {
+      "path": "knowledge/catalog/lectures/677c1629eb4471f7434e314e0bbc8251e05bf7e59cb7841b951c2b24efa75666/transcript_segment-0001.md",
+      "sha256": "c9911108cf26faa3c4ddce66d70a9e0f2416ff7937d3a7925bbffd5a49661738",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "Adhesion is narrow trading near the level with little departure. The passage also contains an OLD LP-strengthens-level explanation, which is unrelated to these corrections and must not be restored.",
+      "windows": [
+        {
+          "start": 479,
+          "end": 519,
+          "text": "Теперь рассмотрим дальше\\. Прилипание к уровню или узкая проторговка\\. Сейчас я покажу, как это выглядит\\. Надо найти такой график\\.\n\n[Открыть кадр](../../../blobs/ee/ee239a954f000a797aa27a06e8a3fa38d38d9d884f033164cdd66d092c5f90ea)\n\n<a id=\"e-2e57aa4bea88021dd7aabcf28e1b3d35d721e9ae5f85b0726ef1d913e646d6e0\"></a>\n\n## 00:26:02.650 - 00:26:30.970\n\nТо есть на одном графике мы не встретим все, что мы изучаем\\. На каком\\-то графике мы встретим просто консолидацию или проторговку, как можно по\\-разному ее назвать\\. На каком\\-то графике мы встретим прилипание к уровню\\. Вот прилипли, и все, и не отпускают\\. Вот прямо вот прилип и даже не откатывается\\. Это тоже ведет к пробою\\. На каком\\-то графике мы увидим, например, там, что лаи не обновляют\\. То есть это все\\.\\.\\.\n\n[Открыть кадр](../../../blobs/a9/a99491ef4449fe1dd13423320ed09ec5088671e8325930fffb9802849bcb58a7)\n\n<a id=\"e-40b5ce7d0325e02bbe247816f1591a7140e534c385af21e115ac7ec79a17f427\"></a>\n\n## 00:26:31.280 - 00:27:22.760\n\nв зависимости от того, где нам повезет, что увидеть\\. Поэтому важно понимать все, и на каком\\-то графике мы встретим одно, на каком\\-то другое\\. Ситуация одна, вот на этой монете Ape\\. Это старая ситуация, просто я ее запомнил, я ее торговал\\. И это прилипание к уровню\\. Уровень взят по вот этому бару, то есть после резкого падения, после резкого падения,\n\n[Открыть кадр](../../../blobs/82/8232ccfb5b2b17011b488edec3214df8e726730946ffefcea53871ac1d14bce7)\n\n<a id=\"e-74daee9ff7032b9479f97ad46f36eab51f6f28586ee5f03c46f27e0557c0417e\"></a>\n\n## 00:27:23.370 - 00:27:50.090\n\nсмогли отскочить в эту точку и потом пойти еще раз вниз\\. И есть подтверждение этому уровню\\. Вот этот бар\\. Вот бар\\. Сделали ложный пробой\\. Ложный пробой и уровень подтвержден\\. То вот это то, что происходит у уровня, это узкая проторговка или прилипание к уровню\\. Вот это\\. То есть это сказать, что это проторговка? Да, проторговка\\. То есть это\\.\\.\\.\n\n[Открыть кадр](../../../blobs/4f/4fb90be22f954afc594148687827e62e3cf804a5d3bf3a92a5bbb4408b66f1ae)\n\n<a id=\"e-e8a868291d57e66727dca9cc0e6b7fecea363e7ca8779cf0128167a5a7e5fbf5\"></a>\n\n## 00:27:50.510 - 00:28:20.910\n\nТакая же проторговка, как и то, что я показывал на прошлой монете АВАКС\\. Но это не просто проторговка, это еще проторговка с прилипанием к уровню\\. То есть он прилип к уровню и не отходит\\. То есть одно дело, когда есть проторговка, в которой происходит такое событие\\. То есть он отходит, приходит, отходит, приходит\\. Это проторговка\\. Это тоже энергия для движения\\. А другое дело, проторговка узкая\\.\n\n[Открыть кадр](../../../blobs/e2/e2d26fa59c239a72b8ba770ae87a90090868d3d686dfa2cfaec41de1324ea952)\n\n<a id=\"e-666ac05b27e535410b52671cc00946d7cd2707bae330fadf9166572146a3bbcd\"></a>\n\n## 00:28:21.520 - 00:28:49.700\n\nИли можно назвать ее прилипание\\. Это когда мы видим, что уже далеко не отходит, все, он прилип, его не пускает, то есть не отходит вниз\\. Просто вот прилипли к уровню, никуда не отходит\\. Это тоже к пробою\\. Они выглядят плюс\\-минус одинаково, но важно понимать, что есть и так, и так\\. То это прилипание к уровню или узкая проторговка\\."
+        }
+      ]
+    },
+    "relative_size": {
+      "path": "knowledge/catalog/lectures/416601167d01acf7eab435182d5ef50240c180511d18f14a9b683d7bac1a7fd3/transcript_segment-0002.md",
+      "sha256": "5ddd0a7139e60138e900663e779beacabb315faccd8d690b7a5aad77a6c5f53f",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "Bar sizes are understood against the earlier chart. This supplies comparative context, not a numeric adhesion cutoff.",
+      "windows": [
+        {
+          "start": 89,
+          "end": 109,
+          "text": "Но в него будет тяжело зайти, если нет насмотренности\\. То есть тут нужно постараться попотеть, где\\-то поучаствовать, попробовать, стоп\\-лосс поймать\\. Но это будет часто\\. Очень часто\\. Важно просто на что обращать внимание\\. Первое – это волатильность\\. То есть волатильность уже маленькая\\. Как можно понять, это большие бары, если нет еще справа ничего\\. Как понять?\n\n[Открыть кадр](../../../blobs/15/155082f16cd6d6c19aa090846950cb141ef7a46e1662d0487d399d06d2c548df)\n\n<a id=\"e-d6febe3f6f245eb04b7e35055a2e8eec5006a56c7ba87a918a38003e16f08c4b\"></a>\n\n## 00:52:27.600 - 00:52:54.360\n\nБольшие или это бары? Вот вроде как волатильность вот эта меньше, чем вот эта\\. Как понять, или это все\\-таки еще большие бары? Большая эта волатильность\\. А у нас есть история слева, то есть мы еще не знаем, что будет справа\\. Мы не знаем же, будут ли еще бары меньше\\. То для нас есть график, который идет из истории\\. И мы видим, что в истории были вот такие бары\\. А вот эти считались большие\\.\n\n<a id=\"e-716a0ea6d7e75c43552f14c6f780cb3e6a089facb5e022d2e86fcf75e450a3ab\"></a>\n\n## 00:52:54.820 - 00:53:20.420\n\nэто тоже большие, а вот эти вот бары, это маленькая волатильность\\. То есть вы уже сравниваете, смотрите, ага, вот этот бар по отношению к этим барам, которые красивые, маленькие, это большой\\. Потом смотрите, это тоже большие, вот такие хочется\\. Вот такие, когда здесь появляются, как в истории, в сравнении, то тогда уже и можно думать про точку входа, потому что маленькая волатильность\\.\n\n[Открыть кадр](../../../blobs/6e/6ee23fe147466e1198d5869267b18eea0d73f7de99c1cbea4bd59f9b37c8f688)\n\n<a id=\"e-1f83fb5d8522125f13c9b53738ff5d275b7d8a755e18410ba030a5bcb5a9be9a\"></a>\n\n## 00:53:20.770 - 00:53:40.190"
+        }
+      ]
+    },
+    "small_bars": {
+      "path": "knowledge/catalog/lectures/677c1629eb4471f7434e314e0bbc8251e05bf7e59cb7841b951c2b24efa75666/transcript_segment-0003.md",
+      "sha256": "eb4dc4ab16ecebec6f323590a722c1d29941d29b8e6c199c51d83d93efad5fd4",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "Small bars and volatility contraction are contextual continuation evidence, not a proof of a specific group without author annotation.",
+      "windows": [
+        {
+          "start": 15,
+          "end": 49,
+          "text": "стоп\\-лосс вынесут в любой зоне в пределах вот этого движения\\. И поэтому ближайшая точка для стопа это вот тут\\. И поэтому вот мой размер стопа был бы, и тогда вот это движение это один к одному, там два к одному и так далее\\. То это как бы далекое место для стопа, большая волатильность, редко когда заканчивается продолжением\\. Это большая волатильность\\. Дальше начался откат\\.\n\n[Открыть кадр](../../../blobs/fb/fb00d6d61e36c2985f23b0f9655bb6c1501755f94733b62d16e29085d2a01d4e)\n\n<a id=\"e-81d3f0440941bb18c76283f766540b776be30856e4e6814cdc248df1627fb227\"></a>\n\n## 01:40:43.850 - 01:41:12.420\n\nЕще раз подошли\\. Это тоже большая волатильность\\. Как понять, большие бары или маленькие бары? Как понять, это нормальная волатильность, вот этот бар? Это большая волатильность или нет? Вот этот бар\\. Как понять, он большой или нет? Вот этот\\. Все познается в сравнении\\. Тут, если посмотреть, тут не видно часть графика, но если посмотреть разницу между размером вот этого бара и, например, даже вот этого бара\\.\n\n<a id=\"e-41bee3021a4134b2d0d1f188027b6e63e6a827971e5516f133c1485b65bd42e0\"></a>\n\n## 01:41:12.810 - 01:41:38.620\n\nто этот бар, он в два раза больше, чем вот этот\\. Да и даже, чем этот\\. Поэтому все познается в сравнении\\. В данном случае мы смотрим, что вот нормальная волатильность, а здесь он что\\-то начинает выпендриваться\\. То есть это не то, что ведет к продолжению\\. Резкие такие движения, подходы\\. Поэтому даже зайдя здесь, стоп\\-лосс надо было поставить тогда уже сюда\\. А тут, когда волатильность падает,\n\n[Открыть кадр](../../../blobs/60/600ac23e734de6a388c5ceaf99c8096a6c38a6c1a93a36919ab8cbc59b071256)\n\n<a id=\"e-0e0fba3e8794e665a0c57315a31a6ad9565884c04f93889dfbe21e391c7aba3e\"></a>\n\n## 01:41:39.020 - 01:42:03.230\n\nона не просто обеспечивает даже место для стопа более короткое\\. Когда волатильность маленькая, то есть вот ближайший откат уже встал\\. То, что на минутке мы смотрели, там несколько баров, а эта пятиминутка тут в двух барах произошла\\. То тут не просто уже место для стопа маленькое стало, что дает как бы в движении больше соотношения к риску\\. Тут еще плюс к этому\\.\\.\\.\n\n<a id=\"e-356cbc1c71ecbe05e43a4a6bb950819bafa3222957a85962c8ccb197a8b12c73\"></a>\n\n## 01:42:05.200 - 01:42:18.700\n\nэто то, что предвещает к продолжению\\. Когда бары стали маленькие, тут уже шансы на продолжение больше\\. То есть все, что мелкое, поступательное, это к продолжению\\. Поступательное движение к уровню\\.\n\n[Открыть кадр](../../../blobs/b2/b21fd8c92d1e297dd75304570e0e32618619ed94aee77081bad5c3140771ca4c)\n\n[Открыть кадр](../../../blobs/95/952fda38b68d2891971bb81684adfdf77093175a0ce0cef82d644410420ddc17)\n\n<a id=\"e-1dc23e4434caec7615c4bc7a3b0fa589d25bf218cc87332267b3334762388ce8\"></a>"
+        }
+      ]
+    },
+    "D1_context": {
+      "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0003.md",
+      "sha256": "1e199f9ec75942f3c5b85fac5f9e8766c080880c4d5e0384a6cee6e39a66f8a6",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "Waiting for LONG does not mean opening SHORT. Opposite local H1 signals can conflict with a daily nearby-retest/no-reaction plan; this explains307 without inventing votes.",
+      "windows": [
+        {
+          "start": 413,
+          "end": 469,
+          "text": "## 02:01:38.380 - 02:02:18.840\n\nэто если дневка в пользу пробоя\\. То есть самое первое, надо рассматривать, почему здесь может произойти пробой\\. Кроме сам факта закрытия прошлого дня, например, 50% АТР, кроме этого, если есть здесь, если есть уровень, и есть здесь, например, сильное накопление, долго стояли, копили, и, например, даже вот уровень,\n\n<a id=\"e-4855cfefba5e15795c7ae565955abb47312065ba091ace54c1d4cfd5a3aa1a43\"></a>\n\n## 02:02:19.920 - 02:02:48.910\n\nи вот прошли 50% АТР, идет в сторону уровня, то мы понимаем, что в целом картинка — это накопление на дневке, ближний ретест на дневке, например\\. Там был ложный пробой, нет реакции на ложный пробой\\. То мы понимаем, что этот уровень, если будет пробит, то это движение пойдет вверх\\. То есть самое главное — это направление дневки, потому что точка входа или часовик, он может в моменте показать,\n\n[Открыть кадр](../../../blobs/d4/d47ca12aabeacb777dbbb9f20f528f4eab7efd6520bd72daaf3c1e9775b7a449)\n\n<a id=\"e-0b1eaad585968556f0a724703ecf711deb27fac173a578371db5643cd46fb978\"></a>\n\n## 02:02:49.260 - 02:03:05.440\n\nи противоположную сторону, и нужную сторону\\. То есть самое главное — это, как сказать, общая картинка на дневке\\. А дальше то, что, например, на часовике, если даже рисуют лимит, то\\.\\.\\.\n\n<a id=\"e-517f4ab3e6cb0a8c64fb55ba74f5e280327a035ca9bb348699794c44b4db5db2\"></a>\n\n## 02:03:05.260 - 02:03:27.320\n\nНадо смотреть ситуацию, когда уже, это рассмотрим в точке входа, когда уже более выроятен пробой\\. Я рисовал, не идея была рисунка лимит, я, может, рисовал вот так, суть не лимит, а суть то, что бары, которые стоят возле уровня, после того, как подошли сюда\\.\n\n[Открыть кадр](../../../blobs/c2/c256a10801fef617e19d693ccc3b01d15174ac423333cb1b09f9e5ec0b7a3524)\n\n<a id=\"e-fdc4a045c9c10a6d982be745e0968c05b4cb8a8579efd2b2edde0a2b8455cf1f\"></a>\n\n## 02:03:28.470 - 02:03:55.730\n\nстоят возле уровня, это больше приводит к тому, что будет пробой\\. Не всегда лимит – это к отбою\\. Да, можно пробовать шортить от лимита, но это будет локальная ситуация, но она будет противоречить глобальной картинке\\. Поэтому интереснее посмотреть, даже если будет лимит, посмотреть, может, будут поджатия, то интереснее зайти в пробой, даже если есть лимит\\. Ну и что, лимит может не выдержать\\. Самое главное – это основная картинка\\.\n\n<a id=\"e-9cfcaa2120c68fbb0983c0f559001a1747ecc72b2f1a4f002fd457c7e96ae225\"></a>\n\n## 02:03:57.170 - 02:04:31.370\n\nВ этой картинке даже\\. Вот, например, эта картинка\\. Сегодня мы говорим, что открылись далеко от уровня\\. Открылись далеко от уровня\\. То если здесь будет стоять в течение вечера всего, то под вечер, если пойдет в пробой, тоже неплохо\\. Но если сейчас пойдет пробивать, мы говорим, что неинтересно заходить\\. Открылись далеко, неинтересно заходить\\.\n\n[Открыть кадр](../../../blobs/0a/0aeae48e7f1f638347a810bf0b7e4bb855ccb2de2d828393543e647a2b4d09e9)\n\n<a id=\"e-31c77f9d22b7660c7ef296f040b27d3b1f5729df26bbc380f10d8f5d93741db7\"></a>\n\n## 02:04:31.760 - 02:05:00.970\n\nХорошо, а если локальная ситуация тут показала шорт на 5\\-минутном таймфрейме, на часовике, это не значит, что если сегодня рано его лонговать, а нужно подождать, лучше подождать, это не значит, что можно его шортить\\. Раз не лонг, значит шорт\\. Нет, есть ситуации, когда лучше подождать\\. То есть в целом картинка, даже вот этот ложный пробой\\. Глядя на него, тоже можно сказать, ну, надо было шортить\\. Или можно тут зайти в шорт\\.\n\n<a id=\"e-4168ba77fe8b953efd041a9f769d4586241fc99fe81f14698bace369aabb630e\"></a>\n\n## 02:05:01.230 - 02:05:16.150\n\nЯ, например, не буду это шортить\\. В целом, мне график нравится, ситуация общая\\. Не просто вот тут один бар закрылся, как он закрылся\\. Нет, в целом ситуация, мне нравится она в лонг\\. То, что, например, здесь происходит локально\\.\n\n<a id=\"e-ca6e1dc4909a4eb0bb06410cbb85a01c45932a23541de31abee8d565173e222c\"></a>\n\n## 02:05:16.870 - 02:05:42.290\n\nПока в моменте что\\-то не устраивает для ланга, я его не буду шортить, даже если он будет показывать ложный пробой\\. И почему я не буду шортить ложный пробой здесь, даже если будет ложный пробой сегодня? Ну, потому что может быть отсутствие реакции на ложный пробой, и следующий день пойти\\. Или следующий день неглубокий откат дать, и потом пойти на ближний ретест\\. Поэтому мне интересно\\.\\.\\."
+        },
+        {
+          "start": 489,
+          "end": 517,
+          "text": "## 02:06:51.080 - 02:07:19.930\n\nХорошо, вот, например, еще один бар добил, и вот образовался такой лимит, который не добивает до основного уровня\\. Хорошо, ничего страшного, но если будет, например, такое поджатие, даже с лимитом, я понимаю, что лимит может не выдержать, и как раз за счет лимита может произойти еще лучшее движение\\. Поэтому я возьму вот здесь ситуацию, опираясь на дневной таймфрейм\\.\n\n<a id=\"e-6f82a0e97e7d5041a005bbaf8407bfefd5ab414770750e9acbef55cfcbfa5de6\"></a>\n\n## 02:07:20.170 - 02:07:46.110\n\nНе буду смотреть на то, что здесь, например, лимит может от него, например, зашортить\\. Нет\\. Я буду смотреть\\. Если складывается в общем картинка здесь, которая не противоречит дневке, то она будет интересна\\. То бывают ситуации, когда локальная ситуация, она может противоречить дневному таймфрейму\\. Как, например\\.\\.\\.\n\n[Открыть кадр](../../../blobs/26/26d43c1ccffa4cc7902440ea3945a672297275c674e2aeeb6e2b1ac0fb176cf1)\n\n<a id=\"e-b853f408474828f63bc6809e339f7f22ca89f2525cb40a968cd9078e199d7f63\"></a>\n\n## 02:07:49.930 - 02:08:38.050\n\nОн подглюкивает\\. Давайте вот так вот в картинке\\. Закрою трейдинг view, а то что\\-то\\.\\.\\. Или надо переустановить компьютер\\. Другой взять\\. Просто на следующий урок, наверное, на другом будем\\. Выключу его\\. И давайте рассмотрим просто ситуацию на дневке\\. Вот у нас даже будет таймфрейм 5 минут и ситуация на дневном таймфрейме\\. И дневной таймфрейм показывает, например,\n\n[Открыть кадр](../../../blobs/f5/f5f66a14fcf70eb875cdc7b874959fed89df00e585ccbce7612b4e40cae426ec)\n\n[Открыть кадр](../../../blobs/90/90a50abc39041a6eac58eefcae23ecaf296d02a64aa04e2c950f6d377b152447)\n\n[Открыть кадр](../../../blobs/3d/3df71578af45941d8e1f22134afcd99d69418632be48c8c7763defe670e06400)\n\n<a id=\"e-0b875b28355d192ae54be7bf5b11e6d30ffb9da2ec196988762af909dc9b340d\"></a>\n\n## 02:08:47.700 - 02:09:18.570\n\nВот такую картинку, например\\. И мы решили взять это в лонг на сегодня\\. Хорошо\\. То есть в целом ситуация на дневке это отсутствие реакции на ложный пробой, ближний ретест, закрытие вблизи уровня, хороший запас хода, например, выше уровня\\. Хорошо\\. Мы ожидаем здесь лонг\\. Хорошо, но на 5 минутке в моменте может быть шортовая картинка\\. Будем ли мы шортить эту локальную ситуацию, если у нас глобально\\.\\.\\."
+        }
+      ]
+    },
+    "tail": {
+      "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0001.md",
+      "sha256": "cd885fa7cc73ea54a1db9308c133f543dbcbc16da59dfa6c1ff8ebec6ad9fd6e",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "Short LP tails often give stronger reversal energy. This is not a numerical definition of the dangerous lower wick in307.",
+      "windows": [
+        {
+          "start": 281,
+          "end": 301,
+          "text": "## 00:16:45.140 - 00:17:10.290\n\nэто уже начинает уходить часть прибыли шартиста\\. И поэтому здесь начинают шартисты закрываться\\. И закрытие шартов – это покупки\\. И поэтому происходит реакция такая на ложный пробой\\. Это пошла реакция\\. Это нормальное явление, то, что должно произойти\\. Закрою трейдинг\\-глю, что\\-то он подтормаживает\\. Следующий урок, может, на другом компьютере\\.\n\n<a id=\"e-942ba469d836ea778accaf4884795046e4850309a3f4f1a18b6e487b314ecb9e\"></a>\n\n## 00:17:15.020 - 00:17:36.620\n\nто это нормальное явление, это реакция на ложный пробой\\. И чем короче хвост ложного пробоя, тем обычно сильнее движение\\. Вот, например, такой короткий хвост\\. Короткий хвост ложного пробоя\\. И обычно после коротких хвостов начинается более сильное движение\\.\n\n<a id=\"e-8a90edbc7f349585fe282e1d64d30441d503b8f37449f4c5f31a1098543974cc\"></a>\n\n## 00:17:37.220 - 00:18:07.030\n\nИ сейчас объясню почему\\. То есть самые такие сильные движения обычно начинаются после коротких хвостов ложного пробоя\\. И еще бывает такое, что нет уровня, просто движение идет резко наверх\\. Все равно это движение, оно закончится, если начнется разворот, то он начнется через ложный пробой\\. Каким образом? Если нет вблизи уровня, то образует новый уровень\\.\n\n[Открыть кадр](../../../blobs/ee/ee7447f322d9b817d17ef7f769c61a5ba1350af76bb8af4835b288efd65673db)\n\n<a id=\"e-8328468df9323416ca75724d6c4518aff6a2e708582b2fc2c91763c4e3fc02e9\"></a>\n\n## 00:18:07.920 - 00:18:28.810"
+        }
+      ]
+    },
+    "deep_LP": {
+      "path": "knowledge/catalog/lectures/7f01fdb30f26421a5bbc94e39e6bdad4012561eae97db8d2fba921af24bbd4b8/transcript_segment-0001.md",
+      "sha256": "76cb92f9b7f60341614d8048becb3d295993b7bd3dd3e91724ebf2a3ed883908",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "Do not short the first return after a deep excursion through the level. Its30%ATR discussion is penetration beyond the level, not307 lower wick/body ratio; cannot mechanically transplant.",
+      "windows": [
+        {
+          "start": 235,
+          "end": 273,
+          "text": "в котором вы себе скажете, я, например, сходу вот так вот, если пробили и сразу вернулись, я, например, не зайду\\. Я зайду только, если будет ситуация вот такая на пятиминутке\\. Это уже алгоритм\\. Вы себе говорите, я захожу только в такую точку входа на ложный пробой, который на дневке выглядит вот так, а на пятиминутке вот так\\. Но сама суть, то что если хвост ложного пробоя не глубокий, это то есть меньше\\.\\.\\.\n\n[Открыть кадр](../../../blobs/62/627c469704df44439f7be0a7cee6b205546c87a58b50e22206f7282a798cb319)\n\n<a id=\"e-db63956a73774c5941c43bfd94d33f33cb70fbfa2e9c9ba00b2dd4cc882b40c2\"></a>\n\n## 00:12:33.520 - 00:13:03.530\n\n30% АТАРа\\. И то 30% АТАРа это уже много\\. То есть для того, чтобы взять на возврат\\. Чем меньше хвост ложного пробоя, тем резче пойдет движение вниз\\. Потому что здесь еще никто не успел зайти в шорт\\. И здесь есть те, которые успели зайти в лонг, они еще не заработали\\. Например, глубокий ложный пробой\\. Вчерашний день закрылся далеко от уровня\\. И сегодня сделали глубокий ложный пробой\\.\n\n[Открыть кадр](../../../blobs/f8/f8c0f229983dc872f1f45a25459aceb7a8fee2e560d4fca870e79cb62442bac3)\n\n[Открыть кадр](../../../blobs/a6/a68659e5877bae38810448501d2b3672e6e838a25554344bb9c94412d9a51a6e)\n\n<a id=\"e-dc88737be80a66a81519620cec75af7dbadf0b767d7df009b4e301cc3afef39d\"></a>\n\n## 00:13:04.400 - 00:13:34.660\n\nИ возвращается под уровень\\. Это в один и тот же день\\. Кроме того, как в прошлом примере, что здесь есть те, которые успели зайти в Short, и они возле уровня будут закрываться\\. Кроме этого, есть те, которые зашли в Long, и они уже успели выйти\\. То есть на 5\\-минутном таймфрейме, сейчас сделаем этот бар вот таким цветом, он будет как раз сейчас на 5\\-минутном таймфрейме тоже такого же цвета\\.\n\n<a id=\"e-0858d6f76cbb0a8af0ad1edfa13146b29faec718420e8a5288afa95404afaf4b\"></a>\n\n## 00:13:35.210 - 00:14:16.520\n\nто на 5\\-минутном таймфрейме те, которые купили здесь, на пробой, то есть здесь, они здесь уже успели выйти\\. И поэтому, возвращаясь обратно в эту точку, нету такой паники, как при коротком ложном пробое\\. Почему? Потому что люди, которые заходили здесь, это покупки, за счет чего происходит резкое движение в обратную сторону, за счет того, что те, которые покупали, они начинают продавать\\.\n\n[Открыть кадр](../../../blobs/b1/b1e12ff69af00579df58f1bdf7365805c0287f450478ce46b4da0f53ef06629b)\n\n<a id=\"e-6a2a2cf8c124ca2b582cd529321e439b80246bd97eef9c0a7d7ad09c56127072\"></a>\n\n## 00:14:17.100 - 00:14:40.060\n\nИ когда цена уходит обратно под уровень, то те, которые покупали, они начинают продавать, и тем самым провоцируется сильное движение вниз за счет их продаж\\. То есть массовые продажи происходят по рынку, быстрее выйти надо, потому что оказалось, что это ложный пробой\\. Но в данном примере, когда ложный пробой глубокий, то те, которые зашли в этот пробой,\n\n<a id=\"e-8a93f5927fd227cc4b2c71db4c8f320c1d49cc5261e6a644e341c04d91536cdc\"></a>\n\n## 00:14:40.820 - 00:15:16.880\n\nони уже успели заработать\\. Кто\\-то вышел здесь 3 к 1, кто\\-то 4 к 1, 5 к 1, кто\\-то 6 к 1, кто\\-то увидел, что начинает откатываться, здесь вышел\\. Дойдя до этой точки, сколько покупателей здесь осталось, вернувшись сюда, те, которые заходили здесь, их уже не так много\\. Поэтому, возвращаясь сюда, сильный импульс навряд ли будет\\. А когда ложный пробой неглубокий, например, на Дневке это выглядит,"
+        },
+        {
+          "start": 301,
+          "end": 309,
+          "text": "[Открыть кадр](../../../blobs/0d/0d62e3b0f3ce883ab89ed0bf7dd2a99227a3432aed3837de73b69d49b79390e5)\n\n<a id=\"e-5e79686708d049c14a013a9d02b8270372550a6c92e040c37f24d3b791c16219\"></a>\n\n## 00:16:21.250 - 00:17:00.240\n\nточку входа ихнюю, то есть уже в убыток движение начинает идти, то тут начинается паника, и за счет этого может произойти обратное сильное движение, когда хвост ложного пробоя не глубокий\\. Это первый момент\\. То есть если ложный пробой глубокий, то в первый возврат шортить нельзя\\. Второй пункт\\. То есть это такие заметки, которые пригодятся\n\n[Открыть кадр](../../../blobs/49/4913c002e914dab79209dba74fa09c128c5f5db072bbb1dc3a440a66e2461cc0)"
+        }
+      ]
+    },
+    "whole_bar": {
+      "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0002.md",
+      "sha256": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c",
+      "role": "primary_imported_lecture_context",
+      "original_audio_newly_verified": false,
+      "meaning_and_limits": "A whole bar on one side including wicks confirms who won the local fight. Author260 approval supplies this example's permission; the lecture does not set its price zone or exact time.",
+      "windows": [
+        {
+          "start": 7,
+          "end": 21,
+          "text": "## 00:42:46.760 - 00:43:14.020\n\nто этот уровень приобретает силу, то есть этот уровень становится сильнее\\. А что такое уровень сильный, сейчас мы чуть позже это обсудим\\. Но этот уровень становится сильнее, когда у этого уровня происходила вот такая борьба\\. В будущем, когда вернется цена к этому уровню, учитывая, что после непонятной ситуации, когда была борьба, после этого подтвердили одним баром, который целиком\\.\\.\\.\n\n<a id=\"e-9c61071934c3cbca3f8849c6abbfcc5e48b4e20abd82cc0c79798327dae33c21\"></a>\n\n## 00:43:14.600 - 00:43:42.200\n\nкоторый оказался выше уровня в данном случае и не пробил уровень, и произошло движение\\. То есть после борьбы есть кто победил\\. А когда цена вернется к этой точке, мы уже можем торговать этот уровень, так как последний раз, когда были у этого уровня, последний раз его подтвердили\\. То есть пока уровень пилится вот таким образом, как здесь, мы туда не лезем\\. Но когда появился такой бар, который не пробил уровень,\n\n<a id=\"e-e277cf5ffdd02e16e7c7b299b84cb12a65468f0e225366166269ead392621ea4\"></a>\n\n## 00:43:42.620 - 00:44:13.790\n\nПолностью он оказался за пределами уровня\\. Его тело полностью, то есть и хвост, верхний, нижний, и закрытие, и открытие полностью в одной из плоскостей\\. После этого мы имеем право торговать этот уровень\\. И мы понимаем, что последний раз были, его подтвердили\\. Но именно в момент вот такого распила мы туда не лезем\\. Сейчас поговорим про уровни и дойдем до этого уровня\\. Это уровень называется уровень проторговки\\."
+        }
+      ]
+    }
+  },
+  "fresh_checks": [
+    {
+      "check": "compression_normal_adverse_close_and_lower_wick_exception",
+      "passed": true,
+      "details": [
+        {
+          "bar_indices": [
+            0,
+            1
+          ],
+          "known_index": 1,
+          "extreme": "low",
+          "previous_extreme": 2.0,
+          "current_extreme": 3.0,
+          "previous_close": 7.0,
+          "current_close": 6.0,
+          "directional_extreme_progress": 1.0,
+          "directional_close_progress": -1.0,
+          "status": "confirmed",
+          "reason": "extreme_progresses_toward_level"
+        },
+        {
+          "bar_indices": [
+            1,
+            2
+          ],
+          "known_index": 2,
+          "extreme": "low",
+          "previous_extreme": 3.0,
+          "current_extreme": 2.5,
+          "previous_close": 6.0,
+          "current_close": 7.0,
+          "directional_extreme_progress": -0.5,
+          "directional_close_progress": 1.0,
+          "status": "confirmed",
+          "reason": "adverse_extreme_but_close_progresses"
+        },
+        {
+          "bar_indices": [
+            2,
+            3
+          ],
+          "known_index": 3,
+          "extreme": "low",
+          "previous_extreme": 2.5,
+          "current_extreme": 4.0,
+          "previous_close": 7.0,
+          "current_close": 8.0,
+          "directional_extreme_progress": 1.5,
+          "directional_close_progress": 1.0,
+          "status": "confirmed",
+          "reason": "extreme_progresses_toward_level"
+        }
+      ]
+    },
+    {
+      "check": "compression_mirror",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "compression_excludes_entry_day",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "exact_ten_percent_body_long",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "PN_without_accumulation_unknown_long",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "exact_ten_percent_body_short",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "PN_without_accumulation_unknown_short",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "author_7vs3_distinct_not_model_probability",
+      "passed": true,
+      "details": {
+        "schema": "distinct_confirmed_prerequisite_majority_v1",
+        "cutoff_ms": 0,
+        "counts": {
+          "long": 7,
+          "short": 3
+        },
+        "chosen_direction": "long",
+        "action": "long",
+        "status": "strict_prerequisite_majority",
+        "votes": [
+          {
+            "prerequisite_id": "0",
+            "direction": "long",
+            "known_at_ms": 0,
+            "confirmed": true
+          },
+          {
+            "prerequisite_id": "1",
+            "direction": "long",
+            "known_at_ms": 0,
+            "confirmed": true
+          },
+          {
+            "prerequisite_id": "2",
+            "direction": "long",
+            "known_at_ms": 0,
+            "confirmed": true
+          },
+          {
+            "prerequisite_id": "3",
+            "direction": "long",
+            "known_at_ms": 0,
+            "confirmed": true
+          },
+          {
+            "prerequisite_id": "4",
+            "direction": "long",
+            "known_at_ms": 0,
+            "confirmed": true
+          },
+          {
+            "prerequisite_id": "5",
+            "direction": "long",
+            "known_at_ms": 0,
+            "confirmed": true
+          },
+          {
+            "prerequisite_id": "6",
+            "direction": "long",
+            "known_at_ms": 0,
+            "confirmed": true
+          },
+          {
+            "prerequisite_id": "7",
+            "direction": "short",
+            "known_at_ms": 0,
+            "confirmed": true
+          },
+          {
+            "prerequisite_id": "8",
+            "direction": "short",
+            "known_at_ms": 0,
+            "confirmed": true
+          },
+          {
+            "prerequisite_id": "9",
+            "direction": "short",
+            "known_at_ms": 0,
+            "confirmed": true
+          }
+        ],
+        "counted_distinct_prerequisites": 10,
+        "ignored_future_facts": 0,
+        "ignored_unconfirmed_facts": 1,
+        "duplicate_facts_not_counted": 1,
+        "all_prerequisites_equal_weight": true,
+        "tie_policy_is_conservative_implementation": true,
+        "registry_completeness_established": false,
+        "entry_permission_granted": false
+      }
+    },
+    {
+      "check": "prepared_case_file_hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "all_used_review_source_bytes_match_pinned_author_SHA",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "actual_145_author_counts",
+      "passed": true,
+      "details": {
+        "long": 1,
+        "short": 1
+      }
+    },
+    {
+      "check": "actual_145_PN_accumulation_vote",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "actual_260_author_counts",
+      "passed": true,
+      "details": {
+        "long": 1,
+        "short": 1
+      }
+    },
+    {
+      "check": "actual260_four_closed_D1_no_entry_day",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "actual_262_author_counts",
+      "passed": true,
+      "details": {
+        "long": 2,
+        "short": 1
+      }
+    },
+    {
+      "check": "actual262_no_independent_near_LP_close",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "actual_264_author_counts",
+      "passed": true,
+      "details": {
+        "long": 2,
+        "short": 2
+      }
+    },
+    {
+      "check": "actual264_author_PN_vote_not_deleted_by_proxy_disagreement",
+      "passed": true,
+      "details": {
+        "author_PN": true,
+        "body": 13.299999999999955,
+        "prior_ATR": 18.914285714285693,
+        "body_prior_ATR": 0.7031722054380648,
+        "numerical_proxy_PN": false,
+        "author_review_vote_preserved": true
+      }
+    },
+    {
+      "check": "actual_273_PN_accumulation_vote",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "actual103_author_long_label",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "author_group_BTC_20260703",
+      "passed": true,
+      "details": {
+        "id": "BTC_20260703",
+        "start_ms": 1783101600000,
+        "known_at_ms": 1783108800000,
+        "H1_count": 2,
+        "label": true,
+        "evidence": "../adhesion_full_range_scan_20261007/references.json",
+        "evidence_key": "BTC_20260703",
+        "origin": "previously_confirmed_author_example"
+      }
+    },
+    {
+      "check": "author_group_ETH_20260725",
+      "passed": true,
+      "details": {
+        "id": "ETH_20260725",
+        "start_ms": 1784988000000,
+        "known_at_ms": 1784995200000,
+        "H1_count": 2,
+        "label": true,
+        "evidence": "../adhesion_full_range_scan_20261007/references.json",
+        "evidence_key": "ETH_20260725",
+        "origin": "previously_confirmed_author_example"
+      }
+    },
+    {
+      "check": "author_group_ZEC_20260819",
+      "passed": true,
+      "details": {
+        "id": "ZEC_20260819",
+        "start_ms": 1787130000000,
+        "known_at_ms": 1787140800000,
+        "H1_count": 3,
+        "label": true,
+        "evidence": "../adhesion_full_range_scan_20261007/references.json",
+        "evidence_key": "ZEC_20260819",
+        "origin": "previously_confirmed_author_example"
+      }
+    },
+    {
+      "check": "author_group_XRP_20260721",
+      "passed": true,
+      "details": {
+        "id": "XRP_20260721",
+        "start_ms": 1784617200000,
+        "known_at_ms": 1784635200000,
+        "H1_count": 5,
+        "label": true,
+        "evidence": "../adhesion_full_range_scan_20261007/references.json",
+        "evidence_key": "XRP_20260721",
+        "origin": "previously_confirmed_author_example"
+      }
+    },
+    {
+      "check": "author_group_scenario264",
+      "passed": true,
+      "details": {
+        "id": "scenario264",
+        "start_ms": 1776816000000,
+        "known_at_ms": 1776823200000,
+        "H1_count": 2,
+        "label": true,
+        "evidence": "../adhesion_full_range_scan_20261007/references.json",
+        "evidence_key": "scenario264",
+        "origin": "previously_confirmed_author_example"
+      }
+    },
+    {
+      "check": "author_group_scenario150",
+      "passed": true,
+      "details": {
+        "id": "scenario150",
+        "scenario_id": 150,
+        "start_ms": 1742889600000,
+        "known_at_ms": 1742900400000,
+        "H1_count": 3,
+        "label": true,
+        "evidence": "author_labels.json",
+        "origin": "explicit_latest_author_reply"
+      }
+    },
+    {
+      "check": "author_group_scenario197",
+      "passed": true,
+      "details": {
+        "id": "scenario197",
+        "scenario_id": 197,
+        "start_ms": 1771783200000,
+        "known_at_ms": 1771797600000,
+        "H1_count": 4,
+        "label": true,
+        "evidence": "author_labels.json",
+        "origin": "explicit_latest_author_reply"
+      }
+    },
+    {
+      "check": "excluded_extensions_not_general_negative_windows",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "adhesion_group_labels_do_not_relabel_entries",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "saved307_rejected_SHORT_removed_LONG_preserved",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "selected_current_ledgers": {
+    "103": {
+      "prepared_direction": "long",
+      "market_symbol": "HYPEUSDT",
+      "level": 38.82816196834271,
+      "counts": {
+        "long": 2,
+        "short": 0
+      },
+      "facts": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1749513600000,
+          "timeframe": "D1",
+          "evidence": {
+            "status": "confirmed",
+            "confirmed": true,
+            "supports_direction": true,
+            "reason": "author_compression_into_terminal_breakout",
+            "sequence_status": "confirmed",
+            "all_closes_on_approach_side": false,
+            "approach_context_confirmed": true,
+            "terminal_body_breakout": true,
+            "approach_side_by_bar": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "bar_indices": [
+              76,
+              77,
+              78,
+              79
+            ],
+            "known_index": 79,
+            "pairs": [
+              {
+                "bar_indices": [
+                  76,
+                  77
+                ],
+                "known_index": 77,
+                "extreme": "low",
+                "previous_extreme": 33.088,
+                "current_extreme": 33.026,
+                "previous_close": 33.337,
+                "current_close": 34.923,
+                "directional_extreme_progress": -0.06199999999999761,
+                "directional_close_progress": 1.5859999999999985,
+                "status": "confirmed",
+                "reason": "adverse_extreme_but_close_progresses"
+              },
+              {
+                "bar_indices": [
+                  77,
+                  78
+                ],
+                "known_index": 78,
+                "extreme": "low",
+                "previous_extreme": 33.026,
+                "current_extreme": 34.497,
+                "previous_close": 34.923,
+                "current_close": 34.971,
+                "directional_extreme_progress": 1.4709999999999965,
+                "directional_close_progress": 0.047999999999994714,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  78,
+                  79
+                ],
+                "known_index": 79,
+                "extreme": "low",
+                "previous_extreme": 34.497,
+                "current_extreme": 34.673,
+                "previous_close": 34.971,
+                "current_close": 38.843,
+                "directional_extreme_progress": 0.17600000000000193,
+                "directional_close_progress": 3.872000000000007,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              }
+            ],
+            "allowed_adverse_extreme_pairs": 1
+          }
+        },
+        {
+          "prerequisite_id": "D1.close_beyond_level",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1749513600000,
+          "timeframe": "D1",
+          "evidence": {
+            "direction": "long",
+            "confirmed": true,
+            "level": 38.82816196834271,
+            "open": 34.971,
+            "close": 38.843,
+            "body_crosses_level": true,
+            "returned_false_breakout": false,
+            "reason": "closed_body_beyond_level",
+            "counts_mere_close_side": false,
+            "is_entry_permission": false
+          }
+        }
+      ],
+      "context_bar_open_times": [
+        1749168000000,
+        1749254400000,
+        1749340800000,
+        1749427200000
+      ],
+      "close_at_extreme": {
+        "rule": "directional_wick_ten_percent_real_body_v1",
+        "direction": "long",
+        "confirmed": false,
+        "reason": "directional_wick_exceeds_ten_percent_body",
+        "OHLC": {
+          "open": 34.971,
+          "high": 39.8,
+          "low": 34.673,
+          "close": 38.843
+        },
+        "body": 3.872000000000007,
+        "directional_wick": 0.9569999999999936,
+        "wick_body_fraction": 0.24715909090908883,
+        "maximum_wick_body_fraction": 0.1,
+        "boundary_inclusive": true,
+        "body_wick_qualifies": false,
+        "paranormal": false,
+        "body_prior_ATR": 1.2419923933464716,
+        "prior_ATR": 3.1175714285714284,
+        "paranormal_minimum_body_ATR": 1.6,
+        "intraday_accumulation_required": false,
+        "intraday_accumulation_confirmed": null,
+        "intraday_accumulation_detector_implemented": false,
+        "intraday_accumulation_review": null,
+        "author_accumulation_review_applied": false,
+        "explicit_author_supervision": false
+      },
+      "near_level_close": {
+        "geometry_qualifies": false,
+        "incoming_direction": null,
+        "distance_prior_TR": 0.004759484103974613,
+        "excluded_by_false_breakout": false,
+        "rule": "no_independent_near_close_vote_on_D1_false_breakout"
+      },
+      "complete_author_checklist": false
+    },
+    "145": {
+      "prepared_direction": "long",
+      "market_symbol": "ZECUSDT",
+      "level": 46.08242374919186,
+      "counts": {
+        "long": 1,
+        "short": 1
+      },
+      "facts": [
+        {
+          "prerequisite_id": "D1.close_at_extreme",
+          "direction": "long",
+          "confirmed": false,
+          "known_at_ms": 1757203200000,
+          "timeframe": "D1",
+          "evidence": {
+            "rule": "directional_wick_ten_percent_real_body_v1",
+            "direction": "long",
+            "confirmed": false,
+            "reason": "PN_accumulation_absent_by_author",
+            "OHLC": {
+              "open": 41.04,
+              "high": 47.97,
+              "low": 40.91,
+              "close": 47.56
+            },
+            "body": 6.520000000000003,
+            "directional_wick": 0.4099999999999966,
+            "wick_body_fraction": 0.06288343558282153,
+            "maximum_wick_body_fraction": 0.1,
+            "boundary_inclusive": true,
+            "body_wick_qualifies": true,
+            "paranormal": true,
+            "body_prior_ATR": 2.65889892222546,
+            "prior_ATR": 2.452142857142857,
+            "paranormal_minimum_body_ATR": 1.6,
+            "intraday_accumulation_required": true,
+            "intraday_accumulation_confirmed": false,
+            "intraday_accumulation_detector_implemented": false,
+            "intraday_accumulation_review": {
+              "schema": "author_intraday_accumulation_review_v1",
+              "accumulation_present": false,
+              "market_symbol": "ZECUSDT",
+              "market_category": "linear",
+              "signal_daily_bar": {
+                "open_time_ms": 1757116800000,
+                "close_time_ms": 1757203200000,
+                "open": 41.04,
+                "high": 47.97,
+                "low": 40.91,
+                "close": 47.56
+              },
+              "direction": "long",
+              "evidence_window": {
+                "start_ms": 1757116800000,
+                "end_ms_exclusive": 1757203200000
+              },
+              "known_at_ms": 1757203200000,
+              "source_ref": "training/author_145_accumulation_20261002.json",
+              "source_sha256": "ee70bb9544b2173061a8ee8c730a8707f9db03ea5892d825a357edf68993c1bb",
+              "explicit_author_supervision": true,
+              "review_date": "2026-10-02",
+              "daily_direction_review": {
+                "schema": "author_D1_direction_review_v1",
+                "level": 46.08242374919186,
+                "tie_policy": "closed_H1_false_breakout_after_D1",
+                "explicit_author_supervision": true,
+                "source_ref": "training/author_145_direction_tie_20261002.json",
+                "source_sha256": "09e0510944bcc718d94870d080c9873ff99b0a81167d3b0e67e1e18da37eb0d3",
+                "premises": [
+                  {
+                    "prerequisite_id": "D1.close_beyond_level",
+                    "direction": "long"
+                  },
+                  {
+                    "prerequisite_id": "D1.paranormal_approach",
+                    "direction": "short"
+                  }
+                ]
+              }
+            },
+            "author_accumulation_review_applied": true,
+            "explicit_author_supervision": true
+          }
+        },
+        {
+          "prerequisite_id": "D1.close_beyond_level",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1757203200000,
+          "timeframe": "D1",
+          "evidence": {
+            "source_ref": "training/author_145_direction_tie_20261002.json",
+            "source_sha256": "09e0510944bcc718d94870d080c9873ff99b0a81167d3b0e67e1e18da37eb0d3",
+            "explicit_author_supervision": true,
+            "level": 46.08242374919186,
+            "OHLC": {
+              "open": 41.04,
+              "high": 47.97,
+              "low": 40.91,
+              "close": 47.56
+            },
+            "body_prior_ATR": 2.65889892222546
+          }
+        },
+        {
+          "prerequisite_id": "D1.paranormal_approach",
+          "direction": "short",
+          "confirmed": true,
+          "known_at_ms": 1757203200000,
+          "timeframe": "D1",
+          "evidence": {
+            "source_ref": "training/author_145_direction_tie_20261002.json",
+            "source_sha256": "09e0510944bcc718d94870d080c9873ff99b0a81167d3b0e67e1e18da37eb0d3",
+            "explicit_author_supervision": true,
+            "level": 46.08242374919186,
+            "OHLC": {
+              "open": 41.04,
+              "high": 47.97,
+              "low": 40.91,
+              "close": 47.56
+            },
+            "body_prior_ATR": 2.65889892222546
+          }
+        }
+      ],
+      "context_bar_open_times": [
+        1756857600000,
+        1756944000000,
+        1757030400000,
+        1757116800000
+      ],
+      "close_at_extreme": {
+        "rule": "directional_wick_ten_percent_real_body_v1",
+        "direction": "long",
+        "confirmed": false,
+        "reason": "PN_accumulation_absent_by_author",
+        "OHLC": {
+          "open": 41.04,
+          "high": 47.97,
+          "low": 40.91,
+          "close": 47.56
+        },
+        "body": 6.520000000000003,
+        "directional_wick": 0.4099999999999966,
+        "wick_body_fraction": 0.06288343558282153,
+        "maximum_wick_body_fraction": 0.1,
+        "boundary_inclusive": true,
+        "body_wick_qualifies": true,
+        "paranormal": true,
+        "body_prior_ATR": 2.65889892222546,
+        "prior_ATR": 2.452142857142857,
+        "paranormal_minimum_body_ATR": 1.6,
+        "intraday_accumulation_required": true,
+        "intraday_accumulation_confirmed": false,
+        "intraday_accumulation_detector_implemented": false,
+        "intraday_accumulation_review": {
+          "schema": "author_intraday_accumulation_review_v1",
+          "accumulation_present": false,
+          "market_symbol": "ZECUSDT",
+          "market_category": "linear",
+          "signal_daily_bar": {
+            "open_time_ms": 1757116800000,
+            "close_time_ms": 1757203200000,
+            "open": 41.04,
+            "high": 47.97,
+            "low": 40.91,
+            "close": 47.56
+          },
+          "direction": "long",
+          "evidence_window": {
+            "start_ms": 1757116800000,
+            "end_ms_exclusive": 1757203200000
+          },
+          "known_at_ms": 1757203200000,
+          "source_ref": "training/author_145_accumulation_20261002.json",
+          "source_sha256": "ee70bb9544b2173061a8ee8c730a8707f9db03ea5892d825a357edf68993c1bb",
+          "explicit_author_supervision": true,
+          "review_date": "2026-10-02",
+          "daily_direction_review": {
+            "schema": "author_D1_direction_review_v1",
+            "level": 46.08242374919186,
+            "tie_policy": "closed_H1_false_breakout_after_D1",
+            "explicit_author_supervision": true,
+            "source_ref": "training/author_145_direction_tie_20261002.json",
+            "source_sha256": "09e0510944bcc718d94870d080c9873ff99b0a81167d3b0e67e1e18da37eb0d3",
+            "premises": [
+              {
+                "prerequisite_id": "D1.close_beyond_level",
+                "direction": "long"
+              },
+              {
+                "prerequisite_id": "D1.paranormal_approach",
+                "direction": "short"
+              }
+            ]
+          }
+        },
+        "author_accumulation_review_applied": true,
+        "explicit_author_supervision": true
+      },
+      "near_level_close": {
+        "geometry_qualifies": false,
+        "incoming_direction": null,
+        "distance_prior_TR": 0.6025653222054757,
+        "excluded_by_false_breakout": false,
+        "rule": "no_independent_near_close_vote_on_D1_false_breakout"
+      },
+      "complete_author_checklist": false
+    },
+    "260": {
+      "prepared_direction": "long",
+      "market_symbol": "LINKUSDT",
+      "level": 13.002791440098173,
+      "counts": {
+        "long": 1,
+        "short": 1
+      },
+      "facts": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1745107200000,
+          "timeframe": "D1",
+          "evidence": {
+            "status": "confirmed",
+            "confirmed": true,
+            "supports_direction": true,
+            "reason": "author_compression_sequence",
+            "sequence_status": "confirmed",
+            "all_closes_on_approach_side": true,
+            "approach_context_confirmed": true,
+            "terminal_body_breakout": false,
+            "approach_side_by_bar": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "bar_indices": [
+              76,
+              77,
+              78,
+              79
+            ],
+            "known_index": 79,
+            "pairs": [
+              {
+                "bar_indices": [
+                  76,
+                  77
+                ],
+                "known_index": 77,
+                "extreme": "low",
+                "previous_extreme": 11.892,
+                "current_extreme": 12.195,
+                "previous_close": 12.349,
+                "current_close": 12.53,
+                "directional_extreme_progress": 0.3030000000000008,
+                "directional_close_progress": 0.18099999999999916,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  77,
+                  78
+                ],
+                "known_index": 78,
+                "extreme": "low",
+                "previous_extreme": 12.195,
+                "current_extreme": 12.396,
+                "previous_close": 12.53,
+                "current_close": 12.556,
+                "directional_extreme_progress": 0.2010000000000005,
+                "directional_close_progress": 0.0259999999999998,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  78,
+                  79
+                ],
+                "known_index": 79,
+                "extreme": "low",
+                "previous_extreme": 12.396,
+                "current_extreme": 12.534,
+                "previous_close": 12.556,
+                "current_close": 12.93,
+                "directional_extreme_progress": 0.1379999999999999,
+                "directional_close_progress": 0.37400000000000055,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              }
+            ],
+            "allowed_adverse_extreme_pairs": 0
+          }
+        },
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "short",
+          "confirmed": true,
+          "known_at_ms": 1745107200000,
+          "timeframe": "D1",
+          "evidence": [
+            {
+              "code": "false_breakout",
+              "text": "Ложный пробой сверху одним закрытым баром: возврат и закрытие ниже уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false
+            }
+          ]
+        }
+      ],
+      "context_bar_open_times": [
+        1744761600000,
+        1744848000000,
+        1744934400000,
+        1745020800000
+      ],
+      "close_at_extreme": {
+        "rule": "directional_wick_ten_percent_real_body_v1",
+        "direction": "long",
+        "confirmed": false,
+        "reason": "directional_wick_exceeds_ten_percent_body",
+        "OHLC": {
+          "open": 12.556,
+          "high": 13.052,
+          "low": 12.534,
+          "close": 12.93
+        },
+        "body": 0.37400000000000055,
+        "directional_wick": 0.12199999999999989,
+        "wick_body_fraction": 0.3262032085561489,
+        "maximum_wick_body_fraction": 0.1,
+        "boundary_inclusive": true,
+        "body_wick_qualifies": false,
+        "paranormal": false,
+        "body_prior_ATR": 0.37517913442247114,
+        "prior_ATR": 0.996857142857143,
+        "paranormal_minimum_body_ATR": 1.6,
+        "intraday_accumulation_required": false,
+        "intraday_accumulation_confirmed": null,
+        "intraday_accumulation_detector_implemented": false,
+        "intraday_accumulation_review": null,
+        "author_accumulation_review_applied": false,
+        "explicit_author_supervision": false
+      },
+      "near_level_close": {
+        "geometry_qualifies": true,
+        "incoming_direction": "long",
+        "distance_prior_TR": 0.07302093446363063,
+        "excluded_by_false_breakout": true,
+        "rule": "no_independent_near_close_vote_on_D1_false_breakout"
+      },
+      "complete_author_checklist": false
+    },
+    "262": {
+      "prepared_direction": "long",
+      "market_symbol": "BNBUSDT",
+      "level": 633.5731554090391,
+      "counts": {
+        "long": 2,
+        "short": 1
+      },
+      "facts": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "short",
+          "confirmed": true,
+          "known_at_ms": 1780012800000,
+          "timeframe": "D1",
+          "evidence": {
+            "status": "confirmed",
+            "confirmed": true,
+            "supports_direction": true,
+            "reason": "author_compression_sequence",
+            "sequence_status": "confirmed",
+            "all_closes_on_approach_side": true,
+            "approach_context_confirmed": true,
+            "terminal_body_breakout": false,
+            "approach_side_by_bar": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "bar_indices": [
+              76,
+              77,
+              78,
+              79
+            ],
+            "known_index": 79,
+            "pairs": [
+              {
+                "bar_indices": [
+                  76,
+                  77
+                ],
+                "known_index": 77,
+                "extreme": "high",
+                "previous_extreme": 673.1,
+                "current_extreme": 667.9,
+                "previous_close": 662.8,
+                "current_close": 655.8,
+                "directional_extreme_progress": 5.2000000000000455,
+                "directional_close_progress": 7.0,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  77,
+                  78
+                ],
+                "known_index": 78,
+                "extreme": "high",
+                "previous_extreme": 667.9,
+                "current_extreme": 659.6,
+                "previous_close": 655.8,
+                "current_close": 648.3,
+                "directional_extreme_progress": 8.299999999999955,
+                "directional_close_progress": 7.5,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  78,
+                  79
+                ],
+                "known_index": 79,
+                "extreme": "high",
+                "previous_extreme": 659.6,
+                "current_extreme": 648.9,
+                "previous_close": 648.3,
+                "current_close": 638.1,
+                "directional_extreme_progress": 10.700000000000045,
+                "directional_close_progress": 10.199999999999932,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              }
+            ],
+            "allowed_adverse_extreme_pairs": 0
+          }
+        },
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1780012800000,
+          "timeframe": "D1",
+          "evidence": [
+            {
+              "code": "false_breakout",
+              "text": "Ложный пробой снизу одним закрытым баром: возврат и закрытие выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false
+            }
+          ]
+        },
+        {
+          "prerequisite_id": "D1.long_uninterrupted_approach",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1780012800000,
+          "timeframe": "D1",
+          "explicit_author_supervision": true,
+          "evidence": {
+            "review": {
+              "schema": "author_uninterrupted_approach_review_v1",
+              "market_symbol": "BNBUSDT",
+              "market_category": "linear",
+              "signal_daily_bar": {
+                "open_time_ms": 1779926400000,
+                "close_time_ms": 1780012800000,
+                "open": 648.3,
+                "high": 648.9,
+                "low": 627.7,
+                "close": 638.1
+              },
+              "level": 633.5731554090391,
+              "approach_direction": "short",
+              "supports_direction": "long",
+              "confirmed": true,
+              "explicit_author_supervision": true,
+              "source_ref": "training/direction_false_breakout_262_20261005/author_instruction.json",
+              "source_sha256": "4489611872741feb87e6a30dabe85d4752ce528579eb48b8e43da9d70cf41cef",
+              "known_at_ms": 1780012800000
+            },
+            "observed_false_breakout_events": [
+              {
+                "code": "false_breakout",
+                "text": "Ложный пробой снизу одним закрытым баром: возврат и закрытие выше уровня.",
+                "bar_indices": [
+                  79
+                ],
+                "known_index": 79,
+                "supports_direction": true,
+                "confirms_level": false,
+                "direction": "long"
+              }
+            ],
+            "scope": "exact_reviewed_market_D1_and_level",
+            "approach_direction": "short",
+            "supports_direction": "long",
+            "automatic_approach_detector_implemented": false,
+            "distinct_from_false_breakout_prerequisite": true,
+            "source_bytes_verification_required_by_caller": true,
+            "generalization_validated": false
+          }
+        }
+      ],
+      "context_bar_open_times": [
+        1779667200000,
+        1779753600000,
+        1779840000000,
+        1779926400000
+      ],
+      "close_at_extreme": {
+        "rule": "directional_wick_ten_percent_real_body_v1",
+        "direction": "short",
+        "confirmed": false,
+        "reason": "directional_wick_exceeds_ten_percent_body",
+        "OHLC": {
+          "open": 648.3,
+          "high": 648.9,
+          "low": 627.7,
+          "close": 638.1
+        },
+        "body": 10.199999999999932,
+        "directional_wick": 10.399999999999977,
+        "wick_body_fraction": 1.0196078431372595,
+        "maximum_wick_body_fraction": 0.1,
+        "boundary_inclusive": true,
+        "body_wick_qualifies": false,
+        "paranormal": false,
+        "body_prior_ATR": 0.5760387252924523,
+        "prior_ATR": 17.707142857142873,
+        "paranormal_minimum_body_ATR": 1.6,
+        "intraday_accumulation_required": false,
+        "intraday_accumulation_confirmed": null,
+        "intraday_accumulation_detector_implemented": false,
+        "intraday_accumulation_review": null,
+        "author_accumulation_review_applied": false,
+        "explicit_author_supervision": false
+      },
+      "near_level_close": {
+        "geometry_qualifies": true,
+        "incoming_direction": "short",
+        "distance_prior_TR": 0.25565076350726995,
+        "excluded_by_false_breakout": true,
+        "rule": "no_independent_near_close_vote_on_D1_false_breakout"
+      },
+      "complete_author_checklist": false
+    },
+    "264": {
+      "prepared_direction": "long",
+      "market_symbol": "BNBUSDT",
+      "level": 633.5660896752925,
+      "counts": {
+        "long": 2,
+        "short": 2
+      },
+      "facts": [
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "short",
+          "confirmed": true,
+          "known_at_ms": 1776816000000,
+          "timeframe": "D1",
+          "evidence": [
+            {
+              "code": "false_breakout",
+              "text": "Ложный пробой сверху одним закрытым баром: возврат и закрытие ниже уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false
+            }
+          ]
+        },
+        {
+          "prerequisite_id": "D1.paranormal_approach",
+          "direction": "short",
+          "confirmed": true,
+          "known_at_ms": 1776816000000,
+          "timeframe": "D1",
+          "explicit_author_supervision": true,
+          "evidence": {
+            "source_ref": "training/no_reaction_264_20261006/author_instruction.json",
+            "source_sha256": "9bd5c1e0199b25cb5766da49049230587c4c30fa204567f28c55b5997848ab2e",
+            "source_bytes_verification_required_by_caller": true,
+            "explicit_author_supervision": true,
+            "generalization_validated": false,
+            "market_symbol": "BNBUSDT",
+            "market_category": "linear",
+            "level": 633.5660896752925,
+            "prior_daily_bar": {
+              "open_time_ms": 1776643200000,
+              "close_time_ms": 1776729600000,
+              "open": 615.7,
+              "high": 631.8,
+              "low": 615.6,
+              "close": 629.0
+            },
+            "signal_daily_bar": {
+              "open_time_ms": 1776729600000,
+              "close_time_ms": 1776816000000,
+              "open": 629.0,
+              "high": 640.4,
+              "low": 624.2,
+              "close": 631.3
+            },
+            "observed_false_breakout_events": [
+              {
+                "code": "false_breakout",
+                "text": "Ложный пробой сверху одним закрытым баром: возврат и закрытие ниже уровня.",
+                "bar_indices": [
+                  79
+                ],
+                "known_index": 79,
+                "supports_direction": true,
+                "confirms_level": false
+              }
+            ],
+            "observation": {
+              "prior_body_ATR": 0.7031722054380648,
+              "prior_scale": 18.914285714285693,
+              "prior_scale_convention": "existing_up_to14_prior_daily_TR_mean",
+              "prior_PN_author_confirmation": true,
+              "prior_PN_numeric_1_6_ATR": false,
+              "prior_PN_label_disagrees_with_numeric_proxy": true,
+              "prior_close_distance_ATR": 0.2414095749776983,
+              "automatic_PN_context_detector_implemented": false,
+              "universal_adhesion_threshold_defined": false
+            }
+          }
+        },
+        {
+          "prerequisite_id": "D1.no_pullback_after_paranormal_approach",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1776816000000,
+          "timeframe": "D1",
+          "explicit_author_supervision": true,
+          "evidence": {
+            "source_ref": "training/no_reaction_264_20261006/author_instruction.json",
+            "source_sha256": "9bd5c1e0199b25cb5766da49049230587c4c30fa204567f28c55b5997848ab2e",
+            "source_bytes_verification_required_by_caller": true,
+            "explicit_author_supervision": true,
+            "generalization_validated": false,
+            "market_symbol": "BNBUSDT",
+            "market_category": "linear",
+            "level": 633.5660896752925,
+            "prior_daily_bar": {
+              "open_time_ms": 1776643200000,
+              "close_time_ms": 1776729600000,
+              "open": 615.7,
+              "high": 631.8,
+              "low": 615.6,
+              "close": 629.0
+            },
+            "signal_daily_bar": {
+              "open_time_ms": 1776729600000,
+              "close_time_ms": 1776816000000,
+              "open": 629.0,
+              "high": 640.4,
+              "low": 624.2,
+              "close": 631.3
+            },
+            "observed_false_breakout_events": [
+              {
+                "code": "false_breakout",
+                "text": "Ложный пробой сверху одним закрытым баром: возврат и закрытие ниже уровня.",
+                "bar_indices": [
+                  79
+                ],
+                "known_index": 79,
+                "supports_direction": true,
+                "confirms_level": false
+              }
+            ],
+            "observation": {
+              "prior_body_ATR": 0.7031722054380648,
+              "prior_scale": 18.914285714285693,
+              "prior_scale_convention": "existing_up_to14_prior_daily_TR_mean",
+              "prior_PN_author_confirmation": true,
+              "prior_PN_numeric_1_6_ATR": false,
+              "prior_PN_label_disagrees_with_numeric_proxy": true,
+              "prior_close_distance_ATR": 0.2414095749776983,
+              "automatic_PN_context_detector_implemented": false,
+              "universal_adhesion_threshold_defined": false
+            }
+          }
+        },
+        {
+          "prerequisite_id": "D1.prior_approach_close_near_level",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1776816000000,
+          "timeframe": "D1",
+          "explicit_author_supervision": true,
+          "evidence": {
+            "source_ref": "training/no_reaction_264_20261006/author_instruction.json",
+            "source_sha256": "9bd5c1e0199b25cb5766da49049230587c4c30fa204567f28c55b5997848ab2e",
+            "source_bytes_verification_required_by_caller": true,
+            "explicit_author_supervision": true,
+            "generalization_validated": false,
+            "market_symbol": "BNBUSDT",
+            "market_category": "linear",
+            "level": 633.5660896752925,
+            "prior_daily_bar": {
+              "open_time_ms": 1776643200000,
+              "close_time_ms": 1776729600000,
+              "open": 615.7,
+              "high": 631.8,
+              "low": 615.6,
+              "close": 629.0
+            },
+            "signal_daily_bar": {
+              "open_time_ms": 1776729600000,
+              "close_time_ms": 1776816000000,
+              "open": 629.0,
+              "high": 640.4,
+              "low": 624.2,
+              "close": 631.3
+            },
+            "observed_false_breakout_events": [
+              {
+                "code": "false_breakout",
+                "text": "Ложный пробой сверху одним закрытым баром: возврат и закрытие ниже уровня.",
+                "bar_indices": [
+                  79
+                ],
+                "known_index": 79,
+                "supports_direction": true,
+                "confirms_level": false
+              }
+            ],
+            "observation": {
+              "prior_body_ATR": 0.7031722054380648,
+              "prior_scale": 18.914285714285693,
+              "prior_scale_convention": "existing_up_to14_prior_daily_TR_mean",
+              "prior_PN_author_confirmation": true,
+              "prior_PN_numeric_1_6_ATR": false,
+              "prior_PN_label_disagrees_with_numeric_proxy": true,
+              "prior_close_distance_ATR": 0.2414095749776983,
+              "automatic_PN_context_detector_implemented": false,
+              "universal_adhesion_threshold_defined": false
+            }
+          }
+        }
+      ],
+      "context_bar_open_times": [
+        1776470400000,
+        1776556800000,
+        1776643200000,
+        1776729600000
+      ],
+      "close_at_extreme": {
+        "rule": "directional_wick_ten_percent_real_body_v1",
+        "direction": "long",
+        "confirmed": false,
+        "reason": "directional_wick_exceeds_ten_percent_body",
+        "OHLC": {
+          "open": 629.0,
+          "high": 640.4,
+          "low": 624.2,
+          "close": 631.3
+        },
+        "body": 2.2999999999999545,
+        "directional_wick": 9.100000000000023,
+        "wick_body_fraction": 3.956521739130523,
+        "maximum_wick_body_fraction": 0.1,
+        "boundary_inclusive": true,
+        "body_wick_qualifies": false,
+        "paranormal": false,
+        "body_prior_ATR": 0.12078019504875995,
+        "prior_ATR": 19.04285714285712,
+        "paranormal_minimum_body_ATR": 1.6,
+        "intraday_accumulation_required": false,
+        "intraday_accumulation_confirmed": null,
+        "intraday_accumulation_detector_implemented": false,
+        "intraday_accumulation_review": null,
+        "author_accumulation_review_applied": false,
+        "explicit_author_supervision": false
+      },
+      "near_level_close": {
+        "geometry_qualifies": true,
+        "incoming_direction": "long",
+        "distance_prior_TR": 0.11899945781731101,
+        "excluded_by_false_breakout": true,
+        "rule": "no_independent_near_close_vote_on_D1_false_breakout"
+      },
+      "complete_author_checklist": false,
+      "prior_PN_author_and_proxy": {
+        "author_PN": true,
+        "body": 13.299999999999955,
+        "prior_ATR": 18.914285714285693,
+        "body_prior_ATR": 0.7031722054380648,
+        "numerical_proxy_PN": false,
+        "author_review_vote_preserved": true
+      }
+    },
+    "273": {
+      "prepared_direction": "long",
+      "market_symbol": "XAUTUSDT",
+      "level": 4761.158934726342,
+      "counts": {
+        "long": 3,
+        "short": 0
+      },
+      "facts": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1768953600000,
+          "timeframe": "D1",
+          "evidence": {
+            "status": "confirmed",
+            "confirmed": true,
+            "supports_direction": true,
+            "reason": "author_compression_into_terminal_breakout",
+            "sequence_status": "confirmed",
+            "all_closes_on_approach_side": false,
+            "approach_context_confirmed": true,
+            "terminal_body_breakout": true,
+            "approach_side_by_bar": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "bar_indices": [
+              76,
+              77,
+              78,
+              79
+            ],
+            "known_index": 79,
+            "pairs": [
+              {
+                "bar_indices": [
+                  76,
+                  77
+                ],
+                "known_index": 77,
+                "extreme": "low",
+                "previous_extreme": 4588.7,
+                "current_extreme": 4598.0,
+                "previous_close": 4598.1,
+                "current_close": 4667.6,
+                "directional_extreme_progress": 9.300000000000182,
+                "directional_close_progress": 69.5,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  77,
+                  78
+                ],
+                "known_index": 78,
+                "extreme": "low",
+                "previous_extreme": 4598.0,
+                "current_extreme": 4647.6,
+                "previous_close": 4667.6,
+                "current_close": 4665.3,
+                "directional_extreme_progress": 49.600000000000364,
+                "directional_close_progress": -2.300000000000182,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  78,
+                  79
+                ],
+                "known_index": 79,
+                "extreme": "low",
+                "previous_extreme": 4647.6,
+                "current_extreme": 4659.6,
+                "previous_close": 4665.3,
+                "current_close": 4781.4,
+                "directional_extreme_progress": 12.0,
+                "directional_close_progress": 116.09999999999945,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              }
+            ],
+            "allowed_adverse_extreme_pairs": 0
+          }
+        },
+        {
+          "prerequisite_id": "D1.close_at_extreme",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1768953600000,
+          "timeframe": "D1",
+          "evidence": {
+            "rule": "directional_wick_ten_percent_real_body_v1",
+            "direction": "long",
+            "confirmed": true,
+            "reason": "PN_accumulation_confirmed_by_author",
+            "OHLC": {
+              "open": 4665.3,
+              "high": 4788.0,
+              "low": 4659.6,
+              "close": 4781.4
+            },
+            "body": 116.09999999999945,
+            "directional_wick": 6.600000000000364,
+            "wick_body_fraction": 0.056847545219641644,
+            "maximum_wick_body_fraction": 0.1,
+            "boundary_inclusive": true,
+            "body_wick_qualifies": true,
+            "paranormal": true,
+            "body_prior_ATR": 2.1608614730124898,
+            "prior_ATR": 53.72857142857135,
+            "paranormal_minimum_body_ATR": 1.6,
+            "intraday_accumulation_required": true,
+            "intraday_accumulation_confirmed": true,
+            "intraday_accumulation_detector_implemented": false,
+            "intraday_accumulation_review": {
+              "schema": "author_intraday_accumulation_review_v1",
+              "accumulation_present": true,
+              "market_symbol": "XAUTUSDT",
+              "market_category": "linear",
+              "signal_daily_bar": {
+                "open_time_ms": 1768867200000,
+                "close_time_ms": 1768953600000,
+                "open": 4665.3,
+                "high": 4788.0,
+                "low": 4659.6,
+                "close": 4781.4
+              },
+              "direction": "long",
+              "evidence_window": {
+                "start_ms": 1768867200000,
+                "end_ms_exclusive": 1768953600000
+              },
+              "known_at_ms": 1768953600000,
+              "source_ref": "training/author_273_accumulation_20261002.json",
+              "source_sha256": "f10fb301bbb51ffd348211bdc5890a3482d85d0a877993831d548b0db4d3e81e",
+              "explicit_author_supervision": true,
+              "review_date": "2026-10-02"
+            },
+            "author_accumulation_review_applied": true,
+            "explicit_author_supervision": true
+          }
+        },
+        {
+          "prerequisite_id": "D1.close_beyond_level",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1768953600000,
+          "timeframe": "D1",
+          "evidence": {
+            "direction": "long",
+            "confirmed": true,
+            "level": 4761.158934726342,
+            "open": 4665.3,
+            "close": 4781.4,
+            "body_crosses_level": true,
+            "returned_false_breakout": false,
+            "reason": "closed_body_beyond_level",
+            "counts_mere_close_side": false,
+            "is_entry_permission": false
+          }
+        }
+      ],
+      "context_bar_open_times": [
+        1768608000000,
+        1768694400000,
+        1768780800000,
+        1768867200000
+      ],
+      "close_at_extreme": {
+        "rule": "directional_wick_ten_percent_real_body_v1",
+        "direction": "long",
+        "confirmed": true,
+        "reason": "PN_accumulation_confirmed_by_author",
+        "OHLC": {
+          "open": 4665.3,
+          "high": 4788.0,
+          "low": 4659.6,
+          "close": 4781.4
+        },
+        "body": 116.09999999999945,
+        "directional_wick": 6.600000000000364,
+        "wick_body_fraction": 0.056847545219641644,
+        "maximum_wick_body_fraction": 0.1,
+        "boundary_inclusive": true,
+        "body_wick_qualifies": true,
+        "paranormal": true,
+        "body_prior_ATR": 2.1608614730124898,
+        "prior_ATR": 53.72857142857135,
+        "paranormal_minimum_body_ATR": 1.6,
+        "intraday_accumulation_required": true,
+        "intraday_accumulation_confirmed": true,
+        "intraday_accumulation_detector_implemented": false,
+        "intraday_accumulation_review": {
+          "schema": "author_intraday_accumulation_review_v1",
+          "accumulation_present": true,
+          "market_symbol": "XAUTUSDT",
+          "market_category": "linear",
+          "signal_daily_bar": {
+            "open_time_ms": 1768867200000,
+            "close_time_ms": 1768953600000,
+            "open": 4665.3,
+            "high": 4788.0,
+            "low": 4659.6,
+            "close": 4781.4
+          },
+          "direction": "long",
+          "evidence_window": {
+            "start_ms": 1768867200000,
+            "end_ms_exclusive": 1768953600000
+          },
+          "known_at_ms": 1768953600000,
+          "source_ref": "training/author_273_accumulation_20261002.json",
+          "source_sha256": "f10fb301bbb51ffd348211bdc5890a3482d85d0a877993831d548b0db4d3e81e",
+          "explicit_author_supervision": true,
+          "review_date": "2026-10-02"
+        },
+        "author_accumulation_review_applied": true,
+        "explicit_author_supervision": true
+      },
+      "near_level_close": {
+        "geometry_qualifies": false,
+        "incoming_direction": null,
+        "distance_prior_TR": 0.3767281492039521,
+        "excluded_by_false_breakout": false,
+        "rule": "no_independent_near_close_vote_on_D1_false_breakout"
+      },
+      "complete_author_checklist": false
+    },
+    "307": {
+      "prepared_direction": "long",
+      "market_symbol": "TAOUSDT",
+      "level": 298.5215256361096,
+      "counts": {
+        "long": 1,
+        "short": 1
+      },
+      "facts": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1745107200000,
+          "timeframe": "D1",
+          "evidence": {
+            "status": "confirmed",
+            "confirmed": true,
+            "supports_direction": true,
+            "reason": "author_compression_sequence",
+            "sequence_status": "confirmed",
+            "all_closes_on_approach_side": true,
+            "approach_context_confirmed": true,
+            "terminal_body_breakout": false,
+            "approach_side_by_bar": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "bar_indices": [
+              76,
+              77,
+              78,
+              79
+            ],
+            "known_index": 79,
+            "pairs": [
+              {
+                "bar_indices": [
+                  76,
+                  77
+                ],
+                "known_index": 77,
+                "extreme": "low",
+                "previous_extreme": 222.54,
+                "current_extreme": 227.72,
+                "previous_close": 230.25,
+                "current_close": 247.8,
+                "directional_extreme_progress": 5.180000000000007,
+                "directional_close_progress": 17.55000000000001,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  77,
+                  78
+                ],
+                "known_index": 78,
+                "extreme": "low",
+                "previous_extreme": 227.72,
+                "current_extreme": 246.98,
+                "previous_close": 247.8,
+                "current_close": 274.08,
+                "directional_extreme_progress": 19.25999999999999,
+                "directional_close_progress": 26.279999999999973,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  78,
+                  79
+                ],
+                "known_index": 79,
+                "extreme": "low",
+                "previous_extreme": 246.98,
+                "current_extreme": 269.12,
+                "previous_close": 274.08,
+                "current_close": 290.22,
+                "directional_extreme_progress": 22.140000000000015,
+                "directional_close_progress": 16.140000000000043,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              }
+            ],
+            "allowed_adverse_extreme_pairs": 0
+          }
+        },
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "short",
+          "confirmed": true,
+          "known_at_ms": 1745107200000,
+          "timeframe": "D1",
+          "evidence": [
+            {
+              "code": "false_breakout",
+              "text": "Ложный пробой сверху одним закрытым баром: возврат и закрытие ниже уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false
+            }
+          ]
+        }
+      ],
+      "context_bar_open_times": [
+        1744761600000,
+        1744848000000,
+        1744934400000,
+        1745020800000
+      ],
+      "close_at_extreme": {
+        "rule": "directional_wick_ten_percent_real_body_v1",
+        "direction": "long",
+        "confirmed": false,
+        "reason": "directional_wick_exceeds_ten_percent_body",
+        "OHLC": {
+          "open": 274.08,
+          "high": 299.12,
+          "low": 269.12,
+          "close": 290.22
+        },
+        "body": 16.140000000000043,
+        "directional_wick": 8.899999999999977,
+        "wick_body_fraction": 0.5514250309789315,
+        "maximum_wick_body_fraction": 0.1,
+        "boundary_inclusive": true,
+        "body_wick_qualifies": false,
+        "paranormal": false,
+        "body_prior_ATR": 0.669987546699877,
+        "prior_ATR": 24.090000000000007,
+        "paranormal_minimum_body_ATR": 1.6,
+        "intraday_accumulation_required": false,
+        "intraday_accumulation_confirmed": null,
+        "intraday_accumulation_detector_implemented": false,
+        "intraday_accumulation_review": null,
+        "author_accumulation_review_applied": false,
+        "explicit_author_supervision": false
+      },
+      "near_level_close": {
+        "geometry_qualifies": true,
+        "incoming_direction": "long",
+        "distance_prior_TR": 0.3446046341265896,
+        "excluded_by_false_breakout": true,
+        "rule": "no_independent_near_close_vote_on_D1_false_breakout"
+      },
+      "complete_author_checklist": false
+    },
+    "310": {
+      "prepared_direction": "long",
+      "market_symbol": "TAOUSDT",
+      "level": 242.83300899714288,
+      "counts": {
+        "long": 1,
+        "short": 0
+      },
+      "facts": [
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1742601600000,
+          "timeframe": "D1",
+          "evidence": [
+            {
+              "code": "false_breakout",
+              "text": "Ложный пробой снизу одним закрытым баром: возврат и закрытие выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false
+            }
+          ]
+        }
+      ],
+      "context_bar_open_times": [
+        1742256000000,
+        1742342400000,
+        1742428800000,
+        1742515200000
+      ],
+      "close_at_extreme": {
+        "rule": "directional_wick_ten_percent_real_body_v1",
+        "direction": "short",
+        "confirmed": false,
+        "reason": "directional_wick_exceeds_ten_percent_body",
+        "OHLC": {
+          "open": 251.38,
+          "high": 256.38,
+          "low": 242.05,
+          "close": 247.39
+        },
+        "body": 3.990000000000009,
+        "directional_wick": 5.339999999999975,
+        "wick_body_fraction": 1.3383458646616448,
+        "maximum_wick_body_fraction": 0.1,
+        "boundary_inclusive": true,
+        "body_wick_qualifies": false,
+        "paranormal": false,
+        "body_prior_ATR": 0.14604685212298715,
+        "prior_ATR": 27.32,
+        "paranormal_minimum_body_ATR": 1.6,
+        "intraday_accumulation_required": false,
+        "intraday_accumulation_confirmed": null,
+        "intraday_accumulation_detector_implemented": false,
+        "intraday_accumulation_review": null,
+        "author_accumulation_review_applied": false,
+        "explicit_author_supervision": false
+      },
+      "near_level_close": {
+        "geometry_qualifies": false,
+        "incoming_direction": null,
+        "distance_prior_TR": 0.1668005491528954,
+        "excluded_by_false_breakout": true,
+        "rule": "no_independent_near_close_vote_on_D1_false_breakout"
+      },
+      "complete_author_checklist": false
+    }
+  },
+  "saved_execution_evidence": {
+    "source": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/false_breakout_retest307_20261007/minute_replay.json",
+    "new_replay_performed": false,
+    "cases": [
+      185,
+      260,
+      307
+    ]
+  },
+  "unambiguous_new_runtime_distortions_found": [],
+  "immediate_runtime_patch_proposed": false,
+  "remaining_interpretation_limits": [
+    {
+      "id": "L1",
+      "cases": [
+        264
+      ],
+      "detail": "Author PN label is preserved explicitly. Current numerical prior-D1-ATR detector disagrees; that does not authorize lowering the global threshold or deleting the author's vote."
+    },
+    {
+      "id": "L2",
+      "cases": [
+        "general",
+        260
+      ],
+      "detail": "Current window4 and incoming-side convention implement a bounded observable compression. They are not the author's universal count/duration definition; no contrary author example in this review proves a new required change."
+    },
+    {
+      "id": "L3",
+      "cases": [
+        "general"
+      ],
+      "detail": "Frozen model features retain older compression/extreme descriptions; author-aligned runtime votes are separate. Rewriting old feature schema without a versioned refit would not be a faithful correction."
+    },
+    {
+      "id": "L4",
+      "cases": [
+        145,
+        264,
+        273,
+        307
+      ],
+      "detail": "Confirmed author assessments are source-bound supervision. General detector completeness is not claimed. Missing automatic generalization is distinct from misreading the confirmed example."
+    },
+    {
+      "id": "L5",
+      "cases": [
+        "ETH_20260725",
+        150,
+        197
+      ],
+      "detail": "Adhesion work is kept at its accepted group boundaries and conditional boundary model. No expanded annotation/training/search project is reopened."
+    }
+  ],
+  "limits": [
+    "Original audio and every chart were not re-reviewed here; direct primary transcript contexts and saved author sources were read.",
+    "Case103 correction survives in a saved instruction summary; not presented as a recovered verbatim user message.",
+    "Fresh checks cover the requested author semantics and selected ledgers, not a blind profitability test or new all-market validation.",
+    "Earlier complete Git inventory remains separate; this register is organized by author corrections, including superseded stages.",
+    "No runtime/model/global metadata/old reports changed."
+  ],
+  "source_sha256": {
+    "AGENTS.md": "43668de99afded753f95f3e5d432e29d14aa57d0419d31b09c9e200072a6d1b3",
+    "knowledge/catalog/lectures/68b149bb85ef14d2adb891a9a12f82cce9f08c543d98c6abc5d2586d8beec3f4/transcript_segment-0002.md": "afaca4781ecde85d8a3b0714119273fcece2438a5c1cbfdc11edf6b4216f104c",
+    "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/transcript_segment-0001.md": "c36771673b95897defde7a7c68a664b1d36f30a2539e7763114a09e9203bc2ab",
+    "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0002.md": "94242b04b92afc05afa54e4d69788f193e7de1b6f5fb4e1482d68dbbbcf92b24",
+    "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0001.md": "cd885fa7cc73ea54a1db9308c133f543dbcbc16da59dfa6c1ff8ebec6ad9fd6e",
+    "knowledge/catalog/lectures/68b149bb85ef14d2adb891a9a12f82cce9f08c543d98c6abc5d2586d8beec3f4/transcript_segment-0001.md": "6c007be9a773e3f6c7225b7e8cb5a1111010980a076b1f6105047ee2764d3916",
+    "knowledge/catalog/lectures/677c1629eb4471f7434e314e0bbc8251e05bf7e59cb7841b951c2b24efa75666/transcript_segment-0001.md": "c9911108cf26faa3c4ddce66d70a9e0f2416ff7937d3a7925bbffd5a49661738",
+    "knowledge/catalog/lectures/416601167d01acf7eab435182d5ef50240c180511d18f14a9b683d7bac1a7fd3/transcript_segment-0002.md": "5ddd0a7139e60138e900663e779beacabb315faccd8d690b7a5aad77a6c5f53f",
+    "knowledge/catalog/lectures/677c1629eb4471f7434e314e0bbc8251e05bf7e59cb7841b951c2b24efa75666/transcript_segment-0003.md": "eb4dc4ab16ecebec6f323590a722c1d29941d29b8e6c199c51d83d93efad5fd4",
+    "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0003.md": "1e199f9ec75942f3c5b85fac5f9e8766c080880c4d5e0384a6cee6e39a66f8a6",
+    "knowledge/catalog/lectures/7f01fdb30f26421a5bbc94e39e6bdad4012561eae97db8d2fba921af24bbd4b8/transcript_segment-0001.md": "76cb92f9b7f60341614d8048becb3d295993b7bd3dd3e91724ebf2a3ed883908",
+    "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0002.md": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/user_scope.json": "ec0f928bcfea07116055d2ae4aa2dbb83af3aab803754fce63b60813b1051cf0",
+    "knowledge_bot/prepare_market_training.py": "f13f4649560c1d63f1bd6312df447194f0e817b65148d725d8f8d6543c36c853",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_daily_false_breakout_20260929.json": "408bcd69daf324ae94ab7df0fc8fb7ee2eb823bc45eb1bf88692fe9d35281ad0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_entry_followup_20261001.json": "1b2e4ae48fb8950e10d7ef03a480a133eb9bf9c1c69e3a2cb39b14e26096b3c3",
+    "knowledge_bot/scenario_entry_execution.py": "9fab996aeeaa13a1f20d34b307fec9ba767183c029c2d84e19b7c8bd9ebadaf8",
+    "knowledge_bot/daily_false_breakout_pipeline.py": "63021ef448cc8cfa41cb61c353284e6e74501447546d105eb3b29cae47a2d2c7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+    "knowledge_bot/scenario_prerequisite_majority.py": "bb3dc6331220fdeae3c0874deac396f30a986ecd7dfa3a9570580b2d31b95d61",
+    "knowledge_bot/scenario_daily_prerequisite_ledger.py": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+    "knowledge_bot/scenario_author_compression.py": "18e1f3ddc77c9bb511ee331b18ab9fc61187e1d71a16a7f026ffe9ba3e120109",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_without_extreme_20261002/README.md": "0ec60cd657baaea0bd3dbd9d30b2ed66bb6a11aeb6123c3811cc94ebaddd749d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_extreme_restored_20261002/author_instruction.json": "5c2352c4a6ac0e62e0c3c0dfd5ef8769716d57c5bf194f9281c7010026e33df1",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_wick_body_20261002/author_instruction.json": "623f796861d2511f2cbcd6c6f15f1a5f098f17ec740a0a92146ccbfb2121f138",
+    "knowledge_bot/scenario_close_at_extreme.py": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_273_accumulation_20261002.json": "f10fb301bbb51ffd348211bdc5890a3482d85d0a877993831d548b0db4d3e81e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_145_accumulation_20261002.json": "ee70bb9544b2173061a8ee8c730a8707f9db03ea5892d825a357edf68993c1bb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_145_direction_tie_20261002.json": "09e0510944bcc718d94870d080c9873ff99b0a81167d3b0e67e1e18da37eb0d3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_entry_family_followup_20261001.json": "d8a7d8c87c225de12bd2da4e062de18539436f9ae15342409384d4b557a2ff90",
+    "knowledge_bot/scenario_author_direction_review.py": "b1f9db12f65b64ecc2e054f093198d4a49a393e94c55fe04043ed239ad091555",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_false_breakout_262_20261005/author_instruction.json": "4489611872741feb87e6a30dabe85d4752ce528579eb48b8e43da9d70cf41cef",
+    "knowledge_bot/scenario_reviewed_approach.py": "24064c46478e0fce0569b3f36f56f41c183fb3532aff8067eb0ad76d84b42f68",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/no_reaction_264_20261006/author_instruction.json": "9bd5c1e0199b25cb5766da49049230587c4c30fa204567f28c55b5997848ab2e",
+    "knowledge_bot/scenario_no_reaction_review.py": "6e90995702697aaa2f356c2dd55986f523dcd5e93f8b112df4c2f494a32d9632",
+    "knowledge_bot/scenario_no_reaction_breakout.py": "412cc96481e1b47bbc01e2cebf203ec0fd59161ad6c49b29bb61f3e0b334dd87",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/no_reaction_264_20261006/author_adhesion_relative_bars.json": "caab9e5202a160524df9359a4744cc34d29929d5b7d6a0d735db31818044c611",
+    "knowledge_bot/scenario_adhesion_full_range.py": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_full_range_20261007/author_rule.json": "0912b03bbbcb96ff9788d19eb4b42e10dc86cf5e09ea409981cf93e6cff3f392",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_examples_20261006/author_examples.json": "4d326924f3b049f3f5c6b2f932eebc292c5ddd992da8b4025fda290a739573fb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_examples_20261006/author_correction_ETH.json": "a02b21640b843f06bf40084eb34f45d742c6ad0df4eb4633a6172f9615d43360",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_author_150_197_20261007/author_labels.json": "979cde9a6517a12aa73b8a1b7ea84c70be7d2260fed00e7d6f547d8a6852a1e5",
+    "knowledge_bot/scenario_adhesion_boundary.py": "4e06ef52bc36a1fd4cf23c8f5629b4161755c98fbc928c3b5d4c09095b51516b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_instruction.json": "e9d3c1835a33430d02af800b705d8bc12b11230afb100b318fa33500ce55e15e",
+    "knowledge_bot/scenario_full_h1_zone_tie.py": "a7663bc26fbfb0d92d135cfb6a614619f35f12982ebeff2b2ac3685c0b781f51",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_307_rejection.json": "0a89e4337b6936c812f7997be363d51c5a4844ff032f38c984501332f268878c",
+    "knowledge_bot/scenario_reviewed_h1_lp_veto.py": "c8387de35c4935132109dfd63023d3bdbdffcdd4f000d8b8cea5ecd717943bcd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/market_v2/cases.jsonl": "e644575264c74bb021461b50119ef0304f88847de6dac0870968de3da40e8ccf",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/market_v2/preparation_report.json": "77e763c67a3b776d456ca0c65ac741ecc22122e91b5b5c95069449cf69ae7731",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_accumulation_reviews_20261002/review_inputs.json": "7876325e5cfd32582dbff760420c89cf7013e2663506193120a7de6ea808517a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_false_breakout_262_20261005/direction_review_inputs.json": "230bf984d34dbce47f9deed4270ae0e1e42727867f3862f56cba1062d1ca7c5b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/no_reaction_264_20261006/review_inputs.json": "e9612bc7e3967b1b9baaa99482455c21f6936f936ed27b1b2bc753153d0ba0f0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_HYPEUSDT_1d_1704067200000_1790467200000.json": "d3dd027aa7ede30152d55192ac36b0399eac0af651c792d55fd6f3cda846bb14",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ZECUSDT_1d_1704067200000_1790467200000.json": "4188e08d90d4729c97738d579962511672d64290d454f12bf78dfc3f40d55dab",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_LINKUSDT_1d_1704067200000_1790467200000.json": "ec710b52f6437c31c6bba760d042cc336e634eb6619271fead475a0e8e35c8b9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BNBUSDT_1d_1704067200000_1790467200000.json": "335696d9a127561ee294b3ae26b81fb5cd633db2bd3914fc2864b59eb1cc73d0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_XAUTUSDT_1d_1704067200000_1790467200000.json": "5eec72d934cc6b8831ebf256be194acc14ce5b5a55155956899cc8ff1157eaf5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_TAOUSDT_1d_1704067200000_1790467200000.json": "cd5e033a13f419572db615def126c6db17b8337e67777fe03dcfc9c4d0931e5c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_author_150_197_20261007/training_label_view.json": "1dfdd6d49843ec1a05d30723905ee434eb14cb4104aa6f6c6456cdd234bb5dd1",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/false_breakout_retest307_20261007/minute_replay.json": "55fa06cb988be60121126def6bfb8f683419953661fa0b9003fb72931a9735f8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/false_breakout_retest307_20261007/review_inputs.json": "470aa0455361a36b0d81c7892c0a9876768d51d01dd84a573fa464b621b633b8"
+  },
+  "reproduction_script_sha256": "611332af8a8228e1cba0d5659c469bca240841b4c3ed492159ea6596c69a3e11"
+}

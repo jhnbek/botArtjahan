@@ -1,0 +1,206 @@
+{
+  "schema": "optional_entry_family_review_api_audit_v1",
+  "created_at_utc": "2026-10-09T04:31:15.611510+00:00",
+  "scope": "Bounded current API/loaders audit before publishing the new review key; no historical CLI redesign or production edits.",
+  "blocking_findings": [],
+  "resolved_fixture_issue": {
+    "path": "tests/test_active_scenario_model.py",
+    "line": 132,
+    "change": "Explicit entry_family_review=review added to the forwarding fixture; exact kwargs comparison now exercises the new field.",
+    "focused_test_count": 11,
+    "exit_code": 0,
+    "evidence": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/case74_execution/active_forwarding_checks.json"
+  },
+  "runtime_forwarding": [
+    {
+      "path": "knowledge_bot/active_scenario_model.py",
+      "signature_line": 104,
+      "forward_line": 126,
+      "recipient": "predict_with_author_daily_atr"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_daily_atr.py",
+      "signature_line": 18,
+      "forward_line": 53,
+      "recipient": "apply_reviewed_entry_family",
+      "final_D1_guard_line": 56
+    }
+  ],
+  "prospective_state_key_bind_checks": [
+    {
+      "scenario_id": 74,
+      "callable": "predict_active_scenario",
+      "accepts_all_prospective_review_keys": true,
+      "entry_family_present": true
+    },
+    {
+      "scenario_id": 74,
+      "callable": "predict_with_author_daily_atr",
+      "accepts_all_prospective_review_keys": true,
+      "entry_family_present": true
+    },
+    {
+      "scenario_id": 380,
+      "callable": "predict_active_scenario",
+      "accepts_all_prospective_review_keys": true,
+      "entry_family_present": true
+    },
+    {
+      "scenario_id": 380,
+      "callable": "predict_with_author_daily_atr",
+      "accepts_all_prospective_review_keys": true,
+      "entry_family_present": true
+    },
+    {
+      "scenario_id": 215,
+      "callable": "predict_active_scenario",
+      "accepts_all_prospective_review_keys": true,
+      "entry_family_present": false
+    },
+    {
+      "scenario_id": 215,
+      "callable": "predict_with_author_daily_atr",
+      "accepts_all_prospective_review_keys": true,
+      "entry_family_present": false
+    },
+    {
+      "scenario_id": 185,
+      "callable": "predict_active_scenario",
+      "accepts_all_prospective_review_keys": true,
+      "entry_family_present": false
+    },
+    {
+      "scenario_id": 185,
+      "callable": "predict_with_author_daily_atr",
+      "accepts_all_prospective_review_keys": true,
+      "entry_family_present": false
+    },
+    {
+      "scenario_id": 307,
+      "callable": "predict_active_scenario",
+      "accepts_all_prospective_review_keys": true,
+      "entry_family_present": false
+    },
+    {
+      "scenario_id": 307,
+      "callable": "predict_with_author_daily_atr",
+      "accepts_all_prospective_review_keys": true,
+      "entry_family_present": false
+    },
+    {
+      "scenario_id": 38,
+      "callable": "predict_active_scenario",
+      "accepts_all_prospective_review_keys": true,
+      "entry_family_present": false
+    },
+    {
+      "scenario_id": 38,
+      "callable": "predict_with_author_daily_atr",
+      "accepts_all_prospective_review_keys": true,
+      "entry_family_present": false
+    }
+  ],
+  "production_modules_reading_current_context_review_inputs": [],
+  "review_loading_contract": "The active prediction API resolves the model manifest, not scenario review mappings. Callers continue passing reviews explicitly. Publishing a state mapping alone is not an implicit per-case runtime lookup.",
+  "current_live_state_tests": [
+    {
+      "path": "tests/test_active_scenario_model.py",
+      "load_line": 173,
+      "status": "All live mapping kwargs accepted by active and author public wrappers; forwarding fixture fixed and tested."
+    },
+    {
+      "path": "tests/test_reviewed_chop_atr.py",
+      "load_line": 190,
+      "call_line": 202,
+      "status": "All live mapping kwargs forwarded to the author public wrapper; new mapping absent for185/307 becomes None."
+    },
+    {
+      "path": "tests/test_author_reverse_lp_atr_forwarding.py",
+      "load_line": 106,
+      "call_line": 147,
+      "status": "All live mapping kwargs forwarded to author public wrapper; historical reverse review explicitly pinned, new entry mapping None for185/307."
+    }
+  ],
+  "pinned_stage_scripts": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/evaluate_boundary.py",
+      "load_line": 47,
+      "new_key_assignment_line": 58,
+      "status": "Pinned pre-publication checkpoint; new key merged once into a kwargs dictionary."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/case380_replay/replay_minutes.py",
+      "load_line": 91,
+      "call_line": 149,
+      "status": "Pinned pre-E checkpoint has no new key, so explicit entry_family_review plus existing reviews cannot duplicate the keyword."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/case74_execution/run_public.py",
+      "load_line": 54,
+      "call_line": 91,
+      "status": "Pinned pre-E checkpoint, same safe explicit-key pattern."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/run_staged_entry_family_checks.py",
+      "status": "Pinned stage checkpoint; not an operational live-state loader."
+    }
+  ],
+  "future_script_reuse_note": "If a pinned replay is later adapted to live post-publication state, insert or override entry_family_review within a single kwargs dictionary. Reusing explicit entry_family_review=... together with **all_live_reviews would otherwise duplicate the keyword. No current pinned script needs rewriting.",
+  "publication_requirement": {
+    "key": "entry_family_review",
+    "path_relative_to_training": "entry_family_resume_20261009/entry_family_review_inputs.json",
+    "mapped_cases": [
+      74,
+      380
+    ],
+    "source_binding": "Keep existing source_ref/SHA verification and archive the previous state; no additional production caller changes found."
+  },
+  "all_test_mapping_references": [
+    {
+      "path": "tests/test_active_automatic_chop_revision.py",
+      "line": 35
+    },
+    {
+      "path": "tests/test_active_chop_revision.py",
+      "line": 29
+    },
+    {
+      "path": "tests/test_active_scenario_model.py",
+      "line": 173
+    },
+    {
+      "path": "tests/test_author_reverse_lp_atr_forwarding.py",
+      "line": 106
+    },
+    {
+      "path": "tests/test_automatic_chop_atr.py",
+      "line": 267
+    },
+    {
+      "path": "tests/test_reviewed_chop_atr.py",
+      "line": 190
+    }
+  ],
+  "limitations": [
+    "Signature binding is an operational kwargs check, not a new market replay. Actual37-call scenario74 and full boundary regression have separate reports.",
+    "Historical research publishers/loaders were not migrated or rerun; they retain their own checkpoint provenance.",
+    "No runtime, model, trade labels, active manifest, or global state changed during this audit."
+  ],
+  "source_sha256": {
+    "AGENTS.md": "2d6856b9127477b4aa2989438a75714b52a9ae10fd392927ec2f78cb5f054911",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/TRAINING_STATE.json": "e493398ed209e9e07c8c548dd83437f3ec9431b66d22b1d9d5e2e0d1b6784e45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/source_checkpoint/TRAINING_STATE.json": "e493398ed209e9e07c8c548dd83437f3ec9431b66d22b1d9d5e2e0d1b6784e45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/entry_family_review_inputs.json": "feee4636a97113b6ef497e03cc3d5ba9477026d6652a7f51b5407bde2b2de92f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/case74_execution/active_forwarding_checks.json": "cf0e59aae1a1d0aca18160e705a0170bf84eeb77880c4c7d05a76a94990cf78a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/case74_execution/active_forwarding_checks.log": "f551228a98c8484d1af1bbaabf58d57b6aa23ba234e990f0e5bd2eb1b0d5db17",
+    "knowledge_bot/active_scenario_model.py": "7da822ee2785b23ed548f3ac9f1e841535eff421848f0aa5562bcd05dfc7b59e",
+    "knowledge_bot/scenario_author_daily_atr.py": "d1d68c90877be4aa3065f1e8f0ad1ba8fa1c1988d042003683f3a5672ab28bb0",
+    "tests/test_active_scenario_model.py": "e09d2feeec1bd8522efc88c91cbcbd475c968314d25abcc705aa3d59461822dd",
+    "tests/test_reviewed_chop_atr.py": "84a4fbc51c753f72414a5ea7f25febfddacdc4c0d9fbc8a27f0d54adfc16d977",
+    "tests/test_author_reverse_lp_atr_forwarding.py": "ce1efeb574ab5552b556dc9a112c0fedd6d99842b8343f1976461d485b8f2652",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/evaluate_boundary.py": "97d1ad8171d665d3f29df9771065a7269ce23772b0800226c4a75bd291b3fdad",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/case380_replay/replay_minutes.py": "7627f4f39a2b6bb2af9851ebf6ece5e19ed87bb91f91c4e1695225ebbbd97f19",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/case74_execution/run_public.py": "959ee7d9fe2935a781840b00e63ac3c57cb1f7ffe4e8284514fa3a5947dd50e0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/entry_family_resume_20261009/run_staged_entry_family_checks.py": "a26dbd24b630223951a9541367ce77703f323e90d678c2ddab40a3c86b53381d"
+  }
+}

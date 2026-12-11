@@ -1,0 +1,776 @@
+{
+  "status": "bounded_three_case_minute_audit",
+  "created_utc": "2026-10-02T03:52:34.123674+00:00",
+  "scenario_count": 3,
+  "minute_count": 480,
+  "all_minute_H1_aggregations_match": true,
+  "exact_author_close_preserved_ids": [
+    129
+  ],
+  "existing_exact_time_mismatch_ids": [
+    103,
+    283
+  ],
+  "additional_delay_ids": [
+    283
+  ],
+  "cases": [
+    {
+      "scenario_id": 103,
+      "split": "train",
+      "symbol": "HYPEUSDT",
+      "direction": "long",
+      "level": 38.82816196834271,
+      "level_bounds": [
+        38.81747265576503,
+        38.83885422447636
+      ],
+      "daily_permission_ms": 1749513600000,
+      "daily_permission_utc": "2025-06-10T00:00:00+00:00",
+      "original_entry_resolution": "closed_hourly_bar",
+      "original_author_entry_ms": 1749524400000,
+      "original_author_entry_utc": "2025-06-10T03:00:00+00:00",
+      "original_state_labels": [
+        {
+          "cutoff_ms": 1749513600000,
+          "label": "wait"
+        },
+        {
+          "cutoff_ms": 1749517200000,
+          "label": "wait"
+        },
+        {
+          "cutoff_ms": 1749520800000,
+          "label": "wait"
+        },
+        {
+          "cutoff_ms": 1749524400000,
+          "label": "long"
+        }
+      ],
+      "original_caption": {
+        "scenario_id": 103,
+        "instrument": "HYPE",
+        "date_label": "9 ИЮНЯ 2025",
+        "direction": "long",
+        "daily_pattern": "Поджатие снизу и дневной выход над нижней рабочей линией; далее рост.",
+        "hourly_entry": "Накопление перед линией выделено прямоугольником; после дневки ТВХ после закрытия отмеченного бара над линией.",
+        "annotations": [
+          "Автор: поджатие снизу, закрытие на уровне; одновременно подпись «пробой в шорт».",
+          "Час: накопление; ТВХ сразу после закрытия этого бара."
+        ],
+        "ambiguity": [
+          "Авторское «пробой в шорт» противоречит видимому пробою вверх и часовому входу; direction=long по изображению, вероятную опечатку не исправляю молча."
+        ],
+        "image_files": [
+          "images/1D_103.jpg",
+          "images/1H_103.jpg"
+        ],
+        "reviewed_images_count": 2,
+        "image_sha256": {
+          "images/1D_103.jpg": "183d143d15aef549bfe6534a730202364177641aac3fa6f716afe2636e96e3d7",
+          "images/1H_103.jpg": "1f3b66074c6d60c56ec9b3f5e752dc822815a9b193e17e006155b1cb9d902391"
+        },
+        "review_status": "visually_reviewed",
+        "outcome_source": "user_described_successful",
+        "outcome_verified": false,
+        "levels_source": "user_blue_horizontal_lines",
+        "market_verified": false,
+        "training_status": "annotation_only",
+        "price_level": null,
+        "entry_price": null,
+        "stop_price": null,
+        "realized_return": null
+      },
+      "prior_ATR_context_at_D1": {
+        "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+        "direction": "long",
+        "daily_close_time_ms": 1749513600000,
+        "decision_time_ms": 1749513600000,
+        "applies": true,
+        "block_ATR_entry": true,
+        "episode_start_ms": 1749506400000,
+        "approach": {
+          "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+          "direction": "long",
+          "level": 38.82816196834271,
+          "decision_time_ms": 1749513600000,
+          "blocked": true,
+          "status": "waiting_for_chop_end",
+          "approach_origin": {
+            "price": 36.605,
+            "time_ms": 1749477600000,
+            "atr": 0.5845999999999989,
+            "established_by": "new_observed_approach_extreme"
+          },
+          "initial_distance_atr": 3.8028771268264108,
+          "first_contact": {
+            "bar_open_time_ms": 1749506400000,
+            "known_at_ms": 1749510000000,
+            "origin": {
+              "price": 36.605,
+              "time_ms": 1749477600000,
+              "atr": 0.5845999999999989,
+              "established_by": "new_observed_approach_extreme"
+            },
+            "initial_distance_atr": 3.8028771268264108,
+            "skipped": true
+          },
+          "qualifying_pullback": null,
+          "chop_active": true,
+          "chop_end_time_ms": null,
+          "full_bar_confirmation_time_ms": null,
+          "repeat_touch_armed": false,
+          "trigger_armed": false,
+          "last_contact_known_at_ms": 1749513600000,
+          "events": [
+            {
+              "event": "first_contact_observed",
+              "bar_open_time_ms": 1749506400000,
+              "known_at_ms": 1749510000000,
+              "origin": {
+                "price": 36.605,
+                "time_ms": 1749477600000,
+                "atr": 0.5845999999999989,
+                "established_by": "new_observed_approach_extreme"
+              },
+              "initial_distance_atr": 3.8028771268264108,
+              "skipped": true
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1749510000000,
+              "known_at_ms": 1749513600000,
+              "qualified_before_bar": false,
+              "exact_intrabar_time_unknown": true
+            }
+          ],
+          "pullback_measure": "body",
+          "pullback_threshold_atr": 0.5,
+          "extended_threshold_atr": 1.0,
+          "origin_is_exact_author_accumulation_boundary": false,
+          "exact_intrabar_execution_known": false
+        },
+        "prior_ATR_hits": [
+          {
+            "bar_open_time_ms": 1749506400000,
+            "known_at_ms": 1749510000000,
+            "atr_at_bar_open": 0.5132000000000005,
+            "threshold_price": 39.34136196834271,
+            "observed_extreme": 39.8,
+            "excursion_atr": 1.8936828364327432,
+            "exact_intrabar_time_unknown": true
+          }
+        ],
+        "prior_ATR_reached": true,
+        "unresolved_chop_at_D1": true,
+        "extended_approach": true,
+        "released_at_ms": null,
+        "release_side": null,
+        "level_bounds": [
+          38.81747265576503,
+          38.83885422447636
+        ],
+        "context_frozen_at_D1": true,
+        "previous_ATR_recalculated_with_later_value": false,
+        "episode_boundary_is_research_convention": true,
+        "exact_intrabar_hit_time_known": false,
+        "automatic_order_execution_allowed": false,
+        "episode_boundary": {
+          "bar_open_time_ms": 1749502800000,
+          "known_at_ms": 1749506400000,
+          "side": "incoming"
+        },
+        "status": "wait_full_H1_after_prior_ATR_and_chop"
+      },
+      "minute_count": 240,
+      "first_emitted": {
+        "baseline": {
+          "observed_at_ms": 1749526140000,
+          "utc": "2025-06-10T03:29:00+00:00",
+          "price": 38.917,
+          "action": "long",
+          "setup": "full_bar_confirmation",
+          "trigger": null,
+          "duplicate_suppressed": false
+        },
+        "candidate": {
+          "observed_at_ms": 1749526140000,
+          "utc": "2025-06-10T03:29:00+00:00",
+          "price": 38.917,
+          "action": "long",
+          "setup": "full_bar_confirmation",
+          "trigger": null,
+          "duplicate_suppressed": false
+        }
+      },
+      "first_extreme_witness": {
+        "baseline": {
+          "open_time_ms": 1749526140000,
+          "close_time_ms": 1749526200000,
+          "field": "high",
+          "price": 38.918,
+          "action": "long",
+          "trigger": null,
+          "exact_event_time_unknown": true,
+          "retrospective_only": true
+        },
+        "candidate": {
+          "open_time_ms": 1749526140000,
+          "close_time_ms": 1749526200000,
+          "field": "high",
+          "price": 38.918,
+          "action": "long",
+          "trigger": null,
+          "exact_event_time_unknown": true,
+          "retrospective_only": true
+        }
+      },
+      "suppressed_open_close_count": 0,
+      "suppressed_open_close_events": [],
+      "first_signal_matches_original_exact_close": {
+        "baseline": false,
+        "candidate": false
+      },
+      "original_exact_close_action": {
+        "baseline": "wait",
+        "candidate": "wait"
+      },
+      "source_hourly_cache": "training/bybit_history/bybit_linear_HYPEUSDT_1h_1747699200000_1750464000000.json",
+      "source_hourly_cache_sha256": "c5a609344b928c66fd339c37d343a5a9ca5da78156f69517473d368021de590f"
+    },
+    {
+      "scenario_id": 129,
+      "split": "train",
+      "symbol": "ZECUSDT",
+      "direction": "long",
+      "level": 509.4359414307814,
+      "level_bounds": [
+        509.1928366977064,
+        509.67916222973
+      ],
+      "daily_permission_ms": 1778025600000,
+      "daily_permission_utc": "2026-05-06T00:00:00+00:00",
+      "original_entry_resolution": "closed_hourly_bar",
+      "original_author_entry_ms": 1778032800000,
+      "original_author_entry_utc": "2026-05-06T02:00:00+00:00",
+      "original_state_labels": [
+        {
+          "cutoff_ms": 1778025600000,
+          "label": "wait"
+        },
+        {
+          "cutoff_ms": 1778029200000,
+          "label": "wait"
+        },
+        {
+          "cutoff_ms": 1778032800000,
+          "label": "long"
+        }
+      ],
+      "original_caption": {
+        "scenario_id": 129,
+        "instrument": "ZEC",
+        "date_label": "5 МАЯ 2026",
+        "direction": "long",
+        "daily_pattern": "Поджатие снизу и дневное закрытие над средней линией.",
+        "hourly_entry": "После часового бара с длинным верхним хвостом ждать закрепления полного бара выше линии; ТВХ после его закрытия.",
+        "annotations": [
+          "Автор: закрытие за уровнем, поджатие снизу.",
+          "Автор: из-за очень длинного верхнего хвоста зелёного бара сразу не заходим."
+        ],
+        "ambiguity": [],
+        "image_files": [
+          "images/1D_129.jpg",
+          "images/1H_129.jpg"
+        ],
+        "reviewed_images_count": 2,
+        "image_sha256": {
+          "images/1D_129.jpg": "213a88b4d263852cb69a23a31571795fb60ff4f4f0ad2b9b9a0635952e144cd5",
+          "images/1H_129.jpg": "be78bce44086e718697c5a30b4dfcc60efb944bf193aa83884d269f58f789a09"
+        },
+        "review_status": "visually_reviewed",
+        "outcome_source": "user_described_successful",
+        "outcome_verified": false,
+        "levels_source": "user_blue_horizontal_lines",
+        "market_verified": false,
+        "training_status": "annotation_only",
+        "price_level": null,
+        "entry_price": null,
+        "stop_price": null,
+        "realized_return": null
+      },
+      "prior_ATR_context_at_D1": {
+        "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+        "direction": "long",
+        "daily_close_time_ms": 1778025600000,
+        "decision_time_ms": 1778025600000,
+        "applies": true,
+        "block_ATR_entry": true,
+        "episode_start_ms": 1778014800000,
+        "approach": {
+          "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+          "direction": "long",
+          "level": 509.4359414307814,
+          "decision_time_ms": 1778025600000,
+          "blocked": true,
+          "status": "waiting_for_chop_end",
+          "approach_origin": {
+            "price": 429.36,
+            "time_ms": 1777996800000,
+            "atr": 5.213999999999999,
+            "established_by": "opposite_bar_half_atr"
+          },
+          "initial_distance_atr": 15.357871390637014,
+          "first_contact": {
+            "bar_open_time_ms": 1778014800000,
+            "known_at_ms": 1778018400000,
+            "origin": {
+              "price": 429.36,
+              "time_ms": 1777996800000,
+              "atr": 5.213999999999999,
+              "established_by": "opposite_bar_half_atr"
+            },
+            "initial_distance_atr": 15.357871390637014,
+            "skipped": true
+          },
+          "qualifying_pullback": null,
+          "chop_active": true,
+          "chop_end_time_ms": null,
+          "full_bar_confirmation_time_ms": null,
+          "repeat_touch_armed": false,
+          "trigger_armed": false,
+          "last_contact_known_at_ms": 1778025600000,
+          "events": [
+            {
+              "event": "first_contact_observed",
+              "bar_open_time_ms": 1778014800000,
+              "known_at_ms": 1778018400000,
+              "origin": {
+                "price": 429.36,
+                "time_ms": 1777996800000,
+                "atr": 5.213999999999999,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 15.357871390637014,
+              "skipped": true
+            },
+            {
+              "event": "later_contact_observed",
+              "bar_open_time_ms": 1778022000000,
+              "known_at_ms": 1778025600000,
+              "qualified_before_bar": false,
+              "exact_intrabar_time_unknown": true
+            }
+          ],
+          "pullback_measure": "body",
+          "pullback_threshold_atr": 0.5,
+          "extended_threshold_atr": 1.0,
+          "origin_is_exact_author_accumulation_boundary": false,
+          "exact_intrabar_execution_known": false
+        },
+        "prior_ATR_hits": [
+          {
+            "bar_open_time_ms": 1778014800000,
+            "known_at_ms": 1778018400000,
+            "atr_at_bar_open": 16.55800000000003,
+            "threshold_price": 525.9939414307814,
+            "observed_extreme": 555.99,
+            "excursion_atr": 2.8115749830425503,
+            "exact_intrabar_time_unknown": true
+          }
+        ],
+        "prior_ATR_reached": true,
+        "unresolved_chop_at_D1": true,
+        "extended_approach": true,
+        "released_at_ms": null,
+        "release_side": null,
+        "level_bounds": [
+          509.1928366977064,
+          509.67916222973
+        ],
+        "context_frozen_at_D1": true,
+        "previous_ATR_recalculated_with_later_value": false,
+        "episode_boundary_is_research_convention": true,
+        "exact_intrabar_hit_time_known": false,
+        "automatic_order_execution_allowed": false,
+        "episode_boundary": {
+          "bar_open_time_ms": 1778011200000,
+          "known_at_ms": 1778014800000,
+          "side": "incoming"
+        },
+        "status": "wait_full_H1_after_prior_ATR_and_chop"
+      },
+      "minute_count": 180,
+      "first_emitted": {
+        "baseline": {
+          "observed_at_ms": 1778032800000,
+          "utc": "2026-05-06T02:00:00+00:00",
+          "price": 517.46,
+          "action": "long",
+          "setup": "daily_breakout_continuation",
+          "trigger": "full_closed_H1",
+          "duplicate_suppressed": false
+        },
+        "candidate": {
+          "observed_at_ms": 1778032800000,
+          "utc": "2026-05-06T02:00:00+00:00",
+          "price": 517.46,
+          "action": "long",
+          "setup": "daily_breakout_continuation",
+          "trigger": "full_closed_H1",
+          "duplicate_suppressed": false
+        }
+      },
+      "first_extreme_witness": {
+        "baseline": {
+          "open_time_ms": 1778032800000,
+          "close_time_ms": 1778032860000,
+          "field": "high",
+          "price": 519.25,
+          "action": "long",
+          "trigger": "full_closed_H1",
+          "exact_event_time_unknown": true,
+          "retrospective_only": true
+        },
+        "candidate": {
+          "open_time_ms": 1778032800000,
+          "close_time_ms": 1778032860000,
+          "field": "high",
+          "price": 519.25,
+          "action": "long",
+          "trigger": "full_closed_H1",
+          "exact_event_time_unknown": true,
+          "retrospective_only": true
+        }
+      },
+      "suppressed_open_close_count": 0,
+      "suppressed_open_close_events": [],
+      "first_signal_matches_original_exact_close": {
+        "baseline": true,
+        "candidate": true
+      },
+      "original_exact_close_action": {
+        "baseline": "long",
+        "candidate": "long"
+      },
+      "source_hourly_cache": "training/bybit_history/bybit_linear_ZECUSDT_1h_1776038400000_1780444800000.json",
+      "source_hourly_cache_sha256": "b1f276ee5c92decf2b7c0064201447e2e095cc51b18b7779d895ebb606957ad4"
+    },
+    {
+      "scenario_id": 283,
+      "split": "test",
+      "symbol": "AVAXUSDT",
+      "direction": "long",
+      "level": 25.869411142022578,
+      "level_bounds": [
+        25.85704896839115,
+        25.88177922597026
+      ],
+      "daily_permission_ms": 1753660800000,
+      "daily_permission_utc": "2025-07-28T00:00:00+00:00",
+      "original_entry_resolution": "closed_hourly_bar",
+      "original_author_entry_ms": 1753660800000,
+      "original_author_entry_utc": "2025-07-28T00:00:00+00:00",
+      "original_state_labels": [
+        {
+          "cutoff_ms": 1753660800000,
+          "label": "long"
+        }
+      ],
+      "original_caption": {
+        "scenario_id": 283,
+        "instrument": "avax",
+        "date_label": "27 июля 2025",
+        "direction": "long",
+        "daily_pattern": "Зелёный дневной бар после восстановления снизу закрывается над синим уровнем; следующий день имеет широкий диапазон с последующим снижением.",
+        "hourly_entry": "Вход сразу после закрытия дневки над уровнем; локально H1 продолжает рост.",
+        "annotations": [
+          "Автор: «закрытие за уровнем», «поджатие снизу»",
+          "H1: «ТВХ: СРАЗУ ПОСЛЕ ЗАКРЫТИЯ ДНЕВКИ»"
+        ],
+        "ambiguity": [
+          "Позднее D1 идёт вниз; локальное H1 движение нельзя автоматически приравнивать к прибыльной сделке."
+        ],
+        "image_files": [
+          "images/1D_283.jpg",
+          "images/1H_283.jpg"
+        ],
+        "reviewed_images_count": 2,
+        "image_sha256": {
+          "images/1D_283.jpg": "f712e0b7df85319511a5d152903f35a7e2073042dfd2bd32602e7cd0ff759695",
+          "images/1H_283.jpg": "1146e531417ce29e5baa4d7af1f28615a329ed8312c426d1aaf1fe4609f84087"
+        },
+        "review_status": "visually_reviewed",
+        "outcome_source": "user_described_successful",
+        "outcome_verified": false,
+        "levels_source": "user_blue_horizontal_lines",
+        "market_verified": false,
+        "training_status": "annotation_only",
+        "price_level": null,
+        "entry_price": null,
+        "stop_price": null,
+        "realized_return": null
+      },
+      "prior_ATR_context_at_D1": {
+        "rule_version": "bounded_prior_frozen_H1_ATR_and_unresolved_chop_v1",
+        "direction": "long",
+        "daily_close_time_ms": 1753660800000,
+        "decision_time_ms": 1753660800000,
+        "applies": true,
+        "block_ATR_entry": true,
+        "episode_start_ms": 1753653600000,
+        "approach": {
+          "rule_version": "symmetric_half_atr_pullback_and_post_chop_touch_v1",
+          "direction": "long",
+          "level": 25.869411142022578,
+          "decision_time_ms": 1753660800000,
+          "blocked": true,
+          "status": "waiting_for_chop_end",
+          "approach_origin": {
+            "price": 24.926,
+            "time_ms": 1753617600000,
+            "atr": 0.2401999999999994,
+            "established_by": "opposite_bar_half_atr"
+          },
+          "initial_distance_atr": 3.927606752800092,
+          "first_contact": {
+            "bar_open_time_ms": 1753653600000,
+            "known_at_ms": 1753657200000,
+            "origin": {
+              "price": 24.926,
+              "time_ms": 1753617600000,
+              "atr": 0.2401999999999994,
+              "established_by": "opposite_bar_half_atr"
+            },
+            "initial_distance_atr": 3.927606752800092,
+            "skipped": true
+          },
+          "qualifying_pullback": null,
+          "chop_active": true,
+          "chop_end_time_ms": null,
+          "full_bar_confirmation_time_ms": null,
+          "repeat_touch_armed": false,
+          "trigger_armed": false,
+          "last_contact_known_at_ms": 1753657200000,
+          "events": [
+            {
+              "event": "first_contact_observed",
+              "bar_open_time_ms": 1753653600000,
+              "known_at_ms": 1753657200000,
+              "origin": {
+                "price": 24.926,
+                "time_ms": 1753617600000,
+                "atr": 0.2401999999999994,
+                "established_by": "opposite_bar_half_atr"
+              },
+              "initial_distance_atr": 3.927606752800092,
+              "skipped": true
+            }
+          ],
+          "pullback_measure": "body",
+          "pullback_threshold_atr": 0.5,
+          "extended_threshold_atr": 1.0,
+          "origin_is_exact_author_accumulation_boundary": false,
+          "exact_intrabar_execution_known": false
+        },
+        "prior_ATR_hits": [
+          {
+            "bar_open_time_ms": 1753653600000,
+            "known_at_ms": 1753657200000,
+            "atr_at_bar_open": 0.2799999999999997,
+            "threshold_price": 26.14941114202258,
+            "observed_extreme": 26.468,
+            "excursion_atr": 2.1378173499193664,
+            "exact_intrabar_time_unknown": true
+          }
+        ],
+        "prior_ATR_reached": true,
+        "unresolved_chop_at_D1": true,
+        "extended_approach": true,
+        "released_at_ms": null,
+        "release_side": null,
+        "level_bounds": [
+          25.85704896839115,
+          25.88177922597026
+        ],
+        "context_frozen_at_D1": true,
+        "previous_ATR_recalculated_with_later_value": false,
+        "episode_boundary_is_research_convention": true,
+        "exact_intrabar_hit_time_known": false,
+        "automatic_order_execution_allowed": false,
+        "episode_boundary": {
+          "bar_open_time_ms": 1753650000000,
+          "known_at_ms": 1753653600000,
+          "side": "incoming"
+        },
+        "status": "wait_full_H1_after_prior_ATR_and_chop"
+      },
+      "minute_count": 60,
+      "first_emitted": {
+        "baseline": {
+          "observed_at_ms": 1753662000000,
+          "utc": "2025-07-28T00:20:00+00:00",
+          "price": 26.266,
+          "action": "long",
+          "setup": "daily_breakout_continuation",
+          "trigger": "observed_one_H1_ATR",
+          "duplicate_suppressed": false
+        },
+        "candidate": {
+          "observed_at_ms": 1753664400000,
+          "utc": "2025-07-28T01:00:00+00:00",
+          "price": 25.988,
+          "action": "long",
+          "setup": "daily_breakout_continuation",
+          "trigger": "full_closed_H1",
+          "duplicate_suppressed": false
+        }
+      },
+      "first_extreme_witness": {
+        "baseline": {
+          "open_time_ms": 1753661760000,
+          "close_time_ms": 1753661820000,
+          "field": "high",
+          "price": 26.236,
+          "action": "long",
+          "trigger": "observed_one_H1_ATR",
+          "exact_event_time_unknown": true,
+          "retrospective_only": true
+        },
+        "candidate": null
+      },
+      "suppressed_open_close_count": 6,
+      "suppressed_open_close_events": [
+        {
+          "observed_at_ms": 1753662000000,
+          "price": 26.266,
+          "reason": "wait_full_H1_after_prior_ATR_and_chop"
+        },
+        {
+          "observed_at_ms": 1753662060000,
+          "price": 26.262,
+          "reason": "wait_full_H1_after_prior_ATR_and_chop"
+        },
+        {
+          "observed_at_ms": 1753662120000,
+          "price": 26.238,
+          "reason": "wait_full_H1_after_prior_ATR_and_chop"
+        },
+        {
+          "observed_at_ms": 1753662180000,
+          "price": 26.253,
+          "reason": "wait_full_H1_after_prior_ATR_and_chop"
+        },
+        {
+          "observed_at_ms": 1753662240000,
+          "price": 26.245,
+          "reason": "wait_full_H1_after_prior_ATR_and_chop"
+        },
+        {
+          "observed_at_ms": 1753662300000,
+          "price": 26.26,
+          "reason": "wait_full_H1_after_prior_ATR_and_chop"
+        }
+      ],
+      "first_signal_matches_original_exact_close": {
+        "baseline": false,
+        "candidate": false
+      },
+      "original_exact_close_action": {
+        "baseline": "wait",
+        "candidate": "wait"
+      },
+      "source_hourly_cache": "training/bybit_history/bybit_linear_AVAXUSDT_1h_1750982400000_1755302400000.json",
+      "source_hourly_cache_sha256": "ffb200f09c3a5c38a8bfd2fd0a5b5e53cad5dd884a3c25143c81c186bdc5906d"
+    }
+  ],
+  "source": {
+    "checkpoint_sha256": "a0e0eeff473c96d911bc2ec06f1e2aa1efa46e466bf3136199bc0daf6af3ae19",
+    "checkpoint_artifact_count": 119,
+    "next_tasks_sha256": "90637865eb9c38677000b923a576b03d24297dc198b316d85e21e05ea3e6c42e",
+    "preparation": {
+      "preparation_report_sha256": "77e763c67a3b776d456ca0c65ac741ecc22122e91b5b5c95069449cf69ae7731",
+      "cases_sha256": "e644575264c74bb021461b50119ef0304f88847de6dac0870968de3da40e8ccf",
+      "source_sha256": {
+        "training/user_scope.json": "ec0f928bcfea07116055d2ae4aa2dbb83af3aab803754fce63b60813b1051cf0",
+        "visual_analysis/scenario_analysis.jsonl": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+        "training/market_daily_alignment.jsonl": "81538e14acae7f1aac95f62609d5bf41fcfc49647d17abf66f9daa303e442c66",
+        "training/market_hourly_alignment.jsonl": "86d3d2bf99c36cc0e15d9ad1f7c53e9f9487381ab471b8afdf6e3c0131818c76",
+        "training/market_daily_anchor_reviews.jsonl": "d68819c9a714c90076eaf4b6525aa9b7f1ba7f9258558a105abefb56e490004f",
+        "training/image_extraction_audit.json": "4b0f7c6879cd5e3f9b0ad1aa1fe49960b439cc0bfcff3d3e388d33d113a5a5e7",
+        "training/direction_training_ledger.jsonl": "982fff401a7993e81f83714ff8d03ca7e0ef1b1ac45550c97f569a26a6715406",
+        "training/market_daily_role_reviews_003_031.jsonl": "f80cd713df13b57741bb477596d61a6a52353ed4092a9820ea8bf988b5712191",
+        "training/market_daily_role_reviews_040_155.jsonl": "fd017b82726523a717f5c3db823e5899e21e108cf13df31a92e47c0e027fae41",
+        "training/market_daily_role_reviews_061_201.jsonl": "764f9d129643f6be735ee6e743250d9f1dce9f73536f17677eaadb3e09fd66f5",
+        "training/author_tvx_corrections_20260928.json": "7830c9804bca12397f4f867cbc56975f105b8e3f8f98b5212547fdfa40cb757c",
+        "training/author_h1_atr_corrections_20260928.json": "2817a3315287995e7fa70f2ececf7e0a08680728546405e579e5fc3ae5040513",
+        "training/atr_method_sources/closed_bar_transcript.md": "4e669e3cf5d4d92011c3500554a83c5edd8f9284ec293c2ea74886cd409e2b9d",
+        "training/atr_method_sources/indicator_settings.md": "bd130c9625be2c9a994bf8141c370549319478c9bbfa5b8dec81c13977eed48c",
+        "training/atr_method_sources/pine_excerpt.jpg": "a716a7e1532b2e8a46cdcc13a62a76c4d9367c052c332c826682f9948b8c8261",
+        "training/h1_atr_method.json": "16d625f1e2a8097ff62c9d559a8fc778ed1881e3ff1d0a4ca1618066a5fcb1e8",
+        "training/atr_condition_reviews.jsonl": "d0a710bf857b230423b101ae1837c8d504eab54f50a84a1db7527817d3145799",
+        "training/author_final_entry_corrections_20260929.json": "6384f97543eac7f6c9203b5b75b5d7616e796ce2e80a39facd64f97e35d16bd9",
+        "training/chop_method_sources/catalog_MM_010_009.md": "83a3d1a0c61eba17730954e1dcc94117db1db7ffebae4bc1fa1e7a762c1149e7",
+        "training/chop_method_sources/lecture.md": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c",
+        "training/chop_end_method.json": "d3a6348bc0914ddac3b914e36e12f8b9ea55774c262ebe2cf82bca3bc5ce56c9",
+        "training/market_direction_reviews.jsonl": "dd30c9403b116dd6a0cc433d4e1754c6b73c6e9f2246291165d1e082b34abed9",
+        "training/market_direction_pending_reviews.jsonl": "86e6f3a7b95d14cb9421a9d2b76dfef27eb59a66c825dd1c81132453f50cdee5",
+        "training/market_timing_questions.jsonl": "8acf4dffef09b1162a312a9c5e13e38302756463e69600fa5f0165073645761d"
+      },
+      "review_sources_sha256": {
+        "training/anchor_reviews_001_153.jsonl": "99bbc00b4e89daed1e216e7e03f7d9a7adfae6d3d251e106135886d920d24681",
+        "training/anchor_reviews_154_305.jsonl": "217a816831945063239fbabbd3fc82a44101497ff91d02e84eba772962ca6905",
+        "training/anchor_reviews_306_409.jsonl": "2ec553e61626ea970112cfcb18b391863577d864e17d2ff7b2823b782b5437e5",
+        "training/anchor_reviews_expansion_20260927.jsonl": "0d98561f044ab037743c59d84a98d16b14a472afe8167e85e77a8e528d302394",
+        "training/anchor_reviews_market_001_153.jsonl": "defc17af5a0b43a7b02b5004cde6dc9bea7a435649b5df838866b82935bedcd6",
+        "training/anchor_reviews_market_154_409.jsonl": "48e2d21d533a31ae8affdda048221ec79237f04f9a9ed717c1330956ea5c68f6",
+        "training/anchor_reviews_resume_20260927.jsonl": "d20e93e66b08ef53d4c1efb91da75a5b1d09d9446ccdf09a8b33c12ec708b9dc",
+        "training/anchor_alignment_supplement_20260927.jsonl": "5d3229345e5e08709372fd7878ad1cdb21e8b510099d666f5245f1de68e51586",
+        "training/anchor_alignment_supplement_delayed_20260927.jsonl": "8cb6a6135b8bf70ed9647cfc6b475fe4caa4bab39ac344fe45e61a8376891fbd",
+        "training/anchor_alignment_supplement_market_recovery.jsonl": "cf87ed5e20cde397265a61b1d213a197b1b0dc81088a56984fd9db9c08d7e9ba",
+        "training/anchor_alignment_supplement_market_root_conditions.jsonl": "114f1a37e02e22c0778dfc2b183efa29b5f4fb4465cf0a27f1efe8750aedbf9c",
+        "training/anchor_alignment_supplement_market_snap_levels.jsonl": "0ad4161254c4c1eb9a44f186e6de6e56693859bb947d52138acdab331ced32a1",
+        "training/anchor_alignment_supplement_zz_market_conditions.jsonl": "f79a14961a10c28562760207a1e4b22c742c9386f2ac27eade3c87da56ce2ab7"
+      },
+      "preparation_sha256": "f13f4649560c1d63f1bd6312df447194f0e817b65148d725d8f8d6543c36c853",
+      "feature_code_sha256": {
+        "scenario_prerequisites.py": "86cce76b3a6cf93ec1fb8de497d1d2b22e2b9b90039ba340ea0f7a8d4e4f9ae5",
+        "scenario_image_features.py": "0de84d215f09d9a518d7ffe4a6a6e0f4a702f576b520a7b9e78af088beb43120",
+        "scenario_model.py": "9b3c553e8ee0c88d718fc4921227b1af6a883d15974a795fb0254536c2840877",
+        "scenario_training_rules.py": "ef5641296ed4bb0365a72acc4230505db45817997e8bc7db3cb95b8a967a1ee1",
+        "scenario_author_entry.py": "8239a022f58accd0a52a86d6b8c4909a884ba26d47dfa1959df85199e2081f76",
+        "scenario_hourly_atr.py": "bcdfa41daca51c4eb968ef13f2fe6a1f1b4a36ccb5bb1916228c1b31079fdb47"
+      },
+      "training_code_sha256": "148d9a55e79f52a1ce58d30322e4b590e499a888685716e8f7931febc48a9e7c",
+      "fitting_helper_sha256": {
+        "scenario_direction_model.py": "65f1d38bcca4e05c853f017a268c4088330737650242cf1f7cf00e9b7b0ba666",
+        "train_scenario_entry_model.py": "75e4c97f26a8f355c796954eb890e6f856d104e4b853679dd812604b8fa11800"
+      }
+    },
+    "prior_report_sha256": "19bed440bc483735650a1f82473b71ae95c8cd6a02eca05f2af8fe5076eebb2d",
+    "prior_verification_sha256": "0c1679f8e090c348b56413ae16d812ba88c8e561faf470a384bb2ddb487fad54",
+    "model_sha256": "519fe364caf607d4803540511b3f7afced20e41d925aeeb10cc3e16dc32013bd",
+    "feature_states_sha256": "f17abf2fd9c5416870a1ce13be38b1dffb68623037d4bf2706b14c3247919ca2",
+    "captions_sha256": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3",
+    "author_prior_ATR_source_sha256": "794814b949630232f87feb41445812c5698b5795143fdd163a6fb07324011a4e",
+    "code_sha256": {
+      "audit_prior_atr_followup.py": "8dd169c54cdd2e3f8c556fb8c4919cd1744888f905c51282d925f915091cd1b5",
+      "evaluate_prior_atr_chop_candidate.py": "61608df97ae95ead4ca76b51de8c4334ef20f80a437b7f071117453defe5ec96",
+      "scenario_prior_atr_chop.py": "41977ddec3edd2d38e03c416c16452cb1d35540b3e0359a3f848b124f4efedc0",
+      "scenario_entry_execution.py": "9fab996aeeaa13a1f20d34b307fec9ba767183c029c2d84e19b7c8bd9ebadaf8",
+      "scenario_hourly_atr.py": "bcdfa41daca51c4eb968ef13f2fe6a1f1b4a36ccb5bb1916228c1b31079fdb47",
+      "scenario_breakout_state.py": "5dabd90b3a84b66b2e63a6cd2e8d066300a3a9ac4396adff7517c8057e7dca38",
+      "unified_setup_pipeline.py": "7b126306a47df0d4de183aa5be992fdaa5ae307261af729f3277c3858fcb7313",
+      "evaluate_observed_entry_candidate.py": "317b42e59b5d98591887d635f64e8f721411e6e9f5d86a1e5f82e1414a8cbf91"
+    }
+  },
+  "runtime_changed": false,
+  "model_weights_changed": false,
+  "original_author_labels_changed": false,
+  "author_case_ids_used_as_runtime_features": false,
+  "exact_order_fills_assumed": false,
+  "automatic_order_execution_allowed": false,
+  "candidate_promoted": false,
+  "numerical_rule_requires_strategy_family_review": true
+}

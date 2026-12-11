@@ -1,0 +1,135 @@
+--- baseline/author_engine/level_discovery.py
++++ candidate/engine/level_discovery.py
+@@ -71,8 +71,8 @@
+         "source": "level_selection_strength: lec_010_de07310a_0033, lec_015_26f6fc9d_0012",
+     },
+     "paranormal_bar": {
+-        "summary": "уровень по паранормальному бару: тело |Close − Open| не менее 1,6 ATR",
+-        "source": "user clarification 2026-09-25: real body >= 1.6 ATR",
++        "summary": "уровень по паранормальному бару: полный High–Low не менее 1,8 авторского prior closed ATR",
++        "source": "global author correction 2026-10-08: High-Low >= 1.8 prior closed author ATR",
+     },
+     "two_bar_limit": {
+         "summary": "два бара/экстремума бьют в одну цену, уровень подтвержден точностью касаний",
+@@ -142,7 +142,7 @@
+     inflection_replacement_window: int = 40  # nearby BSUs in the same evolving reversal
+     inflection_replacement_distance_atr: float = 1.0
+     reversal_lookahead: int = 20        # izlom needs an actual move away after the pivot
+-    paranormal_lookback: int = 20       # incoming-move window (paranormal body uses ATR)
++    paranormal_lookback: int = 20       # incoming-move window (PN class uses full range / prior author ATR)
+     chop_window: int = 40               # window to test repeated-chop contamination
+     chop_cross_ratio: float = 0.30      # fraction of closes on both sides => chopped
+     post_chop_reaction_atr: float = 0.25
+--- baseline/author_engine/level_structure.py
++++ candidate/engine/level_structure.py
+@@ -9,9 +9,9 @@
+ from datetime import datetime, timezone
+ from math import isclose, floor, log10
+ try:
+-    from .detector_prototype import is_paranormal_body
++    from ..pn import paranormal_observation
+ except ImportError:
+-    from .detector_prototype import is_paranormal_body
++    from ..pn import paranormal_observation
+ 
+ 
+ @dataclass(frozen=True)
+@@ -373,9 +373,9 @@
+ 
+ 
+ def paranormal_bar(bars, index, atr, lookback=20):
+-    # Keep lookback in the signature for old callers; range averages no longer
+-    # qualify a candle. ATR is supplied from history before this bar.
+-    return is_paranormal_body(bars[index].open, bars[index].close, atr)
++    # Legacy arguments remain compatible but cannot choose the PN scale.
++    observation = paranormal_observation(bars, index, interval_ms=86_400_000)
++    return observation['confirmed'] is True
+ 
+ 
+ def reinforced_round_origin(bars, price, seed_index, kind, contacts, p, atrs):
+--- baseline/author_engine/scn002_strict_kb_backtest.py
++++ candidate/engine/scn002_strict_kb_backtest.py
+@@ -42,7 +42,7 @@
+ from dataclasses import dataclass
+ from datetime import datetime, timezone
+ from pathlib import Path
+-from .detector_prototype import PARANORMAL_BODY_ATR, is_paranormal_body
++from ..pn import PARANORMAL_RANGE_ATR, is_paranormal_range
+ 
+ BASE_URL = "https://data.binance.vision/data/spot/monthly/klines"
+ 
+@@ -189,7 +189,7 @@
+     pivot_k: int = 3
+     atr_period: int = 14
+     far_retest_days: int = 30
+-    paranormal_atr_mult: float = PARANORMAL_BODY_ATR  # real body, excluding wicks
++    paranormal_atr_mult: float = PARANORMAL_RANGE_ATR  # fixed global full-range class
+     require_paranormal: bool = True
+     close_atr_reject: float = 0.5  # close beyond level by >50% ATR => continuation, reject
+     level_tol_atr: float = 0.25
+@@ -199,6 +199,8 @@
+ 
+ 
+ def backtest_symbol(symbol: str, bars: list[Bar], p: Params) -> list[Trade]:
++    if p.paranormal_atr_mult != PARANORMAL_RANGE_ATR:
++        raise ValueError('PN_class_fixed_at_range_1_8_author_ATR')
+     trades: list[Trade] = []
+     used_levels: set[tuple[str, int]] = set()  # (side, rounded level key) one trade per level zone
+ 
+@@ -213,7 +215,7 @@
+ 
+         res, sup = confirmed_pivots(bars, i, p.pivot_k)
+         bar = bars[i]
+-        paranormal = is_paranormal_body(bar.open, bar.close, atr, p.paranormal_atr_mult)
++        paranormal = is_paranormal_range(bar.high, bar.low, atr)
+ 
+         trade = _try_short(symbol, bars, i, res, atr, paranormal, p, used_levels)
+         if trade is None:
+--- baseline/author_engine/detector_prototype.py
++++ candidate/engine/detector_prototype.py
+@@ -34,22 +34,11 @@
+ CLOSE_AT_EXTREME_FRACTION = 0.20
+ CONSOLIDATION_LOOKBACK = 5
+ FALSE_BREAKOUT_LUFT_ATR = 0.02
+-PARANORMAL_BODY_ATR = 1.6
+-
+-
+-def is_paranormal_body(opening: float, closing: float, atr: float,
+-                       minimum: float = PARANORMAL_BODY_ATR) -> bool:
+-    """User rule: real body >= 1.6 prior ATR; wicks/gaps cannot substitute.
+-
+-    Backtests may require a larger body, but cannot relax the shared minimum.
+-    """
+-    if not isfinite(minimum) or minimum < PARANORMAL_BODY_ATR:
+-        raise ValueError(f'Paranormal body threshold must be at least {PARANORMAL_BODY_ATR:g} ATR')
+-    if not all(isfinite(v) for v in (opening, closing, atr)) or atr <= 0:
+-        return False
+-    body = abs(closing-opening)
+-    threshold = minimum*atr
+-    return body >= threshold or isclose(body, threshold, rel_tol=1e-12, abs_tol=0)
++from ..pn import PARANORMAL_RANGE_ATR, is_paranormal_range, paranormal_observation
++
++
++def is_paranormal_body(*args, **kwargs):
++    raise ValueError('retired_body_PN_use_High_Low_author_ATR')
+ 
+ 
+ STRUCTURAL_LEVEL_BASIS = {
+@@ -1171,7 +1160,8 @@
+     approach_range = candle_range(latest)
+     approach_range_atr = approach_range / atr
+     approach_body_atr = abs(latest.close-latest.open)/atr
+-    paranormal_bar_to_level = is_paranormal_body(latest.open, latest.close, atr)
++    pn = paranormal_observation(candles, len(candles)-1)
++    paranormal_bar_to_level = pn['confirmed'] is True
+     sharp_approach = bool(raw_config.get("sharp_approach")) or (approach_bars_count is not None and approach_bars_count <= 3) or paranormal_bar_to_level
+     distance_travelled = optional_float(raw_config.get("distance_travelled_toward_level"), "false_breakouts[].distance_travelled_toward_level")
+     atr_consumed_before_level = optional_float(raw_config.get("atr_consumed_before_level"), "false_breakouts[].atr_consumed_before_level")
+@@ -1273,6 +1263,7 @@
+             "approach_range_atr": round(approach_range_atr, 4),
+             "approach_body_atr": round(approach_body_atr, 4),
+             "paranormal_bar_to_level": paranormal_bar_to_level,
++            "PN_observation": pn,
+             "atr_consumed_before_level": round(atr_consumed_before_level, 4) if atr_consumed_before_level is not None else None,
+             "bars_since_last_contact": bars_since_last_contact,
+             "far_retest": far_retest,

@@ -1,0 +1,5313 @@
+{
+  "schema": "provided_signal_chronological_portfolio_v1",
+  "research_only": true,
+  "automatic_order_execution_allowed": false,
+  "start_ms": 1785542400000,
+  "end_ms": 1790812800000,
+  "initial_equity": 10000.0,
+  "ending_balance": 9109.53648830743,
+  "ending_marked_equity": 9306.319417907433,
+  "marked_pnl": -693.6805820925674,
+  "closed_trades": 29,
+  "profitable_closed_trades": 6,
+  "losing_closed_trades": 23,
+  "net_win_rate": 0.20689655172413793,
+  "ambiguous_stop_target_minutes": 0,
+  "total_fees": 368.0507016231921,
+  "estimated_funding_cashflow": 7.587966787625702,
+  "funding_status": "provided_complete_estimated_from_observed_price",
+  "net_costs_complete": true,
+  "market_coverage": {
+    "BTCUSDT": {
+      "first_open_ms": 1785542400000,
+      "last_close_ms": 1790812800000,
+      "complete": true
+    },
+    "ETHUSDT": {
+      "first_open_ms": 1785542400000,
+      "last_close_ms": 1790812800000,
+      "complete": true
+    },
+    "SOLUSDT": {
+      "first_open_ms": 1785542400000,
+      "last_close_ms": 1790812800000,
+      "complete": true
+    },
+    "BNBUSDT": {
+      "first_open_ms": 1785542400000,
+      "last_close_ms": 1790812800000,
+      "complete": true
+    },
+    "XRPUSDT": {
+      "first_open_ms": 1785542400000,
+      "last_close_ms": 1790812800000,
+      "complete": true
+    }
+  },
+  "all_market_coverage_complete": true,
+  "max_observed_drawdown_money": 1643.2017727417406,
+  "max_observed_drawdown_fraction": 0.16104389622567652,
+  "drawdown_observations": "minute boundaries and booked events; intraminute equity extrema unknown",
+  "policy": {
+    "fixed_risk_money": 100.0,
+    "risk_compounded": false,
+    "commissions_additional_to_price_stop_risk": true,
+    "target_r": 3.0,
+    "fee_rate": 0.00055,
+    "slippage_fraction": 0.0001,
+    "max_gross_leverage": 3.0,
+    "leverage_enforced": "entry only; no liquidation simulation",
+    "insufficient_gross_capacity": "reject fixed-risk trade; do not size down",
+    "instrument_constraints": "current supplied lot/tick rules; historical equality assumed",
+    "same_timestamp_priority": "symbol then signal_id",
+    "maximum_positions_per_symbol": 1,
+    "ambiguous_bar": "stop first",
+    "funding_price": "source-linked supplied proxy or last observed OHLC; not exact settlement mark",
+    "funding_tie_rule": "carried positions before same-time exits and entries",
+    "structural_stops": "caller supplied; no structural validation",
+    "exact_intrabar_fill_or_path_proven": false
+  },
+  "trades": [
+    {
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "symbol": "BNBUSDT",
+      "direction": "long",
+      "entry_time_ms": 1785771600000,
+      "quoted_entry": 592.7,
+      "entry": 592.75927,
+      "stop": 587.0,
+      "target": 610.1,
+      "quantity": 17.36,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.98092720000025,
+      "entry_equity": 10000.0,
+      "entry_fee": 5.65966550996,
+      "funding_cashflow": -4.872518585032001,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BNBUSDT_1785715200000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.010924995702574,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 586.9413,
+      "exit_time_ms": 1786078020000,
+      "exit_reason": "stop",
+      "exit_fee": 5.6041155324,
+      "gross_pnl": -100.99995920000103,
+      "net_pnl": -117.13625882739304,
+      "net_r": -1.1715860425366482,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1786077960000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "SOLUSDT:1786147200000:0x1.32ae147ae147bp+6:short",
+      "symbol": "SOLUSDT",
+      "direction": "short",
+      "entry_time_ms": 1786258620000,
+      "quoted_entry": 76.45,
+      "entry": 76.442355,
+      "stop": 76.81,
+      "target": 75.33,
+      "quantity": 272.0,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.99943999999891,
+      "entry_equity": 9882.863741172605,
+      "entry_fee": 11.435776308000001,
+      "funding_cashflow": 2.076176,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\SOLUSDT_1786233600000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.1,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.025622543486298,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 76.81768100000001,
+      "exit_time_ms": 1786281480000,
+      "exit_reason": "stop",
+      "exit_fee": 11.491925077600001,
+      "gross_pnl": -102.08867200000032,
+      "net_pnl": -122.94019738560031,
+      "net_r": -1.2294088585456244,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1786281420000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BNBUSDT:1786147200000:0x1.310cccccccccdp+9:short",
+      "symbol": "BNBUSDT",
+      "direction": "short",
+      "entry_time_ms": 1786285980000,
+      "quoted_entry": 608.8,
+      "entry": 608.73912,
+      "stop": 612.0,
+      "target": 598.9,
+      "quantity": 30.66,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.97858080000131,
+      "entry_equity": 9759.923543787005,
+      "entry_fee": 10.26516778056,
+      "funding_cashflow": 6.11271866184,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BNBUSDT_1786233600000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.017320477907758,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 598.95989,
+      "exit_time_ms": 1786380900000,
+      "exit_reason": "target",
+      "exit_fee": 10.100260625070002,
+      "gross_pnl": 299.8311917999995,
+      "net_pnl": 285.5784820562095,
+      "net_r": 2.8563966378707164,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1786380840000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "XRPUSDT:1786320000000:0x1.02d77318fc505p+0:long",
+      "symbol": "XRPUSDT",
+      "direction": "long",
+      "entry_time_ms": 1786413780000,
+      "quoted_entry": 1.0155,
+      "entry": 1.01560155,
+      "stop": 1.0105,
+      "target": 1.031,
+      "quantity": 19601.8,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.9995627900002,
+      "entry_equity": 10045.502025843212,
+      "entry_fee": 10.9491901545345,
+      "funding_cashflow": 0.0,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\XRPUSDT_1786406400000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.1,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.018386568787902,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 1.01039895,
+      "exit_time_ms": 1786427700000,
+      "exit_reason": "stop",
+      "exit_fee": 10.893100975960499,
+      "gross_pnl": -101.98032468000112,
+      "net_pnl": -123.82261581049612,
+      "net_r": -1.2382315717772137,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1786427640000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BNBUSDT:1786406400000:0x1.334cccccccccdp+9:long",
+      "symbol": "BNBUSDT",
+      "direction": "long",
+      "entry_time_ms": 1786500000000,
+      "quoted_entry": 618.3,
+      "entry": 618.3618299999999,
+      "stop": 615.6,
+      "target": 626.7,
+      "quantity": 36.2,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.97824599999704,
+      "entry_equity": 9921.679410032715,
+      "entry_fee": 12.311584035300001,
+      "funding_cashflow": 0.0,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BNBUSDT_1786492800000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0190743094254,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 615.53844,
+      "exit_time_ms": 1786503300000,
+      "exit_reason": "stop",
+      "exit_fee": 12.255370340400003,
+      "gross_pnl": -102.20671799999653,
+      "net_pnl": -126.77367237569653,
+      "net_r": -1.268012567210874,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1786503240000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "ETHUSDT:1786406400000:0x1.d93f5c28f5c29p+10:short",
+      "symbol": "ETHUSDT",
+      "direction": "short",
+      "entry_time_ms": 1786508400000,
+      "quoted_entry": 1887.96,
+      "entry": 1887.7712040000001,
+      "stop": 1897.66,
+      "target": 1858.1,
+      "quantity": 10.11,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.97572755999956,
+      "entry_equity": 9794.905737657018,
+      "entry_fee": 10.496951779842002,
+      "funding_cashflow": 1.332900608508,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\ETHUSDT_1786492800000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0004870158106556,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 1897.849766,
+      "exit_time_ms": 1786526700000,
+      "exit_reason": "stop",
+      "exit_fee": 10.552993623843001,
+      "gross_pnl": -101.89426181999919,
+      "net_pnl": -121.6113066151762,
+      "net_r": -1.2164083181309409,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1786526640000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "symbol": "BNBUSDT",
+      "direction": "short",
+      "entry_time_ms": 1786597500000,
+      "quoted_entry": 612.8,
+      "entry": 612.73872,
+      "stop": 620.7,
+      "target": 588.8,
+      "quantity": 12.56,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.99367680000128,
+      "entry_equity": 9673.294431041842,
+      "entry_fee": 4.23279907776,
+      "funding_cashflow": 3.6001840539680003,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BNBUSDT_1786579200000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.006893363881145,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 620.76207,
+      "exit_time_ms": 1787172660000,
+      "exit_reason": "stop",
+      "exit_fee": 4.288224379560001,
+      "gross_pnl": -100.77327600000064,
+      "net_pnl": -105.69411540335264,
+      "net_r": -1.0570079907627847,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1787172600000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "SOLUSDT:1787097600000:0x1.3b66666666666p+6:long",
+      "symbol": "SOLUSDT",
+      "direction": "long",
+      "entry_time_ms": 1787184000000,
+      "quoted_entry": 85.37,
+      "entry": 85.37853700000001,
+      "stop": 85.03,
+      "target": 86.43,
+      "quantity": 286.9,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.99526530000212,
+      "entry_equity": 9567.600315638492,
+      "entry_fee": 13.472306245915,
+      "funding_cashflow": 0.0,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\SOLUSDT_1787184000000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.1,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0167901829647237,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 85.021497,
+      "exit_time_ms": 1787187240000,
+      "exit_reason": "stop",
+      "exit_fee": 13.415967119114999,
+      "gross_pnl": -102.43477600000344,
+      "net_pnl": -129.32304936503346,
+      "net_r": -1.2932917271337119,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1787187180000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BTCUSDT:1787184000000:0x1.187d333333333p+16:long",
+      "symbol": "BTCUSDT",
+      "direction": "long",
+      "entry_time_ms": 1787270400000,
+      "quoted_entry": 72992.3,
+      "entry": 72999.59923,
+      "stop": 72621.4,
+      "target": 74134.2,
+      "quantity": 0.264,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.84459672000341,
+      "entry_equity": 9438.277266273459,
+      "entry_fee": 10.599541808196003,
+      "funding_cashflow": 0.0,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BTCUSDT_1787270400000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.001,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0000081438556903,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 74126.78658,
+      "exit_time_ms": 1787275020000,
+      "exit_reason": "target",
+      "exit_fee": 10.763209411416002,
+      "gross_pnl": 297.57746039999813,
+      "net_pnl": 276.2147091803861,
+      "net_r": 2.7664462400001635,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1787274960000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "XRPUSDT:1787270400000:0x1.4b367a0f9096cp+0:long",
+      "symbol": "XRPUSDT",
+      "direction": "long",
+      "entry_time_ms": 1787356800000,
+      "quoted_entry": 1.4541,
+      "entry": 1.45424541,
+      "stop": 1.4348,
+      "target": 1.5126,
+      "quantity": 5142.6,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.99996546599942,
+      "entry_equity": 9714.491975453844,
+      "entry_fee": 4.113231345006301,
+      "funding_cashflow": 0.0,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\XRPUSDT_1787356800000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.1,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0009441816860805,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 1.43465652,
+      "exit_time_ms": 1787357220000,
+      "exit_reason": "stop",
+      "exit_fee": 4.057825540863601,
+      "gross_pnl": -100.73782571399929,
+      "net_pnl": -108.90888259986919,
+      "net_r": -1.0890892021047631,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1787357160000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BNBUSDT:1787356800000:0x1.571999999999ap+9:long",
+      "symbol": "BNBUSDT",
+      "direction": "long",
+      "entry_time_ms": 1787457840000,
+      "quoted_entry": 688.1,
+      "entry": 688.16881,
+      "stop": 681.4,
+      "target": 708.5,
+      "quantity": 14.77,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.97532370000044,
+      "entry_equity": 9655.089066809665,
+      "entry_fee": 5.590339328035001,
+      "funding_cashflow": 0.0,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BNBUSDT_1787443200000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0036579546478483,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 681.33186,
+      "exit_time_ms": 1787460540000,
+      "exit_reason": "stop",
+      "exit_fee": 5.53479936471,
+      "gross_pnl": -100.98175150000002,
+      "net_pnl": -112.10689019274501,
+      "net_r": -1.1213456085338438,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1787460480000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "XRPUSDT:1787443200000:0x1.7e90ff9724745p+0:long",
+      "symbol": "XRPUSDT",
+      "direction": "long",
+      "entry_time_ms": 1787529600000,
+      "quoted_entry": 1.5203,
+      "entry": 1.52045203,
+      "stop": 1.5087,
+      "target": 1.5558,
+      "quantity": 8509.1,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.9991984730002,
+      "entry_equity": 9513.12585129692,
+      "entry_fee": 7.115723102660151,
+      "funding_cashflow": 0.0,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\XRPUSDT_1787529600000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.1,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.007818223745178,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 1.50854913,
+      "exit_time_ms": 1787530620000,
+      "exit_reason": "stop",
+      "exit_fee": 7.060017471145651,
+      "gross_pnl": -101.28296638999949,
+      "net_pnl": -115.4587069638053,
+      "net_r": -1.1545963240393289,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1787530560000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "SOLUSDT:1787356800000:0x1.83ae147ae147bp+6:short",
+      "symbol": "SOLUSDT",
+      "direction": "short",
+      "entry_time_ms": 1787445960000,
+      "quoted_entry": 96.66,
+      "entry": 96.650334,
+      "stop": 102.75,
+      "target": 78.35,
+      "quantity": 16.3,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.4245558,
+      "entry_equity": 9605.583092853974,
+      "entry_fee": 0.8664702443100001,
+      "funding_cashflow": 0.9335890200000001,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\SOLUSDT_1787443200000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.1,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.000219028386146,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 102.760275,
+      "exit_time_ms": 1787618880000,
+      "exit_reason": "stop",
+      "exit_fee": 0.9212458653750001,
+      "gross_pnl": -99.59203829999987,
+      "net_pnl": -100.44616538968486,
+      "net_r": -1.0102752240778416,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1787618820000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "XRPUSDT:1787529600000:0x1.7e90ff9724745p+0:short",
+      "symbol": "XRPUSDT",
+      "direction": "short",
+      "entry_time_ms": 1787618160000,
+      "quoted_entry": 1.4907,
+      "entry": 1.49055093,
+      "stop": 1.5508,
+      "target": 1.3098,
+      "quantity": 1659.7,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.99538147900003,
+      "entry_equity": 9312.890058673114,
+      "entry_fee": 1.36062705818655,
+      "funding_cashflow": 0.0,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\XRPUSDT_1787616000000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.1,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.000061743691642,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 1.55095508,
+      "exit_time_ms": 1787625360000,
+      "exit_reason": "stop",
+      "exit_fee": 1.4157660804518002,
+      "gross_pnl": -100.25276775500016,
+      "net_pnl": -103.02916089363852,
+      "net_r": -1.0303391953684942,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1787625300000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "SOLUSDT:1787529600000:0x1.86b851eb851ecp+6:long",
+      "symbol": "SOLUSDT",
+      "direction": "long",
+      "entry_time_ms": 1787619600000,
+      "quoted_entry": 101.76,
+      "entry": 101.770176,
+      "stop": 98.53,
+      "target": 111.5,
+      "quantity": 30.8,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.79742080000017,
+      "entry_equity": 9248.910181770556,
+      "entry_fee": 1.7239867814400003,
+      "funding_cashflow": -0.3086776,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\SOLUSDT_1787616000000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.1,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0028689799566375,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 98.52014700000001,
+      "exit_time_ms": 1787657280000,
+      "exit_reason": "stop",
+      "exit_fee": 1.6689312901800002,
+      "gross_pnl": -100.10089319999993,
+      "net_pnl": -103.80248887161993,
+      "net_r": -1.040131979759739,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1787657220000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "SOLUSDT:1787616000000:0x1.86b851eb851ecp+6:short",
+      "symbol": "SOLUSDT",
+      "direction": "short",
+      "entry_time_ms": 1787711280000,
+      "quoted_entry": 97.43,
+      "entry": 97.420257,
+      "stop": 103.22,
+      "target": 80.02,
+      "quantity": 17.2,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.75557959999986,
+      "entry_equity": 9070.739680542481,
+      "entry_fee": 0.9215956312200001,
+      "funding_cashflow": 0.366237939512,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\SOLUSDT_1787702400000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.1,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0001772492332908,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 103.230322,
+      "exit_time_ms": 1787818200000,
+      "exit_reason": "stop",
+      "exit_fee": 0.9765588461200001,
+      "gross_pnl": -99.93311799999991,
+      "net_pnl": -101.4650345378279,
+      "net_r": -1.01713643431959,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1787818140000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BNBUSDT:1787788800000:0x1.595999999999ap+9:short",
+      "symbol": "BNBUSDT",
+      "direction": "short",
+      "entry_time_ms": 1787933880000,
+      "quoted_entry": 690.7,
+      "entry": 690.63093,
+      "stop": 694.5,
+      "target": 679.0,
+      "quantity": 25.84,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.97676879999909,
+      "entry_equity": 8969.274646004655,
+      "entry_fee": 9.815246777160002,
+      "funding_cashflow": 0.0,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BNBUSDT_1787875200000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.006130672228763,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 694.56945,
+      "exit_time_ms": 1787937240000,
+      "exit_reason": "stop",
+      "exit_fee": 9.871221023399999,
+      "gross_pnl": -101.77135679999809,
+      "net_pnl": -121.45782460055808,
+      "net_r": -1.2148604726717191,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1787937180000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "XRPUSDT:1788048000000:0x1.5902de00d1b71p+0:long",
+      "symbol": "XRPUSDT",
+      "direction": "long",
+      "entry_time_ms": 1788138780000,
+      "quoted_entry": 1.3509,
+      "entry": 1.3510350899999999,
+      "stop": 1.3329,
+      "target": 1.4055,
+      "quantity": 5514.1,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.9986997689995,
+      "entry_equity": 8931.616021719212,
+      "entry_fee": 4.09735842437295,
+      "funding_cashflow": -1.2770190099678,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\XRPUSDT_1788134400000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.1,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0032886520000925,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 1.33276671,
+      "exit_time_ms": 1788313260000,
+      "exit_reason": "stop",
+      "exit_fee": 4.041954903586051,
+      "gross_pnl": -100.73367415799925,
+      "net_pnl": -110.15000649592605,
+      "net_r": -1.1015143871907978,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1788313200000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BNBUSDT:1787961600000:0x1.595999999999ap+9:short",
+      "symbol": "BNBUSDT",
+      "direction": "short",
+      "entry_time_ms": 1788132240000,
+      "quoted_entry": 689.1,
+      "entry": 689.0310900000001,
+      "stop": 695.1,
+      "target": 670.8,
+      "quantity": 16.47,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.95494769999934,
+      "entry_equity": 8847.816821404096,
+      "entry_fee": 6.241588128765001,
+      "funding_cashflow": 3.876228644436,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BNBUSDT_1788048000000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.004013900354467,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 695.1695100000001,
+      "exit_time_ms": 1788415020000,
+      "exit_reason": "stop",
+      "exit_fee": 6.297193006335,
+      "gross_pnl": -101.09977739999994,
+      "net_pnl": -109.76232989066395,
+      "net_r": -1.098118026334225,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1788414960000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BNBUSDT:1788480000000:0x1.668cccccccccdp+9:long",
+      "symbol": "BNBUSDT",
+      "direction": "long",
+      "entry_time_ms": 1788570180000,
+      "quoted_entry": 719.2,
+      "entry": 719.27192,
+      "stop": 707.7,
+      "target": 754.0,
+      "quantity": 8.64,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.9813887999998,
+      "entry_equity": 8627.904485017503,
+      "entry_fee": 3.4179801638400007,
+      "funding_cashflow": -0.6375456,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BNBUSDT_1788566400000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.001064646143427,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 753.9246,
+      "exit_time_ms": 1788606720000,
+      "exit_reason": "target",
+      "exit_fee": 3.5826496992000005,
+      "gross_pnl": 299.3991552000003,
+      "net_pnl": 291.7609797369603,
+      "net_r": 2.918152900642253,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1788606660000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BNBUSDT:1788652800000:0x1.744cccccccccdp+9:long",
+      "symbol": "BNBUSDT",
+      "direction": "long",
+      "entry_time_ms": 1788743760000,
+      "quoted_entry": 746.5,
+      "entry": 746.57465,
+      "stop": 739.7,
+      "target": 767.2,
+      "quantity": 14.54,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.95741099999962,
+      "entry_equity": 8919.665464754464,
+      "entry_fee": 5.970357476049999,
+      "funding_cashflow": 0.0,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BNBUSDT_1788739200000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0002036467311215,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 739.62603,
+      "exit_time_ms": 1788766920000,
+      "exit_reason": "stop",
+      "exit_fee": 5.91478936191,
+      "gross_pnl": -101.03293480000008,
+      "net_pnl": -112.91808163796007,
+      "net_r": -1.1296619280981628,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1788766860000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BNBUSDT:1788825600000:0x1.744cccccccccdp+9:long",
+      "symbol": "BNBUSDT",
+      "direction": "long",
+      "entry_time_ms": 1788961380000,
+      "quoted_entry": 746.2,
+      "entry": 746.27462,
+      "stop": 732.1,
+      "target": 788.8,
+      "quantity": 7.05,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.93107100000003,
+      "entry_equity": 8806.747383116504,
+      "entry_fee": 2.8936798390500003,
+      "funding_cashflow": 0.431045762445,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BNBUSDT_1788912000000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0001072339152595,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 732.02679,
+      "exit_time_ms": 1788985800000,
+      "exit_reason": "stop",
+      "exit_fee": 2.838433878225,
+      "gross_pnl": -100.44720150000015,
+      "net_pnl": -105.74826945483015,
+      "net_r": -1.058212109573309,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1788985740000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BNBUSDT:1788998400000:0x1.6673333333333p+9:short",
+      "symbol": "BNBUSDT",
+      "direction": "short",
+      "entry_time_ms": 1789084800000,
+      "quoted_entry": 708.2,
+      "entry": 708.12918,
+      "stop": 712.5,
+      "target": 695.0,
+      "quantity": 22.87,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.96065339999956,
+      "entry_equity": 8700.999113661675,
+      "entry_fee": 8.907202890630002,
+      "funding_cashflow": 0.0,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BNBUSDT_1789084800000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.003825369152717,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 712.57125,
+      "exit_time_ms": 1789088100000,
+      "exit_reason": "stop",
+      "exit_fee": 8.963077468125,
+      "gross_pnl": -101.59014089999873,
+      "net_pnl": -119.46042125875374,
+      "net_r": -1.1950744337446906,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1789088040000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "ETHUSDT:1789689600000:0x1.479851eb851ecp+11:short",
+      "symbol": "ETHUSDT",
+      "direction": "short",
+      "entry_time_ms": 1789777020000,
+      "quoted_entry": 2613.49,
+      "entry": 2613.228651,
+      "stop": 2645.94,
+      "target": 2515.09,
+      "quantity": 3.05,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.76961445000046,
+      "entry_equity": 8786.008487072304,
+      "entry_fee": 4.3836910620525,
+      "funding_cashflow": 0.8011099500000001,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\ETHUSDT_1789776000000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0001407462590213,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 2646.204594,
+      "exit_time_ms": 1789806060000,
+      "exit_reason": "stop",
+      "exit_fee": 4.439008206435,
+      "gross_pnl": -100.57662614999974,
+      "net_pnl": -108.59821546848725,
+      "net_r": -1.08848987807717,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1789806000000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "XRPUSDT:1789516800000:0x1.4b367a0f9096cp+0:long",
+      "symbol": "XRPUSDT",
+      "direction": "long",
+      "entry_time_ms": 1789604940000,
+      "quoted_entry": 1.2969,
+      "entry": 1.29702969,
+      "stop": 1.2457,
+      "target": 1.4511,
+      "quantity": 1948.1,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.99536908899996,
+      "entry_equity": 8581.53869240292,
+      "entry_fee": 1.38970894649895,
+      "funding_cashflow": -1.0507688761185001,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\XRPUSDT_1789603200000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.1,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.001582709733881,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 1.45095489,
+      "exit_time_ms": 1789827540000,
+      "exit_reason": "target",
+      "exit_fee": 1.55463287166495,
+      "gross_pnl": 299.86168211999995,
+      "net_pnl": 295.8665714257175,
+      "net_r": 2.958802733778443,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1789827480000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BTCUSDT:1789862400000:0x1.3f7b000000000p+16:long",
+      "symbol": "BTCUSDT",
+      "direction": "long",
+      "entry_time_ms": 1789971900000,
+      "quoted_entry": 81797.6,
+      "entry": 81805.77976,
+      "stop": 80819.9,
+      "target": 84763.5,
+      "quantity": 0.101,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.5738557600011,
+      "entry_equity": 8768.807048360153,
+      "entry_fee": 4.544311065668001,
+      "funding_cashflow": -0.8252184800000001,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BTCUSDT_1789948800000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.001,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.000082119547685,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 84755.02365,
+      "exit_time_ms": 1789983240000,
+      "exit_reason": "target",
+      "exit_fee": 4.708141563757501,
+      "gross_pnl": 297.8736328899998,
+      "net_pnl": 287.79596178057426,
+      "net_r": 2.8902763640511964,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1789983180000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BNBUSDT:1790035200000:0x1.868cccccccccdp+9:long",
+      "symbol": "BNBUSDT",
+      "direction": "long",
+      "entry_time_ms": 1790156640000,
+      "quoted_entry": 783.4,
+      "entry": 783.47834,
+      "stop": 778.3,
+      "target": 799.1,
+      "quantity": 19.31,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.99374540000093,
+      "entry_equity": 9098.314378135066,
+      "entry_fee": 8.32093170997,
+      "funding_cashflow": 0.0,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BNBUSDT_1790121600000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0167312304715166,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 778.22217,
+      "exit_time_ms": 1790165040000,
+      "exit_reason": "stop",
+      "exit_fee": 8.265108556485,
+      "gross_pnl": -101.49664269999994,
+      "net_pnl": -118.08268296645494,
+      "net_r": -1.1809006902791126,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1790164980000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "ETHUSDT:1789862400000:0x1.4ee0000000000p+11:long",
+      "symbol": "ETHUSDT",
+      "direction": "long",
+      "entry_time_ms": 1789984800000,
+      "quoted_entry": 2719.94,
+      "entry": 2720.2119940000002,
+      "stop": 2690.88,
+      "target": 2808.21,
+      "quantity": 3.4,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.72877960000041,
+      "entry_equity": 9056.603010140727,
+      "entry_fee": 5.0867964287800005,
+      "funding_cashflow": -3.4810559768799996,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\ETHUSDT_1789948800000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.000069003150602,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 2690.610912,
+      "exit_time_ms": 1790172660000,
+      "exit_reason": "stop",
+      "exit_fee": 5.03144240544,
+      "gross_pnl": -100.64367880000044,
+      "net_pnl": -114.24297361110045,
+      "net_r": -1.1455366652366012,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1790172600000,
+      "exact_exit_time_known": false
+    },
+    {
+      "signal_id": "BNBUSDT:1790208000000:0x1.868cccccccccdp+9:short",
+      "symbol": "BNBUSDT",
+      "direction": "short",
+      "entry_time_ms": 1790295000000,
+      "quoted_entry": 778.9,
+      "entry": 778.82211,
+      "stop": 785.6,
+      "target": 758.4,
+      "quantity": 14.75,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.97387750000104,
+      "entry_equity": 8824.277353563171,
+      "entry_fee": 6.318194367375001,
+      "funding_cashflow": -0.6662106171249998,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\BNBUSDT_1790294400000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.01,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0130483085443647,
+      "size_reduced_by_gross_cap": false,
+      "status": "closed",
+      "exit": 758.47584,
+      "exit_time_ms": 1790586240000,
+      "exit_reason": "target",
+      "exit_fee": 6.153135251999999,
+      "gross_pnl": 300.10748250000006,
+      "net_pnl": 286.96994226350006,
+      "net_r": 2.8704492557418018,
+      "ambiguous_stop_and_target": false,
+      "exit_interval_start_ms": 1790586180000,
+      "exact_exit_time_known": false
+    }
+  ],
+  "open_positions": [
+    {
+      "signal_id": "SOLUSDT:1790467200000:0x1.ec28f5c28f5c3p+6:short",
+      "symbol": "SOLUSDT",
+      "direction": "short",
+      "entry_time_ms": 1790554860000,
+      "quoted_entry": 122.68,
+      "entry": 122.66773200000002,
+      "stop": 125.0,
+      "target": 115.67,
+      "quantity": 42.8,
+      "requested_risk_money": 100.0,
+      "initial_price_risk_money": 99.82107039999934,
+      "entry_equity": 8752.105558310172,
+      "entry_fee": 2.8875984112800004,
+      "funding_cashflow": 1.17679089204,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\levels\\SOLUSDT_1790553600000.json",
+        "knowledge_bot/scenario_entry_execution.py",
+        "knowledge_bot/scenario_prior_atr_chop.py",
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\author_request.json"
+      ],
+      "instrument_constraints_applied": true,
+      "quantity_step": 0.1,
+      "quantity_rounding_reduced_risk": true,
+      "actual_target_r": 3.0003978959536632,
+      "size_reduced_by_gross_cap": false,
+      "status": "open",
+      "mark": 118.07,
+      "mark_time_ms": 1790812800000,
+      "gross_unrealized_pnl": 196.78292960000093,
+      "marked_net_pnl": 195.07212208076092,
+      "future_exit_fee_excluded": true
+    }
+  ],
+  "rejected_signals": [
+    {
+      "signal_id": "ETHUSDT:1785456000000:0x1.d93f5c28f5c29p+10:short",
+      "symbol": "ETHUSDT",
+      "observed_at_ms": 1785542400000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 40.38,
+      "available_quantity": 16.083895371020905
+    },
+    {
+      "signal_id": "BNBUSDT:1785715200000:0x1.285999999999ap+9:short",
+      "symbol": "BNBUSDT",
+      "observed_at_ms": 1785807660000,
+      "reason": "position_already_open_for_symbol"
+    },
+    {
+      "signal_id": "ETHUSDT:1785801600000:0x1.d93f5c28f5c29p+10:long",
+      "symbol": "ETHUSDT",
+      "observed_at_ms": 1785956400000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 22.41,
+      "available_quantity": 10.369081301504009
+    },
+    {
+      "signal_id": "ETHUSDT:1785888000000:0x1.d93f5c28f5c29p+10:long",
+      "symbol": "ETHUSDT",
+      "observed_at_ms": 1785974400000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 19.0,
+      "available_quantity": 10.302618770050588
+    },
+    {
+      "signal_id": "ETHUSDT:1785974400000:0x1.d93f5c28f5c29p+10:long",
+      "symbol": "ETHUSDT",
+      "observed_at_ms": 1786074240000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 13.45,
+      "available_quantity": 10.358097587271244
+    },
+    {
+      "signal_id": "SOLUSDT:1786233600000:0x1.32ae147ae147bp+6:long",
+      "symbol": "SOLUSDT",
+      "observed_at_ms": 1786345200000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 532.7,
+      "available_quantity": 145.58965313459544
+    },
+    {
+      "signal_id": "ETHUSDT:1786320000000:0x1.d93f5c28f5c29p+10:short",
+      "symbol": "ETHUSDT",
+      "observed_at_ms": 1786406400000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 29.69,
+      "available_quantity": 16.065001236424074
+    },
+    {
+      "signal_id": "XRPUSDT:1786406400000:0x1.02d77318fc505p+0:short",
+      "symbol": "XRPUSDT",
+      "observed_at_ms": 1786551660000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 47595.0,
+      "available_quantity": 28659.617478440377
+    },
+    {
+      "signal_id": "ETHUSDT:1786492800000:0x1.d93f5c28f5c29p+10:long",
+      "symbol": "ETHUSDT",
+      "observed_at_ms": 1786608000000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 158.86,
+      "available_quantity": 11.211214787700317
+    },
+    {
+      "signal_id": "BTCUSDT:1787097600000:0x1.085f000000000p+16:long",
+      "symbol": "BTCUSDT",
+      "observed_at_ms": 1787184000000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 0.552,
+      "available_quantity": 0.4133458581272795
+    },
+    {
+      "signal_id": "BNBUSDT:1787184000000:0x1.3cb3333333333p+9:long",
+      "symbol": "BNBUSDT",
+      "observed_at_ms": 1787270400000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 79.02,
+      "available_quantity": 43.17757170456719
+    },
+    {
+      "signal_id": "XRPUSDT:1787184000000:0x1.29fbe76c8b439p+0:long",
+      "symbol": "XRPUSDT",
+      "observed_at_ms": 1787270400000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 7560.4,
+      "available_quantity": 7093.626987011131
+    },
+    {
+      "signal_id": "BNBUSDT:1787270400000:0x1.481999999999ap+9:long",
+      "symbol": "BNBUSDT",
+      "observed_at_ms": 1787356800000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 78.82,
+      "available_quantity": 42.338794702655086
+    },
+    {
+      "signal_id": "BTCUSDT:1787270400000:0x1.2494000000000p+16:long",
+      "symbol": "BTCUSDT",
+      "observed_at_ms": 1787356800000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 0.425,
+      "available_quantity": 0.37144273486861484
+    },
+    {
+      "signal_id": "SOLUSDT:1787443200000:0x1.83ae147ae147bp+6:long",
+      "symbol": "SOLUSDT",
+      "observed_at_ms": 1787612400000,
+      "reason": "position_already_open_for_symbol"
+    },
+    {
+      "signal_id": "SOLUSDT:1787788800000:0x1.9ee147ae147aep+6:long",
+      "symbol": "SOLUSDT",
+      "observed_at_ms": 1787875200000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 302.1,
+      "available_quantity": 246.19959091199084
+    },
+    {
+      "signal_id": "BNBUSDT:1787875200000:0x1.595999999999ap+9:short",
+      "symbol": "BNBUSDT",
+      "observed_at_ms": 1787976000000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 42.21,
+      "available_quantity": 38.505517199830386
+    },
+    {
+      "signal_id": "BNBUSDT:1788307200000:0x1.668cccccccccdp+9:long",
+      "symbol": "BNBUSDT",
+      "observed_at_ms": 1788452700000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 85.33,
+      "available_quantity": 35.91954142224715
+    },
+    {
+      "signal_id": "BNBUSDT:1788393600000:0x1.668cccccccccdp+9:long",
+      "symbol": "BNBUSDT",
+      "observed_at_ms": 1788480000000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 53.4,
+      "available_quantity": 35.64201737152338
+    },
+    {
+      "signal_id": "BNBUSDT:1788480000000:0x1.6c4cccccccccdp+9:short",
+      "symbol": "BNBUSDT",
+      "observed_at_ms": 1788590400000,
+      "reason": "position_already_open_for_symbol"
+    },
+    {
+      "signal_id": "BNBUSDT:1788566400000:0x1.6c4cccccccccdp+9:long",
+      "symbol": "BNBUSDT",
+      "observed_at_ms": 1788652800000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 36.01,
+      "available_quantity": 34.874527952840694
+    },
+    {
+      "signal_id": "BNBUSDT:1788739200000:0x1.744cccccccccdp+9:short",
+      "symbol": "BNBUSDT",
+      "observed_at_ms": 1788825600000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 85.18,
+      "available_quantity": 35.65282218360787
+    },
+    {
+      "signal_id": "BNBUSDT:1788998400000:0x1.6c4cccccccccdp+9:long",
+      "symbol": "BNBUSDT",
+      "observed_at_ms": 1789138920000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 85.24,
+      "available_quantity": 35.16423641425566
+    },
+    {
+      "signal_id": "XRPUSDT:1789344000000:0x1.4b367a0f9096cp+0:short",
+      "symbol": "XRPUSDT",
+      "observed_at_ms": 1789513200000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 36646.0,
+      "available_quantity": 19947.609665851454
+    },
+    {
+      "signal_id": "XRPUSDT:1789430400000:0x1.4b367a0f9096cp+0:short",
+      "symbol": "XRPUSDT",
+      "observed_at_ms": 1789520400000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 23102.1,
+      "available_quantity": 19980.18352300409
+    },
+    {
+      "signal_id": "XRPUSDT:1789603200000:0x1.4b367a0f9096cp+0:long",
+      "symbol": "XRPUSDT",
+      "observed_at_ms": 1789693800000,
+      "reason": "position_already_open_for_symbol"
+    },
+    {
+      "signal_id": "ETHUSDT:1789603200000:0x1.479851eb851ecp+11:long",
+      "symbol": "ETHUSDT",
+      "observed_at_ms": 1789765200000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 12.78,
+      "available_quantity": 8.962490528654293
+    },
+    {
+      "signal_id": "ETHUSDT:1789776000000:0x1.479851eb851ecp+11:long",
+      "symbol": "ETHUSDT",
+      "observed_at_ms": 1789862400000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 29.82,
+      "available_quantity": 9.976903456321164
+    },
+    {
+      "signal_id": "BNBUSDT:1789862400000:0x1.868cccccccccdp+9:long",
+      "symbol": "BNBUSDT",
+      "observed_at_ms": 1789988400000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 30.5,
+      "available_quantity": 22.732097797341563
+    },
+    {
+      "signal_id": "BNBUSDT:1789948800000:0x1.868cccccccccdp+9:long",
+      "symbol": "BNBUSDT",
+      "observed_at_ms": 1790035200000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 50.5,
+      "available_quantity": 22.823198684273407
+    },
+    {
+      "signal_id": "BTCUSDT:1789948800000:0x1.3f7b000000000p+16:long",
+      "symbol": "BTCUSDT",
+      "observed_at_ms": 1790035200000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 0.381,
+      "available_quantity": 0.210623445061486
+    },
+    {
+      "signal_id": "ETHUSDT:1789948800000:0x1.4ee0000000000p+11:long",
+      "symbol": "ETHUSDT",
+      "observed_at_ms": 1790035200000,
+      "reason": "position_already_open_for_symbol"
+    },
+    {
+      "signal_id": "ETHUSDT:1790035200000:0x1.4ee0000000000p+11:short",
+      "symbol": "ETHUSDT",
+      "observed_at_ms": 1790182800000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 13.28,
+      "available_quantity": 9.93487933829807
+    },
+    {
+      "signal_id": "BTCUSDT:1790035200000:0x1.4940000000000p+16:long",
+      "symbol": "BTCUSDT",
+      "observed_at_ms": 1790204400000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 0.42,
+      "available_quantity": 0.3125727553922447
+    },
+    {
+      "signal_id": "BNBUSDT:1790121600000:0x1.868cccccccccdp+9:short",
+      "symbol": "BNBUSDT",
+      "observed_at_ms": 1790208000000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 265.46,
+      "available_quantity": 34.447607374493884
+    },
+    {
+      "signal_id": "BTCUSDT:1790121600000:0x1.4940000000000p+16:short",
+      "symbol": "BTCUSDT",
+      "observed_at_ms": 1790219340000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 1.367,
+      "available_quantity": 0.31352275307499017
+    },
+    {
+      "signal_id": "ETHUSDT:1790121600000:0x1.4ee0000000000p+11:long",
+      "symbol": "ETHUSDT",
+      "observed_at_ms": 1790229600000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 77.63,
+      "available_quantity": 9.854872047479102
+    },
+    {
+      "signal_id": "BTCUSDT:1790208000000:0x1.4940000000000p+16:short",
+      "symbol": "BTCUSDT",
+      "observed_at_ms": 1790312400000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 0.96,
+      "available_quantity": 0.18147989545605384
+    },
+    {
+      "signal_id": "ETHUSDT:1790208000000:0x1.4ee0000000000p+11:long",
+      "symbol": "ETHUSDT",
+      "observed_at_ms": 1790330400000,
+      "reason": "fixed_risk_exceeds_available_gross_cap",
+      "requested_quantity": 7.07,
+      "available_quantity": 5.58021329474966
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2026-08",
+      "start_equity": 10000.0,
+      "end_equity": 8961.055523527903,
+      "cash_pnl": -1163.4676590030972,
+      "entry_fees": 131.26914952122348,
+      "exit_fees": 120.87153256761056,
+      "funding_cashflow": 8.295076244738201,
+      "closed_trades": 17,
+      "closed_trade_net_pnl": -1152.1831785959014,
+      "marked_pnl": -1038.9444764720974,
+      "unrealized_change": 124.52318253099975,
+      "profitable_closed_trades": 2,
+      "losing_closed_trades": 15,
+      "net_win_rate": 0.11764705882352941
+    },
+    {
+      "month": "2026-09",
+      "start_equity": 8961.055523527903,
+      "end_equity": 9306.319417907433,
+      "cash_pnl": 273.0041473105314,
+      "entry_fees": 54.12045236119446,
+      "exit_fees": 61.789567173163505,
+      "funding_cashflow": -0.7071094571125006,
+      "closed_trades": 12,
+      "closed_trade_net_pnl": 263.4304744225755,
+      "marked_pnl": 345.26389437953003,
+      "unrealized_change": 72.25974706899865,
+      "profitable_closed_trades": 4,
+      "losing_closed_trades": 8,
+      "net_win_rate": 0.3333333333333333
+    }
+  ],
+  "cash_events": [
+    {
+      "observed_at_ms": 1785771600000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "cash_change": -5.65966550996,
+      "balance": 9994.34033449004
+    },
+    {
+      "observed_at_ms": 1785772800000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "cash_change": -1.0284064,
+      "balance": 9993.31192809004,
+      "rate": 0.0001,
+      "price": 592.4,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1785772800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1785801600000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "cash_change": -1.02292064,
+      "balance": 9992.28900745004,
+      "rate": 0.0001,
+      "price": 589.24,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1785801600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1785830400000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "cash_change": -1.0249344,
+      "balance": 9991.264073050039,
+      "rate": 0.0001,
+      "price": 590.4,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1785830400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1785859200000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "cash_change": -1.0296216,
+      "balance": 9990.234451450038,
+      "rate": 0.0001,
+      "price": 593.1,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1785859200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1785888000000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "cash_change": -1.0292744,
+      "balance": 9989.205177050038,
+      "rate": 0.0001,
+      "price": 592.9,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1785888000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1785916800000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "cash_change": -1.041166,
+      "balance": 9988.164011050038,
+      "rate": 0.0001,
+      "price": 599.75,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1785916800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1785945600000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "cash_change": -1.0409056,
+      "balance": 9987.123105450037,
+      "rate": 0.0001,
+      "price": 599.6,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1785945600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1785974400000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "cash_change": 1.14983881012,
+      "balance": 9988.272944260158,
+      "rate": -0.00011161,
+      "price": 593.45,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1785974400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786003200000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "cash_change": 0.6484074714879999,
+      "balance": 9988.921351731646,
+      "rate": -6.277e-05,
+      "price": 595.04,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786003200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786032000000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "cash_change": 1.07316657336,
+      "balance": 9989.994518305006,
+      "rate": -0.00010437,
+      "price": 592.3,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786032000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786060800000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "cash_change": -0.5267023999999999,
+      "balance": 9989.467815905005,
+      "rate": 5.125e-05,
+      "price": 592.0,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786060800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786078020000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1785628800000:0x1.285999999999ap+9:long",
+      "cash_change": -106.60407473240103,
+      "balance": 9882.863741172605
+    },
+    {
+      "observed_at_ms": 1786258620000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1786147200000:0x1.32ae147ae147bp+6:short",
+      "cash_change": -11.435776308000001,
+      "balance": 9871.427964864604
+    },
+    {
+      "observed_at_ms": 1786262400000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1786147200000:0x1.32ae147ae147bp+6:short",
+      "cash_change": 2.076176,
+      "balance": 9873.504140864605,
+      "rate": 0.0001,
+      "price": 76.33,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786262400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786281480000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1786147200000:0x1.32ae147ae147bp+6:short",
+      "cash_change": -113.58059707760032,
+      "balance": 9759.923543787005
+    },
+    {
+      "observed_at_ms": 1786285980000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786147200000:0x1.310cccccccccdp+9:short",
+      "cash_change": -10.26516778056,
+      "balance": 9749.658376006444
+    },
+    {
+      "observed_at_ms": 1786291200000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786147200000:0x1.310cccccccccdp+9:short",
+      "cash_change": 1.8656610000000002,
+      "balance": 9751.524037006444,
+      "rate": 0.0001,
+      "price": 608.5,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786291200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786320000000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786147200000:0x1.310cccccccccdp+9:short",
+      "cash_change": 1.8460386000000004,
+      "balance": 9753.370075606445,
+      "rate": 0.0001,
+      "price": 602.1,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786320000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786348800000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786147200000:0x1.310cccccccccdp+9:short",
+      "cash_change": 1.5376489144799996,
+      "balance": 9754.907724520925,
+      "rate": 8.306e-05,
+      "price": 603.8,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786348800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786377600000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786147200000:0x1.310cccccccccdp+9:short",
+      "cash_change": 0.8633701473599998,
+      "balance": 9755.771094668284,
+      "rate": 4.687e-05,
+      "price": 600.8,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786377600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786380900000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786147200000:0x1.310cccccccccdp+9:short",
+      "cash_change": 289.7309311749295,
+      "balance": 10045.502025843212
+    },
+    {
+      "observed_at_ms": 1786413780000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1786320000000:0x1.02d77318fc505p+0:long",
+      "cash_change": -10.9491901545345,
+      "balance": 10034.552835688677
+    },
+    {
+      "observed_at_ms": 1786427700000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1786320000000:0x1.02d77318fc505p+0:long",
+      "cash_change": -112.87342565596161,
+      "balance": 9921.679410032715
+    },
+    {
+      "observed_at_ms": 1786500000000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786406400000:0x1.334cccccccccdp+9:long",
+      "cash_change": -12.311584035300001,
+      "balance": 9909.367825997415
+    },
+    {
+      "observed_at_ms": 1786503300000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786406400000:0x1.334cccccccccdp+9:long",
+      "cash_change": -114.46208834039653,
+      "balance": 9794.905737657018
+    },
+    {
+      "observed_at_ms": 1786508400000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1786406400000:0x1.d93f5c28f5c29p+10:short",
+      "cash_change": -10.496951779842002,
+      "balance": 9784.408785877176
+    },
+    {
+      "observed_at_ms": 1786521600000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1786406400000:0x1.d93f5c28f5c29p+10:short",
+      "cash_change": 1.332900608508,
+      "balance": 9785.741686485684,
+      "rate": 6.972e-05,
+      "price": 1890.99,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786521600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\ETHUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786526700000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1786406400000:0x1.d93f5c28f5c29p+10:short",
+      "cash_change": -112.44725544384218,
+      "balance": 9673.294431041842
+    },
+    {
+      "observed_at_ms": 1786597500000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": -4.23279907776,
+      "balance": 9669.061631964083
+    },
+    {
+      "observed_at_ms": 1786608000000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": 0.333321756384,
+      "balance": 9669.394953720466,
+      "rate": 4.327e-05,
+      "price": 613.32,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786608000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786636800000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": -0.6438233894400001,
+      "balance": 9668.751130331026,
+      "rate": -8.442e-05,
+      "price": 607.2,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786636800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786665600000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": 0.710784355416,
+      "balance": 9669.461914686442,
+      "rate": 9.271e-05,
+      "price": 610.41,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786665600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786694400000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": 0.026688116,
+      "balance": 9669.488602802443,
+      "rate": 3.5e-06,
+      "price": 607.1,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786694400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786723200000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": -0.31724623247999995,
+      "balance": 9669.171356569963,
+      "rate": -4.166e-05,
+      "price": 606.3,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786723200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786752000000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": 0.7635224,
+      "balance": 9669.934878969963,
+      "rate": 0.0001,
+      "price": 607.9,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786752000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786780800000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": 0.7678932800000001,
+      "balance": 9670.702772249964,
+      "rate": 0.0001,
+      "price": 611.38,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786780800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786809600000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": 0.7680440000000001,
+      "balance": 9671.470816249965,
+      "rate": 0.0001,
+      "price": 611.5,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786809600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786838400000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": 0.171603198,
+      "balance": 9671.642419447964,
+      "rate": 2.249e-05,
+      "price": 607.5,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786838400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786867200000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": -0.09579235679999999,
+      "balance": 9671.546627091164,
+      "rate": -1.26e-05,
+      "price": 605.3,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786867200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786896000000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": 0.5272809204000001,
+      "balance": 9672.073908011564,
+      "rate": 6.915e-05,
+      "price": 607.1,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786896000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786924800000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": -0.225988816912,
+      "balance": 9671.847919194652,
+      "rate": -2.986e-05,
+      "price": 602.57,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786924800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786953600000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": -1.0004176150400002,
+      "balance": 9670.847501579612,
+      "rate": -0.00013172,
+      "price": 604.7,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786953600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1786982400000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": 0.00236302584,
+      "balance": 9670.849864605452,
+      "rate": 3.1e-07,
+      "price": 606.9,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1786982400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787011200000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": -0.034070758400000005,
+      "balance": 9670.815793847052,
+      "rate": -4.48e-06,
+      "price": 605.5,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787011200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787040000000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": 0.05983207200000001,
+      "balance": 9670.875625919052,
+      "rate": 7.9e-06,
+      "price": 603.0,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787040000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787068800000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": -0.501764621,
+      "balance": 9670.373861298052,
+      "rate": -6.625e-05,
+      "price": 603.01,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787068800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787097600000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": 0.7582472000000001,
+      "balance": 9671.132108498052,
+      "rate": 0.0001,
+      "price": 603.7,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787097600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787126400000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": 0.75564728,
+      "balance": 9671.887755778052,
+      "rate": 0.0001,
+      "price": 601.63,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787126400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787155200000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": 0.7740602400000001,
+      "balance": 9672.661816018053,
+      "rate": 0.0001,
+      "price": 616.29,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787155200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787172660000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1786492800000:0x1.334cccccccccdp+9:short",
+      "cash_change": -105.06150037956064,
+      "balance": 9567.600315638492
+    },
+    {
+      "observed_at_ms": 1787184000000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787097600000:0x1.3b66666666666p+6:long",
+      "cash_change": -13.472306245915,
+      "balance": 9554.128009392578
+    },
+    {
+      "observed_at_ms": 1787187240000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787097600000:0x1.3b66666666666p+6:long",
+      "cash_change": -115.85074311911843,
+      "balance": 9438.277266273459
+    },
+    {
+      "observed_at_ms": 1787270400000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "BTCUSDT",
+      "signal_id": "BTCUSDT:1787184000000:0x1.187d333333333p+16:long",
+      "cash_change": -10.599541808196003,
+      "balance": 9427.677724465262
+    },
+    {
+      "observed_at_ms": 1787275020000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "BTCUSDT",
+      "signal_id": "BTCUSDT:1787184000000:0x1.187d333333333p+16:long",
+      "cash_change": 286.8142509885821,
+      "balance": 9714.491975453844
+    },
+    {
+      "observed_at_ms": 1787356800000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1787270400000:0x1.4b367a0f9096cp+0:long",
+      "cash_change": -4.113231345006301,
+      "balance": 9710.378744108837
+    },
+    {
+      "observed_at_ms": 1787357220000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1787270400000:0x1.4b367a0f9096cp+0:long",
+      "cash_change": -104.79565125486289,
+      "balance": 9605.583092853974
+    },
+    {
+      "observed_at_ms": 1787445960000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787356800000:0x1.83ae147ae147bp+6:short",
+      "cash_change": -0.8664702443100001,
+      "balance": 9604.716622609665
+    },
+    {
+      "observed_at_ms": 1787457840000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787356800000:0x1.571999999999ap+9:long",
+      "cash_change": -5.590339328035001,
+      "balance": 9599.12628328163
+    },
+    {
+      "observed_at_ms": 1787460540000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787356800000:0x1.571999999999ap+9:long",
+      "cash_change": -106.51655086471001,
+      "balance": 9492.60973241692
+    },
+    {
+      "observed_at_ms": 1787472000000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787356800000:0x1.83ae147ae147bp+6:short",
+      "cash_change": 0.15072447,
+      "balance": 9492.760456886921,
+      "rate": 0.0001,
+      "price": 92.469,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787472000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787500800000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787356800000:0x1.83ae147ae147bp+6:short",
+      "cash_change": 0.15541561,
+      "balance": 9492.91587249692,
+      "rate": 0.0001,
+      "price": 95.347,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787500800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787529600000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787356800000:0x1.83ae147ae147bp+6:short",
+      "cash_change": 0.1555346,
+      "balance": 9493.07140709692,
+      "rate": 0.0001,
+      "price": 95.42,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787529600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787529600000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1787443200000:0x1.7e90ff9724745p+0:long",
+      "cash_change": -7.115723102660151,
+      "balance": 9485.95568399426
+    },
+    {
+      "observed_at_ms": 1787530620000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1787443200000:0x1.7e90ff9724745p+0:long",
+      "cash_change": -108.34298386114514,
+      "balance": 9377.612700133115
+    },
+    {
+      "observed_at_ms": 1787558400000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787356800000:0x1.83ae147ae147bp+6:short",
+      "cash_change": 0.15336670000000002,
+      "balance": 9377.766066833115,
+      "rate": 0.0001,
+      "price": 94.09,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787558400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787587200000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787356800000:0x1.83ae147ae147bp+6:short",
+      "cash_change": 0.15722654,
+      "balance": 9377.923293373115,
+      "rate": 0.0001,
+      "price": 96.458,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787587200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787616000000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787356800000:0x1.83ae147ae147bp+6:short",
+      "cash_change": 0.16132110000000002,
+      "balance": 9378.084614473115,
+      "rate": 0.0001,
+      "price": 98.97,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787616000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787618160000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1787529600000:0x1.7e90ff9724745p+0:short",
+      "cash_change": -1.36062705818655,
+      "balance": 9376.723987414929
+    },
+    {
+      "observed_at_ms": 1787618880000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787356800000:0x1.83ae147ae147bp+6:short",
+      "cash_change": -100.51328416537487,
+      "balance": 9276.210703249555
+    },
+    {
+      "observed_at_ms": 1787619600000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787529600000:0x1.86b851eb851ecp+6:long",
+      "cash_change": -1.7239867814400003,
+      "balance": 9274.486716468115
+    },
+    {
+      "observed_at_ms": 1787625360000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1787529600000:0x1.7e90ff9724745p+0:short",
+      "cash_change": -101.66853383545197,
+      "balance": 9172.818182632662
+    },
+    {
+      "observed_at_ms": 1787644800000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787529600000:0x1.86b851eb851ecp+6:long",
+      "cash_change": -0.3086776,
+      "balance": 9172.509505032662,
+      "rate": 0.0001,
+      "price": 100.22,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787644800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787657280000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787529600000:0x1.86b851eb851ecp+6:long",
+      "cash_change": -101.76982449017993,
+      "balance": 9070.739680542481
+    },
+    {
+      "observed_at_ms": 1787711280000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787616000000:0x1.86b851eb851ecp+6:short",
+      "cash_change": -0.9215956312200001,
+      "balance": 9069.818084911261
+    },
+    {
+      "observed_at_ms": 1787731200000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787616000000:0x1.86b851eb851ecp+6:short",
+      "cash_change": -0.004899331247999999,
+      "balance": 9069.813185580013,
+      "rate": -2.94e-06,
+      "price": 96.886,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787731200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787760000000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787616000000:0x1.86b851eb851ecp+6:short",
+      "cash_change": 0.020566870759999998,
+      "balance": 9069.833752450773,
+      "rate": 1.247e-05,
+      "price": 95.89,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787760000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787788800000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787616000000:0x1.86b851eb851ecp+6:short",
+      "cash_change": 0.17552600000000002,
+      "balance": 9070.009278450774,
+      "rate": 0.0001,
+      "price": 102.05,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787788800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787817600000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787616000000:0x1.86b851eb851ecp+6:short",
+      "cash_change": 0.17504440000000002,
+      "balance": 9070.184322850775,
+      "rate": 0.0001,
+      "price": 101.77,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1787817600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1787818200000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1787616000000:0x1.86b851eb851ecp+6:short",
+      "cash_change": -100.90967684611991,
+      "balance": 8969.274646004655
+    },
+    {
+      "observed_at_ms": 1787933880000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787788800000:0x1.595999999999ap+9:short",
+      "cash_change": -9.815246777160002,
+      "balance": 8959.459399227495
+    },
+    {
+      "observed_at_ms": 1787937240000,
+      "economic_interval_month": "2026-08",
+      "kind": "exit",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787788800000:0x1.595999999999ap+9:short",
+      "cash_change": -111.64257782339809,
+      "balance": 8847.816821404096
+    },
+    {
+      "observed_at_ms": 1788132240000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787961600000:0x1.595999999999ap+9:short",
+      "cash_change": -6.241588128765001,
+      "balance": 8841.57523327533
+    },
+    {
+      "observed_at_ms": 1788134400000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787961600000:0x1.595999999999ap+9:short",
+      "cash_change": -1.05626385612,
+      "balance": 8840.51896941921,
+      "rate": -9.372e-05,
+      "price": 684.3,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788134400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788138780000,
+      "economic_interval_month": "2026-08",
+      "kind": "entry_fee",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1788048000000:0x1.5902de00d1b71p+0:long",
+      "cash_change": -4.09735842437295,
+      "balance": 8836.421610994837
+    },
+    {
+      "observed_at_ms": 1788163200000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787961600000:0x1.595999999999ap+9:short",
+      "cash_change": -0.06149028383999999,
+      "balance": 8836.360120710997,
+      "rate": -5.44e-06,
+      "price": 686.3,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788163200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788163200000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1788048000000:0x1.5902de00d1b71p+0:long",
+      "cash_change": -0.16386537703200002,
+      "balance": 8836.196255333965,
+      "rate": 2.166e-05,
+      "price": 1.372,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788163200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788192000000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787961600000:0x1.595999999999ap+9:short",
+      "cash_change": -0.18910149413399996,
+      "balance": 8836.007153839832,
+      "rate": -1.666e-05,
+      "price": 689.17,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788192000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788192000000,
+      "economic_interval_month": "2026-08",
+      "kind": "funding_estimate",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1788048000000:0x1.5902de00d1b71p+0:long",
+      "cash_change": 0.5251871570682001,
+      "balance": 8836.5323409969,
+      "rate": -6.941e-05,
+      "price": 1.3722,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788192000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788220800000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787961600000:0x1.595999999999ap+9:short",
+      "cash_change": 0.674102517462,
+      "balance": 8837.206443514362,
+      "rate": 5.923e-05,
+      "price": 691.02,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788220800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788220800000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1788048000000:0x1.5902de00d1b71p+0:long",
+      "cash_change": -0.4173649639936,
+      "balance": 8836.789078550368,
+      "rate": 5.488e-05,
+      "price": 1.3792,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788220800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788249600000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787961600000:0x1.595999999999ap+9:short",
+      "cash_change": 0.7668518500439999,
+      "balance": 8837.555930400411,
+      "rate": 6.748e-05,
+      "price": 689.99,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788249600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788249600000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1788048000000:0x1.5902de00d1b71p+0:long",
+      "cash_change": -0.7606149540000001,
+      "balance": 8836.79531544641,
+      "rate": 0.0001,
+      "price": 1.3794,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788249600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788278400000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787961600000:0x1.595999999999ap+9:short",
+      "cash_change": -0.5394356843399999,
+      "balance": 8836.25587976207,
+      "rate": -4.772e-05,
+      "price": 686.35,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788278400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788278400000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1788048000000:0x1.5902de00d1b71p+0:long",
+      "cash_change": 0.05209496704720001,
+      "balance": 8836.307974729118,
+      "rate": -6.86e-06,
+      "price": 1.3772,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788278400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788307200000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787961600000:0x1.595999999999ap+9:short",
+      "cash_change": 0.9530201129400001,
+      "balance": 8837.260994842058,
+      "rate": 8.477e-05,
+      "price": 682.6,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788307200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788307200000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1788048000000:0x1.5902de00d1b71p+0:long",
+      "cash_change": -0.5124558390576001,
+      "balance": 8836.748539003,
+      "rate": 6.878e-05,
+      "price": 1.3512,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788307200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788313260000,
+      "economic_interval_month": "2026-09",
+      "kind": "exit",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1788048000000:0x1.5902de00d1b71p+0:long",
+      "cash_change": -104.77562906158529,
+      "balance": 8731.972909941414
+    },
+    {
+      "observed_at_ms": 1788336000000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787961600000:0x1.595999999999ap+9:short",
+      "cash_change": 1.062767582424,
+      "balance": 8733.035677523838,
+      "rate": 9.388e-05,
+      "price": 687.34,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788336000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788364800000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787961600000:0x1.595999999999ap+9:short",
+      "cash_change": 1.1319830999999998,
+      "balance": 8734.167660623838,
+      "rate": 0.0001,
+      "price": 687.3,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788364800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788393600000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787961600000:0x1.595999999999ap+9:short",
+      "cash_change": 1.1337948,
+      "balance": 8735.301455423838,
+      "rate": 0.0001,
+      "price": 688.4,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788393600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788415020000,
+      "economic_interval_month": "2026-09",
+      "kind": "exit",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1787961600000:0x1.595999999999ap+9:short",
+      "cash_change": -107.39697040633493,
+      "balance": 8627.904485017503
+    },
+    {
+      "observed_at_ms": 1788570180000,
+      "economic_interval_month": "2026-09",
+      "kind": "entry_fee",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1788480000000:0x1.668cccccccccdp+9:long",
+      "cash_change": -3.4179801638400007,
+      "balance": 8624.486504853663
+    },
+    {
+      "observed_at_ms": 1788595200000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1788480000000:0x1.668cccccccccdp+9:long",
+      "cash_change": -0.6375456,
+      "balance": 8623.848959253663,
+      "rate": 0.0001,
+      "price": 737.9,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788595200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788606720000,
+      "economic_interval_month": "2026-09",
+      "kind": "exit",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1788480000000:0x1.668cccccccccdp+9:long",
+      "cash_change": 295.8165055008003,
+      "balance": 8919.665464754464
+    },
+    {
+      "observed_at_ms": 1788743760000,
+      "economic_interval_month": "2026-09",
+      "kind": "entry_fee",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1788652800000:0x1.744cccccccccdp+9:long",
+      "cash_change": -5.970357476049999,
+      "balance": 8913.695107278414
+    },
+    {
+      "observed_at_ms": 1788766920000,
+      "economic_interval_month": "2026-09",
+      "kind": "exit",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1788652800000:0x1.744cccccccccdp+9:long",
+      "cash_change": -106.94772416191007,
+      "balance": 8806.747383116504
+    },
+    {
+      "observed_at_ms": 1788961380000,
+      "economic_interval_month": "2026-09",
+      "kind": "entry_fee",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1788825600000:0x1.744cccccccccdp+9:long",
+      "cash_change": -2.8936798390500003,
+      "balance": 8803.853703277455
+    },
+    {
+      "observed_at_ms": 1788969600000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1788825600000:0x1.744cccccccccdp+9:long",
+      "cash_change": 0.431045762445,
+      "balance": 8804.2847490399,
+      "rate": -8.279e-05,
+      "price": 738.51,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1788969600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1788985800000,
+      "economic_interval_month": "2026-09",
+      "kind": "exit",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1788825600000:0x1.744cccccccccdp+9:long",
+      "cash_change": -103.28563537822515,
+      "balance": 8700.999113661675
+    },
+    {
+      "observed_at_ms": 1789084800000,
+      "economic_interval_month": "2026-09",
+      "kind": "entry_fee",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1788998400000:0x1.6673333333333p+9:short",
+      "cash_change": -8.907202890630002,
+      "balance": 8692.091910771045
+    },
+    {
+      "observed_at_ms": 1789088100000,
+      "economic_interval_month": "2026-09",
+      "kind": "exit",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1788998400000:0x1.6673333333333p+9:short",
+      "cash_change": -110.55321836812374,
+      "balance": 8581.53869240292
+    },
+    {
+      "observed_at_ms": 1789604940000,
+      "economic_interval_month": "2026-09",
+      "kind": "entry_fee",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1789516800000:0x1.4b367a0f9096cp+0:long",
+      "cash_change": -1.38970894649895,
+      "balance": 8580.148983456422
+    },
+    {
+      "observed_at_ms": 1789632000000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1789516800000:0x1.4b367a0f9096cp+0:long",
+      "cash_change": 0.023275450737000002,
+      "balance": 8580.17225890716,
+      "rate": -9.18e-06,
+      "price": 1.3015,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1789632000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1789660800000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1789516800000:0x1.4b367a0f9096cp+0:long",
+      "cash_change": -0.005322709861699999,
+      "balance": 8580.166936197298,
+      "rate": 2.09e-06,
+      "price": 1.3073,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1789660800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1789689600000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1789516800000:0x1.4b367a0f9096cp+0:long",
+      "cash_change": -0.06607212973900001,
+      "balance": 8580.100864067559,
+      "rate": 2.618e-05,
+      "price": 1.2955,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1789689600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1789718400000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1789516800000:0x1.4b367a0f9096cp+0:long",
+      "cash_change": -0.18614233425480003,
+      "balance": 8579.914721733305,
+      "rate": 7.194e-05,
+      "price": 1.3282,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1789718400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1789747200000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1789516800000:0x1.4b367a0f9096cp+0:long",
+      "cash_change": -0.26979236900000003,
+      "balance": 8579.644929364305,
+      "rate": 0.0001,
+      "price": 1.3849,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1789747200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1789776000000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1789516800000:0x1.4b367a0f9096cp+0:long",
+      "cash_change": -0.27201320300000004,
+      "balance": 8579.372916161305,
+      "rate": 0.0001,
+      "price": 1.3963,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1789776000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1789777020000,
+      "economic_interval_month": "2026-09",
+      "kind": "entry_fee",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1789689600000:0x1.479851eb851ecp+11:short",
+      "cash_change": -4.3836910620525,
+      "balance": 8574.989225099253
+    },
+    {
+      "observed_at_ms": 1789804800000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1789689600000:0x1.479851eb851ecp+11:short",
+      "cash_change": 0.8011099500000001,
+      "balance": 8575.790335049252,
+      "rate": 0.0001,
+      "price": 2626.59,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1789804800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\ETHUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1789804800000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1789516800000:0x1.4b367a0f9096cp+0:long",
+      "cash_change": -0.27470158100000003,
+      "balance": 8575.515633468252,
+      "rate": 0.0001,
+      "price": 1.4101,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1789804800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1789806060000,
+      "economic_interval_month": "2026-09",
+      "kind": "exit",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1789689600000:0x1.479851eb851ecp+11:short",
+      "cash_change": -105.01563435643475,
+      "balance": 8470.499999111818
+    },
+    {
+      "observed_at_ms": 1789827540000,
+      "economic_interval_month": "2026-09",
+      "kind": "exit",
+      "symbol": "XRPUSDT",
+      "signal_id": "XRPUSDT:1789516800000:0x1.4b367a0f9096cp+0:long",
+      "cash_change": 298.307049248335,
+      "balance": 8768.807048360153
+    },
+    {
+      "observed_at_ms": 1789971900000,
+      "economic_interval_month": "2026-09",
+      "kind": "entry_fee",
+      "symbol": "BTCUSDT",
+      "signal_id": "BTCUSDT:1789862400000:0x1.3f7b000000000p+16:long",
+      "cash_change": -4.544311065668001,
+      "balance": 8764.262737294484
+    },
+    {
+      "observed_at_ms": 1789977600000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BTCUSDT",
+      "signal_id": "BTCUSDT:1789862400000:0x1.3f7b000000000p+16:long",
+      "cash_change": -0.8252184800000001,
+      "balance": 8763.437518814484,
+      "rate": 0.0001,
+      "price": 81704.8,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1789977600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BTCUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1789983240000,
+      "economic_interval_month": "2026-09",
+      "kind": "exit",
+      "symbol": "BTCUSDT",
+      "signal_id": "BTCUSDT:1789862400000:0x1.3f7b000000000p+16:long",
+      "cash_change": 293.16549132624226,
+      "balance": 9056.603010140727
+    },
+    {
+      "observed_at_ms": 1789984800000,
+      "economic_interval_month": "2026-09",
+      "kind": "entry_fee",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1789862400000:0x1.4ee0000000000p+11:long",
+      "cash_change": -5.0867964287800005,
+      "balance": 9051.516213711946
+    },
+    {
+      "observed_at_ms": 1790006400000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1789862400000:0x1.4ee0000000000p+11:long",
+      "cash_change": -0.9365946,
+      "balance": 9050.579619111946,
+      "rate": 0.0001,
+      "price": 2754.69,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790006400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\ETHUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790035200000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1789862400000:0x1.4ee0000000000p+11:long",
+      "cash_change": -0.8140253983199999,
+      "balance": 9049.765593713626,
+      "rate": 8.628e-05,
+      "price": 2774.91,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790035200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\ETHUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790064000000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1789862400000:0x1.4ee0000000000p+11:long",
+      "cash_change": -0.22915792361999995,
+      "balance": 9049.536435790005,
+      "rate": 2.473e-05,
+      "price": 2725.41,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790064000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\ETHUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790092800000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1789862400000:0x1.4ee0000000000p+11:long",
+      "cash_change": -0.5476298818199999,
+      "balance": 9048.988805908186,
+      "rate": 5.873e-05,
+      "price": 2742.51,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790092800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\ETHUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790121600000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1789862400000:0x1.4ee0000000000p+11:long",
+      "cash_change": -0.74418624856,
+      "balance": 9048.244619659627,
+      "rate": 7.951e-05,
+      "price": 2752.84,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790121600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\ETHUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790150400000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1789862400000:0x1.4ee0000000000p+11:long",
+      "cash_change": -0.20946192456,
+      "balance": 9048.035157735067,
+      "rate": 2.247e-05,
+      "price": 2741.72,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790150400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\ETHUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790156640000,
+      "economic_interval_month": "2026-09",
+      "kind": "entry_fee",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790035200000:0x1.868cccccccccdp+9:long",
+      "cash_change": -8.32093170997,
+      "balance": 9039.714226025097
+    },
+    {
+      "observed_at_ms": 1790165040000,
+      "economic_interval_month": "2026-09",
+      "kind": "exit",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790035200000:0x1.868cccccccccdp+9:long",
+      "cash_change": -109.76175125648494,
+      "balance": 8929.952474768612
+    },
+    {
+      "observed_at_ms": 1790172660000,
+      "economic_interval_month": "2026-09",
+      "kind": "exit",
+      "symbol": "ETHUSDT",
+      "signal_id": "ETHUSDT:1789862400000:0x1.4ee0000000000p+11:long",
+      "cash_change": -105.67512120544045,
+      "balance": 8824.277353563171
+    },
+    {
+      "observed_at_ms": 1790295000000,
+      "economic_interval_month": "2026-09",
+      "kind": "entry_fee",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790208000000:0x1.868cccccccccdp+9:short",
+      "cash_change": -6.318194367375001,
+      "balance": 8817.959159195796
+    },
+    {
+      "observed_at_ms": 1790323200000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790208000000:0x1.868cccccccccdp+9:short",
+      "cash_change": 0.585715474575,
+      "balance": 8818.544874670371,
+      "rate": 5.137e-05,
+      "price": 773.01,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790323200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790352000000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790208000000:0x1.868cccccccccdp+9:short",
+      "cash_change": -1.5357674217,
+      "balance": 8817.009107248672,
+      "rate": -0.00013452,
+      "price": 774.01,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790352000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790380800000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790208000000:0x1.868cccccccccdp+9:short",
+      "cash_change": 0.45182000580000004,
+      "balance": 8817.460927254471,
+      "rate": 3.944e-05,
+      "price": 776.67,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790380800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790409600000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790208000000:0x1.868cccccccccdp+9:short",
+      "cash_change": -0.591219648,
+      "balance": 8816.869707606471,
+      "rate": -5.184e-05,
+      "price": 773.2,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790409600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790438400000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790208000000:0x1.868cccccccccdp+9:short",
+      "cash_change": 0.83980338925,
+      "balance": 8817.70951099572,
+      "rate": 7.357e-05,
+      "price": 773.9,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790438400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790467200000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790208000000:0x1.868cccccccccdp+9:short",
+      "cash_change": -0.22395933899999998,
+      "balance": 8817.48555165672,
+      "rate": -1.964e-05,
+      "price": 773.1,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790467200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790496000000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790208000000:0x1.868cccccccccdp+9:short",
+      "cash_change": -0.18673998255,
+      "balance": 8817.29881167417,
+      "rate": -1.627e-05,
+      "price": 778.14,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790496000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790524800000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790208000000:0x1.868cccccccccdp+9:short",
+      "cash_change": 0.3596662125,
+      "balance": 8817.65847788667,
+      "rate": 3.15e-05,
+      "price": 774.1,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790524800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790553600000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790208000000:0x1.868cccccccccdp+9:short",
+      "cash_change": 0.49595792350000006,
+      "balance": 8818.154435810171,
+      "rate": 4.318e-05,
+      "price": 778.7,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790553600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790554860000,
+      "economic_interval_month": "2026-09",
+      "kind": "entry_fee",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1790467200000:0x1.ec28f5c28f5c3p+6:short",
+      "cash_change": -2.8875984112800004,
+      "balance": 8815.26683739889
+    },
+    {
+      "observed_at_ms": 1790582400000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790208000000:0x1.868cccccccccdp+9:short",
+      "cash_change": -0.8614872315000001,
+      "balance": 8814.405350167392,
+      "rate": -7.686e-05,
+      "price": 759.9,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790582400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790582400000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1790467200000:0x1.ec28f5c28f5c3p+6:short",
+      "cash_change": 0.41654178515999996,
+      "balance": 8814.821891952552,
+      "rate": 8.247e-05,
+      "price": 118.01,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790582400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790586240000,
+      "economic_interval_month": "2026-09",
+      "kind": "exit",
+      "symbol": "BNBUSDT",
+      "signal_id": "BNBUSDT:1790208000000:0x1.868cccccccccdp+9:short",
+      "cash_change": 293.95434724800003,
+      "balance": 9108.776239200552
+    },
+    {
+      "observed_at_ms": 1790611200000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1790467200000:0x1.ec28f5c28f5c3p+6:short",
+      "cash_change": 0.36129501871999997,
+      "balance": 9109.137534219271,
+      "rate": 7.114e-05,
+      "price": 118.66,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790611200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790640000000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1790467200000:0x1.ec28f5c28f5c3p+6:short",
+      "cash_change": 0.19765563871999997,
+      "balance": 9109.335189857991,
+      "rate": 3.886e-05,
+      "price": 118.84,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790640000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790668800000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1790467200000:0x1.ec28f5c28f5c3p+6:short",
+      "cash_change": 0.39321044799999993,
+      "balance": 9109.728400305992,
+      "rate": 7.688e-05,
+      "price": 119.5,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790668800000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790697600000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1790467200000:0x1.ec28f5c28f5c3p+6:short",
+      "cash_change": 0.50569912,
+      "balance": 9110.234099425992,
+      "rate": 0.0001,
+      "price": 118.154,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790697600000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790726400000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1790467200000:0x1.ec28f5c28f5c3p+6:short",
+      "cash_change": -0.03592818179999999,
+      "balance": 9110.198171244192,
+      "rate": -7.05e-06,
+      "price": 119.07,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790726400000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790755200000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1790467200000:0x1.ec28f5c28f5c3p+6:short",
+      "cash_change": -0.43395977159999993,
+      "balance": 9109.764211472591,
+      "rate": -8.565e-05,
+      "price": 118.38,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790755200000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    },
+    {
+      "observed_at_ms": 1790784000000,
+      "economic_interval_month": "2026-09",
+      "kind": "funding_estimate",
+      "symbol": "SOLUSDT",
+      "signal_id": "SOLUSDT:1790467200000:0x1.ec28f5c28f5c3p+6:short",
+      "cash_change": -0.22772316516,
+      "balance": 9109.53648830743,
+      "rate": -4.461e-05,
+      "price": 119.27,
+      "price_source": "mark_1h_open_proxy",
+      "price_observed_at_ms": 1790784000000,
+      "source_refs": [
+        "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json"
+      ],
+      "exact_exchange_mark_price_used": false
+    }
+  ],
+  "equity_curve": [
+    {
+      "observed_at_ms": 1785628800000,
+      "equity": 10000.0,
+      "balance": 10000.0,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1785715200000,
+      "equity": 10000.0,
+      "balance": 10000.0,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1785771600000,
+      "equity": 9993.31140729004,
+      "balance": 9994.34033449004,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1785772800000,
+      "equity": 9987.075000890038,
+      "balance": 9993.31192809004,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1785801600000,
+      "equity": 9931.52300089004,
+      "balance": 9993.31192809004,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1785801600000,
+      "equity": 9930.50008025004,
+      "balance": 9992.28900745004,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1785830400000,
+      "equity": 9950.307145850038,
+      "balance": 9991.264073050039,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1785859200000,
+      "equity": 9996.149524250039,
+      "balance": 9990.234451450038,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1785888000000,
+      "equity": 9992.677524250037,
+      "balance": 9990.234451450038,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1785888000000,
+      "equity": 9991.648249850037,
+      "balance": 9989.205177050038,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1785916800000,
+      "equity": 10108.655083850039,
+      "balance": 9988.164011050038,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1785945600000,
+      "equity": 10105.878178250037,
+      "balance": 9987.123105450037,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1785974400000,
+      "equity": 9998.246178250036,
+      "balance": 9987.123105450037,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1785974400000,
+      "equity": 9999.396017060157,
+      "balance": 9988.272944260158,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786003200000,
+      "equity": 10027.820424531645,
+      "balance": 9988.921351731646,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786032000000,
+      "equity": 9982.021591105005,
+      "balance": 9989.994518305006,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786060800000,
+      "equity": 9976.813591105005,
+      "balance": 9989.994518305006,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786060800000,
+      "equity": 9976.286888705004,
+      "balance": 9989.467815905005,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786078020000,
+      "equity": 9882.863741172605,
+      "balance": 9882.863741172605,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786078020000,
+      "equity": 9882.863741172605,
+      "balance": 9882.863741172605,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786147200000,
+      "equity": 9882.863741172605,
+      "balance": 9882.863741172605,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786233600000,
+      "equity": 9882.863741172605,
+      "balance": 9882.863741172605,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786258620000,
+      "equity": 9869.348524864605,
+      "balance": 9871.427964864604,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786262400000,
+      "equity": 9904.064700864606,
+      "balance": 9873.504140864605,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786281480000,
+      "equity": 9759.923543787005,
+      "balance": 9759.923543787005,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786281480000,
+      "equity": 9759.923543787005,
+      "balance": 9759.923543787005,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786285980000,
+      "equity": 9747.791795206444,
+      "balance": 9749.658376006444,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786291200000,
+      "equity": 9758.855456206442,
+      "balance": 9751.524037006444,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786320000000,
+      "equity": 9955.079456206442,
+      "balance": 9751.524037006444,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786320000000,
+      "equity": 9956.925494806443,
+      "balance": 9753.370075606445,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786348800000,
+      "equity": 9906.341143720925,
+      "balance": 9754.907724520925,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786377600000,
+      "equity": 9999.184513868284,
+      "balance": 9755.771094668284,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786380900000,
+      "equity": 10045.502025843212,
+      "balance": 10045.502025843212,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786380900000,
+      "equity": 10045.502025843212,
+      "balance": 10045.502025843212,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786406400000,
+      "equity": 10045.502025843212,
+      "balance": 10045.502025843212,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786413780000,
+      "equity": 10032.56227289868,
+      "balance": 10034.552835688677,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786427700000,
+      "equity": 9921.679410032715,
+      "balance": 9921.679410032715,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786427700000,
+      "equity": 9921.679410032715,
+      "balance": 9921.679410032715,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786492800000,
+      "equity": 9921.679410032715,
+      "balance": 9921.679410032715,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786500000000,
+      "equity": 9907.129579997416,
+      "balance": 9909.367825997415,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786503300000,
+      "equity": 9794.905737657018,
+      "balance": 9794.905737657018,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786503300000,
+      "equity": 9794.905737657018,
+      "balance": 9794.905737657018,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786508400000,
+      "equity": 9782.500058317177,
+      "balance": 9784.408785877176,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786521600000,
+      "equity": 9753.199658925685,
+      "balance": 9785.741686485684,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786526700000,
+      "equity": 9673.294431041842,
+      "balance": 9673.294431041842,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786526700000,
+      "equity": 9673.294431041842,
+      "balance": 9673.294431041842,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786579200000,
+      "equity": 9673.294431041842,
+      "balance": 9673.294431041842,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1786597500000,
+      "equity": 9668.291955164083,
+      "balance": 9669.061631964083,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786608000000,
+      "equity": 9662.345276920467,
+      "balance": 9669.394953720466,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786636800000,
+      "equity": 9738.317453531025,
+      "balance": 9668.751130331026,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786665600000,
+      "equity": 9699.381453531025,
+      "balance": 9668.751130331026,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786665600000,
+      "equity": 9700.092237886442,
+      "balance": 9669.461914686442,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786694400000,
+      "equity": 9740.310926002441,
+      "balance": 9669.488602802443,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786723200000,
+      "equity": 9750.041679769964,
+      "balance": 9669.171356569963,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786752000000,
+      "equity": 9729.945679769962,
+      "balance": 9669.171356569963,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786752000000,
+      "equity": 9730.709202169963,
+      "balance": 9669.934878969963,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786780800000,
+      "equity": 9688.773095449964,
+      "balance": 9670.702772249964,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786809600000,
+      "equity": 9687.029139449964,
+      "balance": 9671.470816249965,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786838400000,
+      "equity": 9737.269139449963,
+      "balance": 9671.470816249965,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786838400000,
+      "equity": 9737.440742647963,
+      "balance": 9671.642419447964,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786867200000,
+      "equity": 9764.976950291164,
+      "balance": 9671.546627091164,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786896000000,
+      "equity": 9744.152231211563,
+      "balance": 9672.073908011564,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786924800000,
+      "equity": 9800.672231211563,
+      "balance": 9672.073908011564,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786924800000,
+      "equity": 9800.446242394652,
+      "balance": 9671.847919194652,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786953600000,
+      "equity": 9771.81382477961,
+      "balance": 9670.847501579612,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1786982400000,
+      "equity": 9744.184187805451,
+      "balance": 9670.849864605452,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787011200000,
+      "equity": 9761.768187805452,
+      "balance": 9670.849864605452,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787011200000,
+      "equity": 9761.734117047052,
+      "balance": 9670.815793847052,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787040000000,
+      "equity": 9794.449949119053,
+      "balance": 9670.875625919052,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787068800000,
+      "equity": 9793.948184498053,
+      "balance": 9670.373861298052,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787097600000,
+      "equity": 9783.90018449805,
+      "balance": 9670.373861298052,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787097600000,
+      "equity": 9784.65843169805,
+      "balance": 9671.132108498052,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787126400000,
+      "equity": 9811.79007897805,
+      "balance": 9671.887755778052,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787155200000,
+      "equity": 9629.188139218051,
+      "balance": 9672.661816018053,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787172660000,
+      "equity": 9567.600315638492,
+      "balance": 9567.600315638492,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787172660000,
+      "equity": 9567.600315638492,
+      "balance": 9567.600315638492,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787184000000,
+      "equity": 9567.600315638492,
+      "balance": 9567.600315638492,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787184000000,
+      "equity": 9551.678744092576,
+      "balance": 9554.128009392578,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787187240000,
+      "equity": 9438.277266273459,
+      "balance": 9438.277266273459,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787187240000,
+      "equity": 9438.277266273459,
+      "balance": 9438.277266273459,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787270400000,
+      "equity": 9438.277266273459,
+      "balance": 9438.277266273459,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787270400000,
+      "equity": 9425.75072774526,
+      "balance": 9427.677724465262,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787275020000,
+      "equity": 9714.491975453844,
+      "balance": 9714.491975453844,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787275020000,
+      "equity": 9714.491975453844,
+      "balance": 9714.491975453844,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787356800000,
+      "equity": 9714.491975453844,
+      "balance": 9714.491975453844,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787356800000,
+      "equity": 9709.630958642838,
+      "balance": 9710.378744108837,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787357220000,
+      "equity": 9605.583092853974,
+      "balance": 9605.583092853974,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787357220000,
+      "equity": 9605.583092853974,
+      "balance": 9605.583092853974,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787443200000,
+      "equity": 9605.583092853974,
+      "balance": 9605.583092853974,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787445960000,
+      "equity": 9604.559066809665,
+      "balance": 9604.716622609665,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787457840000,
+      "equity": 9648.48240378163,
+      "balance": 9599.12628328163,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1787460540000,
+      "equity": 9564.98717661692,
+      "balance": 9492.60973241692,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787460540000,
+      "equity": 9564.98717661692,
+      "balance": 9492.60973241692,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787472000000,
+      "equity": 9561.062901086922,
+      "balance": 9492.760456886921,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787500800000,
+      "equity": 9514.27431669692,
+      "balance": 9492.91587249692,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787529600000,
+      "equity": 9512.97031669692,
+      "balance": 9492.91587249692,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787529600000,
+      "equity": 9504.71648972126,
+      "balance": 9485.95568399426,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1787530620000,
+      "equity": 9403.698144333115,
+      "balance": 9377.612700133115,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787530620000,
+      "equity": 9403.698144333115,
+      "balance": 9377.612700133115,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787558400000,
+      "equity": 9419.499511033115,
+      "balance": 9377.766066833115,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787587200000,
+      "equity": 9381.025737573114,
+      "balance": 9377.923293373115,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787616000000,
+      "equity": 9340.112737573114,
+      "balance": 9377.923293373115,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787616000000,
+      "equity": 9340.274058673114,
+      "balance": 9378.084614473115,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787618160000,
+      "equity": 9311.282020135928,
+      "balance": 9376.723987414929,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1787618880000,
+      "equity": 9241.275561770555,
+      "balance": 9276.210703249555,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787618880000,
+      "equity": 9241.275561770555,
+      "balance": 9276.210703249555,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787619600000,
+      "equity": 9246.872774189114,
+      "balance": 9274.486716468115,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1787625360000,
+      "equity": 9176.816761832662,
+      "balance": 9172.818182632662,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787625360000,
+      "equity": 9176.816761832662,
+      "balance": 9172.818182632662,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787644800000,
+      "equity": 9124.764084232662,
+      "balance": 9172.509505032662,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787657280000,
+      "equity": 9070.739680542481,
+      "balance": 9070.739680542481,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787657280000,
+      "equity": 9070.739680542481,
+      "balance": 9070.739680542481,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787702400000,
+      "equity": 9070.739680542481,
+      "balance": 9070.739680542481,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787711280000,
+      "equity": 9069.650505311261,
+      "balance": 9069.818084911261,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787731200000,
+      "equity": 9079.105605980014,
+      "balance": 9069.813185580013,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787760000000,
+      "equity": 9096.154172850773,
+      "balance": 9069.833752450773,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787788800000,
+      "equity": 8990.374172850774,
+      "balance": 9069.833752450773,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787788800000,
+      "equity": 8990.549698850775,
+      "balance": 9070.009278450774,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787817600000,
+      "equity": 8995.196743250775,
+      "balance": 9070.184322850775,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787818200000,
+      "equity": 8969.274646004655,
+      "balance": 8969.274646004655,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787818200000,
+      "equity": 8969.274646004655,
+      "balance": 8969.274646004655,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787875200000,
+      "equity": 8969.274646004655,
+      "balance": 8969.274646004655,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787933880000,
+      "equity": 8957.674630427495,
+      "balance": 8959.459399227495,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1787937240000,
+      "equity": 8847.816821404096,
+      "balance": 8847.816821404096,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787937240000,
+      "equity": 8847.816821404096,
+      "balance": 8847.816821404096,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1787961600000,
+      "equity": 8847.816821404096,
+      "balance": 8847.816821404096,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788048000000,
+      "equity": 8847.816821404096,
+      "balance": 8847.816821404096,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788132240000,
+      "equity": 8840.440285575332,
+      "balance": 8841.57523327533,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788134400000,
+      "equity": 8919.496285575333,
+      "balance": 8841.57523327533,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788134400000,
+      "equity": 8918.440021719212,
+      "balance": 8840.51896941921,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788138780000,
+      "equity": 8926.77376352584,
+      "balance": 8836.421610994837,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1788163200000,
+      "equity": 8996.77991786497,
+      "balance": 8836.196255333965,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1788192000000,
+      "equity": 8952.102823527903,
+      "balance": 8836.5323409969,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1788220800000,
+      "equity": 8961.055523527903,
+      "balance": 8836.5323409969,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1788220800000,
+      "equity": 8961.31226108137,
+      "balance": 8836.789078550368,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1788249600000,
+      "equity": 8978.891317977412,
+      "balance": 8836.79531544641,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1788278400000,
+      "equity": 9023.917957260119,
+      "balance": 8836.307974729118,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1788307200000,
+      "equity": 8942.034537260119,
+      "balance": 8836.307974729118,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1788307200000,
+      "equity": 8942.475101534,
+      "balance": 8836.748539003,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1788313260000,
+      "equity": 8859.303962241416,
+      "balance": 8731.972909941414,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788313260000,
+      "equity": 8859.303962241416,
+      "balance": 8731.972909941414,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788336000000,
+      "equity": 8761.54672982384,
+      "balance": 8733.035677523838,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788364800000,
+      "equity": 8762.67871292384,
+      "balance": 8734.167660623838,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788393600000,
+      "equity": 8744.56171292384,
+      "balance": 8734.167660623838,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788393600000,
+      "equity": 8745.69550772384,
+      "balance": 8735.301455423838,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788415020000,
+      "equity": 8627.904485017503,
+      "balance": 8627.904485017503,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788415020000,
+      "equity": 8627.904485017503,
+      "balance": 8627.904485017503,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788480000000,
+      "equity": 8627.904485017503,
+      "balance": 8627.904485017503,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788566400000,
+      "equity": 8627.904485017503,
+      "balance": 8627.904485017503,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788570180000,
+      "equity": 8623.865116053663,
+      "balance": 8624.486504853663,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788595200000,
+      "equity": 8784.795570453662,
+      "balance": 8623.848959253663,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788606720000,
+      "equity": 8919.665464754464,
+      "balance": 8919.665464754464,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788606720000,
+      "equity": 8919.665464754464,
+      "balance": 8919.665464754464,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788652800000,
+      "equity": 8919.665464754464,
+      "balance": 8919.665464754464,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788739200000,
+      "equity": 8919.665464754464,
+      "balance": 8919.665464754464,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788743760000,
+      "equity": 8912.609696278414,
+      "balance": 8913.695107278414,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788766920000,
+      "equity": 8806.747383116504,
+      "balance": 8806.747383116504,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788766920000,
+      "equity": 8806.747383116504,
+      "balance": 8806.747383116504,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788825600000,
+      "equity": 8806.747383116504,
+      "balance": 8806.747383116504,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788912000000,
+      "equity": 8806.747383116504,
+      "balance": 8806.747383116504,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788961380000,
+      "equity": 8803.327632277455,
+      "balance": 8803.853703277455,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788969600000,
+      "equity": 8749.4736780399,
+      "balance": 8804.2847490399,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1788985800000,
+      "equity": 8700.999113661675,
+      "balance": 8700.999113661675,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788985800000,
+      "equity": 8700.999113661675,
+      "balance": 8700.999113661675,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1788998400000,
+      "equity": 8700.999113661675,
+      "balance": 8700.999113661675,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789084800000,
+      "equity": 8700.999113661675,
+      "balance": 8700.999113661675,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789084800000,
+      "equity": 8690.472257371044,
+      "balance": 8692.091910771045,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789088100000,
+      "equity": 8581.53869240292,
+      "balance": 8581.53869240292,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789088100000,
+      "equity": 8581.53869240292,
+      "balance": 8581.53869240292,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789171200000,
+      "equity": 8581.53869240292,
+      "balance": 8581.53869240292,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789257600000,
+      "equity": 8581.53869240292,
+      "balance": 8581.53869240292,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789344000000,
+      "equity": 8581.53869240292,
+      "balance": 8581.53869240292,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789430400000,
+      "equity": 8581.53869240292,
+      "balance": 8581.53869240292,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789516800000,
+      "equity": 8581.53869240292,
+      "balance": 8581.53869240292,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789603200000,
+      "equity": 8581.53869240292,
+      "balance": 8581.53869240292,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789604940000,
+      "equity": 8579.896334367422,
+      "balance": 8580.148983456422,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789632000000,
+      "equity": 8588.68605981816,
+      "balance": 8580.17225890716,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789660800000,
+      "equity": 8600.174527108298,
+      "balance": 8580.166936197298,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789689600000,
+      "equity": 8577.1869471083,
+      "balance": 8580.166936197298,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789689600000,
+      "equity": 8577.12087497856,
+      "balance": 8580.100864067559,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789718400000,
+      "equity": 8640.442792644304,
+      "balance": 8579.914721733305,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789747200000,
+      "equity": 8751.019890275305,
+      "balance": 8579.644929364305,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789776000000,
+      "equity": 8773.033420275306,
+      "balance": 8579.644929364305,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789776000000,
+      "equity": 8772.761407072305,
+      "balance": 8579.372916161305,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789777020000,
+      "equity": 8780.827681560253,
+      "balance": 8574.989225099253,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1789804800000,
+      "equity": 8754.590099929252,
+      "balance": 8575.515633468252,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1789806060000,
+      "equity": 8710.83770002282,
+      "balance": 8470.499999111818,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789806060000,
+      "equity": 8710.83770002282,
+      "balance": 8470.499999111818,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789827540000,
+      "equity": 8768.807048360153,
+      "balance": 8768.807048360153,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789827540000,
+      "equity": 8768.807048360153,
+      "balance": 8768.807048360153,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789862400000,
+      "equity": 8768.807048360153,
+      "balance": 8768.807048360153,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789948800000,
+      "equity": 8768.807048360153,
+      "balance": 8768.807048360153,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789971900000,
+      "equity": 8763.436581534485,
+      "balance": 8764.262737294484,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789977600000,
+      "equity": 8753.238563054483,
+      "balance": 8763.437518814484,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1789983240000,
+      "equity": 9056.603010140727,
+      "balance": 9056.603010140727,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789983240000,
+      "equity": 9056.603010140727,
+      "balance": 9056.603010140727,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1789984800000,
+      "equity": 9050.591434111946,
+      "balance": 9051.516213711946,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790006400000,
+      "equity": 9167.192839511947,
+      "balance": 9050.579619111946,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790035200000,
+      "equity": 9235.940839511946,
+      "balance": 9050.579619111946,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790035200000,
+      "equity": 9235.126814113626,
+      "balance": 9049.765593713626,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790064000000,
+      "equity": 9066.835656190005,
+      "balance": 9049.536435790005,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790092800000,
+      "equity": 9124.768026308186,
+      "balance": 9048.988805908186,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790121600000,
+      "equity": 9159.924026308185,
+      "balance": 9048.988805908186,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790121600000,
+      "equity": 9159.179840059627,
+      "balance": 9048.244619659627,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790150400000,
+      "equity": 9121.230378135066,
+      "balance": 9048.035157735067,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790156640000,
+      "equity": 9088.480701025095,
+      "balance": 9039.714226025097,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1790165040000,
+      "equity": 8930.89769516861,
+      "balance": 8929.952474768612,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790165040000,
+      "equity": 8930.89769516861,
+      "balance": 8929.952474768612,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790172660000,
+      "equity": 8824.277353563171,
+      "balance": 8824.277353563171,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1790172660000,
+      "equity": 8824.277353563171,
+      "balance": 8824.277353563171,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1790208000000,
+      "equity": 8824.277353563171,
+      "balance": 8824.277353563171,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1790294400000,
+      "equity": 8824.277353563171,
+      "balance": 8824.277353563171,
+      "open_positions": 0
+    },
+    {
+      "observed_at_ms": 1790295000000,
+      "equity": 8816.810281695796,
+      "balance": 8817.959159195796,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790323200000,
+      "equity": 8904.420997170371,
+      "balance": 8818.544874670371,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790352000000,
+      "equity": 8886.660229748672,
+      "balance": 8817.009107248672,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790380800000,
+      "equity": 8849.785229748672,
+      "balance": 8817.009107248672,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790380800000,
+      "equity": 8850.23704975447,
+      "balance": 8817.460927254471,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790409600000,
+      "equity": 8899.79583010647,
+      "balance": 8816.869707606471,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790438400000,
+      "equity": 8890.310633495721,
+      "balance": 8817.70951099572,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790467200000,
+      "equity": 8902.11063349572,
+      "balance": 8817.70951099572,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790467200000,
+      "equity": 8901.88667415672,
+      "balance": 8817.48555165672,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790496000000,
+      "equity": 8827.94993417417,
+      "balance": 8817.29881167417,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790524800000,
+      "equity": 8887.30960038667,
+      "balance": 8817.65847788667,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790553600000,
+      "equity": 8820.93460038667,
+      "balance": 8817.65847788667,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790553600000,
+      "equity": 8821.43055831017,
+      "balance": 8818.154435810171,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790554860000,
+      "equity": 8748.69288949889,
+      "balance": 8815.26683739889,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1790582400000,
+      "equity": 9293.273944052551,
+      "balance": 8814.821891952552,
+      "open_positions": 2
+    },
+    {
+      "observed_at_ms": 1790586240000,
+      "equity": 9318.399168800552,
+      "balance": 9108.776239200552,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790586240000,
+      "equity": 9318.399168800552,
+      "balance": 9108.776239200552,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790611200000,
+      "equity": 9281.096463819273,
+      "balance": 9109.137534219271,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790640000000,
+      "equity": 9272.964463819271,
+      "balance": 9109.137534219271,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790640000000,
+      "equity": 9273.162119457991,
+      "balance": 9109.335189857991,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790668800000,
+      "equity": 9245.307329905992,
+      "balance": 9109.728400305992,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790697600000,
+      "equity": 9303.593029025993,
+      "balance": 9110.234099425992,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790726400000,
+      "equity": 9264.217029025993,
+      "balance": 9110.234099425992,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790726400000,
+      "equity": 9264.181100844193,
+      "balance": 9110.198171244192,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790755200000,
+      "equity": 9293.707141072591,
+      "balance": 9109.764211472591,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790784000000,
+      "equity": 9254.959417907432,
+      "balance": 9109.53648830743,
+      "open_positions": 1
+    },
+    {
+      "observed_at_ms": 1790812800000,
+      "equity": 9306.319417907433,
+      "balance": 9109.53648830743,
+      "open_positions": 1
+    }
+  ],
+  "stop_variant": "confirmation_or_last_H1",
+  "source_sha256": {
+    "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\signals\\BNBUSDT.json": "dd1549579851ecfec12c7354d0c0069ab4914d2c49a1438a02948b76f023c13b",
+    "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\signals\\BTCUSDT.json": "715d77e609b0e7caccb19cf52f82bdbd6438b224c9e09897df60c482f33b9704",
+    "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\signals\\ETHUSDT.json": "86e16c54f2d1d0e8d9a80a98e92ac20f5c5b7023a7cbe4f29548069f1cee8744",
+    "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\signals\\SOLUSDT.json": "b710728f067d291b0c41f5913707fb7a7d2212c2b80885551cac52e91acb0b36",
+    "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\signals\\XRPUSDT.json": "6ac340a489691a8cae67976dea01be3a4a14e40ff047afa84764869c89e2b356",
+    "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\instruments.json": "7f8638b24bf43ea4bcb1e83e114fec94ed5855b67dfa56075141bac7e7498a01",
+    "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BTCUSDT_funding.json": "ac62aa28b51275bb6518bab26cbf807b81288ee7e5ad4b130bd5593ea6c38eea",
+    "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\ETHUSDT_funding.json": "7347b191b01fbb22a81e1ec44c8e977c467cbf166aa209aee56fdf8c353baf23",
+    "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\SOLUSDT_funding.json": "d56994cb4e69367a5871857c983a1fa6605c37c4388dae0ecac01b798c6aa73e",
+    "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\BNBUSDT_funding.json": "e5b1b7965ae30eabfdf6a4bf155f3c82b89756711d64aeecff3b8c857d31595c",
+    "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\portfolio_aug_sep_2026\\data\\XRPUSDT_funding.json": "4567199e8441159949a0765718bb0aa1a682dca7c01354a7ac6e1b5170b7205f",
+    "knowledge_bot/research_monthly_entries.py": "2a2492de5ebcb271bde7dae691431e0488cca527493cc774d1ebb130139ff888",
+    "knowledge_bot/research_portfolio.py": "3b59f00b6d13d0946c67375f2b9c87ead59445c999972d35afa6efb32a24c8f4",
+    "knowledge_bot/research_portfolio_report.py": "4bb0ce8347c0636acaa0491a575472648e27efe49509ab1fd9f38d716035eeb8",
+    "knowledge_bot/scenario_prior_atr_chop.py": "0d6a5fa6b2a29de4400b1e0867247e276a50d60546a8201431e07a5ab4136ce9",
+    "knowledge_bot/scenario_entry_execution.py": "2b9c71ae74954a8d73dee301a61c757e164fe8d224bae616ba0d0c0a44acc102",
+    "knowledge_bot/unified_setup_pipeline.py": "1582923c05c9e025ad6e46bd8136fa1a40dab34563d9003b788a224882f34700",
+    "knowledge_bot/daily_false_breakout_pipeline.py": "f10e3454558a405ca266c8868bf33ce50d95993b71c5311fd3ce97f244393859",
+    "_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\unified_setup_candidate\\model.json": "519fe364caf607d4803540511b3f7afced20e41d925aeeb10cc3e16dc32013bd"
+  },
+  "stop_rejections": [
+    {
+      "signal_id": "SOLUSDT:1790380800000:0x1.ec28f5c28f5c3p+6:long",
+      "symbol": "SOLUSDT",
+      "observed_at_ms": 1790514000000,
+      "evidence": {
+        "reason": "closed_confirming_H1_extreme",
+        "anchor_open_times_ms": [
+          1790496000000
+        ],
+        "anchor_known_times_ms": [
+          1790499600000
+        ],
+        "extreme": 123.94,
+        "tick_size": 0.01,
+        "buffer_ticks": 1,
+        "stop": 123.93,
+        "historical_tick_size_assumed_current": true,
+        "variant": "confirmation_or_last_H1",
+        "rejection": "structural_stop_not_adverse_to_entry"
+      }
+    },
+    {
+      "signal_id": "XRPUSDT:1787356800000:0x1.77381d7dbf488p+0:long",
+      "symbol": "XRPUSDT",
+      "observed_at_ms": 1787456100000,
+      "evidence": {
+        "reason": "closed_confirming_H1_extreme",
+        "anchor_open_times_ms": [
+          1787446800000
+        ],
+        "anchor_known_times_ms": [
+          1787450400000
+        ],
+        "extreme": 1.4845,
+        "tick_size": 0.0001,
+        "buffer_ticks": 1,
+        "stop": 1.4844,
+        "historical_tick_size_assumed_current": true,
+        "variant": "confirmation_or_last_H1",
+        "rejection": "structural_stop_not_adverse_to_entry"
+      }
+    }
+  ],
+  "author_request_sha256": "74a8fc0bd8da9f3ccd9d6caf533e502ae25f5fa1bad95d34945347818caf9e06",
+  "per_symbol": [
+    {
+      "symbol": "BTCUSDT",
+      "closed_trades": 2,
+      "wins": 2,
+      "win_rate": 1.0,
+      "closed_net_pnl": 564.0106709609604,
+      "open_positions": 0,
+      "marked_pnl": 564.0106709609604
+    },
+    {
+      "symbol": "ETHUSDT",
+      "closed_trades": 3,
+      "wins": 0,
+      "win_rate": 0.0,
+      "closed_net_pnl": -344.4524956947639,
+      "open_positions": 0,
+      "marked_pnl": -344.4524956947639
+    },
+    {
+      "symbol": "SOLUSDT",
+      "closed_trades": 5,
+      "wins": 0,
+      "win_rate": 0.0,
+      "closed_net_pnl": -557.9769355497665,
+      "open_positions": 1,
+      "marked_pnl": -362.9048134690056
+    },
+    {
+      "symbol": "BNBUSDT",
+      "closed_trades": 13,
+      "wins": 3,
+      "win_rate": 0.23076923076923078,
+      "closed_net_pnl": -284.8311425517383,
+      "open_positions": 0,
+      "marked_pnl": -284.8311425517383
+    },
+    {
+      "symbol": "XRPUSDT",
+      "closed_trades": 6,
+      "wins": 1,
+      "win_rate": 0.16666666666666666,
+      "closed_net_pnl": -265.50280133801766,
+      "open_positions": 0,
+      "marked_pnl": -265.50280133801766
+    }
+  ]
+}

@@ -13,11 +13,11 @@ from pathlib import Path
 from typing import Any, Mapping
 
 
-RULES_VERSION = "dzhahan-409-knowledge-contract-2026-09-27-v2"
+RULES_VERSION = "dzhahan-409-knowledge-contract-2026-10-08-PN-range18-v3"
 ALLOWED_LEVEL_TYPES = ("limit", "mirror", "paranormal", "inflection")
 EXCLUDED_LEVEL_TYPES = ("gap", "consolidation", "false_breakout")
-PARANORMAL_MIN_BODY_ATR = 1.6
-ATR_PERIOD = 14
+PARANORMAL_MIN_RANGE_ATR = 1.8
+ATR_PERIOD = 5
 DAILY_HISTORY_MONTHS = 18
 MINIMUM_LEVEL_SPACING_PERCENT = 1.5
 
@@ -129,9 +129,15 @@ SOURCE_REFERENCES = (
     },
     {
         "key": "paranormal_user_override",
-        "path": "botArtjahan/_knowledge_base/manual_reviews/paranormal_body_1_6_20260925/README.md",
+        "path": "botArtjahan/_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/author_instruction.json",
         "kind": "user_override",
-        "rule": "Paranormal requires real body >=1.6 prior ATR, not total high-low and not the historical 2.5 threshold.",
+        "rule": "All current PN calculations use full High-Low >=1.8 author prior closed ATR, including wicks. This replaces the former body>=1.6 criterion; confirmed inner accumulation removes the expected-pullback premise, not the PN class.",
+    },
+    {
+        "key": "paranormal_primary_definition",
+        "path": "botArtjahan/knowledge/catalog/lectures/1627fea7259a92d6d338819aa97614453c9225eaab35c1762e19db2d34472b69/transcript_segment-0001.md",
+        "kind": "primary_lecture",
+        "rule": "Lines71-77 define the full low-to-high range; lines127-143 define large PN as1.8 ATR or more. The latest author instruction applies this definition across the project.",
     },
     {
         "key": "excluded_level_origins",
@@ -149,7 +155,7 @@ SOURCE_REFERENCES = (
         "key": "progressive_strength_code",
         "path": "botArtjahan/knowledge_bot/level_evidence_strength.py",
         "kind": "current_code",
-        "rule": "The continuous body score is 2.5*r/(r+1.5), separately from the >=1.6 paranormal classification.",
+        "rule": "The continuous body score is 2.5*r/(r+1.5); it is not PN classification. PN separately uses full High-Low >=1.8 author ATR.",
     },
     {
         "key": "causal_origin_code",
@@ -193,12 +199,17 @@ def build_training_contract(workspace: Path | str | None = None) -> dict[str, An
         "allowed_level_types": list(ALLOWED_LEVEL_TYPES),
         "excluded_level_types": list(EXCLUDED_LEVEL_TYPES),
         "level_confluence": "One price is one level; independent allowed types strengthen it without duplicating the line.",
-        "atr": {"period": ATR_PERIOD, "signal_bar_included": False, "paranormal_min_body_atr": PARANORMAL_MIN_BODY_ATR},
+        "atr": {"period": ATR_PERIOD, "signal_bar_included": False,
+                "formula": "author_Tradingview_high_low_filtered_50_150_reuse_slots",
+                "paranormal_measure": "high_minus_low_including_wicks",
+                "paranormal_min_range_atr": PARANORMAL_MIN_RANGE_ATR,
+                "paranormal_boundary_inclusive": True},
         "daily_history_months": DAILY_HISTORY_MONTHS,
         "minimum_level_spacing_percent": MINIMUM_LEVEL_SPACING_PERCENT,
         "false_breakouts": {
             "one_bar": "Open and close on the original side; wick penetrates beyond the permitted micro-luft.",
-            "two_bar": "First bar closes beyond the level, next bar returns and closes on the original side.",
+            "two_bar": "A preceding non-crossing closed bar is required; first pattern bar closes beyond the level, next returns to the original side.",
+            "prebar_requirement": "Both LP1 and LP2 require a preceding non-crossing bar. Consecutive crossings are chop; exact touches and allowed luft are not crossings.",
             "chop": "Adjacent repeated same-side wick-return bars are chop, not multiple LP1 entries.",
             "confirms_level": False,
         },

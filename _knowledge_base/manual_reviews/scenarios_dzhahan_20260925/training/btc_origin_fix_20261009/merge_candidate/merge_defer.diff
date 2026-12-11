@@ -1,0 +1,27 @@
+--- _knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/btc_levels_resume_20261009/candidate/engine/level_structure.py
++++ _knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/btc_origin_fix_20261009/merge_candidate/engine/level_structure.py
+@@ -509,19 +509,15 @@
+             profile = level_profile(bars,price,first['index'],first['kind'],p,atrs)
+         if profile['strong']:
+             profiles.append(profile)
+-    # Most repeated EXACT wick price wins over a later inflection or near touch.
+-    # A tied vote first prefers a clean consecutive limit group, then mirror evidence.
+-    # Each candle has at most one vote; all seeds are found chronologically.
++    # EXPERIMENT B: preserve every independently strong profile until working
++    # quality/spacing selection. Exact-price priority only orders this list.
++    # No reaction, origin-context, strength, or spacing threshold is changed.
+     profiles.sort(key=profile_priority)
+-    selected=[]
+-    for candidate in profiles:
+-        if any(same_price_zone(candidate,old,p) for old in selected):
+-            continue
+-        selected.append(candidate)
++    selected=list(profiles)
+     for selected_profile in selected:
+         neighbours = [v for v in profiles if same_price_zone(v,selected_profile,p)]
+         selected_profile['price_selection'] = {
+-            'rule':'exact_majority_then_reinforced_round_origin_then_clean_limit_group',
++            'rule':'experimental_all_strong_profiles_deferred_to_working_quality',
+             'retrospective_as_of':time_of(bars[-1]),
+             'alternatives':[{'price':v['price'],'exact_contacts':v['exact_price_contact_count'],
+                              'first_time':v['bsu_time']} for v in neighbours],

@@ -4,8 +4,16 @@ A sweep is entry context even when its own extreme happens to lie near another
 candidate price. Pending origins protect the earlier wick without being called
 confirmed inflections. All evidence carries the close at which it was known.
 """
-from level_structure import (atr_series, contact_is_excluded, penetration_limit,
-                             time_of, repeated_wick_sweeps)
+try:
+    from .false_breakout_context import separated_prebar, continues_crossing, qualifying_two_bar_return
+except ImportError:
+    from false_breakout_context import separated_prebar, continues_crossing, qualifying_two_bar_return
+try:
+    from .level_structure import (atr_series, contact_is_excluded, penetration_limit,
+                                 time_of, repeated_wick_sweeps, wick_is_piercing)
+except ImportError:
+    from level_structure import (atr_series, contact_is_excluded, penetration_limit,
+                                time_of, repeated_wick_sweeps, wick_is_piercing)
 
 
 def pending_reversal_origins(bars, params, structure_params, context_at,
@@ -145,8 +153,12 @@ the other extreme can still belong to an independent level.
             closed = sign*(bar.close-price)
             wick = bar.high if kind == 'H' else bar.low
             related = [current]
-            if closed > 0:
-                if (current < origin.get('two_bar_earliest_index', index+1)
+            if (continues_crossing(bars, current, price) and opened < 0
+                    and wick_is_piercing(bars,current,price,kind,local_atr,p,atrs)):
+                role = 'chop'
+            elif closed > 0:
+                if (not separated_prebar(bars, current, price)
+                        or current < origin.get('two_bar_earliest_index', index+1)
                         or opened >= 0 or current+1 >= stop
                         or sign*(bars[current+1].close-price) >= 0):
                     break
@@ -155,12 +167,15 @@ the other extreme can still belong to an independent level.
             elif (opened < 0 and closed < 0
                   and sign*(wick-price) > penetration_limit(
                       bars, current, price, kind, local_atr, p, atrs)):
+                if not separated_prebar(bars, current, price):
+                    current += 1
+                    continue
                 role = 'chop' if current in repeated else 'false_breakout'
             else:
                 current += 1
                 continue
             known = max(related[-1], origin['known_index'])
-            if role == 'chop' and current-1 not in repeated:
+            if role == 'chop' and current-1 not in repeated and not continues_crossing(bars,current,price):
                 known = max(known, current+1)
             contacts = [{'index': j, 'time': time_of(bars[j]),
                          'timestamp': bars[j].open_time, 'kind': kind,

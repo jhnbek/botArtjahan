@@ -1,0 +1,128 @@
+{
+  "schema": "native_start_priority_initial_integration_review_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "independent_comparison_module_byte_exact": true,
+    "PN_body_and_origin_evidence_preserved_except_subject_binding": true,
+    "no_attribution_legacy_reaction_exact": true,
+    "minimum_evidence_does_not_backdate": true,
+    "actual_contact_and_subject_offset_applied_once": true,
+    "positive_cross_partition_preserves_preboundary_gain": true,
+    "continuation_excluded_after_first_cross": true,
+    "existing_LP_gain_not_deducted_twice": true,
+    "closed_reclaim_terminates_without_raw_credit": true,
+    "no_next_closed_bar_no_adjustment": true,
+    "wrong_subject_price_refused": true,
+    "missing_subject_kind_refused": true,
+    "non_late_origin_refused": true,
+    "same_quote_different_origin_not_same_priority_cache": true,
+    "same_quote_different_origin_kind_not_same_priority_cache": true,
+    "delayed_contact_not_unadjustedly_partitioned": true,
+    "legacy_origin_route_precedence_preserved": true,
+    "six_saved_own_comparisons_equal": true,
+    "six_saved_native_baselines_exact": true,
+    "all_47_saved_partition_arithmetic_consistent": true,
+    "bounded_result_has_no_full_selection_claim": true,
+    "known_acceptance_controls_remain_unresolved": true
+  },
+  "promote_candidate": false,
+  "full_selection_verified": false,
+  "provider_implementation_audited": false,
+  "PN_or_selector_executed": false,
+  "scope": "Four initial integration seams, synthetic adapter controls and saved six-consumer arithmetic.",
+  "initial_bounded_summary": [
+    {
+      "price": 83774.3,
+      "unchanged": false,
+      "before_contacts": [
+        180,
+        405
+      ],
+      "after_contacts": [
+        405
+      ]
+    },
+    {
+      "price": 67307.3,
+      "unchanged": false,
+      "before_contacts": [
+        601
+      ],
+      "after_contacts": []
+    },
+    {
+      "price": 71805.2,
+      "unchanged": true,
+      "before_contacts": [
+        517
+      ],
+      "after_contacts": [
+        517
+      ]
+    },
+    {
+      "price": 74900.0,
+      "unchanged": false,
+      "before_contacts": [
+        510,
+        554,
+        694
+      ],
+      "after_contacts": [
+        510,
+        694
+      ]
+    },
+    {
+      "price": 90025.0,
+      "unchanged": false,
+      "before_contacts": [
+        447
+      ],
+      "after_contacts": []
+    },
+    {
+      "price": 117896.7,
+      "unchanged": false,
+      "before_contacts": [
+        331
+      ],
+      "after_contacts": []
+    }
+  ],
+  "findings": [
+    {
+      "severity": "acceptance_blocker",
+      "location": "bounded_result/report.json:summary",
+      "detail": "Apr20 is removed and own strength is unchanged, but native Sep18 confirmation of 117896.7 and Apr29 reversal of 74900 are still removed. A higher precontact score alone does not establish exclusive movement ownership."
+    },
+    {
+      "severity": "clock_metadata_gap",
+      "location": "candidate/engine/late_contact_attribution.py:211-217,274-276",
+      "detail": "Initial top-level boundary clock includes mirror and qualification, but not the later closed-start priority decision. Formation time and allocation availability must be represented separately; parent is addressing this in candidate_dependency."
+    }
+  ],
+  "limitations": [
+    "No provider source inspection or provider hash binding in this initial review.",
+    "Synthetic priorities are adapter stubs, not independent evidence of market ownership.",
+    "Old working-selection exclusions remain separate; no new labels or entry permissions.",
+    "Passing technical checks is not full v41 quality acceptance or promotion."
+  ],
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_start_priority_20261120/integration_review/verify_initial.py": "adc19f6b2fdbcfe19f750f7bfcadfd8284b4a8b6b8021eca41224bf060c0f64e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_start_priority_20261120/bounded_result/report.json": "9db545c9578d1897a01c14127788481b865caa9bb145dbfa5eae111d67787462",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_start_priority_20261120/run_bounded.py": "a11dfbc07712b1af70cf35accf8f90e1621afae9c5335b834f96a82f89efdf0c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_start_priority_20261120/controls_review/report.json": "f484b58ded0b3b55b89dd4569e37b8b566ca95391ae658a0a8b0118c8d894c3d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_touch_entry_quality_20261120/candidate_confirmations/engine/independent_strength.py": "5f004000a651f565a5772a4037c012f74da1eb7a2a94ed300cbafe7b870c8fd8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_start_priority_20261120/candidate/engine/independent_strength.py": "5f004000a651f565a5772a4037c012f74da1eb7a2a94ed300cbafe7b870c8fd8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_start_priority_20261120/candidate/engine/late_contact_attribution.py": "c7af864ed047cc371dcf82b6233253be7776287826378bdccd133b9c19fdaab7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_start_priority_20261120/candidate/engine/breakout_attribution.py": "3bd6a0450fae0da404dd09b8ab23b4a8ff7b3072a925dbc5a72257526e94dba1",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_touch_entry_quality_20261120/candidate_confirmations/engine/breakout_attribution.py": "b7e0b7571255ad90b4f6471b311b1501c16ecaf12e83367463cc773c953331c0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_start_priority_20261120/candidate/engine/level_selection.py": "592556bf001d9c07ee51ae6fab798772192c1723ed10bacfccf72b3c6e73c315",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_touch_entry_quality_20261120/candidate_confirmations/engine/level_selection.py": "d267bb3833d8ffd59119c46995ee5d71fcd654f4c805ede21591c7ba1e269979",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_start_priority_20261120/candidate/engine/level_evidence_strength.py": "389f9f7c5e3334b72db1909ad2124444b4f06a2b0ae8808a16dbf35c8bf4fa8a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_touch_entry_quality_20261120/candidate_confirmations/engine/level_evidence_strength.py": "8426b56dbc3ec7717d5de422a0b0509d733ea6cc78a65856a09ab7f78c29ae34",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/native_start_priority_20261120/candidate/engine/breakout_path.py": "abd5d5c3185f324152f47664a4d77b9251bc891d19261112b6ee8a73643c9a5d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_touch_entry_quality_20261120/candidate_confirmations/engine/breakout_path.py": "abd5d5c3185f324152f47664a4d77b9251bc891d19261112b6ee8a73643c9a5d"
+  }
+}

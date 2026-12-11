@@ -1,0 +1,399 @@
+{
+  "schema": "pairwise_origin_ranker_feature_review_v1",
+  "scope": "Read-only review of qualified/additive saved current-as-of candidates; no labels, model, runtime or snapshots changed.",
+  "recommendation": "Start with one normalized per-candidate raw-evidence vector and score differences within real competing-origin groups. Keep final quality/spacing decisions and all teacher identifiers outside features. Current saved artifacts support only current-as-of research; first-witness use requires fresh causal prefix extraction.",
+  "inspected_sources": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_experiment/preselection.json",
+      "sha256": "67014e962eef23a325ced7d369f7e60710251e10bd1e6867961de9d380ac87b0"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_experiment/snapshot.json",
+      "sha256": "081b5e71190043f2c91c42aa709a7e06b956a95d923d2d4965eb9b1b8daffbd2"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_experiment/preselection.json",
+      "sha256": "67014e962eef23a325ced7d369f7e60710251e10bd1e6867961de9d380ac87b0"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_experiment/snapshot.json",
+      "sha256": "8baf83f18576ad712a1937b4afda516a687a1537f1c2f895079abca0009c1cbb"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/level_selection.py",
+      "sha256": "28594227bde7b6813c4b7e93beace96f17bacbac40f62568d50085c104876d0c",
+      "line_start": 365,
+      "line_end": 418,
+      "excerpt": "            scores[level.price]=score\n    # A weak local reaction within an evidenced channel is less useful than its\n    # boundaries. Restrict the penalty to the channel's actual time span.\n    channels={ (c['lower'],c['upper'],c['start_index'],c['end_index'])\n               for profile in profiles.values() for c in profile.get('channels',[]) }\n    base_scores=dict(scores)\n    for level in eligible:\n        details=records[level.price]\n        internal=[{'lower':lo,'upper':hi,'start_index':start,'end_index':end}\n                  for lo,hi,start,end in sorted(channels)\n                  if lo<level.price<hi\n                  and any(start<=e['best']['index']<=end for e in details['reaction_episodes'])\n                  and lo in profiles and hi in profiles\n                  and profiles[lo].get('strong') and profiles[hi].get('strong')\n                  and lo in base_scores and hi in base_scores\n                  and base_scores[level.price] < min(base_scores[lo], base_scores[hi])\n                  and not details['confirmed_inflection']]\n        if internal:\n            details['channel_context']=internal\n            own_hold = any(e['best'].get('stopping_context', {}).get('basis') == 'clean_hold'\n                           for e in details['reaction_episodes'])\n            confined = all(any(c['start_index'] <= e['best']['index'] <= c['end_index']\n                               for c in internal) for e in details['reaction_episodes'])\n            own_boundary = any(\n                c['start_index'] <= e['best']['index'] <= c['end_index']\n                for c in profiles[level.price].get('channels', [])\n                for e in details['reaction_episodes'])\n            if confined and not own_hold and not own_boundary and len(details['reaction_episodes']) < 2:\n                details.update(decision='rejected', reasons=[*details['reasons'], 'weak_channel_interior'])\n            # A strong internal level may survive on its independent evidence.\n            scores[level.price]*=0.75\n            details['strength_score']=scores[level.price]\n    eligible = [v for v in eligible if records[v.price]['decision'] != 'rejected']\n    # Keep the existing exact-price / held-limit / early-mirror priorities,\n    # but only allow an independently eligible origin to suppress alternatives.\n    # Removing the old early merge entirely changes the price-choice rule;\n    # moving it here preserves its purpose without retaining weak origins.\n    from .level_structure import profile_priority, same_price_zone\n    representatives = []\n    for level in sorted(eligible, key=lambda v: profile_priority(profiles[v.price])):\n        winner = next((old for old in representatives\n                       if same_price_zone(profiles[level.price], profiles[old.price], params)), None)\n        if winner is None:\n            representatives.append(level)\n        else:\n            records[level.price].update(\n                decision='rejected', reasons=['same_area_qualified_origin'],\n                representative_price=winner.price,\n                representative_bsu_time=winner.bsu_time)\n    eligible = representatives\n    selected,spacing=enforce_minimum_spacing(eligible,p.min_level_distance_fraction,scores)\n    for item in spacing:records[item['price']].update(item)\n    for level in levels:level.selection=records[level.price]\n    if audit is not None:audit.extend(records.values())"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/engine/level_evidence_strength.py",
+      "sha256": "674bf155c556af46852838fb58cf7279291e06cd55f2b3cf2e8cec8624b3f0fe",
+      "line_start": 132,
+      "line_end": 205,
+      "excerpt": "def historical_stopping_support(bars, contacts, events, contexts):\n    \"\"\"Historical ordinary stops, separate from one uninterrupted held group.\n\n    Existing contact geometry and stopping-context requirements are reused.\n    No new gap, number-of-days or PN threshold is introduced. Later contacts\n    never become known before their own close / confirmation.\n    \"\"\"\n    forbidden = {i for e in events if e.get('entry_context_only')\n                 for i in e.get('indices', [e['index']])}\n    result = []\n    for event in contacts:\n        i = event['index']\n        context = contexts.get((i, event['kind']), {})\n        if i in forbidden or not context.get('basis') or event.get('atr', 0) <= 0:\n            continue\n        known = max(i, event.get('known_index', i), context['known_index'])\n        if known >= len(bars):\n            continue\n        direction = 1 if event['kind'] == 'H' else -1\n        body_towards_boundary = max(0.0, direction * (bars[i].close-bars[i].open)) / event['atr']\n        result.append({'index': i, 'kind': event['kind'], 'known_index': known,\n                       'price': event['price'], 'basis': context['basis'],\n                       'body_towards_boundary_ATR': body_towards_boundary})\n    return result\n\n\ndef origin_evidence(bars, level, profile, contexts, episodes, p, chop_runs=()):\n    \"\"\"Do not nominate a weak isolated exact wick using another bar's reaction.\n\n    A small BSU is valid when a dense held group supports it. Otherwise the\n    origin itself needs an ordinary departure, or an independently established\n    inflection / reinforced round origin. False-breakout contacts never count.\n    \"\"\"\n    from .level_selection import ordinary_departures\n\n    contacts = [e for e in profile['events'] if e.get('confirms_level')]\n    own = [e for e in contacts if e['index'] == level.bsu_index\n           and e.get('price') is not None\n           and isclose(e['price'], level.price, rel_tol=1e-12, abs_tol=1e-9)]\n    group = dense_stopping_group(contacts, contexts, level.price, chop_runs=chop_runs,\n                                 bars=bars, events=profile['events'])\n    inflection = bool(level.inflection_check and level.inflection_check.get('status') == 'confirmed')\n    round_origin = profile.get('reinforced_round_origin')\n    clean_group = profile.get('clean_limit_group')\n    if clean_group and any(min(clean_group['indices']) < r['indices'][-1]\n                           and r['indices'][0] < max(clean_group['indices']) for r in chop_runs):\n        clean_group = None\n    structural = ((inflection and bool(own))\n                  or bool(round_origin and level.bsu_index in round_origin['indices'])\n                  or bool(clean_group and level.bsu_index in clean_group['indices'])\n                  or bool(group and level.bsu_index in group['indices']))\n    own_events = own + [e for e in profile['events'] if e.get('entry_context_only')]\n    own_reactions = ordinary_departures(bars, level.price, own_events, p,\n                                       contexts=contexts)\n    historical = historical_stopping_support(bars, contacts, profile['events'], contexts)\n    own_stop = next((e for e in historical if e['index'] == level.bsu_index), None)\n    others = [e for e in historical if e['index'] != level.bsu_index]\n    from .level_structure import paranormal_bar\n    own_pn = bool(own and paranormal_bar(bars, level.bsu_index, own[0]['atr']))\n    supporting_indices = {e['index'] for e in others}\n    other_reactions = [episode for episode in episodes\n                       if episode['best']['index'] in supporting_indices]\n    historical_origin = bool(own_stop and others and (\n        own_pn or (own_stop['body_towards_boundary_ATR'] > 0\n                   and own_stop['body_towards_boundary_ATR'] >=\n                       max(e['body_towards_boundary_ATR'] for e in others)\n                   and other_reactions)))\n    # An additive research foundation, not a veto over independently established\n    # inflection/limit/ordinary-reaction evidence. Full-as-of comparisons cannot\n    # prove an earlier activation; report current close conservatively. Separate\n    # prefix probes establish earlier availability for reviewed examples only.\n    historical_known = len(bars)-1 if historical_origin else None\n    valid = bool(own and (structural or own_reactions or historical_origin))\n    first = own[0] if own else None"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/engine/level_evidence_strength.py",
+      "sha256": "674bf155c556af46852838fb58cf7279291e06cd55f2b3cf2e8cec8624b3f0fe",
+      "line_start": 229,
+      "line_end": 263,
+      "excerpt": "        body_sources.extend((i, 'dense_group', group['known_index']) for i in group['indices'])\n    if len({e['index'] for e in historical}) >= 2:\n        body_sources.extend((e['index'], 'historical_ordinary_stop', len(bars)-1)\n                            for e in historical)\n    if historical_origin:\n        body_sources.append((level.bsu_index, 'additive_historical_origin', historical_known))\n    if valid and first:\n        origin_ready = []\n        if own_reactions:\n            origin_ready.append(min(e['best']['known_index'] for e in own_reactions))\n        if inflection:\n            origin_ready.append(level.inflection_check.get('confirmation_index', level.bsu_index))\n        for foundation in (round_origin, clean_group, group):\n            if foundation and level.bsu_index in foundation['indices']:\n                origin_ready.append(foundation['known_index'])\n        if origin_ready:\n            body_sources.append((level.bsu_index, 'price_origin', min(origin_ready)))\n    body_evidence = body_strength_evidence(bars, contacts, profile['events'], contexts, body_sources)\n    body_score = sum(e['weight'] for e in body_evidence if e['contributes_to_score'])\n    stopped_score = sum(sorted((m['magnitude'] for m in movements), reverse=True)[:2])\n    density_score = group['density'] if group else 0.0\n    return {'valid': valid, 'bsu_body_atr': body, 'dense_group': group,\n            'historical_stops': historical,\n            'historically_reinforced_origin': historical_origin,\n            'historical_origin_known_index': historical_known,\n            'historical_origin_availability': 'current_closed_snapshot_only_no_backdating',\n            'historical_origin_engineering_interpretation': True,\n            'own_PN': own_pn,\n            'independent_original_foundation_valid': bool(own and (structural or own_reactions)),\n            'own_reactions': own_reactions, 'stopped_movements': movements,\n            'stopped_movement_score': stopped_score, 'density_score': density_score,\n            'arrival_strength_score': stopped_score,\n            'body_strength_evidence': body_evidence, 'body_strength_score': body_score,\n            'body_strength_rule': '2.5 * body_atr / (body_atr + 1.5); top 2 distinct ordinary bars',\n            'strength_bonus': stopped_score + density_score + body_score}"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/level_structure.py",
+      "sha256": "edaed61caf6061e2859ef957e3d6c831f8642835f35e7435a6435758dcff2024",
+      "line_start": 95,
+      "line_end": 132,
+      "excerpt": "def reaction_after(bars, index, price, kind, atr, p, atrs=None):\n    \"\"\"Departure on ordinary bars; false-breakout bars cannot supply strength.\n\n    A two-bar return may preserve the earlier contact, but both entry-pattern\n    bars are skipped. Wick luft uses the ATR at that bar, just as level_events.\n    \"\"\"\n    atrs = atrs if atrs is not None else atr_series(bars, p.atr_period)\n    direction = -1 if kind == 'H' else 1\n    maximum = 0.0\n    confirmed = None\n    contextual_forbidden = {j for event in contextual_entry_events(bars, price, p, atrs)\n                            if event['kind'] == kind for j in event['indices']}\n    j = index\n    stop = min(len(bars), index+p.reaction_bars+1)\n    while j < stop:\n        if j in contextual_forbidden:\n            j += 1\n            continue\n        distance = direction*(bars[j].close-price)\n        opening_distance = direction*(bars[j].open-price)\n        if distance < 0:\n            if (opening_distance <= 0 or j+1 >= stop\n                    or direction*(bars[j+1].close-price) <= 0):\n                break\n            j += 2\n            continue\n        value = bars[j].high if kind == 'H' else bars[j].low\n        penetration = -direction*(value-price)\n        local_atr = atrs[j] or atr\n        if (opening_distance > 0 and distance > 0\n                and wick_is_piercing(bars,j,price,kind,local_atr,p,atrs)):\n            j += 1\n            continue\n        maximum = max(maximum, distance/atr)\n        if confirmed is None and maximum >= p.strong_reaction_atr:\n            confirmed = j\n        j += 1\n    return maximum, confirmed"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/level_structure.py",
+      "sha256": "edaed61caf6061e2859ef957e3d6c831f8642835f35e7435a6435758dcff2024",
+      "line_start": 446,
+      "line_end": 491,
+      "excerpt": "    candidates=[]\n    for kind in ('H','L'):\n        ordered=sorted([e for e in contacts if e['kind']==kind],key=lambda e:e['price'])\n        for start,first in enumerate(ordered):\n            group=[]\n            tolerance=float('inf')\n            for event in ordered[start:]:\n                tolerance=min(tolerance,p.clean_limit_precision_atr*event['atr'],abs(price)*p.clean_limit_price_fraction)\n                if event['price']-first['price'] > tolerance:break\n                group.append(event)\n                chronological=sorted(group,key=lambda e:e['index'])\n                if len(chronological)<3 or not exact_price(chronological[0]['price'],price):continue\n                pairs=[[a['index'],b['index']] for a,b in zip(chronological,chronological[1:]) if b['index']==a['index']+1]\n                if not pairs:continue\n                reacted=[e for e in chronological if e['reaction_confirmed_index'] is not None]\n                if not reacted:continue\n                candidates.append({'indices':[e['index'] for e in chronological],\n                    'kind':kind,'price_span':event['price']-first['price'],\n                    'limit_pairs':[{'indices':pair} for pair in pairs],\n                    'known_index':max(max(e['known_index'] for e in chronological),min(e['reaction_confirmed_index'] for e in reacted))})\n    return min(candidates,key=lambda g:(-len(g['indices']),g['price_span'],g['indices'][0])) if candidates else None\n\n\ndef paranormal_bar(bars, index, atr, lookback=20):\n    # Legacy arguments remain compatible but cannot choose the PN scale.\n    observation = paranormal_observation(bars, index, interval_ms=86_400_000)\n    return observation['confirmed'] is True\n\n\ndef reinforced_round_origin(bars, price, seed_index, kind, contacts, p, atrs):\n    \"\"\"Round paranormal origin, held retest, then a strongly reacting mirror.\n\n    Every event must pass the shared confirmation gate. Earlier or false-breakout\n    wicks cannot supply a later origin with retrospective supporting evidence.\n    \"\"\"\n    if not round_price_context(price) or not atrs[seed_index]:return None\n    if not paranormal_bar(bars,seed_index,atrs[seed_index],p.paranormal_lookback):return None\n    if not any(e['index']==seed_index and e['kind']==kind and exact_price(e['price'],price) for e in contacts):return None\n    same=[e for e in contacts if e['kind']==kind and e['index']>seed_index]\n    opposite=[e for e in contacts if e['kind']!=kind and e['index']>seed_index]\n    for retest in same:\n        for mirror in opposite:\n            if mirror['index']<=retest['index'] or mirror['reaction_confirmed_index'] is None:continue\n            later=next((e for e in opposite if e['index']>mirror['index']),None)\n            if later is None:continue\n            known=max(retest['known_index'],mirror['known_index'],mirror['reaction_confirmed_index'],later['known_index'])"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/run_qualified.py",
+      "sha256": "9326e9f7575530d2829033e3f9c45fbc713c0657023fd347644dbbef5110ec10",
+      "line_start": 16,
+      "line_end": 45,
+      "excerpt": "def write(p,v):\n    if p.exists():raise FileExistsError(p)\n    p.write_text(json.dumps(v,ensure_ascii=False,indent=2,allow_nan=False)+'\\n','utf-8')\ndef main():\n    dest=OUT/'qualified_experiment';dest.mkdir(exist_ok=True)\n    baseline=read(OUT.parent/'btc_levels_resume_20261009/candidate/PN_snapshot.json')\n    manifest=read(OUT/'origin_manifest.json')\n    for key in ['source_sha256','protected_sha256']:\n        for path,digest in manifest[key].items():assert sha(ROOT/path)==digest,path\n    rows=read(OUT.parent/'full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json')['bars']\n    pre=[];select=level_selection.select_working_levels\n    def observe(bars,levels,params,audit=None):\n        pre.extend(asdict(v) for v in levels)\n        return select(bars,levels,params,audit=audit)\n    level_selection.select_working_levels=observe\n    start=time.perf_counter()\n    try:current=discover_author_daily_levels(rows,baseline['as_of_ms'])\n    finally:level_selection.select_working_levels=select\n    write(dest/'snapshot.json',current);write(dest/'preselection.json',pre)\n    old={(v['price'],v['bsu_time']):v for v in baseline['selection_audit']}\n    new={(v['price'],v['bsu_time']):v for v in current['selection_audit']}\n    deltas=[dict(price=k[0],bsu_time=k[1],before=old.get(k),after=new.get(k))\n            for k in sorted(old.keys()|new.keys()) if old.get(k)!=new.get(k)]\n    report=dict(before_candidates=len(old),after_candidates=len(new),\n        before_kept=[v['price'] for v in old.values() if v['decision']=='kept'],\n        after_kept=[v['price'] for v in new.values() if v['decision']=='kept'],\n        deltas=deltas,seconds=time.perf_counter()-start,production_promoted=False)\n    write(dest/'comparison.json',report)\n    write(dest/'code_binding.json',{p.relative_to(OUT).as_posix():sha(p) for p in (OUT/'qualified_candidate').rglob('*.py')})\n    print(json.dumps({k:v for k,v in report.items() if k!='deltas'}),flush=True)"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_atr.py",
+      "sha256": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f"
+    },
+    {
+      "path": "knowledge_bot/paranormal_scale.py",
+      "sha256": "0780c47a1c7ac74af7ff766504ec67194bf33874080f854a88528e293196abdd"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_piercing.py",
+      "sha256": "0780608ef870fb23fef570736260249a47c61fb9a7455acd517fc88c63c91999"
+    }
+  ],
+  "observed_inventory": {
+    "qualified_preselection_count": 853,
+    "additive_preselection_count": 853,
+    "equal_candidate_identity_sets": true,
+    "qualified_audit_count": 853,
+    "additive_audit_count": 853,
+    "closed_D1_count": 701,
+    "as_of_ms": 1790143200000,
+    "window": {
+      "applied": true,
+      "is_daily": true,
+      "months": 18,
+      "reference_source": "explicit_as_of",
+      "as_of_ms": 1790143200000,
+      "as_of_date": "2026-09-23",
+      "cutoff_ms": 1742688000000,
+      "cutoff_date": "2025-03-23",
+      "start_index": 152,
+      "end_index": 701,
+      "input_count": 701,
+      "retained_count": 549,
+      "excluded_before": 152,
+      "excluded_after": 0,
+      "older_bars_used_for_atr": false
+    },
+    "no_structure_records": 16,
+    "event_records_with_contact_known_before_reaction_confirmation": 1564,
+    "fields_constant_false_or_empty": {
+      "inside_channel": 0,
+      "local_noise": 0,
+      "short_tail_without_confirmation": 0,
+      "higher_timeframe_confirmed": 0,
+      "automation_confidence": 0,
+      "kb_score": 0,
+      "selection": 0
+    }
+  },
+  "material_findings": [
+    {
+      "id": "R01",
+      "severity": "block_if_ignored",
+      "finding": "Preselection uses 549-bar window coordinates; selection_audit is rebased to full701 indices.",
+      "example": {
+        "price": 58042.6,
+        "preselection_origin_index": 459,
+        "audit_origin_index": 611,
+        "offset": 152
+      },
+      "required": "Join by immutable candidate identity metadata, map each field by documented coordinate system and verify the raw bar timestamp. Never combine same-number indices from these two artifacts."
+    },
+    {
+      "id": "R02",
+      "severity": "block_first_witness_use",
+      "finding": "Contact known_index is not the availability time of its later reaction magnitude.",
+      "example": {
+        "candidate": 58042.6,
+        "contact_known": 459,
+        "reaction_confirmed": 466,
+        "stored_reaction_ATR": 3.528407775977786
+      },
+      "required": "For early cutoffs recompute raw prefix; filtering events by contact known_index alone leaks reaction. Even first reaction confirmation does not timestamp the later maximum stored in reaction_atr."
+    },
+    {
+      "id": "R03",
+      "severity": "block_first_witness_use",
+      "finding": "Additive historical_origin_known_index is explicitly last closed snapshot index700, not first witness.",
+      "example": {
+        "candidate": 107432.6,
+        "known_index": 700,
+        "selected_origin_index": 311
+      },
+      "required": "Do not infer historical activation from minimum support time or reverse it to Aug29. Separate94 reviewed prefix probes do not establish a general detector."
+    },
+    {
+      "id": "R04",
+      "severity": "block_if_ignored",
+      "finding": "Final strength_score, origin_evidence.valid, historically_reinforced_origin, reasons, representatives and channel_context encode old policy decisions.",
+      "required": "Exclude composite acceptance/score/policy flags. Use independently interpretable leaf geometry and causal traces; old accepted/rejected is neither a feature nor a new teacher target."
+    },
+    {
+      "id": "R05",
+      "severity": "block_if_ignored",
+      "finding": "Channel_context depends on old eligible pool, relative base_scores and inflection exceptions, not raw channel geometry.",
+      "required": "Exclude channel_context and final weak_channel_interior reason. Raw channel geometry can be separate optional evidence only after causal dependency verification."
+    },
+    {
+      "id": "R06",
+      "severity": "scope_limit",
+      "finding": "Both experiments share853 candidate identities and169 baseline candidates were expanded by earlier merge changes. Candidate production is still rule-filtered.",
+      "required": "A ranker can compare proposed candidates, not discover omitted seeds or reconstruct missed contacts. Report conditional coverage; do not call absent positives negatives."
+    },
+    {
+      "id": "R07",
+      "severity": "scope_limit",
+      "finding": "Sixteen qualified preselection records have no structure; several apparently useful top-level fields are constant empty/false.",
+      "required": "Do not convert missing geometry into confirmed absence. Reconstruct from closed OHLC/current extraction or mark missing with a mask; omit constant fields from model."
+    },
+    {
+      "id": "R08",
+      "severity": "block_if_ignored",
+      "finding": "Origin LP features can become circular if the prior historical boundary comes from author supplied origins or the very ranker being trained.",
+      "required": "Do not feed the reviewed-origin protection fixtures or known-user-price sources. Keep autonomous exclusion provenance separate and unknown when that selector is unimplemented."
+    },
+    {
+      "id": "R09",
+      "severity": "evaluation_limit",
+      "finding": "One BTC history and repeated candidates across qualified/additive variants can make a random pair split look independent when it is not.",
+      "required": "Deduplicate by candidate and underlying bars, split connected comparison components before pair expansion, keep flipped pair and repeated snapshots in the same group. External symbol/time generalization remains untested."
+    }
+  ],
+  "proposed_features": [
+    {
+      "id": "F01",
+      "name": "origin_body_ATR",
+      "definition": "abs(origin.close-origin.open)/prior_author_ATR(origin)",
+      "source": "Raw origin OHLC; recompute author prior-closed ATR; origin_evidence.bsu_body_atr is a cross-check.",
+      "availability": "The selected origin bar must be closed; denominator is author ATR from closed bars strictly before this bar.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F02",
+      "name": "origin_arriving_body_ATR",
+      "definition": "max(0, sign*(origin.close-origin.open))/prior_author_ATR(origin), sign=+1 for high boundary, -1 for low boundary. Separate from absolute body size.",
+      "source": "Raw OHLC and actual originating wick kind; not level.side=mirror.",
+      "availability": "The selected origin bar must be closed; denominator is author ATR from closed bars strictly before this bar.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F03",
+      "name": "origin_range_ATR",
+      "definition": "(origin.high-origin.low)/prior_author_ATR(origin).",
+      "source": "Raw OHLC and current author ATR.",
+      "availability": "The selected origin bar must be closed; denominator is author ATR from closed bars strictly before this bar.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F04",
+      "name": "origin_PN_class",
+      "definition": "Current exact range>=1.8 author prior-closed ATR class, evaluated by shared classifier. Not body>=1.6.",
+      "source": "knowledge_bot.detector_prototype.is_paranormal_range + paranormal_scale.prior_author_atr_observation.",
+      "availability": "The selected origin bar must be closed; denominator is author ATR from closed bars strictly before this bar.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F05",
+      "name": "ordinary_origin_contact_present",
+      "definition": "Selected actual wick has an admissible ordinary contact at the candidate boundary; a future confirmation cannot be used early.",
+      "source": "structure.events matched to selected origin index/kind/price, confirms_level, entry_context_only and automatic exclusion provenance.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F06",
+      "name": "origin_ordinary_reaction_count",
+      "definition": "Count distinct admitted ordinary reaction episodes whose starting contact is the selected origin; do not borrow another contact's reaction.",
+      "source": "selection_audit.origin_evidence.own_reactions; derived on closed prefix for earlier cutoffs.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F07",
+      "name": "origin_ordinary_reaction_distance_ATR",
+      "definition": "Maximum ordinary displacement from the selected origin among its admitted episodes; LP positive displacement remains excluded. No copied manual score or newly invented cap.",
+      "source": "own_reactions[*].best.distance_atr; verify best.known_index; do not substitute structure.events.reaction_atr.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F08",
+      "name": "origin_ordinary_reaction_efficiency",
+      "definition": "Efficiency of the same admitted episode used for F07, not independently selected best value from another contact.",
+      "source": "own_reactions[*].best.efficiency matched to chosen episode and known_index.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F09",
+      "name": "other_ordinary_stop_count",
+      "definition": "Number of distinct non-origin bar indices with a qualified ordinary stopping context. Distinct H/L events on one bar do not create duplicate votes.",
+      "source": "Reconstruct from confirms_level events, stopping_contacts and excluded event indices. additive historical_stops is a reviewed convenience, not a label.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F10",
+      "name": "other_arriving_body_ATR_max",
+      "definition": "Maximum nonnegative body toward that contact's actual boundary among other qualified ordinary stops; exclude selected origin and LP bars.",
+      "source": "Raw bars indexed by qualified historical_stops, each using its own prior author ATR.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F11",
+      "name": "other_ordinary_reaction_count",
+      "definition": "Distinct ordinary reaction episodes starting at a qualified stop other than the selected origin.",
+      "source": "selection_audit.reaction_episodes with best.index != origin index and causal ordinary-stop membership.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F12",
+      "name": "other_ordinary_reaction_distance_ATR_max",
+      "definition": "Maximum ordinary displacement among F11 episodes, normalized using the episode origin ATR.",
+      "source": "reaction_episodes[*].best.distance_atr with originating stop and known_index.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F13",
+      "name": "exact_ordinary_contact_count",
+      "definition": "Count distinct ordinary bars hitting the original candidate price exactly under existing representation tolerance; no near touches or LP votes.",
+      "source": "structure.events; recompute from admissible contacts, not raw list length or final score.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F14",
+      "name": "confirmed_inflection_present",
+      "definition": "Independent inflection confirmation is known by cutoff; preserve this separate from PN, body size and historical support.",
+      "source": "inflection_check.status/confirmation_index and full dependency trace, not basis_tags membership alone.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F15",
+      "name": "clean_limit_present",
+      "definition": "Existing recognized clean limit foundation, with all its contact/reaction dependencies closed and known. Do not introduce a new three-bar rule.",
+      "source": "structure.clean_limit_group; current detector has engineering constraints that are not universal KB definitions.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F16",
+      "name": "held_density_group_size",
+      "definition": "Number of distinct contacts in one genuinely held same-side group; do not combine historical returns through ordinary crossings.",
+      "source": "selection_audit.origin_evidence.dense_group.indices + known_index; report zero with absence mask when no group.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F17",
+      "name": "ordinary_mirror_present",
+      "definition": "Opposite-side ordinary contacts linked by actual intervening level crossing; both contacts known. Historical recurrence is separate from an uninterrupted held group.",
+      "source": "structure.mirror_pair / precise_mirror with contact known times and crossing dependency.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F18",
+      "name": "channel_geometry_present",
+      "definition": "Optional raw evidenced channel geometry involving this boundary, or containing it; recompute from unscored channel records and distinguish boundary from interior.",
+      "source": "structure.channels union at common cutoff. Never use selection_audit.channel_context: it depends on old eligibility and scores. Defer from v1 if dependency closure cannot be verified.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "defer_from_v1_until_raw_geometry_dependency_verified"
+    },
+    {
+      "id": "F19",
+      "name": "closed_LP_context_count",
+      "definition": "Count distinct causally known geometric LP events at this candidate, not positive contacts or reactions. Not a reason to award strength.",
+      "source": "Causal market-derived structure.events; no reviewed historical-origin assumptions or teacher-source flags.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "explicit_missing_mask"
+    },
+    {
+      "id": "F20",
+      "name": "origin_is_excluded_LP_wick",
+      "definition": "Optional hard eligibility diagnostic only: selected wick is a demonstrated sweep of an independently known previous boundary. A learned score cannot reverse the exclusion.",
+      "source": "Automatic causal constraint provenance only. Reviewed-origin historical_protection fixtures are forbidden as training features.",
+      "availability": "Only evidence known by the common comparison cutoff; saved aggregate is valid only at its recorded full-snapshot cutoff.",
+      "missing": "unknown_if_autonomous_prior_boundary_not_available; do_not_impute_false"
+    }
+  ],
+  "disallowed_predictor_fields": [
+    "absolute price/OHLC values",
+    "bsu_index, timestamps, dates, calendar features, raw age identifiers",
+    "source, evidence_source, paths, hashes, record IDs, teacher flags, note strings, review status",
+    "candidate family or experiment variant labels",
+    "decision, reasons, eligibility, valid, historically_reinforced_origin, independent_original_foundation_valid",
+    "strength_score, strength_bonus, body_strength_score, stopped_movement_score, channel penalty or manual weight totals",
+    "representative_price, stronger_price, representative_bsu_time, price_selection.rank/selected alternative",
+    "distance to manual price, author tolerance success, membership in target list, ground-truth match type",
+    "selection_audit.channel_context, weak_channel_interior",
+    "model outputs, probabilities, old kept/rejected result",
+    "raw arrays of bar indices/dates or origin-coordinate metadata in feature matrices"
+  ],
+  "metadata_only_allowed": [
+    "candidate price + actual origin timestamp/kind for joins and audit",
+    "snapshot cutoff and data/code hashes",
+    "teacher source, scope, supersession, label confidence and pair group ID",
+    "feature-specific dependency known_at timestamps and missingness reasons"
+  ],
+  "current_as_of_contract": [
+    "All candidate evidence is evaluated at the identical explicit cutoff1790143200000, using only701 fully closed bars and the existing549-bar extraction window.",
+    "Absolute identities remain metadata. Prior-author ATR must be frozen before the respective measured bar, not current ATR or subject-bar inclusive ATR.",
+    "PN classification remains High-Low>=1.8; body strength, tail/body10percent and pullback-body0.5ATR are independent rules and are not renamed PN.",
+    "A full-snapshot feature may describe supports later than the selected origin; it must be labelled current-as-of, never origin-time knowledge.",
+    "Never subtract a timestamp from the final aggregate and call that a historical training sample. Earlier decisions need raw closed-prefix reruns and recomputed candidate universe."
+  ],
+  "pairwise_training_contract": [
+    "Construct labelled pairs only from compatible author decisions for the same competing-origin region/context; this review creates no labels.",
+    "Score a single candidate function f(x); use f(left)-f(right). Swapping sides must negate the score. Do not add a pair-ID/source or canonical left-side indicator.",
+    "Split connected components of labelled comparisons before building differences or flipped pairs; candidates, mirrored duplicates and qualified/additive copies cannot cross splits.",
+    "Fit scaling/imputation/regularization only on training groups. Missing does not mean false; no validation/test decision is used to pick a feature definition.",
+    "Keep hard LP exclusion/causal eligibility constraints outside learned rank and report abstention for missing evidence.",
+    "A preference ranker does not predict level validity or trading profitability. Incomplete unlabelled candidates remain unlabelled.",
+    "One shared BTC snapshot cannot support claims of unseen-market or forward-trading success; internal group holdout is a limited consistency check."
+  ],
+  "required_meaningful_tests": [
+    "Changing price/date/path/teacher metadata alone must not change an already extracted numerical feature vector.",
+    "Same OHLC geometry rescaled by a positive multiplicative factor leaves ATR-normalized features and exact0.03percent classifications unchanged; avoid origin absolute-price fingerprints.",
+    "Mirror OHLC about a positive reference and flip H/L: orientation-normalized body, range, support and LP features match.",
+    "Poison future/unclosed OHLC and future supporting-event payloads; prefix features/candidate eligibility must be unchanged.",
+    "Check the concrete+152 mapping for multiple origins and nested reaction/contact indices; time_of raw bar must match recorded evidence.",
+    "At contact known but before reaction known, reaction features remain absent. First confirmation does not expose eventual maximum.",
+    "Corrupt old scores/decisions/reasons/representative_price/teacher labels: feature extraction must be unchanged.",
+    "Add same bar as H/L contact or same candidate via a second experiment; no duplicated historical-support count or train/test leakage.",
+    "A barred LP cannot become an ordinary contact, reaction or positive PN-origin support merely because its body/range is large.",
+    "Flipping a pair reverses preference score, and ordering candidates does not change per-candidate vectors."
+  ],
+  "no_new_trading_thresholds": true,
+  "no_training_labels_created": true,
+  "production_changed": false
+}

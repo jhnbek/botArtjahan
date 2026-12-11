@@ -1,0 +1,261 @@
+{
+  "author_group": "LEVEL-J0057",
+  "journal_line": 57,
+  "journal_record": {
+    "recorded_at": "2026-09-21T10:49:12.445339+00:00",
+    "action": "hide_robot_level",
+    "label": "human_rejected",
+    "training_signal": "negative",
+    "exchange": "bybit",
+    "symbol": "BTCUSDT",
+    "interval": "1d",
+    "price": 91158.8,
+    "side": "support",
+    "kb_status": "reject",
+    "kb_score": 8.25,
+    "basis_tags": [
+      "inflection",
+      "paranormal_bar",
+      "long_false_breakout_tail",
+      "two_bar_limit"
+    ],
+    "bsu": {
+      "index": 79,
+      "time": "2025-01-09T00:00:00+00:00"
+    },
+    "review_mode": "inflection",
+    "reason_codes": [
+      "внутри_канала",
+      "нет_реакции"
+    ],
+    "reason_labels": [
+      "Внутри канала или рыночного шума",
+      "Нет сильной реакции от уровня"
+    ],
+    "reason_code": "внутри_канала",
+    "reason_label": "Внутри канала или рыночного шума; Нет сильной реакции от уровня",
+    "note": ""
+  },
+  "old_algorithm_object": {
+    "price": 91158.8,
+    "side": "support",
+    "source": "auto_discovery",
+    "decision": "reject",
+    "kb_status": "reject",
+    "kb_score": 8.25,
+    "scope": "local",
+    "distance_atr": 3.3187,
+    "touch_count": 20,
+    "false_breakout_count": 6,
+    "basis_tags": [
+      "inflection",
+      "paranormal_bar",
+      "long_false_breakout_tail",
+      "two_bar_limit"
+    ],
+    "higher_timeframe_confirmed": false,
+    "higher_timeframe": "",
+    "flags": {
+      "inside_channel": false,
+      "local_noise": false,
+      "short_tail_without_confirmation": false,
+      "repeated_chop": true,
+      "post_chop_acceptance": false
+    },
+    "auto_quality": {
+      "automation_confidence": 0.4,
+      "touch_quality": "loose",
+      "exact_touch_count": 5,
+      "touch_error_atr": 1.8032,
+      "close_side_switches": 13,
+      "close_balance_ratio": 0.4473,
+      "active_after_last_touch": false,
+      "last_reaction_atr": 0.0
+    },
+    "evidence": [
+      {
+        "tag": "inflection",
+        "summary": "уровень излома: сильное движение остановили и цена сильно ушла обратно",
+        "source": "level_selection_strength: lec_010_de07310a_0034"
+      },
+      {
+        "tag": "paranormal_bar",
+        "summary": "уровень по паранормальному бару/длинному диапазону",
+        "source": "level_selection_strength: lec_013_fe508895_0020, lec_016_596d35da_0050"
+      },
+      {
+        "tag": "long_false_breakout_tail",
+        "summary": "уровень подтвержден значимым хвостом ложного пробоя",
+        "source": "level_selection_strength: lec_013_fe508895_0019, lec_024_c5818820_0024"
+      },
+      {
+        "tag": "two_bar_limit",
+        "summary": "два бара/экстремума бьют в одну цену, уровень подтвержден точностью касаний",
+        "source": "detector_casebook: level_pass_mirror_two_bar_limit_001"
+      },
+      {
+        "tag": "three_or_more_exact_touches",
+        "summary": "20 подтвержденных касаний в одну ценовую зону",
+        "source": "level_selection_strength_spec.md: Strength Factors"
+      },
+      {
+        "tag": "false_breakout_confirmation",
+        "summary": "6 значимых ложных пробоев усиливают уровень",
+        "source": "level_selection_strength: lec_015_26f6fc9d_0012"
+      }
+    ],
+    "reject_reasons": [
+      {
+        "tag": "not_nearest_working_level",
+        "summary": "не ближайший рабочий уровень для текущей цены/сценария"
+      },
+      {
+        "tag": "level_chopped_without_winner",
+        "summary": "уровень распилен закрытиями с обеих сторон без победителя"
+      }
+    ],
+    "manual_review": [
+      "касания широкие: визуально проверить, что это одна цена, а не рядом стоящий шум",
+      "проверить, что уровень не потерял актуальность после последующей структуры",
+      "локальный уровень: проверить, не зажат ли он между основными границами",
+      "нет подтверждения старшим таймфреймом в текущем прогоне",
+      "исторический распил: 13 смен стороны, balance=0.45; нужен победитель после пилы"
+    ],
+    "bsu": {
+      "index": 79,
+      "time": "2025-01-09T00:00:00+00:00"
+    }
+  },
+  "original_market_metadata": {
+    "source": "bybit_public_feed",
+    "read_only": true,
+    "fetched_at": "2026-09-21T09:20:46.593455Z",
+    "market": "linear",
+    "symbol": "BTCUSDT",
+    "interval": "1d",
+    "bar_count": 700,
+    "first_open_time": "2024-10-22T00:00:00Z",
+    "last_open_time": "2026-09-21T00:00:00Z",
+    "disclaimer": "Public market data only. No orders, no PnL, no signals."
+  },
+  "replay_origin": {
+    "open_time": "2025-01-09T00:00:00Z",
+    "open_time_ms": 1736380800000,
+    "open": 95022.2,
+    "high": 95356.6,
+    "low": 91151.0,
+    "close": 92507.7,
+    "volume": 136709.766,
+    "close_time_ms": 1736380800000,
+    "evidence_source": "botArtjahan\\_knowledge_base\\manual_reviews\\inflection_algorithm_v2\\candles_before.json"
+  },
+  "same_market_date_index_side_and_exact_OHLC": true,
+  "old_price_is_not_exact_wick": true,
+  "old_minus_native_price": 7.80000000000291,
+  "old_price_equals_mean_of_Jan9_and_Feb3_lows": true,
+  "mean_formula_causal_provenance_proven": false,
+  "price_proximity_is_not_identity_basis": true,
+  "source_inventory_record": {
+    "id": "LEVEL-J0057",
+    "source_kind": "journal_event",
+    "target": {
+      "price": 91158.8,
+      "bsu": {
+        "index": 79,
+        "time": "2025-01-09T00:00:00+00:00"
+      },
+      "side": "support",
+      "review_mode": "inflection",
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "exchange": "bybit",
+      "action": "hide_robot_level",
+      "record_id": null
+    },
+    "archived_status": "preserved_author_decision_read_with_later_amendments",
+    "source_status": "preserved_author_correction_with_scoped_context",
+    "author_source": {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "line": 57,
+      "line_scope": "exact_text_or_record"
+    },
+    "latest_resolution_at_registry_creation": [
+      "LEVEL-J0057"
+    ],
+    "mentioned_in_current_preferences": [],
+    "historical_benchmark_record_ids": [
+      "LEVEL-J0057"
+    ],
+    "semantic_review_complete": null,
+    "caveat": "Reference presence and exact selection are not proof that the original rationale is implemented."
+  },
+  "current_preferences_exact_hits": [],
+  "same_origin_journal_record_count": 1,
+  "later_positive_supersession_found": false,
+  "original_chart_available_in_this_bounded_review": false,
+  "chart_is_regenerated_from_bound_OHLC_not_original_screenshot": true,
+  "native_basis_tags": [
+    "mirror_level"
+  ],
+  "native_side": "mirror",
+  "native_touch_indices": [
+    79,
+    403
+  ],
+  "native_ordinary_contacts": [
+    {
+      "index": 79,
+      "known_index": 79,
+      "kind": "L",
+      "role": "touch",
+      "indices": [
+        79
+      ],
+      "known_at_ms": 1736467200000
+    },
+    {
+      "index": 104,
+      "known_index": 104,
+      "kind": "L",
+      "role": "touch",
+      "indices": [
+        104
+      ],
+      "known_at_ms": 1738627200000
+    },
+    {
+      "index": 125,
+      "known_index": 125,
+      "kind": "L",
+      "role": "near_touch",
+      "indices": [
+        125
+      ],
+      "known_at_ms": 1740441600000
+    },
+    {
+      "index": 391,
+      "known_index": 391,
+      "kind": "L",
+      "role": "near_touch",
+      "indices": [
+        391
+      ],
+      "known_at_ms": 1763424000000
+    },
+    {
+      "index": 403,
+      "known_index": 403,
+      "kind": "H",
+      "role": "touch",
+      "indices": [
+        403
+      ],
+      "known_at_ms": 1764460800000
+    }
+  ],
+  "origin_role_rejection_applies_to_this_same_BSU": true,
+  "independent_later_mirror_group_blanket_rejection_proven": false,
+  "warning": "The original review mode is inflection and rejects this January 9 origin for channel/no reaction. The new object is tagged mirror_level and carries the same rejected origin reaction. This proves a source-role conflict to resolve, not automatic rejection of every later independent group at this price."
+}

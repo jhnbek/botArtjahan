@@ -1,0 +1,923 @@
+{
+  "schema": "btc_levels_source_recovery_v1",
+  "created_utc": "2026-10-09T05:16:54.582802+00:00",
+  "operation": "Read source files/history and write only source_recovery.json / BTC_worklist.json in new stage",
+  "instrument": {
+    "exchange": "bybit",
+    "symbol": "BTCUSDT",
+    "timeframe": "1d"
+  },
+  "last_actual_author_BTC_review": {
+    "recorded_utc": "2026-09-25T09:15:33.525962+00:00",
+    "event": {
+      "recorded_at": "2026-09-25T09:15:33.525962+00:00",
+      "action": "add_manual_level",
+      "exchange": "bybit",
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "price": 107433.76267693672,
+      "reason_codes": [
+        "сильная_реакция",
+        "излом_тренда",
+        "паранормальный_бар",
+        "лимитный",
+        "зеркальный"
+      ],
+      "reason_labels": [
+        "Есть сильная реакция от уровня",
+        "Уровень излома тренда",
+        "Уровень паранормального бара",
+        "Лимитный уровень",
+        "Зеркальный уровень"
+      ],
+      "reason_code": "сильная_реакция",
+      "reason_label": "Есть сильная реакция от уровня; Уровень излома тренда; Уровень паранормального бара; Лимитный уровень; Зеркальный уровень",
+      "note": "взять БСУ 29 августа 2025 - это уровень излома тренда и уровень паранормального бара."
+    },
+    "source": {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+      "line_start": 246,
+      "line_end": 246,
+      "source_kind": "saved_chart_journal_record"
+    },
+    "preceding_replacement": {
+      "event": {
+        "recorded_at": "2026-09-25T09:12:19.078845+00:00",
+        "action": "remove_manual_level",
+        "exchange": "bybit",
+        "symbol": "BTCUSDT",
+        "interval": "1d",
+        "price": 106655.4495030607
+      },
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 245,
+        "line_end": 245
+      }
+    },
+    "supersedes": [
+      "LEVEL-J0097",
+      "LEVEL-J0036",
+      "LEVEL-S0006"
+    ],
+    "interpretation": "UseAug29BSU near107433 rather than oldMay27price107421.7. LaterPNdefinition/scale are separate from author-selectedorigin; preserve decision without blindly retaining oldPNlabel.",
+    "latest_implemented_checkpoint": {
+      "path": "_knowledge_base/manual_reviews/confirmed_methodology_20260925/README.md",
+      "sha256": "946c67c02383507efcbe460002193b107f6b0c4cb91abee59e6f2e94837fddcb",
+      "line_start": 47,
+      "line_end": 64,
+      "source_kind": "historical_assistant_confirmation"
+    },
+    "last_full_level_review_commit": "b73b40d7840e30b32ee3482e929972d8a2471832"
+  },
+  "historical_chart": {
+    "as_of": "2026-09-23T06:00:00Z",
+    "closed_daily_bars": 701,
+    "daily_18month_window_bars": 549,
+    "source_snapshot": {
+      "path": "_knowledge_base/manual_reviews/anchor_size_review_20260925/historical/snapshot.json",
+      "sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45"
+    },
+    "manual_lines": 19,
+    "active_BSU_exclusions": 20,
+    "last_Sep25_final_counts": {
+      "all_types_general": 27,
+      "all_types_with_manual_line_exclusions": 20,
+      "mirror_limit_general": 24,
+      "mirror_limit_with_exclusions": 17
+    },
+    "counts_are_historical_not_target": true,
+    "snapshot31": {
+      "path": "_knowledge_base/manual_reviews/working_31_review_20260925/chart_snapshot.json",
+      "sha256": "6a3bdf600f868bec1bfdbb03091a9744335921852d09bd9d73a90a357696e701"
+    },
+    "last_final_selection": {
+      "path": "_knowledge_base/manual_reviews/type_confluence_20260925/historical/selection_report.json",
+      "sha256": "623f8f823b00e673e0c146796bbff9a9fa935e87fc793f025adf212434a54aa3"
+    },
+    "final_references": [
+      {
+        "id": "M01",
+        "user_price": 58042.739897758634,
+        "status": "matched",
+        "automatic_price": 58042.6,
+        "error_percent": 0.000241025421754415
+      },
+      {
+        "id": "M02",
+        "user_price": 59081.47772478861,
+        "status": "matched",
+        "automatic_price": 59081.4,
+        "error_percent": 0.00013155525487862363
+      },
+      {
+        "id": "M03",
+        "user_price": 62240.39734250159,
+        "status": "matched",
+        "automatic_price": 62235.4,
+        "error_percent": 0.008029098005413182
+      },
+      {
+        "id": "M04",
+        "user_price": 65769.82618300765,
+        "status": "missing_within_tolerance"
+      },
+      {
+        "id": "M05",
+        "user_price": 67276.00066598372,
+        "status": "matched",
+        "automatic_price": 67287.8,
+        "error_percent": 0.01753869715719336
+      },
+      {
+        "id": "M06",
+        "user_price": 71816.07473885626,
+        "status": "matched",
+        "automatic_price": 71805.2,
+        "error_percent": 0.015142485712016374
+      },
+      {
+        "id": "M07",
+        "user_price": 74900.1854123812,
+        "status": "matched",
+        "automatic_price": 74900.0,
+        "error_percent": 0.0002475459575657091
+      },
+      {
+        "id": "M08",
+        "user_price": 79423.95853741403,
+        "status": "matched",
+        "automatic_price": 79388.5,
+        "error_percent": 0.04464463628732762
+      },
+      {
+        "id": "M09",
+        "user_price": 81787.83988184528,
+        "status": "matched",
+        "automatic_price": 81787.0,
+        "error_percent": 0.0010269030781273614
+      },
+      {
+        "id": "M10",
+        "user_price": 85211.738329556,
+        "status": "missing_within_tolerance"
+      },
+      {
+        "id": "M11",
+        "user_price": 90025.0,
+        "status": "matched",
+        "automatic_price": 90025.0,
+        "error_percent": 0.0
+      },
+      {
+        "id": "M12",
+        "user_price": 94000.00132259545,
+        "status": "matched",
+        "automatic_price": 94000.0,
+        "error_percent": 1.4070164144897035e-06
+      },
+      {
+        "id": "M13",
+        "user_price": 97963.55158121476,
+        "status": "matched",
+        "automatic_price": 97963.2,
+        "error_percent": 0.0003588898208506386
+      },
+      {
+        "id": "M14",
+        "user_price": 107433.76267693672,
+        "status": "missing_within_tolerance"
+      },
+      {
+        "id": "M15",
+        "user_price": 112000.84521756294,
+        "status": "missing_within_tolerance"
+      },
+      {
+        "id": "M16",
+        "user_price": 117896.72048957765,
+        "status": "matched",
+        "automatic_price": 117896.7,
+        "error_percent": 1.7379260064398494e-05
+      },
+      {
+        "id": "M17",
+        "user_price": 120321.0,
+        "status": "matched",
+        "automatic_price": 120321.0,
+        "error_percent": 0.0
+      },
+      {
+        "id": "M18",
+        "user_price": 123742.14369371976,
+        "status": "missing_within_tolerance"
+      },
+      {
+        "id": "M19",
+        "user_price": 125849.82410923425,
+        "status": "missing_within_tolerance"
+      }
+    ]
+  },
+  "last_robot_line_deletions": [
+    {
+      "registry_id": "LEVEL-J0224",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 224,
+        "line_end": 224,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:09:08.482223+00:00",
+      "price": 60711.1,
+      "bsu": {
+        "index": 441,
+        "time": "2026-06-07T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "это слабый уровень, от него нету сильной реакци.\n\nсильная реакция - это когда хвост останавливается около бара, или же когда несколько баров находятся возле уровня без распила и после пробоя видно сильное движение",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0225",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 225,
+        "line_end": 225,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:09:31.345160+00:00",
+      "price": 62846.8,
+      "bsu": {
+        "index": 444,
+        "time": "2026-06-10T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Уровень запилен ценой",
+        "Внутри канала или рыночного шума",
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "это слабый уровень, от него нету сильной реакци. И он находится внутри канала\n\nсильная реакция - это когда хвост останавливается около бара, или же когда несколько баров находятся возле уровня без распила и после пробоя видно сильное движение",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0226",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 226,
+        "line_end": 226,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:09:57.889520+00:00",
+      "price": 64250.0,
+      "bsu": {
+        "index": 441,
+        "time": "2026-06-07T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Уровень запилен ценой",
+        "Внутри канала или рыночного шума",
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "это слабый уровень, от него нету сильной реакци.\n\nсильная реакция - это когда хвост останавливается около бара, или же когда несколько баров находятся возле уровня без распила и после пробоя видно сильное движение. Этот уровень очень часто пилится.",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0227",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 227,
+        "line_end": 227,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:10:17.018311+00:00",
+      "price": 68224.4,
+      "bsu": {
+        "index": 336,
+        "time": "2026-02-22T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Уровень запилен ценой",
+        "Внутри канала или рыночного шума",
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "это слабый уровень, от него нету сильной реакци.\n\nсильная реакция - это когда хвост останавливается около бара, или же когда несколько баров находятся возле уровня без распила и после пробоя видно сильное движение",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0228",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 228,
+        "line_end": 228,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:11:18.425496+00:00",
+      "price": 70508.8,
+      "bsu": {
+        "index": 324,
+        "time": "2026-02-10T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Уровень запилен ценой",
+        "Внутри канала или рыночного шума",
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "это слабый уровень, от него нету сильной реакци.\n\nсильная реакция - это когда хвост останавливается около бара, или же когда несколько баров находятся возле уровня без распила и после пробоя видно сильное движение",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0229",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 229,
+        "line_end": 229,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:12:06.785128+00:00",
+      "price": 73323.9,
+      "bsu": {
+        "index": 359,
+        "time": "2026-03-17T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "это локальный уровень, на дневке он слабый",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0230",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 230,
+        "line_end": 230,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:12:57.097487+00:00",
+      "price": 76200.9,
+      "bsu": {
+        "index": 16,
+        "time": "2025-04-08T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Другая причина"
+      ],
+      "note_exact_saved": "выбор сделан в пользу более сильнего 74 900",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0231",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 231,
+        "line_end": 231,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:13:54.937857+00:00",
+      "price": 77847.6,
+      "bsu": {
+        "index": 398,
+        "time": "2026-04-25T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Другая причина"
+      ],
+      "note_exact_saved": "уровень 79 423 более сильный, он выступает четкой границой канала и останавливает более сильные движение",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0232",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 232,
+        "line_end": 232,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:16:19.072847+00:00",
+      "price": 84288.0,
+      "bsu": {
+        "index": 19,
+        "time": "2025-04-11T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "нету реакции от уровня. бары зеркальные, но они никак не регируют на уровень, нету ни остановки двидения , ни сильного движения",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0233",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 233,
+        "line_end": 233,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:27:26.622273+00:00",
+      "price": 87521.9,
+      "bsu": {
+        "index": 266,
+        "time": "2025-12-14T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Уровень запилен ценой",
+        "Внутри канала или рыночного шума",
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "уровень слабый, плиится ценой и не дает точек входа (очень мало или нету вовсе)",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0234",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 234,
+        "line_end": 234,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:28:00.853841+00:00",
+      "price": 89243.1,
+      "bsu": {
+        "index": 240,
+        "time": "2025-11-18T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Уровень запилен ценой",
+        "Внутри канала или рыночного шума",
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "слабый уровень, нету сильной реакции и быстро пилится",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0235",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 235,
+        "line_end": 235,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:28:21.526764+00:00",
+      "price": 90945.0,
+      "bsu": {
+        "index": 255,
+        "time": "2025-12-03T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Уровень запилен ценой",
+        "Внутри канала или рыночного шума",
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "слабый уровень, внутри канала",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0236",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 236,
+        "line_end": 236,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:29:20.110168+00:00",
+      "price": 93538.4,
+      "bsu": {
+        "index": 35,
+        "time": "2025-04-27T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Другая причина"
+      ],
+      "note_exact_saved": "рядом соседний уровень более сильный, темболее там круглая цифра усиливает уровень и другие факторы тоже есть",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0237",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 237,
+        "line_end": 237,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:29:55.373440+00:00",
+      "price": 95700.1,
+      "bsu": {
+        "index": 41,
+        "time": "2025-05-03T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Внутри канала или рыночного шума",
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "нету сильной реакции от уровня",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0238",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 238,
+        "line_end": 238,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:30:08.989982+00:00",
+      "price": 103042.2,
+      "bsu": {
+        "index": 54,
+        "time": "2025-05-16T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Уровень запилен ценой",
+        "Внутри канала или рыночного шума",
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0239",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 239,
+        "line_end": 239,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:34:31.291931+00:00",
+      "price": 104936.7,
+      "bsu": {
+        "index": 49,
+        "time": "2025-05-11T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Нет сильной реакции от уровня",
+        "Другая причина"
+      ],
+      "note_exact_saved": "уровень слабый, лабая реакция",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0240",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 240,
+        "line_end": 240,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:34:46.756976+00:00",
+      "price": 107421.7,
+      "bsu": {
+        "index": 65,
+        "time": "2025-05-27T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Уровень запилен ценой",
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0241",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 241,
+        "line_end": 241,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:35:01.124308+00:00",
+      "price": 109150.0,
+      "bsu": {
+        "index": 60,
+        "time": "2025-05-22T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Уровень запилен ценой",
+        "Внутри канала или рыночного шума",
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0242",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 242,
+        "line_end": 242,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:35:12.357348+00:00",
+      "price": 115738.1,
+      "bsu": {
+        "index": 129,
+        "time": "2025-07-30T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Уровень запилен ценой",
+        "Внутри канала или рыночного шума",
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    },
+    {
+      "registry_id": "LEVEL-J0243",
+      "source": {
+        "path": "_knowledge_base/user_level_feedback.jsonl",
+        "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+        "line_start": 243,
+        "line_end": 243,
+        "source_kind": "saved_chart_journal_record"
+      },
+      "recorded_at": "2026-09-25T06:35:23.741241+00:00",
+      "price": 113649.9,
+      "bsu": {
+        "index": 155,
+        "time": "2025-08-25T00:00:00+00:00"
+      },
+      "reason_labels": [
+        "Уровень запилен ценой",
+        "Внутри канала или рыночного шума",
+        "Нет сильной реакции от уровня"
+      ],
+      "note_exact_saved": "",
+      "review_mode": "working_31_review",
+      "meaning": "Hide selected robot line in original mode; not deletion of the robot application, not removal of all historical bars. Later general integration and supersessions must be read separately."
+    }
+  ],
+  "deletion_reason_counts_nonexclusive": {
+    "no_strong_reaction": 17,
+    "chopped": 12,
+    "inside_channel_or_noise": 12,
+    "other": 4
+  },
+  "later_implementation_explains_what_was_already_done": [
+    {
+      "path": "_knowledge_base/manual_reviews/clean_reaction_selection_20260925/README.md",
+      "sha256": "cd64270c20e8d567df1e13811647375cc2312e4ab22d434850375150411f090b",
+      "line_start": 13,
+      "line_end": 39,
+      "source_kind": "historical_assistant_report"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/anchor_size_review_20260925/README.md",
+      "sha256": "caf14d8e0d72f9dd770b78ee7a17991af198e48c1796eccb948d122ad6019d0d",
+      "line_start": 8,
+      "line_end": 34,
+      "source_kind": "historical_assistant_report"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/progressive_body_strength_20260925/README.md",
+      "sha256": "ef9a595bf898e6740ba888383990515a8c421f8f2e6c6d0a305e1ef652680e5e",
+      "line_start": 35,
+      "line_end": 64,
+      "source_kind": "historical_assistant_report"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/type_confluence_20260925/README.md",
+      "sha256": "4981f830f1645b43690eb5d73502b7c2f1ae0af03cfed4ad3c4f88701f864053",
+      "line_start": 1,
+      "line_end": 44,
+      "source_kind": "historical_assistant_report"
+    }
+  ],
+  "latest_open_issues": "BTC_worklist.json",
+  "git_verification_this_turn": [
+    {
+      "commit": "923d9663c517b435f3a7545653e376764c2c5bc2",
+      "journal_blob_sha256": "d511b0201b9e6dd4990ab7c1b222bf529d2e0472de88355e11801f611731544b",
+      "records": 246,
+      "last_recorded_at": "2026-09-25T09:15:33.525962+00:00",
+      "semantic_prefix_identical_to_local": true
+    },
+    {
+      "commit": "b73b40d7840e30b32ee3482e929972d8a2471832",
+      "journal_blob_sha256": "d511b0201b9e6dd4990ab7c1b222bf529d2e0472de88355e11801f611731544b",
+      "records": 246,
+      "last_recorded_at": "2026-09-25T09:15:33.525962+00:00",
+      "semantic_prefix_identical_to_local": true
+    },
+    {
+      "commit": "90273e98cd02be476239d7b41f810892c1447a8e",
+      "journal_blob_sha256": "cfc3a0cb9433d2776fba8e2fca50e32d8210a37663b886cb927190b767f3cb10",
+      "records": 99,
+      "last_recorded_at": "2026-09-22T10:28:57.060573+00:00",
+      "semantic_prefix_identical_to_local": true
+    }
+  ],
+  "historical_11_commit_inventory": {
+    "source": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/historical_author_journal_coverage.json",
+      "sha256": "d06a989afcc1c29589e8a9f7b1af4833138eec0773bcc7af1756363500fb310b"
+    },
+    "finding": "Earlier complete11commit inventory found no author journal event missing from current246; this turn recheckedHEAD,b73and902 journal blobs semantically. CRLF changes explain differing local/raw Git SHA.",
+    "full_11_commit_audit_rerun_now": false
+  },
+  "source_alignment_inventory": {
+    "registry": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/correction_registry.json",
+      "sha256": "c52af122f9d81dfa7d79f1c4ed215ae968f58ee1c5ec5fceb683059b0b1e7476"
+    },
+    "records": 385,
+    "journal_events": 246,
+    "structured_review_formulations": 108,
+    "review_stages": 31,
+    "stage_names": [
+      "anchor_size_review_20260925",
+      "bar_rules_20260925",
+      "bsu_deletions_reset_20260923",
+      "bsu_distance_20260924",
+      "channel_review_20260922",
+      "clean_limit_group_20260924",
+      "clean_reaction_selection_20260925",
+      "confirmed_methodology_20260925",
+      "dense_prices_20260924",
+      "early_mirror_20260924",
+      "inflection_20260921T105717032508Z",
+      "inflection_algorithm_v2",
+      "inflection_context_v3_20260922",
+      "levels_rebuild_20260924",
+      "near_manual_candidates_20260925",
+      "paranormal_body_1_6_20260925",
+      "price_consensus_20260923",
+      "progressive_body_strength_20260925",
+      "restored_early_mirror_20260924",
+      "round_origin_20260924",
+      "spacing_and_rejections_20260924",
+      "strong_levels_algorithm_20260923",
+      "strong_levels_review_20260923",
+      "tail_boundary_20260922",
+      "type_confluence_20260925",
+      "typed_review_20260922T045800Z",
+      "user_corrections_20260924",
+      "weighted_density_20260924",
+      "working_31_feedback_20260925",
+      "working_31_review_20260925",
+      "working_selection_20260924"
+    ],
+    "stage_coverage": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/stage_coverage.json",
+      "sha256": "814e6b0687fae5ed0d5bbbc39e7f27c653d30b08686ac28958fced37191e3d93"
+    },
+    "meaning": "Oct7 source-alignment inventory. Not proof of a completed new ultra visual/algorithmic review of every correction."
+  },
+  "later_local_checkpoints": [
+    {
+      "date": "2026-10-07",
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/README.md",
+        "sha256": "4f0a9febe770adc801ef4966020f1fc0ebe7081cfd8f24975cf97d88dca29368"
+      },
+      "scope": "Reproduced historicalBTCsnapshot with then-currentcode; explicitly identified losses and channel gaps. Not current result afterOct8ATR/PN migration."
+    },
+    {
+      "date": "2026-10-07",
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/README.md",
+        "sha256": "01af2a76f32afbb49cfc9d664c4b912cebf85b1dd7b5afa44c76b78519428139"
+      },
+      "scope": "Correction-first sourcealignment, supersessions and primarymeaning; no runtime rewrite."
+    },
+    {
+      "date": "2026-10-08",
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_level_next_step.json",
+        "sha256": "f8f30bd374e7ecf3bd977b5fee617247edd05c7bd679f628f5226636864ad3a1"
+      },
+      "scope": "Next-step proposal for autonomouslevels; not freshmanualBTCreview."
+    },
+    {
+      "date": "2026-10-08",
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/autonomous_candidate/verification.json",
+        "sha256": "464d7c0c66aa2d0693d8269cbb9706b37f38f14af59b300cc05187ad3a2f1d7b"
+      },
+      "scope": "IsolatedATR/pricepiercingprototype. It predates globalPNrange1.8 and is intermediate, not live completion."
+    },
+    {
+      "date": "2026-10-08",
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/author_instruction.json",
+        "sha256": "a9d3212f0ca176e4a8e9ec18d65ec9c2f2e3bbc3cbdde3f675d947db150ebb48"
+      },
+      "scope": "Author globalPNinstruction; currentrange>=1.8authorATR supersedes Sep25body>=1.6 and oldTR14 numbers."
+    },
+    {
+      "date": "2026-10-09",
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_levels_ultra_task_20261009/author_instruction.json",
+        "sha256": "226acda066e331f7ed7768f574afae280220d55a152b91615abd6aa84f42c360"
+      },
+      "scope": "New queued request to revisit priorauthorlevels atultra; registration explicitlydidnot execute review. Not latest historicalBTCdiscussion."
+    },
+    {
+      "date": "2026-10-09",
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/btc_levels_resume_20261009/source_checkpoint_manifest.json",
+        "sha256": "4dce59af5930ec79d954180be23f3349c443c479629283393ff0395a11fd8bc6"
+      },
+      "scope": "Currentresumecheckpoint only; code/diagnostics by otheragents are separate from this read-onlyrecovery."
+    }
+  ],
+  "primary_contexts_read": [
+    {
+      "id": "origin_and_reaction",
+      "source": {
+        "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+        "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+        "line_start": 453,
+        "line_end": 527,
+        "source_kind": "primary_lecture_read_in_context"
+      },
+      "interpretation": "The origin is the historical stopping or departure event, traced from left to right and confirmed on its right. The excerpt also credits false breakouts, but the later author explicitly withdrew that credit: false breakouts are entry context, not level origin, touch, or strength.",
+      "read_excerpt": "<a id=\"e-c604fd1ea2928d40324b3c18a470b5cf1e9e018a66f89c36819d743e7c72e9d7\"></a>\n\n## 00:29:24.140 - 00:29:49.690\n\nУ нас есть основа уровня\\. Всегда идет основа уровня\\. Это точка, по которой проведен уровень\\. То есть мы провели уровень\\. Сейчас я удалю\\. Если вы смотрели видео про TradingView, где записывал инструкцию, как установить, как настроить, то мы берем просто горизонтальную линию\\. В первую очередь мы берем точку, которая станет основой уровня\\.\n\n[Открыть кадр](../../../blobs/a6/a6bbab70ddcf3d983432170149d9d2458c35862d9c1837bcb33861a62ed08c71)\n\n<a id=\"e-83efd26f36202b22434e2ba2c54f0ed40f54855b771426539018c381799ba55a\"></a>\n\n## 00:29:50.090 - 00:30:20.120\n\nМы не берем уровень ближайший правый бар\\. Нет, нам не интересно\\. Нам нужна точка, в которой произошло историческое событие\\. А почему паранормальный бар? Не просто потому, что это в теории, что паранормальный бар – это уровень\\. Нет, что здесь произошло? Тут было накопление, и отсюда вышло вот это накопление, и полетели\\.\n\n<a id=\"e-a396d87c560ebd85771012a2ba2e41f19d8d1ca1aa2e08611e71ab8dd0f7e22b\"></a>\n\n## 00:30:21.030 - 00:30:48.780\n\nПочему именно здесь остановились? Вот это надо себе задать вопрос\\. А мы не знаем, почему именно здесь стало интересно кому\\-то останавливать движение\\. Но именно эта точка, в которой произошло это историческое событие, и не пошли ниже\\. Именно там мы остановили это сильное падение после накопления\\. То эта точка, она и есть уровень\\. Это остановка сильного падения, паранормальный бар\\. И после этого встали в накопление\\.\n\n[Открыть кадр](../../../blobs/83/8392e2d5682abe657da69d109832a3074ab845d4d2db273fc5ac793da24bd363)\n\n<a id=\"e-6dd64dd995764b55a8bfda5e471a88eb793064ec453dfa9311ae8a7b1e7657df\"></a>\n\n## 00:30:49.060 - 00:31:14.480\n\nТо есть мы всегда проводим уровень слева и смотрим на подтверждение уровню справа\\. Бывает такое, что уровень не подтверждается в текущий момент, но в какой\\-то момент, когда он уже подтверждается, мы имеем право его торговать\\. В данном случае, то этот уровень, он подтверждается, и даже вчера его подтвердили ложным пробоем\\. Ложный пробой – это тоже подтверждение уровня\\.\n\n<a id=\"e-a8709ea8f017c316de41b25390fd8901da021ea8a0ef882aeb61e47e56e17b98\"></a>\n\n## 00:31:14.900 - 00:31:32.900\n\nИ когда видим ложный пробой у уровня, мы говорим, что да, уровень там есть, мы можем его торговать\\. Плюс еще ложный пробой, он усиливает уровень\\. Но первым делом, что мы делаем, мы проводим слева направо, то есть взяли точку, одну точку, это вот этот бар, его лаи\\.\n\n<a id=\"e-888eae903c4d4cd5203744d236c564a0e6ca9d1b86588254ada67c55951cb801\"></a>\n\n## 00:31:33.390 - 00:32:01.470\n\nМы взяли его low за основу уровня\\. И все, мы провели линию, которая просто проходит через весь график\\. То есть на правую сторону она проходит\\. И мы смотрим, ага, после этого здесь еще был ложный пробой\\. Усилили уровень\\. И было касание в эту же цену\\. И потом отскочили\\. То есть уровень отрабатывает\\. Мы видим, что этот уровень мы можем торговать\\. Почему? Не просто\\.\\.\\.\n\n<a id=\"e-565295904dfb5846e5e073be2425c0559a1ddb724935b541cc3867b9e17c216d\"></a>\n\n## 00:32:01.820 - 00:32:31.050\n\nкак бы простые слова, что уровень есть, отрабатывает все, там можно уже его трогать\\. Но почему? Почему нам интересен этот уровень? Потому что, когда образовали этот уровень, после этого к нему вернулись, попытались пробить, и когда зашли обратно сюда и пошли наверх, то есть люди, которые зашли в лонг, в этой точке\\. И их стоп\\-лоссы\\.\\.\\.\n\n[Открыть кадр](../../../blobs/02/0212c36ebde47c7a5119cd3e26c0a82d81138f4b1cff77fb727f875d3ad453e9)\n\n<a id=\"e-039dba7365b51c0624db42ed791023a5289c4a69d0d70ed8561cf1810df568fa\"></a>\n\n## 00:32:31.270 - 00:32:52.580\n\nстоят вот здесь, в этой зоне\\. То есть это люди, которые здесь лонговали\\. И их стоп\\-лоссы будут ниже этого уровня\\. Поэтому интересно, когда один из них закроется рядом, и тогда будет интересно брать это в шорт\\. Здесь может быть очень хорошее движение вниз от такого уровня\\.\n\n<a id=\"e-dc493976188d02357850d81daa84b1953853135211d34d959360f7125827c93c\"></a>\n\n## 00:32:54.780 - 00:33:27.080\n\nМы смотрим просто подтверждение, то есть сначала мы берем одну точку, даже не глядя на правую сторону графика, мы всегда вот смотрим, где произошло\\. Давайте я сделаю эту штуку красным, вот так и вот так\\. Там, где я мышкой вожу, это красное такое перекрестие, а вот внизу у нас вот этот черный уровень, если я сейчас сделаю его потолще, вот так\\. То есть даже если не смотреть на правую сторону, мы всегда проводим уровень слева,\n\n[Открыть кадр](../../../blobs/c6/c6cf11149e5ca56311a5a3050d7c20762182eac74213e5aa26d1bc2537fbe074)\n\n<a id=\"e-62d1bc3b208fe342c3d12d13a0156a87011a2d9f6352d764fa86543ee2dc6fce\"></a>\n\n## 00:33:28.110 - 00:34:00.400\n\nИ смотрим потом, чтобы он подтверждался\\. Вот если вы посмотрите, наверху тоже был уровень, с которого сорвались в итоге и улетели\\. И образовался новый уровень\\. Но сейчас не о верхнем уровне, а у нас нижний уровень\\. И нам важно, чтобы уровень, который взят с левой стороны, то есть с левой стороны графика, то есть у нас всегда при открытии графика мы можем видеть,\n\n[Открыть кадр](../../../blobs/9b/9bff326b849cbe0a8a55e3e0a7053eb6ae796130c6857d397a3f3529eaff812e)\n\n<a id=\"e-d1edac1309049f74e12fd53c342f156add36290bce38329886e89ce7dcd6634e\"></a>\n\n## 00:34:00.830 - 00:34:21.700\n\nвсе, что происходило ранее, оно находится слева, все, что происходит потом, оно находится справа\\. То это текущий день, это вчерашний день\\. И вот так вот, уходя назад в историю, каждый бар – это прошлый, прошлый, прошлый день\\. Этот бар, по которому взят уровень, это 17 августа\\."
+    },
+    {
+      "id": "left_to_right",
+      "source": {
+        "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0002.md",
+        "sha256": "524a355e128a5fa827a5ee643391947e03268b373b132993f02877c999924aa4",
+        "line_start": 207,
+        "line_end": 227,
+        "source_kind": "primary_lecture_read_in_context"
+      },
+      "interpretation": "A false breakout of the prior boundary does not automatically move the level. Confirmation must be known from subsequent closed bars.",
+      "read_excerpt": "<a id=\"e-ccb57f181c7984ea167431d15444a992c204c9ce5181c5713093e3cf375d89fc\"></a>\n\n## 01:00:55.290 - 01:01:31.880\n\nИ это нормально\\. То есть это закрытие выше уровня\\. И в следующий день идет возврат под уровень\\. И это ложный пробой 2 бара\\. А уровень остается тот же\\. Паранормальный бар\\. Вот этот\\. И ему есть подтверждение\\. И относительно него сделали ложный пробой двумя барами\\. Как и здесь\\. Здесь ложный пробой 2 бара\\. И здесь ложный пробой 2 бара\\. Сегодня также идет возврат наверх\\. То есть проводим\\.\n\n[Открыть кадр](../../../blobs/df/df03837236d2481fe766d70a6d3f819c1b2e7c0d81a450747bd58c23d9a99d40)\n\n<a id=\"e-66fd7f06a94566a4151156253aa9c6a7a6dfa1b444512a67742596f4d9954fcf\"></a>\n\n## 01:01:33.190 - 01:01:54.310\n\nУровень проводим слева направо\\. И давайте вот так напишем\\. И смотрим, чтобы справа подтверждался\\. Подтверждался\\. Это один момент\\. Вот так сделаем пунктами\\.\n\n[Открыть кадр](../../../blobs/7b/7b74e1c16411f30a1955078aede23ca0491827be9c3678aeaace401a68305a6d)\n\n<a id=\"e-b2db4009f07403fb66811d53dc9bb02c29d6aaf6554235927826cfe936152979\"></a>\n\n## 01:02:00.460 - 01:02:29.990\n\nПока вот дойдем еще до видов уровней, запишем еще\\. Насколько часто заходить в историю налево, чтобы искать там уровень? Давайте рассмотрим такой момент\\. Даже пусть будет на этой монете, ничего страшного\\. Вот смотрите, здесь тоже есть бары, но это 22\\-го года\\."
+    },
+    {
+      "id": "weak_internal_channel",
+      "source": {
+        "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0002.md",
+        "sha256": "365304227af6f33a3c722b336120d260ee7271e634353f29aca955285f519e74",
+        "line_start": 337,
+        "line_end": 405,
+        "source_kind": "primary_lecture_read_in_context"
+      },
+      "interpretation": "A weak internal wave between two strong boundaries is not equivalent to an independent strong level. This does not authorize rejecting every internal price without checking its own event.",
+      "read_excerpt": "<a id=\"e-13adc7adb17b2a46992d150260be7a01fb80e43d36a12acb37c94e97ea6c42e7\"></a>\n\n## 01:12:55.440 - 01:13:33.220\n\nименно по прошлому дню\\. Это локальный уровень\\. Но есть еще другие моменты по локальному уровню\\. Давайте сейчас сначала нарисуем\\. Локальный уровень — это тот уровень, который зажат между двумя сильными уровнями\\. Например, вот здесь есть сильный уровень, с которого сделали сильное движение\\. Потом здесь была остановка этого сильного движения\\. Образовался еще один уровень\\.\n\n[Открыть кадр](../../../blobs/ce/ceb5caf495eafa7579168118a314c59f2268755bcd2cc2a39dc831d5c0dd6a67)\n\n<a id=\"e-8c7a29ef19dcfd4187a65c9f7998f95ae988b1c11d90f583c35b403415e5fed0\"></a>\n\n## 01:13:38.310 - 01:14:05.730\n\nА вот с этой точки, с этой точки, что произошло? Ну, произошел такой незначительный излом\\. Но смогли обновить вот эти цены? Нет\\. То есть вот здесь опять развернулись\\. И поэтому вот этот уровень, он зажат между вот этим уровнем, с которого было сделано хорошее движение, и между вот этим уровнем\\.\n\n[Открыть кадр](../../../blobs/94/94792d7dd859ed4a7aa493f9973f0c034b93a28035ebf52445c5ee0d4741e051)\n\n<a id=\"e-1db41f6d5eb90b541cb18945e8fd4e55c2df4f9c62c284075730ef0294c1e708\"></a>\n\n## 01:14:06.130 - 01:14:22.070\n\nкоторый остановил падение\\. То есть у нас есть два сильных уровня, которые оставили неплохой след на графике\\. То есть это один уровень, с которого сделали сильное движение вниз, второй уровень – это тот уровень, который остановил это падение и началась, например, проторговка\\.\n\n<a id=\"e-0fc80544fcd78970349bb6f9c9127c231ed9d5dfd6c3038befa8e947bb6e55bf\"></a>\n\n## 01:14:22.350 - 01:14:37.070\n\nто в данном случае это локальный уровень\\. То есть он особо этот уровень ничего не сделал, и поэтому, например, пробой вот этого уровня, он может как бы вот особо сильное движение с него не пойти и может вот так опять согнуться\\.\n\n<a id=\"e-f127f32b213f8d43919f91ab516b4ee234e51802bff5dde9c3595e36b273d76f\"></a>\n\n## 01:14:38.050 - 01:15:01.610\n\nЭто локальный уровень\\. Сильный уровень – это тот уровень, после которого мы говорим, что расположение сил поменялись\\. Это сильный уровень\\. Для чего нам нужен сильный уровень? Ложный пробой, например, торговать ложный пробой\\. Только у сильного уровня\\. Почему? Потому что локальные уровни\\.\\.\\.\n\n<a id=\"e-7fcfd618483c1591393ead798ed4e07f57b6e967d6067107a00cc4e43d3a7fd1\"></a>\n\n## 01:15:02.380 - 01:15:29.060\n\nТам часто будут выбивать по стопу\\. То есть вы будете заходить, ставить стоп\\-лосс, будут выбивать по стопу\\. Потому что локальные уровни, там часто может копиться позиция\\. Будут, получается, кто\\-то будет покупать за счет того, что вы выходите\\. А сильный уровень, там уже совсем другая игра\\. И здесь, если импульса нет, у сильного уровня начинается возврат\\.\n\n<a id=\"e-c12e494d326ad30e719968ed275acbdacac5e50472ecc0d901f1bfe476317e83\"></a>\n\n## 01:15:29.420 - 01:15:57.140\n\nТут больше участников рынка сосредоточены на этой точке, то есть может произойти более сильное движение от такого уровня\\. И тут бывает тяжело и крупняку удержать это движение, если он хочет все\\-таки опять идти пробивать, он может тоже не удержать это движение\\. Поэтому от сильных уровней можно ожидать более сильное движение\\. А локальный уровень – это уровень, который зажат между двумя сильными уровнями\\.\n\n<a id=\"e-9695bfb4d1e54ac0f88187a5d7b9eda4a9759b24647a568f1fcedb6f8294bbe2\"></a>\n\n## 01:15:57.740 - 01:16:06.060\n\nИ ложный пробой, например, можно торговать от вот этого верхнего уровня\\. Или если цена сюда вернется\\.\\.\\.\n\n<a id=\"e-6397953310f8a18752cc3e43f21194889e2917ee61a9bb29cb53bc063b5b38c6\"></a>\n\n## 01:16:06.510 - 01:16:35.070\n\nот вот этого сильного уровня\\. То есть сильный уровень, если там происходит ложный пробой, все это та точка, где должен был быть импульс, потому что это уровень сильный, и там участники рынка сосредоточены, как бы сосредоточено их внимание на этой цене, и тут или происходит паника, или кто\\-то удержал\\. Это сильный уровень\\. То есть и на сильном уровне не происходит эта паника, не происходит сильное движение вниз, то на этом уровне\\.\\.\\.\n\n<a id=\"e-6c1db1a4fe503efcc807ef2e6dad3987c93057a73f202665a4c958f56e8edaa4\"></a>\n\n## 01:16:35.100 - 01:17:01.240\n\nэто та точка, где можно ловить ложный пробой или ловить сильный импульс на пробой\\. То есть мы торгуем только сильные уровни, смотрим\\. Но бывают ситуации, когда сильных уровней особо так нет, которые бы нравились, и поэтому иногда приходится торговать в локальные уровни, это если говорить про криптовалюту\\. Ну, как, например, уровень\\.\\.\\.\n\n<a id=\"e-927473dc19413e72a7e853425cbdebef208381c02cb8a490617ec08741015c2a\"></a>\n\n## 01:17:02.260 - 01:17:35.970\n\nкоторый я показал в продолжении, просто брать хаи прошлого дня\\. Это тоже локальный уровень, но от него не так тяжело зайти\\. Сейчас я покажу локальный уровень, который\\.\\.\\. Сейчас найдем локальный уровень, который не стоит вообще трогать\\. На BNB там красивое накопление было, сейчас уберем\\. Где больше касаний, там и проведем\\."
+    },
+    {
+      "id": "held_limit_group",
+      "source": {
+        "path": "knowledge/catalog/lectures/70ed711006c5d8f5a994be9450227b5e47ba37417760d0a24e7be5c841b35777/source_unit-0001.md",
+        "sha256": "c6afd415778007ef0b2320908b9584e9f5a854b2ad31ffd2bec6595a62b77655",
+        "line_start": 99,
+        "line_end": 159,
+        "source_kind": "primary_lecture_read_in_context"
+      },
+      "interpretation": "Two ordinary held touches form a limit; repeated precise contacts without crossing differ from chop. This explains the author-approved 85211 group, but does not establish the engineering reaction constants of 2 ATR or 10 bars.",
+      "read_excerpt": "## 00:06:14.570 - 00:06:43.720\n\nНо потом, что мы можем видеть? Мы можем видеть, что этот уровень начали пилить\\. Сейчас поговорим про распил, что такое распил и что такое ложный пробой\\. Вот это все, это распил уровня\\. То есть нет четкого направления, где мы бы сказали, что все, как бы уровень уже подтверждают, уже можно его торговать\\. То есть просто идет вверх, вниз, вверх, вниз\\. Это пятиминутка, поэтому такое бывает на пятиминутке\\.\n\n[Открыть кадр](../../../blobs/f1/f13aff03da0d7e935f8cb89be973fde85f21dbbbe1dd443d748086ab1a7fea04)\n\n<a id=\"e-7d8f657c844052035f0393075b7d643303790593f3ffd5873f61f571327da139\"></a>\n\n## 00:06:44.140 - 00:07:06.340\n\nИ это касается не только определения направления, а даже во время точки входа, когда, например, мы провели уровень дневного таймфрейма, и потом переходим на 5\\-минутный таймфрейм, чтобы аккуратно зайти в сделку, и мы видим, что уровень пилят\\. То когда мы можем зайти в такой уровень, это когда появляется лимит, когда перестали\\.\n\n[Открыть кадр](../../../blobs/01/01b75366d7fe3c4fb0a997026b77a1081e458e12237f18b6872dbff991f27e55)\n\n<a id=\"e-f227c69733b2d30704a2bb6f587cff4d26784cd064af989d4479281daa21d347\"></a>\n\n## 00:07:07.320 - 00:07:25.080\n\nТо есть мы видим, после того, как была борьба за этот уровень, после этого один бар ударил, второй бар ударил, третий бар ударил четко в уровень и не пробил уровень\\. И после этого только можно уже отторговать\\. То есть достаточно одного бара, который ударит\\.\n\n<a id=\"e-f985dd86902e8206ac2765224fa2b08c8080e73f3561df1ea3ac3d4c1fe9573f\"></a>\n\n## 00:07:25.490 - 00:07:51.510\n\nчетко в уровень и подтвердит его, но сильнее, когда появляется лимит\\. А лимит – это минимум 2 бара\\. Если помните, уровень лимита, из чего он состоит, это минимум 2 бара\\. Два касания в одну и ту же цену\\. То здесь уже сверху закрепились, то есть ударили в 5\\.75 сверху уже\\. И этот бар 5\\.75\\.\n\n[Открыть кадр](../../../blobs/ba/bafa01fa0ebde3b4a81a7a1ef8a93cb1c16cde6bc17fa8ead8709d33eee92206)\n\n<a id=\"e-6c07bfe185a6e7e4a42705344e9501f0f7e27733275b93315ea47078b3af26ee\"></a>\n\n## 00:07:53.640 - 00:08:15.300\n\nИ вот этот бар 5,75\\. То есть есть три удара в одну цену, и это закрепление выше уровня\\. То есть получается после распила подошли сверху, ударили один раз, отошли\\. А здесь лимит, который не пускает ниже\\. Все, он удерживает уровень\\. Если помните\\.\\.\\.\n\n<a id=\"e-84d3e7e926a3d65aaf37cf4dbbf332174e135ebf5a76fefd1f662da7a8900102\"></a>\n\n## 00:08:15.580 - 00:08:41.360\n\nЛимитный игрок — это тот игрок, который строит уровни или защищает уровни\\. В данном случае после борьбы за уровень тут появился лимит\\. Один удар в уровень, отскочили, еще раз попытались уйти, не пустил, он удержал 5\\.75, отошли, подошли еще раз 5\\.75, удержал, не пустили, и после этого только начинается движение\\. То есть это когда уже можно отторговывать уровень\\.\n\n[Открыть кадр](../../../blobs/7d/7d3565059ff188ef2ed300bd32b1473cfb4cf723af68d389ce25950a64a4dc1a)\n\n<a id=\"e-481bcdc9e085f60e02f6ff9932b20479f8b960d7c54a7a27f1980ddbdb5450f7\"></a>\n\n## 00:08:43.860 - 00:09:12.580\n\nесть проторговка, это борьба за уровень, и бары просто начинают насквозь прошивать уровень\\. Сильнее всего это когда появляется лимит\\. В данном случае лимит из трех баров на этом графике, но для того, чтобы мы сказали, что появился лимит, и этот уровень торговать можно, достаточно, даже два бара это уже лимит\\. Любые два касания в ту же цену, это лимит\\. В данном случае это еще сильнее\\.\n\n<a id=\"e-930088959bbfebd49d5f778c517f1f6652302bbce619d8c54eba2e0fa4148794\"></a>\n\n## 00:09:12.960 - 00:10:02.250\n\nЭто 3 бара в одну и ту же цену\\. Это уровень проторговки\\. То есть давайте его напишем\\. Сейчас сделаем его черным цветом\\. Уровень проторговки редко дает точку входа\\. То есть редко дает зайти вообще в сделку от этого уровня, точку входа\\. Я сейчас покажу, что это значит\\. Но пока уровень пилится\\.\n\n[Открыть кадр](../../../blobs/ad/adc8eb3753a20934b738640b2cb1dc60aeeaf5b20b150d2d28eb70cd2eb27bf9)\n\n<a id=\"e-43d733b57259139834baef0017b44a4b90e77a47b278a17b4c9ad61fc45777ad\"></a>\n\n## 00:10:05.260 - 00:10:46.750\n\nТорговать этот уровень нельзя\\. Просто данный уровень переходит в лимит\\. Теперь запишем правило, что касается уровня проторговки\\. Это что желательно, это что сильно, когда появляется после распила уровня лимит\\. Но в теории, для того, чтобы торговать этот уровень, достаточно для того,"
+    }
+  ],
+  "critical_scope_boundaries": [
+    "PrimaryKB contextual explanation does not establish exactBTCprices or override laterauthorLPexclusion.",
+    "0.03% piercing is not undershoot tolerance; do not classify all accepted near-touches as breakouts.",
+    "Body1.6/TR14 historical claims remain immutable; use currentauthorATR+range1.8 on fresh diagnostics.",
+    "Neither every retainedrobotline nor lackofdeletion equalsauthorapproval.",
+    "Old107433rejectionJ97 is superseded bylastJ246.",
+    "No order, model, runtime, state, tasks or handoff changed bythisread-onlyrecovery."
+  ]
+}

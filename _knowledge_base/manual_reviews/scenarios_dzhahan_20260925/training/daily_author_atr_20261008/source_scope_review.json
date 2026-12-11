@@ -1,0 +1,450 @@
+{
+  "schema": "D1_author_ATR_source_scope_review_v1",
+  "created_at_utc": "2026-10-08T04:22:26.262873+00:00",
+  "scope": "Bounded source and cutoff interpretation for D1 PN/near-close migration; no general audit or trading-module mutation.",
+  "confirmed": [
+    {
+      "id": "formula",
+      "finding": "Use supplied High-Low five-bar filtered Pine formula; default settings are supplied, actual chart overrides are unknown.",
+      "sources": [
+        "author_supplied_ATR",
+        "Pine_defaults_and_formula",
+        "manual_ATR_range",
+        "day_ATR_timing"
+      ]
+    },
+    {
+      "id": "PN_threshold",
+      "finding": "Latest preserved author threshold remains real body>=1.6ATR. Pine upper150% is its range-filter bound, not a replacement1.5body PN criterion.",
+      "sources": [
+        "PN_latest_threshold_record",
+        "Pine_defaults_and_formula"
+      ]
+    },
+    {
+      "id": "near_close",
+      "finding": "Near-level prerequisite uses close-to-level distance less than half D1 ATR, distinct from0.2-0.3% entry proximity. A returned LP close is not an independent vote under author262.",
+      "sources": [
+        "near_level_half_ATR",
+        "author_262_author_instruction"
+      ]
+    },
+    {
+      "id": "PN264_withdrawal",
+      "finding": "Do not restore PN264 or its dependent premise because the ATR statistic changes; latest explicit author withdrawal has priority. The measured20April body remains below1.6 under both candidate cutoffs.",
+      "sources": [
+        "author_264_author_instruction"
+      ]
+    },
+    {
+      "id": "author145273",
+      "finding": "145 still has PN body and author-confirmed absence of accumulation;273 still has PN body and author-confirmed accumulation. Preserve opposite exception outcomes and145 explicit1:1 rather than altering reviews based only on scaling.",
+      "sources": [
+        "author_145_author_145_accumulation_20261002",
+        "author_145_author_145_direction_tie_20261002",
+        "author_273_author_273_accumulation_20261002"
+      ]
+    }
+  ],
+  "project_choices": [
+    {
+      "id": "prior_cutoff",
+      "choice": "For a subject closed D1 b, normalize PN/body and close-distance with the supplied indicator output on the previous closed D1. Preserve the pre-existing exclusion of b while replacing only the ATR formula.",
+      "classification": "preserved_project_convention_not_new_author_quote",
+      "exact_saved_wording": "Ровно 1,6 ATR подходит. Учитывается тело без хвостов. ATR считается прежним способом по 14 предыдущим True Range, без включения текущего бара.",
+      "provenance": "README lines7-8 is a saved assistant summary. direction_wick_body.paranormal_prior_author_definition is separate from the actual author_quote. Neither proves a direct user statement selecting prior-indicator output.",
+      "sources": [
+        "PN_latest_threshold_record",
+        "wick_body_author_rule"
+      ],
+      "reason": "Changing the formula alone does not authorize silently changing its evaluation time. Version this choice and measure full-corpus effects before promotion."
+    },
+    {
+      "id": "same_bar_diagnostic",
+      "choice": "Keep indicator output on the subject closed D1 as a distinctly named diagnostic. Pine may use current-inclusive raw mean in the fallback branch and historical slots in the filtered branch.",
+      "classification": "causally_available_after_close_but_not_explicitly_chosen_consumer_cutoff",
+      "sources": [
+        "Pine_defaults_and_formula",
+        "day_ATR_timing"
+      ]
+    },
+    {
+      "id": "next_bar",
+      "choice": "Do not backdate next-day indicator values to the preceding bar. Historical finalized next-day output would use future market history; even an output computable at next open represents a different index and must be labelled separately.",
+      "classification": "causality_and_index_boundary",
+      "sources": [
+        "Pine_defaults_and_formula",
+        "handoff_at_start"
+      ]
+    }
+  ],
+  "not_established": [
+    "No inspected direct author quote or cited primary excerpt explicitly chooses same-bar versus previous-bar versus next-day ATR for classifying an already completed D1 PN or near-close prerequisite.",
+    "Three red D1 bars identify the reviewed262 episode. They do not independently define a universal detector, minimum number of bars, size of tolerated counter-move, open/high starting anchor, or fixed denominator date.",
+    "The reviewed262 path1.996369166... using28May14.64 is approximately2 but strictly below2. No rounding, epsilon,2.0 acceptance tolerance or transferred H1 entry threshold is authorized for a universal D1 vote.",
+    "Receiving the full script does not authorize rewriting frozen model feature scales or replacing scoped145/273/264 author reviews."
+  ],
+  "scenario262": {
+    "author_three_red_dates": [
+      "2026-05-26",
+      "2026-05-27",
+      "2026-05-28"
+    ],
+    "reviewed_first_open": 662.8,
+    "level": 633.5731554090391,
+    "indicator_on_May28": 14.64,
+    "path_ATR_on_May28": 1.9963691660492355,
+    "strict_ge_2": false,
+    "universal_detector_can_be_derived_without_new_condition": false,
+    "sources": [
+      "author_supplied_ATR",
+      "author_262_author_instruction",
+      "uninterrupted_approach"
+    ]
+  },
+  "observations": [
+    {
+      "scenario_id": 145,
+      "subject_D1": {
+        "open_time_ms": 1757116800000,
+        "close_time_ms": 1757203200000,
+        "open_time": "2025-09-06T00:00:00Z",
+        "close_time": "2025-09-07T00:00:00Z",
+        "open": 41.04,
+        "high": 47.97,
+        "low": 40.91,
+        "close": 47.56,
+        "volume": 86259.31,
+        "turnover": 3836323.6407
+      },
+      "level": 46.08242374919186,
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ZECUSDT_1d_1704067200000_1790467200000.json",
+        "sha256": "4188e08d90d4729c97738d579962511672d64290d454f12bf78dfc3f40d55dab",
+        "json_pointer": "/bars/614"
+      },
+      "old_prior_TR14": 2.452142857142857,
+      "prior_closed_D1_indicator": {
+        "atr": 2.0599999999999996,
+        "indicator_bar_open_ms": 1757030400000,
+        "available_at_ms": 1757116800000,
+        "body_ATR": 3.1650485436893225,
+        "PN": true,
+        "close_distance_ATR": 0.7172700246641465,
+        "branch": "prior_filtered_slots_with_replacement"
+      },
+      "same_closed_D1_indicator_diagnostic_only": {
+        "atr": 2.0499999999999985,
+        "indicator_bar_open_ms": 1757116800000,
+        "available_at_ms": 1757203200000,
+        "body_ATR": 3.1804878048780525,
+        "PN": true,
+        "branch": "prior_filtered_slots_with_replacement"
+      },
+      "future_after_subject_close_excluded": true,
+      "author_review_replaced_by_measurement": false
+    },
+    {
+      "scenario_id": 273,
+      "subject_D1": {
+        "open_time_ms": 1768867200000,
+        "close_time_ms": 1768953600000,
+        "open_time": "2026-01-20T00:00:00Z",
+        "close_time": "2026-01-21T00:00:00Z",
+        "open": 4665.3,
+        "high": 4788.0,
+        "low": 4659.6,
+        "close": 4781.4,
+        "volume": 17624.005,
+        "turnover": 83335009.96599
+      },
+      "level": null,
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_XAUTUSDT_1d_1704067200000_1790467200000.json",
+        "sha256": "5eec72d934cc6b8831ebf256be194acc14ce5b5a55155956899cc8ff1157eaf5",
+        "json_pointer": "/bars/292"
+      },
+      "old_prior_TR14": 53.72857142857135,
+      "prior_closed_D1_indicator": {
+        "atr": 48.11999999999989,
+        "indicator_bar_open_ms": 1768780800000,
+        "available_at_ms": 1768867200000,
+        "body_ATR": 2.412718204488772,
+        "PN": true,
+        "close_distance_ATR": null,
+        "branch": "raw_current_window"
+      },
+      "same_closed_D1_indicator_diagnostic_only": {
+        "atr": 40.779999999999745,
+        "indicator_bar_open_ms": 1768867200000,
+        "available_at_ms": 1768953600000,
+        "body_ATR": 2.846983815595885,
+        "PN": true,
+        "branch": "prior_filtered_slots_with_replacement"
+      },
+      "future_after_subject_close_excluded": true,
+      "author_review_replaced_by_measurement": false
+    },
+    {
+      "scenario_id": 264,
+      "subject_D1": {
+        "open_time_ms": 1776643200000,
+        "close_time_ms": 1776729600000,
+        "open_time": "2026-04-20T00:00:00Z",
+        "close_time": "2026-04-21T00:00:00Z",
+        "open": 615.7,
+        "high": 631.8,
+        "low": 615.6,
+        "close": 629.0,
+        "volume": 37483.39,
+        "turnover": 23422581.696
+      },
+      "level": 633.5660896752925,
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BNBUSDT_1d_1704067200000_1790467200000.json",
+        "sha256": "335696d9a127561ee294b3ae26b81fb5cd633db2bd3914fc2864b59eb1cc73d0",
+        "json_pointer": "/bars/840"
+      },
+      "old_prior_TR14": 18.914285714285693,
+      "prior_closed_D1_indicator": {
+        "atr": 18.879999999999974,
+        "indicator_bar_open_ms": 1776556800000,
+        "available_at_ms": 1776643200000,
+        "body_ATR": 0.7044491525423714,
+        "PN": false,
+        "close_distance_ATR": 0.24184797008964334,
+        "branch": "prior_filtered_slots_with_replacement"
+      },
+      "same_closed_D1_indicator_diagnostic_only": {
+        "atr": 19.179999999999996,
+        "indicator_bar_open_ms": 1776643200000,
+        "available_at_ms": 1776729600000,
+        "body_ATR": 0.6934306569343044,
+        "PN": false,
+        "branch": "prior_filtered_slots_with_replacement"
+      },
+      "future_after_subject_close_excluded": true,
+      "author_review_replaced_by_measurement": false
+    },
+    {
+      "scenario_id": 262,
+      "subject_D1": {
+        "open_time_ms": 1779926400000,
+        "close_time_ms": 1780012800000,
+        "open_time": "2026-05-28T00:00:00Z",
+        "close_time": "2026-05-29T00:00:00Z",
+        "open": 648.3,
+        "high": 648.9,
+        "low": 627.7,
+        "close": 638.1,
+        "volume": 70387.46,
+        "turnover": 44779301.995
+      },
+      "level": 633.5731554090391,
+      "source": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BNBUSDT_1d_1704067200000_1790467200000.json",
+        "sha256": "335696d9a127561ee294b3ae26b81fb5cd633db2bd3914fc2864b59eb1cc73d0",
+        "json_pointer": "/bars/878"
+      },
+      "old_prior_TR14": 17.707142857142873,
+      "prior_closed_D1_indicator": {
+        "atr": 15.099999999999977,
+        "indicator_bar_open_ms": 1779840000000,
+        "available_at_ms": 1779926400000,
+        "body_ATR": 0.6754966887417184,
+        "PN": false,
+        "close_distance_ATR": 0.2997910325139658,
+        "branch": "prior_filtered_slots_with_replacement"
+      },
+      "same_closed_D1_indicator_diagnostic_only": {
+        "atr": 14.639999999999986,
+        "indicator_bar_open_ms": 1779926400000,
+        "available_at_ms": 1780012800000,
+        "body_ATR": 0.6967213114754058,
+        "PN": false,
+        "branch": "prior_filtered_slots_with_replacement"
+      },
+      "future_after_subject_close_excluded": true,
+      "author_review_replaced_by_measurement": false
+    }
+  ],
+  "source_manifest": [
+    {
+      "id": "standing_scope",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/source_checkpoint/AGENTS.md",
+      "sha256": "ffbe713b4b720cbbe4515093279b3f5f59c91c0411bdaec277ee17211f58d999",
+      "source_kind": "preserved_standing_instructions",
+      "line_start": 1,
+      "line_end": 86,
+      "excerpt": "# Правила работы с методикой и обучением\n\nПостоянное указание автора от 7 октября 2026 года с последующим уточнением:\nиспользовать базу знаний для точного понимания и реализации ЕГО корректировок.\nОтправная точка — что автор изменил в уровне или сценарии и почему. Затем\nнужно сверить этот смысл с подходящим контекстом базы и проверить его перенос\nв разметку и код. Это касается также старых исправлений во всех доступных\nкоммитах и всех разборах, а не только последних примеров.\n\nНе подменяйте эту задачу общей переделкой алгоритма под лекции, исправлением\nвсех технических замечаний аудита или возвратом к прежним числам совпадений.\nБаза помогает уточнить авторскую корректировку; сама по себе найденная цитата\nне разрешает вводить новое условие торговли или отменять решение автора.\n\n- Перед изменением определения уровней, предпосылок направления, сценариев,\n  ТВХ, ATR, стопов и целей сверяйте относящиеся к вопросу первичные материалы\n  `knowledge/catalog/lectures/` и сохранённые авторские уточнения в\n  `_knowledge_base/manual_reviews/`. Поиск и сгенерированная карточка помогают\n  найти источник, но сами по себе не подтверждают правило.\n- Читайте контекст найденного фрагмента. Сохраняйте путь, строки или идентификатор\n  первичного источника, SHA256, формулировку правила и место его применения.\n  Для прежних изменений проверяйте историческую версию файла и коммит;\n  учитывайте локальные незакоммиченные этапы, архивы и отменённые эксперименты.\n- Для каждой авторской корректировки сохраняйте цепочку: исходная формулировка\n  и причина → соответствующий контекст базы → уточнённый смысл и границы\n  применения → действующая разметка/код → результат проверки. Различайте\n  слова пользователя, его подтверждение предложения и пересказ ассистента.\n  Исходная подпись картинки, наш выбор привязки и исследовательский эксперимент\n  не являются новыми авторскими исправлениями.\n- Последние явные указания пользователя имеют приоритет над старой методикой.\n  Отмечайте, какое условие они заменили и относятся ли они к одному примеру\n  или ко всем сценариям. Не расширяйте разовое подтверждение на общий алгоритм\n  без основания.\n- Различайте подтверждённое правило, инженерное числовое допущение,\n  исследовательский признак модели и отвергнутую версию. Отсутствие найденного\n  подтверждения не означает, что противоположное правило доказано. Не выдавайте\n  собственный порог за численное требование базы.\n- При расхождении сначала проверьте исходник и историю. Если от неустановленного\n  условия зависит изменение поведения, сформулируйте конкретный вопрос автору;\n  продолжайте независимую работу. Рутинные проверки и сохранение результатов\n  не требуют дополнительного подтверждения.\n- Проверяйте влияние общего изменения на весь подготовленный корпус и\n  сохраняйте причинность: только закрытые бары и данные, доступные к моменту\n  решения. Результат на разборах с авторскими уточнениями не является слепым\n  тестом доходности.\n- Обновляйте `TRAINING_HANDOFF.md`, `TRAINING_STATE.json` и\n  `NEXT_MODEL_TASKS.json`, сохраняя предыдущий checkpoint и происхождение\n  правил. Не перезаписывайте зафиксированные модели, исходные изображения и\n  исторические отчёты для улучшения метрик.\n\nРеестр применения базы к авторским корректировкам:\n`_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/`.\nДля существующей поправки начинайте с `context_index.json` этого этапа либо\n`correction_context.py --scenario НОМЕР` / `--search ЦЕНА`. Поиск проверяет SHA\nи отделяет контекст конкретной поправки от общих правил и сравнений с другими\nслучаями. Затем читайте связанный первичный фрагмент. Индекс не является\nдетектором рынка и не добавляет предпосылки или торговые условия автоматически.\n\nНовое подтверждение автора после этой сверки: правило №195 применяется и к другим\nситуациям с тем же безоткатным подходом, распилом и ранее пройденным H1 ATR.\nЕсли первый полный исходящий H1 закрывается дальше 0,3% от уровня, ждать текущую\nцену в зоне 0,2–0,3%; позднее прохождение ATR не обходит это ожидание. Точный\nответ, область и проверка: `training/automatic_confirmation_zone_20261007/`\nв каталоге `_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/`.\nЭта поздняя поправка имеет приоритет над старым ограничением реестра «только\n№129/195/283». Она не означает ожидания зоны после любого H1 при любом контексте.\n\nПредыдущий общий аудит (справочный материал, не текущая программа переделки):\n`_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/`.\n\n8 октября 2026 автор предоставил полный `ATR_Tradingview.txt`. Неизменная копия,\nпроверка и даты баров — `training/context_and_signal_resume_20261008/` внутри\nкаталога сценариев. По умолчанию: 5 баров, High−Low, фильтр 50–150%; подтверждено\nповторное использование подходящего диапазона в нескольких слотах.\nПрежняя фраза «полный скрипт отсутствует, hi0=high восстановлено» относится теперь\nтолько к историческим отчётам. Настройки на самом графике не предоставлены.\nФайл задаёт SL=0.2 ATR, автор и первичная лекция — ориентир0.1 ATR; это отдельная\nнастройка, не формула ATR и не замена структурного стопа сделки.\nРазличайте D1/H1 и значение индикатора на текущем и последнем закрытом баре.\nПрежний дневной prior-TR14 не равен присланному ATR. Не переносить новую шкалу\nв обученные признаки без версионирования и проверки всего корпуса.\nДля №262 подтверждены три красных D1 26–28 мая; 1.55 получалось по старой шкале.\nНа баре28мая ATR=14.64, от open26 до уровня — 1.996369… ATR, примерно2.\nЭто не разрешение округлять порог >=2 или считать любые три красных бара\nдостаточным общим правилом. На новом баре29мая индикатор уже16.22; не переносить\nэту величину назад. Исторический H1-расчёт фиксируется по последнему закрытому часу.",
+      "support_scope": "Author correction first; distinguish current bar, closed bar, formula and cutoff; no invented D1 two-ATR tolerance."
+    },
+    {
+      "id": "handoff_at_start",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/daily_author_atr_20261008/source_checkpoint/TRAINING_HANDOFF.md",
+      "sha256": "9c277bbc4dff2c8d5ba1c18fac7cd05bc094b8352656c973e182ae4f13e26620",
+      "source_kind": "saved_assistant_handoff",
+      "line_start": 1,
+      "line_end": 31,
+      "excerpt": "# Точка продолжения: проверен полный ATR автора, 8 октября 2026\n\nАвтор считает в №262 три красных D1 26–28 мая и прислал ATR_Tradingview.txt.\nФайл получен, точная копия и отчёт: `_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/README.md`.\nПовторно запрашивать скрипт не нужно. Его значения по умолчанию: High−Low,\n5 баров, фильтр50–150%, с повторением подходящих диапазонов в слотах.\nНа баре28мая ATR14.64; путь open26=662.8 до уровня633.5731554090391 равен\n1.996369… ATR, приблизительно2. Прежние1.55 были по другой шкале priorTR14=18.8.\nСтрого >=2 без округления не выполнено; произвольный допуск не добавлять.\nНа новом баре29мая индикатор16.22 — не использовать его задним числом.\nSL по умолчанию0.2 в файле —20%; пользователь и лекция задают ориентир10%.\nЭто отдельная настройка, не изменение ATR или структурного стопа.\n\nПроверены404 D1-префикса и4040 H1-срезов: действующая закрытая H1-формула\nсовпала со скриптом. Дневная шкала отличается; её миграция пока не внедрена.\nСтарые веса и признаки сохранены. Далее — отдельная версия дневной шкалы,\nявный момент фиксации и проверка предпосылок на всём корпусе; затем распознавание\nподтверждённого подхода262 и контекста реакции/ближнего ретеста185/307.\nТри бара автора не объявлять новым достаточным условием для всех сценариев.\nПН264 остаётся снятым; current_context_review_inputs не изменён.\n\nНезависимо реализован SQLite-журнал consume_once:56 тестов прошли,1080 свежих\nнаблюдений публичного исполнителя для185/260/264/307 и повтор всех1080 после\nперезапуска сохранили четыре LONG без дублей. Это исследовательский адаптер,\nне биржевое исполнение. Запись до возврата исключает повтор, но сбой между ними\nможет потерять уведомление; ордера, fills и непрерывный сервис ещё не реализованы.\nИсполнитель прежний: scenario_automatic_confirmation_zone.predict_with_automatic_confirmation_zone.\nМодель519fe364… сохранена, доходность не пересчитана, срок30ч не изменён.\nОтдельную тему прилипания не возобновлять. Общая цель остаётся незавершённой.\n\n---",
+      "support_scope": "Latest task boundary and explicit preservation of PN264 withdrawal and frozen features."
+    },
+    {
+      "id": "author_supplied_ATR",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_instruction.json",
+      "sha256": "a8ce2935c29ed01bfc50efc0663cf4c1465e0731b2027282f68196e145142557",
+      "source_kind": "preserved_direct_author_quotes_with_assistant_metadata",
+      "line_start": 1,
+      "line_end": 18,
+      "excerpt": "{\n  \"schema\": \"author_ATR_script_and_262_clarification_v1\",\n  \"received\": true,\n  \"author_262_verbatim\": \"я считаю три последовательных красных бара. Я сомневаюсь что там 1.55 АТР.  Я тебе сейас отправлю скрипт для опредедения АТР. Посмотри\",\n  \"author_script_description_verbatim\": \"Скрипт для Tradingview. Показывает ATR актива, также 10% ATR для стопа и показывает сколько уже пройдено ATR сейчас от вчерашнего закрытия.\\n\\nВот глянь отсюда как считается АТР\",\n  \"original_path\": \"C:/Users/User/Downloads/ATR_Tradingview.txt\",\n  \"preserved_source\": \"author_ATR_Tradingview.txt\",\n  \"preserved_sha256\": \"ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512\",\n  \"confirmed_three_red_D1_dates\": [\n    \"2026-05-26\",\n    \"2026-05-27\",\n    \"2026-05-28\"\n  ],\n  \"source_defaults_used\": true,\n  \"actual_chart_setting_overrides_provided\": false,\n  \"PN264_withdrawal_still_authoritative\": true,\n  \"author_defined_new_universal_three_red_bar_threshold\": false\n}",
+      "support_scope": "Author provides ATR script and identifies three red D1 bars in262; does not specify universal D1 detector or PN denominator timestamp."
+    },
+    {
+      "id": "Pine_defaults_and_formula",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+      "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+      "source_kind": "author_supplied_primary_code",
+      "line_start": 1,
+      "line_end": 100,
+      "excerpt": "// This source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/\n// © dmdman\n//@version=4\nstudy(\"ATR\",overlay=true)\ncolor clr0  = color.new(#000000,100)\nint days1   = input(defval = 5,    minval = 1,    title = \"length (bars)\")\nfloat chg1  = input(defval = 150., minval = 0.01, title = \"upper deviation (%)\")/100\nfloat chg2  = input(defval = 50.,  minval = 0.01, title = \"lower deviation (%)\")/100\ncolor clr1  = input(defval = color.gray,          title = \"text color\")\nbFilter1 = input(true, title=\"bar filter\")\n\n//====================custom functions\nfDecNum(f1)=>\n    array.size(str.split(tostring(f1),\".\"))==1?0:str.length(array.get(str.split(tostring(f1),\".\"),1))\nfRound(f1)=>\n    round(f1*pow(10,fDecNum(syminfo.mintick)))/pow(10,fDecNum(syminfo.mintick))\nfFormat(f1)=>\n    float f2 = fRound(f1)\n    string f3 = \"\"\n    if array.size(str.split(tostring(f2),\".\"))==1 and syminfo.mintick<1\n        f3 := f3 + \".\" \n    for int i1 = 1 to (1+fDecNum(syminfo.mintick)-fDecNum(f2))\n        f3:=f3+(i1==1?\"\":\"0\")\n    f3:=tostring(f2)+f3\n    f3\nfFormatSpace(f1,f2)=>\n    var f3 = 0\n    for i1 = 0 to array.size(f1)-1\n        f3:=max(f3,str.length(array.get(f1,i1)))\n    f4=\"\"\n    for i1 = 0 to f3-str.length(f2)\n        f4:=\" \"+f4        \n    f4\nfArrGet(f1,f2)=>\n    array.size(f1)<f2?na:array.get(f1,array.size(f1)-1-f2)\n    \n//====================\nfloat hi0  = high\nfloat lo0  = low\nfloat atr0 = hi0-lo0\nvar float atr1 = 0.\nvar date1 = 0.\nsum1 = sum(hi0-lo0,days1)/days1\nbool bChk1 = sum(hi0-lo0>0?1:0,days1)==days1\nif bChk1\n    atr1 :=sum1\n    date1:=time\nbool cdn1 = \n   bFilter1\n   ?\n   atr0<=atr1*chg1 and atr0>=atr1*chg2\n   :\n   true\narr1 = array.new_float (days1,hi0)\narr2 = array.new_float (days1,lo0)\narr3 = array.new_float (days1,hi0-lo0)\narr4 = array.new_string(days1,\"\")\narr5 = array.new_string(days1,\"\")\narr6 = array.new_string(days1,\"\")\nif cdn1[1] \n    for i1 = 1 to days1\n        if cdn1[i1]\n            array.set(arr1,days1-i1,hi0[i1])\n            array.set(arr2,days1-i1,lo0[i1])\n            array.set(arr3,days1-i1,hi0[i1]-lo0[i1])\n            array.set(arr4,days1-i1,fFormat(hi0[i1]))\n            array.set(arr5,days1-i1,fFormat(lo0[i1]))\n            array.set(arr6,days1-i1,fFormat(hi0[i1]-lo0[i1]))\n        else\n            for i2 = i1 to 1 \n                if cdn1[i2]\n                    array.set(arr1,days1-i1,hi0[i2])\n                    array.set(arr2,days1-i1,lo0[i2])\n                    array.set(arr3,days1-i1,hi0[i2]-lo0[i2])\n                    array.set(arr4,days1-i1,fFormat(hi0[i2]))\n                    array.set(arr5,days1-i1,fFormat(lo0[i2]))\n                    array.set(arr6,days1-i1,fFormat(hi0[i2]-lo0[i2]))\n                    break\n    date1 :=time[1]\n    atr1  := array.avg(arr3)\nsl = fRound(atr1* input(0.2,step=0.05))\nch  = fRound(abs(close-close[1])/atr1*100)\n\nvar lbl1 = label.new(time,high,color=clr0,textcolor=clr1,textalign=text.align_right,xloc=xloc.bar_time)\nlabel.set_xy(lbl1,time+(time-time[3])*12,high)\nstring str1 = \"\"\nfor i1 = 1 to days1\n    str1 := str1 + \"\\n\" + tostring(i1) + \": \"\n       + fFormatSpace(arr4,fArrGet(arr4,days1-i1)) + fArrGet(arr4,days1-i1) \n       + \" | \" \n       + fFormatSpace(arr6,fArrGet(arr6,days1-i1)) + fArrGet(arr6,days1-i1)\n       + \" | \"\n       + fFormatSpace(arr5,fArrGet(arr5,days1-i1)) + fArrGet(arr5,days1-i1)\nstr1 := str1 + \"\\n\"  + \"ATR(\" + tostring(days1) + \"): \" + fFormat(atr1) + \" | \" + \"SL: \" + tostring(sl) + \"\\n\"  + \"for \" + str.format(\"{0,date,dd.MM.yyyy}\",date1)\nlabel.set_text(lbl1,str1)\n\nbgcolor(color.new(color.blue,70),offset=-1,show_last=1,title=\"заливка последнего подтвержденного бара\")\nbgcolor(not(cdn1[1])?color.new(color.yellow,80):na,offset=-1,title=\"заливка баров не подходящих по фильтру\")\nplot(atr1,offset=-99999,title=\"АТР\")\nplot(ch,offset=-99999,title=\"последее макс.движение от пред.закрытия\")",
+      "support_scope": "Five bars, High-Low, enabled50-150% filter, historical-slot replacement; defines indicator output on each bar, not the consumer PN cutoff."
+    },
+    {
+      "id": "manual_ATR_range",
+      "path": "knowledge/catalog/lectures/1627fea7259a92d6d338819aa97614453c9225eaab35c1762e19db2d34472b69/source_unit-0001.md",
+      "sha256": "8aa04ed15fdd0f27f762cd8b3c6a3b7b5a96dd6e0a2e70ada05137c82f5caa4e",
+      "source_kind": "primary_lecture",
+      "line_start": 67,
+      "line_end": 97,
+      "excerpt": "<a id=\"e-deb317d597972299a9ce94c044ca23ebc24256b59928650c808b23ff1822aded\"></a>\n\n## 00:03:59.080 - 00:04:28.650\n\nпотом следующий день прошли 80 центов, третий день прошли 90 центов, четвертый день прошли доллар 10, и пятый день, например, прошли 90 центов\\. То, глядя на вот эту картинку и понимая, что где\\-то мы проходили 1 доллар, ну, этот актив проходил в день 1 доллар от минимума до максимума,\n\n<a id=\"e-9542e8fc15d261bb1bc024ab15d0d4fdfd970dd24aad85c6a4acd1707d097ec1\"></a>\n\n## 00:04:29.410 - 00:04:57.540\n\nНе от открытия до закрытия, а от минимума бара до максимума бара\\. Это расстояние, например, в 1 доллар\\. Следующий день 80 центов, какой\\-то день 90 центов, какой\\-то день 1 доллар 10, какой\\-то день 1 доллар\\. И мы понимаем, что в среднем, то есть нам достаточно 4\\-5 дней, и мы понимаем, что в среднем он проходит 1 доллар\\. Это и есть АТР\\.\n\n[Открыть кадр](../../../blobs/4f/4f5a3a1005c42fef0d3c4ad4298642cc0a19e5b7f8573feb33431afa4d05291d)\n\n<a id=\"e-94d341b7bb2fae7e8273643c85902ff40f0295445a87e75f4ee375d094d7a861\"></a>\n\n## 00:04:57.900 - 00:05:34.280\n\nТо есть если посмотреть на эту картинку, то мы можем сказать ATR равен 1 доллару\\. А если мы увидим бар, который прошел в 2 раза больше, вот так, чем средний ATR, то мы говорим, что этот бар является 2 ATR\\. То есть этот бар прошел 2 доллара, а в среднем он проходит доллар, этот актив, в день\\. Но сегодня прошел он 2 доллара\\. То мы говорим, что он прошел 2 ATR\\.\n\n<a id=\"e-4e3a7654690fab31642080fd04382eb06c7197dae10973d5d46cb43276965701\"></a>\n\n## 00:05:35.210 - 00:06:06.020\n\nИ как высчитывать ATR, на какие бары обращать внимание, на какие не обращать\\. Когда мы хотим понять, какой ATR у инструмента, мы берем только бары, которые похожи на друг друга\\. То есть все, что больше, чем полтора ATR, мы не берем в счет\\. И все, что меньше половины ATR, мы не берем в счет\\. То есть представим такую ситуацию, что\\.\\.\\.\n\n<a id=\"e-d2a2bd7def0267d5587ab5fcfb5fdb3a3a9bd24ec32ae067a6e976ebf4c99061\"></a>\n\n## 00:06:05.920 - 00:06:38.830\n\nОдин день прошел 50 центов\\. Или давайте вот так\\. Пусть будет сначала\\. Прошел он доллар в какой\\-то день\\. Следующий день прошел доллар\\. Потом один из дней прошел 50 центов\\. Потом прошел доллар\\. И потом прошел еще доллар\\. Потом прошел 2 доллара\\. И один из дней прошел опять доллар\\.",
+      "support_scope": "Range is High-Low over comparable recent days, not body and not TR14. No PN consumer timestamp specified."
+    },
+    {
+      "id": "manual_ATR_filter",
+      "path": "knowledge/catalog/lectures/1627fea7259a92d6d338819aa97614453c9225eaab35c1762e19db2d34472b69/source_unit-0001.md",
+      "sha256": "8aa04ed15fdd0f27f762cd8b3c6a3b7b5a96dd6e0a2e70ada05137c82f5caa4e",
+      "source_kind": "primary_lecture",
+      "line_start": 257,
+      "line_end": 295,
+      "excerpt": "<a id=\"e-d65108707b7445516f423f337fc17d2dd94fe40446c4c42517469f71157a4740\"></a>\n\n## 00:17:26.030 - 00:17:49.630\n\nВот, например, уберем этот бар, уберем этот бар и посмотрим на остальные\\. Они в среднем плюс\\-минус одинаковые по размеру\\. Есть, которые чуть\\-чуть больше, чуть\\-чуть меньше, но мы исключили, которые очень маленькие\\. Нам достаточно для подсчета последние 5 дней, не включая маленькие бары\\. То есть нам для подсчета нужен этот бар\\.\n\n[Открыть кадр](../../../blobs/06/0648810c97510402f58fe62d75230f83b2fd157b22e2f01f3ab3b19111885911)\n\n<a id=\"e-7daaab5eb0b7dc31a14d666648b51fe7fbbb5aea81af99a262d814856abbee7f\"></a>\n\n## 00:17:50.020 - 00:17:58.960\n\nНам для подсчета нужен этот\\. Это уже второй бар\\. Для того, чтобы понять, какой отар\\. Этот нам не подходит, он очень маленький\\. И нам нужен этот бар\\.\n\n<a id=\"e-a912fdec1d51193366ce6b85ff8785bfdcbbb03e78d9dbbf7381524431ed5f85\"></a>\n\n## 00:17:59.360 - 00:18:25.000\n\nИ вот этот\\. То есть мы уже собрали 5 баров, из которых исключили маленькие бары\\. Если бы были среди них большие бары, мы бы тоже их исключили и не брали бы их в расчет\\. И глядя на вот этих 4 бара, нам еще один нужен, вот он, пятый бар\\. Глядя на вот этих 5 баров, мы можем понять, что в среднем вот столько он проходит в день\\. А сегодня он уже прошел больше\\.\n\n<a id=\"e-8d039227e454175c0ab8c88a580caa3f634c5151f7321b04d7e3bc7d175eb6f2\"></a>\n\n## 00:18:25.460 - 00:18:44.200\n\nИ мы уже понимаем, что, скорее всего, сегодня он где\\-то тут и запнется\\. Для того, чтобы было хорошее движение, нужен свежий АТАР\\. То есть новый бар, в котором будет свежий запас хода, для того, чтобы он смог пройти дальше спокойно\\.\n\n<a id=\"e-1cc04a6773678f021ed2d4a00cedc79fa0d77de32f8c963351016248fd560456\"></a>\n\n## 00:18:44.750 - 00:19:12.750\n\nИ поговорим тоже сегодня про точки, где могут быть паранормальные бары\\. При выходе из этих точек могут быть паранормальные бары, которые больше чем 1,8 АТР\\. Но теперь для формулы мы уже понимаем, что максимум бара это high, минимум бара это low\\. И для того, чтобы высчитать АТР, мы берем\\.\\.\\.\n\n<a id=\"e-416d084437e04ef04f2404002231931e5ba2a4506d07d94eb760c8f19f378030\"></a>\n\n## 00:19:13.710 - 00:19:50.150\n\nhigh, значение максимум, минус low за последние 5 дней и не включая паранормально, я сокращенно напишу вот так PN, это паранормально большие бары и паранормально маленькие\\. И из этой формулы мы получим значение ATR\\.\n\n[Открыть кадр](../../../blobs/5e/5ebb0a465e028ed5760a0ef8f1b355ae59513987f913b83a1b7710cc2a211c3f)",
+      "support_scope": "Manual omission of abnormally small/large ranges; old1.8 wording is not the latest author1.6-body threshold and is not an instruction to replace supplied Pine slot logic."
+    },
+    {
+      "id": "day_ATR_timing",
+      "path": "knowledge/catalog/lectures/9377d3ab8d3e5f2af6180dedba667dfacc6f6d7cc8077915c95c579c69ebe277/source_unit-0003.md",
+      "sha256": "4e669e3cf5d4d92011c3500554a83c5edd8f9284ec293c2ea74886cd409e2b9d",
+      "source_kind": "primary_lecture",
+      "line_start": 561,
+      "line_end": 591,
+      "excerpt": "<a id=\"e-0c96c02553418628301eedc14b8d1d284ca0d5b8575309346728f93dbd811bb8\"></a>\n\n## 02:10:53.610 - 02:11:24.000\n\nГовори, говори, говори\\. Слушай, если на дневном таймфрейме мы увидели, что он уже от АР прошел\\. Где от АР прошел? На дневном таймфрейме нет\\. Почему он прошел? А, это просто ты сблизил\\. Да, но от АР считается не вот это вот все, а от вчерашнего закрытия сколько он прошел? Вот столько\\. А когда закроется этот бар,\n\n<a id=\"e-905d8d2e9ceac4a55348ff5a5f8b5cc4175ea91545c04aa0cd148743047c02d4\"></a>\n\n## 02:11:24.620 - 02:11:48.200\n\nТогда мы будем его учитывать как размер бара для ATR\\. Но именно сколько он прошел сегодня ATR, он прошел ATR отсюда сюда\\. Точка ATR, нулевая точка, считается от закрытия прошлого дня и до текущей цены\\. И скрипт, который я сбросил сегодня в чат, это как раз называется ATR\\.\n\n[Открыть кадр](../../../blobs/3b/3b56eda7abe4319b90e88fb57040bc0c1c0abd2d67d04e56e4851fcde9625efa)\n\n<a id=\"e-33334a6233c7a8e5af137b2b1d2628af325ae487e0a7dc1212476aeb6c4212a4\"></a>\n\n## 02:11:49.720 - 02:12:10.860\n\nВам что нужно будет сделать его? Я сейчас покажу, как пользоваться им\\. Просто скопировать код и вставить его сюда, вот в Pine Editor, и сохранить\\. И потом в настройках здесь можно убрать вот эту заливку на графике, вот так галочки убрать\\. И здесь можно указать\\.\\.\\.\n\n[Открыть кадр](../../../blobs/35/35c0e8779a329b0c36cc9f52135faa270ffb04fd4da6eafc510c42041fd469f0)\n\n[Открыть кадр](../../../blobs/75/75ca1517599800faa0c82f9d5ff07d24912d47d35650d1f1a69e1b7da6e7e0d9)\n\n<a id=\"e-cc34e2b2389e501a930f230b813cf91c8e80dfaa1ea491e5c22d8aa00cfe5120\"></a>\n\n## 02:12:11.910 - 02:12:39.310\n\nТут уже указано 5 баров за последние 5 дней\\. И не включая паранормальные бары, это что более 1,5 АТРа в данном случае здесь\\. И не включая в расчет АТРа паранормально маленькие, что является 50% АТРа\\. И для стопа использовать 10% от АТРа, то есть 0,1\\. Это в программе так, здесь 0,1\\. И тогда мы можем видеть\\.\\.\\.\n\n[Открыть кадр](../../../blobs/13/13418f0059b646a46118f6c73b311a974ed7ab063492c65b54292838d749bf25)",
+      "support_scope": "Closed day can enter reference-size calculation; current travel is from previous daily close. Does not explicitly select same-bar/prior-bar/next-day denominator for classifying completed PN or a close-near premise."
+    },
+    {
+      "id": "near_level_half_ATR",
+      "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/source_unit-0001.md",
+      "sha256": "b8fb6f5ec5614738b454adcb3c04f3d8768ca54a58bc69ff197873df38cd039b",
+      "source_kind": "primary_lecture",
+      "line_start": 737,
+      "line_end": 757,
+      "excerpt": "<a id=\"e-3fe6c152f8aac03e118be924a1b5d4e20ef0996f4d4454ab95e4d1f96d224b5a\"></a>\n\n## 00:44:39.570 - 00:45:07.950\n\nна расстоянии, например, 20% от АТР\\. Это хорошая ситуация, потому что, дойдя сюда, он еще не сжег большую часть даже своего бензина, энергии за день, это АТР, и у него хватит топлива для того, чтобы пробить уровень\\. А что является открытие вблизи уровня? Открытие вблизи, точнее, закрытие прошлого дня вблизи уровня\\.\n\n[Открыть кадр](../../../blobs/5d/5da07a85f709869254fd962778fb8b4ace0f5531b68d379412849a52d243d543)\n\n<a id=\"e-f32d2676daa2b2a15bbb9ad36dc4d96a4a8da139b52d46f57c143e46fda65daf\"></a>\n\n## 00:45:09.320 - 00:45:42.250\n\nЭто когда закрылись на расстоянии меньше 50% от АТР\\. То есть вот это расстояние, сейчас его нарисую, от расстояния от закрытия до уровня, вот это расстояние меньше 50% от АТР\\. Когда эта цифра меньше 50% от АТР, закрытие прошлого дня от уровня,\n\n<a id=\"e-619376d0e105b26085a55d5aaadedee3d289248599dbd236136010831b541a3d\"></a>\n\n## 00:45:42.770 - 00:46:04.510\n\nто шансы на пробой, они есть\\. То есть закрытие вблизи уровня, это значит закрытие на расстоянии меньше, чем 50% АТР от уровня\\. Но если закрылись, например, на расстоянии 50% АТР от уровня, это идеальная ситуация для пробоя? Нет, но пробой допустим\\.\n\n[Открыть кадр](../../../blobs/a8/a8ba65c508e1e336da6f68425e6070ce6d1c374cc64604c0d0f8d6d3cb6cc4b8)",
+      "support_scope": "Previous-day close less than half ATR from level is the near-close premise. Equality discussion permits a possible breakout, not identical ideal near-close classification. Exact ATR observation timestamp absent."
+    },
+    {
+      "id": "uninterrupted_approach",
+      "path": "knowledge/catalog/lectures/20dee445cff73c0b6e9820009610618d3d45d6cab70e1e16a40916275c37d52c/transcript_segment-0003.md",
+      "sha256": "4c2b47be71851e6df6517a5566c4aae3781263491a7e132d0140e9d57da977cb",
+      "source_kind": "primary_lecture",
+      "line_start": 399,
+      "line_end": 429,
+      "excerpt": "<a id=\"e-191a1ec3815a1da48f487f165f83afa82fe4427b561af29024cc1e6003859fe7\"></a>\n\n## 02:03:39.660 - 02:04:03.460\n\nкоторый мы будем рассматривать, это длинное безоткатное движение\\. Вот оно так выглядит\\. И впереди есть уровень\\. Вот он\\. Это из предпосылок к ложному пробою\\. То этого фактора достаточно даже одного для того, чтобы произошел здесь ложный пробой\\.\n\n[Открыть кадр](../../../blobs/ee/ee2196ad6d7cc2cbb7c312a4e5fc84763c7c5e03c5f9293a3461797b11b5f690)\n\n<a id=\"e-926156d3c260ce71ad303981849b71a4f9caad5b03655d566a722f81704d7b75\"></a>\n\n## 02:04:03.920 - 02:04:16.680\n\nто это из предпосылок к ложному пробою\\. То есть предпосылки дают нам понимание ситуации на графике\\. Мы видим вот такое движение\\. А что это такое? Это длинное безоткатное движение\\. Просто шли без отката\\. Это реализация\\.\n\n<a id=\"e-9de9cfa1b5272dbe81443dced52fe9582c786e88269b495746032091ce3d31ee\"></a>\n\n## 02:04:16.990 - 02:04:46.910\n\nТо есть просто идет один день за днем, день за днем\\. Если впереди встретится уровень, шансов мало, что он его пробьет с первого раза\\. Скорее всего, он сделает ложный пробой и откатится\\. А дальше уже нужно смотреть, если пойдет, может, на ближний ретест\\. И мы уже понимаем, ага, тут рисуется предпосылка, уже совсем другая рисуется предпосылка к пробою\\. То есть был ложный пробой, а мы видим, ага, то, что здесь происходит, это что? Это ближний ретест\\.\n\n<a id=\"e-fe513a3df922b8e621177d8040aba3105ebb1e1c71947e0522d944d21b7c3114\"></a>\n\n## 02:04:47.260 - 02:05:02.170\n\nнет реакции на ложный пробой то мы понимаем что это ведет к пробою то есть это дает нам понимание того что может произойти при наличии вот этого фактора или этого фактора или этого фактора и когда мы хотим\n\n<a id=\"e-00a214967e912a12df0a836bee7f1097cbfba35da6b76f01fd93511180acd89a\"></a>\n\n## 02:05:02.780 - 02:05:22.360\n\nподобрать что\\-то, куда зайти, мы всегда в первую очередь проводим уровень, в вторую очередь смотрим, как далеко цена находится от текущего уровня\\. Если текущая цена находится рядом с тем уровнем, который мы провели, мы смотрим, как закрылись у этого уровня, сколько шли до этого уровня, как подошли до этого уровня\\.",
+      "support_scope": "Long day-after-day movement without pullback favors a failed first breakout; later nearby retest/no reaction can change context. No exact bar-count, open/high anchor, or >=2 tolerance specified."
+    },
+    {
+      "id": "PN_latest_threshold_record",
+      "path": "_knowledge_base/manual_reviews/paranormal_body_1_6_20260925/README.md",
+      "sha256": "655158166ff33e4fd2c0a0c5bb2b2cbf0261558ea2cce309ec157754a71e8dbc",
+      "source_kind": "saved_assistant_summary_of_author_threshold_and_existing_implementation",
+      "line_start": 1,
+      "line_end": 11,
+      "excerpt": "# Паранормальный бар: тело от 1,6 ATR\n\nПоследняя поправка пользователя от 25 сентября 2026 заменяет порог 2,5 ATR:\n\n**`abs(Close − Open) >= 1.6 × ATR`**.\n\nРовно 1,6 ATR подходит. Учитывается тело без хвостов. ATR считается прежним\nспособом по 14 предыдущим True Range, без включения текущего бара.\nЕдиный порог применяется в поиске уровней, структурных подтверждениях,\nконтексте подхода, детекторе ложного пробоя и обоих SCN-002 бэктестах.\nПараметры движения и разворота для излома тренда не менялись.",
+      "support_scope": "Lines3-7 record author body>=1.6ATR replacing2.5. Lines7-8 separately retain previous14TR exclusion convention; not a verbatim author quote approving that statistic or cutoff."
+    },
+    {
+      "id": "wick_body_author_rule",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_wick_body_20261002/author_instruction.json",
+      "sha256": "623f796861d2511f2cbcd6c6f15f1a5f098f17ec740a0a92146ccbfb2121f138",
+      "source_kind": "direct_author_quote_plus_separate_assistant_interpretation",
+      "line_start": 1,
+      "line_end": 15,
+      "excerpt": "{\n  \"date\": \"2026-10-02\",\n  \"author_quote\": \"Предпосылка в лонг, это когда бар закрылся на хаях, но длина хвоста сверху не более 10% от тела или же хвост отсутсвтует вовсе. Тоже самое и для шорта, только зеркально. Но, это правило не работает для паранормального бара. Для паранормального бара это работает лишь в том случае, если внутри этого бара было накопление. НАпример, на дневке был параноральный бар ,а на часовике это не был резкий безоткатный рост, а это было постепенное движение с накоплением\",\n  \"long\": \"close > open and high-close <= 0.1*abs(close-open)\",\n  \"short\": \"close < open and close-low <= 0.1*abs(close-open)\",\n  \"body_direction_convention\": \"A directional close at its high/low is required; zero-body bars supply no directional vote.\",\n  \"no_wick_allowed\": true,\n  \"threshold_inclusive\": true,\n  \"paranormal_prior_author_definition\": \"body >= 1.6 prior ATR; current D1 excluded from ATR\",\n  \"paranormal_exception\": \"Gradual directional movement with accumulation inside this D1, observed on its closed H1 bars.\",\n  \"pending_clarification\": \"H1 accumulation minimum duration and geometry, or an author scenario example; existing near-level heuristics are not substituted.\",\n  \"unknown_PN_exception_policy\": \"confirmed=null, no direction vote; not a claim that accumulation is absent\",\n  \"scope\": \"Current experimental D1 prerequisite registry. Frozen historical models and legacy detector feature schemas unchanged.\",\n  \"candidate_promoted\": false\n}",
+      "support_scope": "author_quote specifies wick<=10%body and PN accumulation exception. paranormal_prior_author_definition is outside that quote, so its prior/current-excluded description is project provenance."
+    },
+    {
+      "id": "author_145_author_145_accumulation_20261002",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_145_accumulation_20261002.json",
+      "sha256": "ee70bb9544b2173061a8ee8c730a8707f9db03ea5892d825a357edf68993c1bb",
+      "source_kind": "preserved_author_message_and_scoped_interpretation",
+      "line_start": 1,
+      "line_end": 38,
+      "excerpt": "{\n  \"schema\": \"author_scoped_intraday_accumulation_acceptance_v1\",\n  \"review_date\": \"2026-10-02\",\n  \"scenario_id\": 145,\n  \"author_quote\": \"в 145 нету накопления\",\n  \"acceptance\": {\n    \"prerequisite_id\": \"D1.close_at_extreme\",\n    \"direction\": \"long\",\n    \"intraday_accumulation_confirmed\": false,\n    \"confirmation_method\": \"explicit_author_review_of_H1_chart_before_entry\",\n    \"paranormal_exception_accepted\": false,\n    \"prerequisite_confirmed\": false,\n    \"rejects_other_independent_entry_conditions\": false,\n    \"general_detector_implemented\": false\n  },\n  \"scope\": \"Absence of H1 accumulation inside scenario145 paranormal D1; this removes only the close-at-high prerequisite and does not invalidate the separately reviewed later H1 false-breakout entry.\",\n  \"explicit_author_supervision\": true,\n  \"automatic_order_execution_allowed\": false,\n  \"market_symbol\": \"ZECUSDT\",\n  \"market_category\": \"linear\",\n  \"split\": \"train\",\n  \"signal_daily_bar\": {\n    \"open_time_ms\": 1757116800000,\n    \"close_time_ms\": 1757203200000,\n    \"open\": 41.04,\n    \"high\": 47.97,\n    \"low\": 40.91,\n    \"close\": 47.56\n  },\n  \"source_sha256_relative_to_collection\": {\n    \"training/bybit_history/bybit_linear_ZECUSDT_1h_1755302400000_1759104000000.json\": \"eba0e96a0caa0e79c21ae4a2e708d74d38bd2fe106fdc33308f8bb13e87beff4\",\n    \"training/bybit_history/bybit_linear_ZECUSDT_1d_1704067200000_1790467200000.json\": \"4188e08d90d4729c97738d579962511672d64290d454f12bf78dfc3f40d55dab\",\n    \"images/1D_145.jpg\": \"c752ca56db5b6c2a5be007eac5fb27f39091a154b86dc5f65975b760e94d2e33\",\n    \"images/1H_145.jpg\": \"0c0baa7a26b6ed4f393e0726715574d2548596a4914ae14492280718f9575a4d\",\n    \"training/review_145_H1_20261002/chart_metadata.json\": \"c42d2f07036fe7db010242f6acee8085ae51f8619a231321f4fc1c6acf4757c0\",\n    \"training/review_145_H1_20261002/scenario145_H1_before_entry.png\": \"7fe69d6295006c075d4e45588fe2d9dc4f6fbcd4c42f82905624207c0f892294\"\n  }\n}",
+      "support_scope": "No accumulation inside specified D1; removes only PN close-at-high exception, not other entry conditions."
+    },
+    {
+      "id": "author_145_author_145_direction_tie_20261002",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_145_direction_tie_20261002.json",
+      "sha256": "09e0510944bcc718d94870d080c9873ff99b0a81167d3b0e67e1e18da37eb0d3",
+      "source_kind": "preserved_author_message_and_scoped_interpretation",
+      "line_start": 1,
+      "line_end": 17,
+      "excerpt": "{\n  \"scenario_id\": 145,\n  \"review_date\": \"2026-10-02\",\n  \"author_quote\": \"у 145 - предпосылки к пробою: 1) закрытие за уровнем предпосылки в шорт: 1) подход к уровню пн баром поэтому тут ситуация 50 на 50 и смотрим часовик\",\n  \"daily_votes\": {\"long\": 1, \"short\": 1},\n  \"interpretation\": \"One confirmed premise per direction; this is not a calibrated 50% probability forecast.\",\n  \"long_premise\": \"D1.close_beyond_level\",\n  \"short_premise\": \"D1.paranormal_approach\",\n  \"close_at_high_premise\": false,\n  \"no_accumulation_source\": \"author_145_accumulation_20261002.json\",\n  \"H1_policy\": \"Examine H1 to resolve a positive D1 tie. The separately author-reviewed closed H1 false breakout supports LONG.\",\n  \"previous_H1_author_source\": \"author_entry_family_followup_20261001.json\",\n  \"no_immediate_D1_entry\": true,\n  \"does_not_define_all_H1_tie_resolution_families\": true,\n  \"explicit_author_supervision\": true,\n  \"independent_automatic_detection_accuracy\": false\n}",
+      "support_scope": "Explicit long close beyond level versus short PN approach, one vote each; examine H1."
+    },
+    {
+      "id": "author_273_author_273_accumulation_20261002",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_273_accumulation_20261002.json",
+      "sha256": "f10fb301bbb51ffd348211bdc5890a3482d85d0a877993831d548b0db4d3e81e",
+      "source_kind": "preserved_author_message_and_scoped_interpretation",
+      "line_start": 1,
+      "line_end": 80,
+      "excerpt": "{\n  \"schema\": \"author_scoped_intraday_accumulation_acceptance_v1\",\n  \"review_date\": \"2026-10-02\",\n  \"scenario_id\": 273,\n  \"split\": \"train\",\n  \"market_symbol\": \"XAUTUSDT\",\n  \"market_category\": \"linear\",\n  \"author_quote\": \"273 - там на часовике есть накопление, я показал это на картинках и обвел накопление в прямоугольник\",\n  \"scope\": \"Only scenario 273 and its already aligned D1 bar. This acceptance does not define a general H1 accumulation detector.\",\n  \"acceptance\": {\n    \"prerequisite_id\": \"D1.close_at_extreme\",\n    \"direction\": \"long\",\n    \"intraday_accumulation_confirmed\": true,\n    \"confirmation_method\": \"explicit_author_acceptance_of_pre_entry_H1_rectangles\",\n    \"paranormal_exception_accepted\": true,\n    \"prerequisite_confirmed\": true,\n    \"entry_permission_granted_by_this_fact_alone\": false,\n    \"other_scenarios_changed\": false,\n    \"general_detector_implemented\": false\n  },\n  \"signal_daily_bar\": {\n    \"open_time_ms\": 1768867200000,\n    \"close_time_ms\": 1768953600000,\n    \"open_time_utc\": \"2026-01-20T00:00:00Z\",\n    \"close_time_utc\": \"2026-01-21T00:00:00Z\",\n    \"open\": 4665.3,\n    \"high\": 4788.0,\n    \"low\": 4659.6,\n    \"close\": 4781.4,\n    \"body\": 116.09999999999945,\n    \"upper_wick\": 6.600000000000364,\n    \"upper_wick_body_fraction\": 0.056847545219641644,\n    \"maximum_wick_body_fraction\": 0.1,\n    \"prior_daily_ATR\": 53.72857142857135,\n    \"body_prior_ATR\": 2.1608614730124898,\n    \"paranormal_minimum_body_ATR\": 1.6,\n    \"paranormal\": true\n  },\n  \"evidence_timing\": {\n    \"known_at_ms\": 1768953600000,\n    \"known_at_utc\": \"2026-01-21T00:00:00Z\",\n    \"meaning\": \"Earliest availability of the completed D1 and its closed H1 market data, not the later author-review date.\",\n    \"intraday_window_start_ms\": 1768867200000,\n    \"intraday_window_end_ms_exclusive\": 1768953600000,\n    \"closed_H1_bars_inside_D1\": 24,\n    \"post_D1_close_bars_used_to_accept_accumulation\": false,\n    \"exact_rectangle_bar_indices_established\": false\n  },\n  \"source_image_inspection\": {\n    \"image_path\": \"images/1H_273.jpg\",\n    \"image_width\": 1131,\n    \"image_height\": 641,\n    \"observed\": \"Two rectangles left of the entry arrow identify accumulation before the marked daily close. The original image includes the label 'накопление'.\",\n    \"entry_arrow_x_from_existing_review\": 619,\n    \"pixel_rectangles_are_not_a_new_numeric_accumulation_definition\": true\n  },\n  \"source_review\": {\n    \"path\": \"training/anchor_reviews_resume_20260927.jsonl\",\n    \"scenario_id\": 273,\n    \"review_date\": \"2026-09-27\",\n    \"review_method\": \"manual_visual_h1_author_annotations\",\n    \"reason\": \"H1: стрелка x619 помечает закрытие дневки и ТВХ сразу после закрытия. Более ранние стрелки и прямоугольники обозначают накопления, а не вход; для входа выбран закрывшийся зелёный час x619.\"\n  },\n  \"source_sha256_relative_to_collection\": {\n    \"images/1D_273.jpg\": \"aefe7e0ee0133a373d0748d4b31ebcfa755ab9408aa1f4c89411aa7093b61933\",\n    \"images/1H_273.jpg\": \"7bc2203435b10b150a272aef67a222632789a7724fea04fa35d686704a0143dd\",\n    \"training/anchor_reviews_resume_20260927.jsonl\": \"d20e93e66b08ef53d4c1efb91da75a5b1d09d9446ccdf09a8b33c12ec708b9dc\",\n    \"training/bybit_history/bybit_linear_XAUTUSDT_1h_1768003200000_1769817600000.json\": \"bd782e7e93bc1975c36e6be2c024b0c1ebd30239eccad2b00670ecb5c466e21f\",\n    \"training/bybit_history/bybit_linear_XAUTUSDT_1d_1704067200000_1790467200000.json\": \"5eec72d934cc6b8831ebf256be194acc14ce5b5a55155956899cc8ff1157eaf5\",\n    \"training/direction_wick_body_20261002/author_instruction.json\": \"623f796861d2511f2cbcd6c6f15f1a5f098f17ec740a0a92146ccbfb2121f138\"\n  },\n  \"use_policy\": {\n    \"research_only\": true,\n    \"explicit_author_supervision\": true,\n    \"do_not_claim_automatic_accumulation_detection\": true,\n    \"do_not_rewrite_frozen_historical_reports\": true,\n    \"do_not_duplicate_the_extreme_vote_with_an_additional_accumulation_vote\": true,\n    \"automatic_order_execution_allowed\": false\n  }\n}",
+      "support_scope": "Accumulation confirmed inside this specified D1; not universal detector nor separate extra vote."
+    },
+    {
+      "id": "author_264_author_instruction",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remove_pn264_20261008/author_instruction.json",
+      "sha256": "b9bbbcc8c09ae402d69420b7192d151b8106a39816c624adf0dd25776ba2da3f",
+      "source_kind": "preserved_author_message_and_scoped_interpretation",
+      "line_start": 1,
+      "line_end": 23,
+      "excerpt": "{\n  \"source\": \"direct_author_message_2026-10-08\",\n  \"scenario_id\": 264,\n  \"author_text_verbatim\": \"нету пн бара, убери.\",\n  \"supersedes\": \"training/no_reaction_264_20261006/author_instruction.json: prior paranormal approach interpretation for scenario264\",\n  \"prior_daily_bar_date_UTC\": \"2026-04-20\",\n  \"prior_PN_confirmed\": false,\n  \"removed_prerequisites\": [\n    {\"prerequisite_id\": \"D1.paranormal_approach\", \"direction\": \"short\"},\n    {\"prerequisite_id\": \"D1.no_pullback_after_paranormal_approach\", \"direction\": \"long\"}\n  ],\n  \"interpretation\": \"Remove the PN premise and the dependent no-pullback-after-PN premise because their shared PN condition is withdrawn. Do not manufacture a replacement no-pullback-after-any-move vote.\",\n  \"preserved_independent_prerequisites\": [\n    {\"prerequisite_id\": \"D1.false_breakout\", \"direction\": \"short\"},\n    {\"prerequisite_id\": \"D1.prior_approach_close_near_level\", \"direction\": \"long\"}\n  ],\n  \"corrected_D1_counts\": {\"long\": 1, \"short\": 1},\n  \"preserved_H1_condition\": \"Previously reviewed first two H1 bars adhere near the level without reaction to the D1 false breakout; observed directional breakout after their close is required.\",\n  \"scope\": \"Correction to scenario264's source-bound review; does not remove the general PN rule or change other reviews.\",\n  \"original_deadline_hours\": 30,\n  \"old_source_preserved_for_history\": true,\n  \"no_new_author_question_required\": true\n}",
+      "support_scope": "Latest explicit withdrawal of PN and dependent no-pullback-after-PN premises; preserve independent near prior close and later H1 context."
+    },
+    {
+      "id": "author_262_author_instruction",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_false_breakout_262_20261005/author_instruction.json",
+      "sha256": "4489611872741feb87e6a30dabe85d4752ce528579eb48b8e43da9d70cf41cef",
+      "source_kind": "preserved_author_message_and_scoped_interpretation",
+      "line_start": 1,
+      "line_end": 17,
+      "excerpt": "{\n  \"source\": \"direct_author_message_2026-10-05\",\n  \"scenario_id\": 262,\n  \"author_text\": \"в 262 ситуация за лонг: 1) ложный пробой 2) длинное безоткатное движение. за шорт: 1) поджатие сверху 2) закрытие близко к уровню в данном случае не работает - потому что у нас тут ложный пробой, а при ложном пробое практически всегда закрытие близко к уровню.\",\n  \"confirmed_prerequisites\": {\n    \"long\": [\"D1.false_breakout\", \"D1.long_uninterrupted_approach\"],\n    \"short\": [\"D1.compression\"]\n  },\n  \"excluded_prerequisite\": \"D1.close_near_level\",\n  \"general_rule\": \"A near-level close on a completed D1 false breakout is not an independent directional prerequisite.\",\n  \"applies_symmetrically\": true,\n  \"does_not_change_entry_distance_policy\": true,\n  \"long_uninterrupted_approach_for_262_confirmed_by_author\": true,\n  \"new_numeric_D1_approach_threshold_provided\": false,\n  \"expected_counts\": {\"long\": 2, \"short\": 1},\n  \"direction_confirmation_does_not_waive_entry_conditions\": true\n}",
+      "support_scope": "Author long-uninterrupted premise accepted in262, near-close-on-LP excluded; no numeric universal D1 threshold."
+    },
+    {
+      "id": "reference_Pine_port",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/verify_author_atr.py",
+      "sha256": "11c74af4f967b1b40634c87a5ab9b789cc81e14e7feac78803e5e23f3f4904b0",
+      "source_kind": "previous_verified_project_port_not_new_trading_rule",
+      "line_start": 43,
+      "line_end": 96,
+      "excerpt": "def pine_trace(bars, cutoff, interval, *, length=5, lower=.5, upper=1.5, filtered=True):\n    \"\"\"Literal bar-by-bar numerical port, keeping cdn BEFORE filtered atr assignment.\n\n    Warmup starts with the source's var atr1=0, not an invented initial mean.\n    A ten-positive-bar suffix at default settings makes the last value\n    independent of that truncated-history initialization.\n    Future OHLC is filtered out before validation and never read.\n    \"\"\"\n    if length < 1 or not (0 < lower <= upper) or interval <= 0:\n        raise ValueError('invalid ATR parameters')\n    bars = [b for b in bars if b['close_time_ms'] <= cutoff]\n    if not bars or bars[-1]['close_time_ms'] != cutoff:\n        raise ValueError('missing closed observation at cutoff')\n    atr, date, selected, passing, ranges, result = 0., None, [], [], [], []\n    for i, b in enumerate(bars):\n        if b['close_time_ms'] - b['open_time_ms'] != interval:\n            raise ValueError('wrong timeframe')\n        if i and bars[i-1]['close_time_ms'] != b['open_time_ms']:\n            raise ValueError('history gap or order')\n        if any(isinstance(b[k], bool) or not math.isfinite(b[k]) or b[k] <= 0\n               for k in ('open', 'high', 'low', 'close')):\n            raise ValueError('invalid price')\n        if not b['low'] <= min(b['open'], b['close']) <= max(b['open'], b['close']) <= b['high']:\n            raise ValueError('invalid OHLC')\n        ranges.append(b['high'] - b['low'])\n        warm = i + 1 >= length and all(v > 0 for v in ranges[i-length+1:i+1])\n        raw = sum(ranges[i-length+1:i+1]) / length if i + 1 >= length else None\n        branch = 'carry_previous_atr_or_startup_zero'\n        if warm:\n            atr, date = raw, b['open_time_ms']\n            selected = list(range(i-length+1, i+1))\n            branch = 'raw_current_window'\n        passing.append(not filtered or lower * atr <= ranges[i] <= upper * atr)\n        if i and passing[i-1]:\n            selected = []\n            for offset in range(1, length+1):\n                # Pine `for i2 = i1 to 1` decrements: closest newer passing slot.\n                index = next(i-j for j in range(offset, 0, -1)\n                             if i-j >= 0 and passing[i-j])\n                selected.append(index)\n            atr = sum(ranges[j] for j in selected) / length\n            date = bars[i-1]['open_time_ms']\n            branch = 'prior_filtered_slots_with_replacement'\n        result.append(dict(open_time_ms=b['open_time_ms'], close_time_ms=b['close_time_ms'],\n            open_utc=utc(b['open_time_ms']), atr=atr, raw_mean=raw,\n            passes_own_filter=passing[i], branch=branch, indicator_date_ms=date,\n            source_slots=[dict(open_utc=utc(bars[j]['open_time_ms']),\n                               open_time_ms=bars[j]['open_time_ms'], range=ranges[j])\n                          for j in selected],\n            previous_close_move_ATR_percent=(abs(b['close']-bars[i-1]['close']) / atr * 100)\n                if i and atr else None,\n            positive_suffix_removes_initialization_dependency=(i+1 >= 2*length and\n                all(v > 0 for v in ranges[i-2*length+1:i+1]))))\n    return result",
+      "support_scope": "Used only to measure prior-indicator versus same-indicator values below; original source is authoritative."
+    }
+  ],
+  "integrity": {
+    "trading_modules_changed": false,
+    "prior_reports_changed": false,
+    "labels_changed": false,
+    "models_changed": false,
+    "new_thresholds_added": false
+  }
+}

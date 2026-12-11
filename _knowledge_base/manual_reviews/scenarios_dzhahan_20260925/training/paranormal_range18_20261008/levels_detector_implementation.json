@@ -1,0 +1,111 @@
+{
+  "schema": "PN_range18_levels_detector_implementation_v1",
+  "status": "code_and_direct_tests_frozen",
+  "source": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/author_instruction.json",
+    "sha256": "a9d3212f0ca176e4a8e9ec18d65ec9c2f2e3bbc3cbdde3f675d947db150ebb48",
+    "primary": {
+      "path": "knowledge/catalog/lectures/1627fea7259a92d6d338819aa97614453c9225eaab35c1762e19db2d34472b69/transcript_segment-0001.md",
+      "sha256": "6ba3582aa216a73bcc3640cb52ba0121179d13041df38867b070e5c017d3db52",
+      "context_read_lines": [
+        31,
+        191
+      ],
+      "measurement_lines": [
+        71,
+        85
+      ],
+      "boundary_lines": [
+        125,
+        143
+      ]
+    }
+  },
+  "API": {
+    "classifier": "detector_prototype.is_paranormal_range(high,low,author_atr)",
+    "minimum": "PARANORMAL_RANGE_ATR=1.8 inclusive",
+    "invalid_inputs": "nonfinite/nonpositive/bool/overflow/inverted high-low returnFalse",
+    "retired_API": "is_paranormal_body(*args,**kwargs) raisesValueError; no opening/closing reinterpretation",
+    "PN_scale": "paranormal_scale.prior_author_atr_observation(bars,index,interval_ms=None)",
+    "scalar_helper": "prior_author_atr_for_bar returnsvalue orNone"
+  },
+  "causal_scale": {
+    "subject_and_future_OHLC_excluded": true,
+    "minimum_prefix": 10,
+    "calculation": "sharedclosed_author_atr overexact10priorbars endingatsubjectopen",
+    "timestamps": "Bar.open_time/dict.open_time_ms orCandle.time numericms/UTCISO; consistentinferredintervalorprovidedinterval",
+    "unknown": "missingprefix/timestamps/gap/zerorange/invalidOHLC returnsstatusunknown valueNone; nolegacyfallback",
+    "provenance": [
+      "method",
+      "known_at_ms",
+      "subject_open_time_ms",
+      "interval_ms",
+      "source_open_times_ms",
+      "legacy_ATR_fallback_used=False"
+    ],
+    "unchanged_formula": "originalsuppliedPine5ranges/50-150%filter;1.8PNthresholdisNOTtheATRfilter"
+  },
+  "completed": [
+    "Levels paranormal_bar ignoreslegacystructuralATRargument and obtainsownpriorauthorATR; origin/round-origin/type-confluenceinheritcorrectclassification.",
+    "StandaloneapproachanddetectorJSONpathscomputePNscaleindependentlyofcallerprovidedrisk/structuralATR; short/unboundcandlesunknownratherthantrustingatrnumber.",
+    "Strict/specCLIusehigh-lowauthorATRPN; optionalhigherCLIminimumisanextra researchfilter, cannotrelax1.8.",
+    "PNdescriptionandCLIhelp/reportupdated; providedbodyratiosremainindependentdiagnostics.",
+    "NoPNbodycalculationreachablethrougholdhelper;globalASTcallscan0currentcalls."
+  ],
+  "preserved": [
+    "Levelselectionspacing/contact/chop/reaction thresholds andcontinuousbodystrength unchanged.",
+    "Noautomaticopposingdirectionvote orentrypermission created byPNclassalone.",
+    "Vautonomouscandidate remainsimmutableintermediate; itscopiedbody1.6reportsarehistorical."
+  ],
+  "remaining_legacy_non_PN_geometry": [
+    {
+      "path": "knowledge_bot/scn002_strict_kb_backtest.py",
+      "function": "atr_at",
+      "scope": "ExistingpriorTR14forunrelatedstructural/risk/stopgeometry remains; notusedasPNdenominator."
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "function": "atr_series",
+      "scope": "ExistingpriorTR14forcontact/merge/structuregeometry remains; paranormal_bar independentlyrequests authorATR."
+    }
+  ],
+  "test_summary": {
+    "modules": [
+      "tests.test_paranormal_body",
+      "tests.test_paranormal_scale",
+      "tests.test_body_strength_scale",
+      "tests.test_level_structure",
+      "tests.test_level_selection"
+    ],
+    "tests": 75,
+    "failures": 0,
+    "errors": 0,
+    "passed": true,
+    "log_sha256": "b3e16cad4a7a0e1b21b5eb89fae221c6f109424bbd4ef7644041cbd309959dd5"
+  },
+  "test_interpretation": {
+    "old_confluence_fixture_failure": "Priorfixturehad3barsandsuppliedTR=1; correctauthorATRrequires10priorbars. Addedexplicit10barhistoryandmigratedordinary-caseexpectationfromsmallbodytosmallrange.",
+    "real_level_regression": "94000/2025-04-22 round-origin remainsPN underfullrangeauthorATR, withsameorderedcontacts andcausalconfirmation tests.",
+    "denominator_contrast": "NewstrictCLIinstrumentationobservesriskTR>400butPNauthorATR=10;18fullrangeisPN.",
+    "body_strength": "Continuousbodystrengthtestsretainownmeaning; onlyseparatePNboundaryexpectationmigrated."
+  },
+  "models_labels_state_written": false,
+  "active_old_body_classifier_calls": [],
+  "prototype_files_preserved": true,
+  "files_sha256": {
+    "knowledge_bot/detector_prototype.py": "b4c322df20e19b0fd4e31aee16156e015a00582813bf8ae6649f59494097aa96",
+    "knowledge_bot/paranormal_scale.py": "80549a393076d8d9f2ec6cbcaf5d91afbe884cbce2be0ac998e5f47ca68afaa5",
+    "knowledge_bot/level_structure.py": "f869ec8762f1d82af81a27da6549ac5d7cb8b4dccf41b68cd9ab9c039bc7a9c6",
+    "knowledge_bot/level_discovery.py": "8b1749d380d7230e509de7d41a5e70a3cecab2c76661de4e874a0b41cc595aa7",
+    "knowledge_bot/level_selection.py": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+    "knowledge_bot/approach_context.py": "6a0986125c7f2e06f905b846c8b1259fcb2cea02fc9673eca034a0a6087f4757",
+    "knowledge_bot/scn002_strict_kb_backtest.py": "3db08e93eaeaf2b7eed17de656d8b7936ac06537af4223681fcdd776ff5a43ae",
+    "knowledge_bot/scn002_spec_driven_backtest.py": "4c547ecde6071e669049fd9fdd6b0a9ad71c7c6b26125bb017462688fd48af93",
+    "tests/test_paranormal_body.py": "56c290dda7ff250bc4d850fa771febe181cd552b058114ac0b3257b7842002f3",
+    "tests/test_paranormal_scale.py": "c52e176aef1da55582272fb08a4745e5c851fec081f46e922da719042487fb38",
+    "tests/test_body_strength_scale.py": "f33df4788b33f1a3765634b5ef073b2fe240ac2b51a3c89421064baec2fc0951",
+    "tests/test_level_structure.py": "80a51aa4cbb0e259c1724357e17b21ede361c18c6d5b6cad9ec0655f19c593bd",
+    "tests/test_level_selection.py": "a18facbcb801ec5d123cf6b479fb066ba7de03df3fd3691e794e21abb93130eb"
+  },
+  "archive": "Allprechangeproduction/testssavedbyrootinW/source_code;thisreportdoesnotrewritepn_inventory.jsonorhistoricalreports."
+}

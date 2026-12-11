@@ -1,0 +1,234 @@
+{
+  "job": {
+    "key": "local_100688_2025-06-22",
+    "local": true,
+    "role": "author_local_careful",
+    "market": "BTCUSDT",
+    "level": 100688.0,
+    "side": "long",
+    "permission": 1750636800000,
+    "start": 1750636800000,
+    "end": 1750744800000,
+    "daily": "training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+    "daily_digest": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f",
+    "hourly": "training/bybit_history/bybit_linear_BTCUSDT_1h_1747440000000_1751328000000.json",
+    "hourly_digest": "c794a964b5a9fa073a85cf091530b84bbe27227b77ba9e63597af74c3fe56ec2"
+  },
+  "sources": {
+    "minutes": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/remaining_levels/market/bybit_linear_BTCUSDT_1m_1750636740000_1750744800000.json",
+      "sha256": "89ed97c46298b0985b6fdd4ebb32825760e7db64d062a24d5530370491942619"
+    },
+    "hourly": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1747440000000_1751328000000.json",
+      "sha256": "c794a964b5a9fa073a85cf091530b84bbe27227b77ba9e63597af74c3fe56ec2"
+    },
+    "daily": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+      "sha256": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+    }
+  },
+  "checked_minute_opens": 249,
+  "public_checks": 10,
+  "prerequisite_counts": {
+    "long": 1,
+    "short": 1
+  },
+  "original_cycle_deadline_utc": "2025-06-24T06:00:00+00:00",
+  "first_signal": {
+    "market": "BTCUSDT",
+    "direction": "long",
+    "entry": 100957.5,
+    "observed_at_ms": 1750651680000,
+    "utc": "2025-06-23T04:08:00+00:00",
+    "distance_pct": 0.26765850945494996,
+    "level": 100688.0,
+    "permission_ms": 1750636800000,
+    "setup": "daily_false_breakout",
+    "reason": "full_closed_H1_after_D1_false_breakout",
+    "condition": {
+      "rule_version": "source_bound_explicit_observed_H1_entry_family_v1",
+      "applies": true,
+      "execution_signal": true,
+      "review": {
+        "entry_family": "full_closed_H1_after_D1_false_breakout",
+        "direction": "long",
+        "daily_known_at_ms": 1750636800000,
+        "source_ref": "level_chop_episodes_20261202/remaining_levels/closed_D1_review.json",
+        "source_sha256": "8d2bd61d2aa1e0cde84334e65a32bc3cfde7cc244c9aa8c5994ffdda67871057",
+        "source_quote": "Я бы вошел в лонг после закрепления Н1. Дневной распил считатеся только тогда, когда две дневки подряд закрылись с распилом. А в данном случае у нас только одна дневка коснулась уровня, а вторая дневка ещё не была закрыта. Поэтому распила там нету до тех пор, пока вторая дневка не закроется",
+        "explicit_author_supervision": true,
+        "source_bytes_verification_required_by_caller": true,
+        "supplies_H1_arming_time": false,
+        "supplies_future_H1_OHLC": false,
+        "automatic_family_selector": false,
+        "adds_D1_vote": false
+      },
+      "entry_family": "full_closed_H1_after_D1_false_breakout",
+      "direction": "long",
+      "original_D1_known_at_ms": 1750636800000,
+      "deadline_ms": 1750744800000,
+      "observed_at_ms": 1750651680000,
+      "prerequisite_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "prerequisite_votes_changed": false,
+      "previous_action": "wait",
+      "previous_selected_setup": "daily_false_breakout",
+      "model_probabilities_changed": false,
+      "trigger_latched": false,
+      "final_daily_direction_guard_required": true,
+      "expiry_clock_reset": false,
+      "deduplication_policy": "unchanged_external_consume_once",
+      "exact_fill_assumed": false,
+      "automatic_order_execution_allowed": false,
+      "confirmation_known_at_ms": 1750647600000,
+      "observed_price": 100957.5,
+      "status": "full_closed_H1_after_D1_false_breakout",
+      "trigger": "observed_return_after_full_H1",
+      "trigger_met": true,
+      "setup_ready": true,
+      "signal_bar": {
+        "open_time_ms": 1750644000000,
+        "close_time_ms": 1750647600000,
+        "open": 101044.9,
+        "high": 101327.3,
+        "low": 100870.0,
+        "close": 101241.1
+      },
+      "setup_cycle": "1750550400000:0x1.8950000000000p+16:long"
+    }
+  },
+  "first_same_side": {
+    "market": "BTCUSDT",
+    "direction": "long",
+    "entry": 100957.5,
+    "observed_at_ms": 1750651680000,
+    "utc": "2025-06-23T04:08:00+00:00",
+    "distance_pct": 0.26765850945494996,
+    "level": 100688.0,
+    "permission_ms": 1750636800000,
+    "setup": "daily_false_breakout",
+    "reason": "full_closed_H1_after_D1_false_breakout",
+    "condition": {
+      "rule_version": "source_bound_explicit_observed_H1_entry_family_v1",
+      "applies": true,
+      "execution_signal": true,
+      "review": {
+        "entry_family": "full_closed_H1_after_D1_false_breakout",
+        "direction": "long",
+        "daily_known_at_ms": 1750636800000,
+        "source_ref": "level_chop_episodes_20261202/remaining_levels/closed_D1_review.json",
+        "source_sha256": "8d2bd61d2aa1e0cde84334e65a32bc3cfde7cc244c9aa8c5994ffdda67871057",
+        "source_quote": "Я бы вошел в лонг после закрепления Н1. Дневной распил считатеся только тогда, когда две дневки подряд закрылись с распилом. А в данном случае у нас только одна дневка коснулась уровня, а вторая дневка ещё не была закрыта. Поэтому распила там нету до тех пор, пока вторая дневка не закроется",
+        "explicit_author_supervision": true,
+        "source_bytes_verification_required_by_caller": true,
+        "supplies_H1_arming_time": false,
+        "supplies_future_H1_OHLC": false,
+        "automatic_family_selector": false,
+        "adds_D1_vote": false
+      },
+      "entry_family": "full_closed_H1_after_D1_false_breakout",
+      "direction": "long",
+      "original_D1_known_at_ms": 1750636800000,
+      "deadline_ms": 1750744800000,
+      "observed_at_ms": 1750651680000,
+      "prerequisite_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "prerequisite_votes_changed": false,
+      "previous_action": "wait",
+      "previous_selected_setup": "daily_false_breakout",
+      "model_probabilities_changed": false,
+      "trigger_latched": false,
+      "final_daily_direction_guard_required": true,
+      "expiry_clock_reset": false,
+      "deduplication_policy": "unchanged_external_consume_once",
+      "exact_fill_assumed": false,
+      "automatic_order_execution_allowed": false,
+      "confirmation_known_at_ms": 1750647600000,
+      "observed_price": 100957.5,
+      "status": "full_closed_H1_after_D1_false_breakout",
+      "trigger": "observed_return_after_full_H1",
+      "trigger_met": true,
+      "setup_ready": true,
+      "signal_bar": {
+        "open_time_ms": 1750644000000,
+        "close_time_ms": 1750647600000,
+        "open": 101044.9,
+        "high": 101327.3,
+        "low": 100870.0,
+        "close": 101241.1
+      },
+      "setup_cycle": "1750550400000:0x1.8950000000000p+16:long"
+    }
+  },
+  "first_observed_prices_in_cap": [
+    {
+      "utc": "2025-06-23T00:00:00+00:00",
+      "price": 100904.3,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "wait_fresh_full_H1_after_D1_LP"
+    },
+    {
+      "utc": "2025-06-23T00:01:00+00:00",
+      "price": 100813.9,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "wait_fresh_full_H1_after_D1_LP"
+    },
+    {
+      "utc": "2025-06-23T00:02:00+00:00",
+      "price": 100719.1,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "wait_fresh_full_H1_after_D1_LP"
+    }
+  ],
+  "in_cap_prices_on_original_side": 56,
+  "wait_reasons": {
+    "wait_fresh_full_H1_after_D1_LP": 180,
+    "wait_return_after_distant_reviewed_full_H1": 68
+  },
+  "stops": {
+    "last_level_interaction": {
+      "stop": 100509.6,
+      "source": {
+        "reason": "last_closed_H1_interacting_with_level",
+        "anchor_open_times_ms": [
+          1750640400000
+        ],
+        "anchor_known_times_ms": [
+          1750644000000
+        ],
+        "extreme": 100509.7,
+        "tick_size": 0.1,
+        "buffer_ticks": 1,
+        "stop": 100509.6,
+        "historical_tick_size_assumed_current": true,
+        "variant": "last_level_interaction"
+      }
+    },
+    "confirmation_or_last_H1": {
+      "stop": 100869.9,
+      "source": {
+        "reason": "closed_confirming_H1_extreme",
+        "anchor_open_times_ms": [
+          1750644000000
+        ],
+        "anchor_known_times_ms": [
+          1750647600000
+        ],
+        "extreme": 100870.0,
+        "tick_size": 0.1,
+        "buffer_ticks": 1,
+        "stop": 100869.9,
+        "historical_tick_size_assumed_current": true,
+        "variant": "confirmation_or_last_H1"
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "P107_continuation_read_only_review_v1",
+  "recorded_utc": "2026-10-15T06:49:22.117476+00:00",
+  "scope": "Bounded continuation recommendation; no candidate run or changes outside this report.",
+  "current_snapshot_facts": [
+    {
+      "price": 107134.3,
+      "bsu_time": "2025-05-19T00:00:00+00:00",
+      "decision": "kept",
+      "reasons": [],
+      "representative_price": null,
+      "strength_score": 9.401423159509255
+    },
+    {
+      "price": 107432.6,
+      "bsu_time": "2025-08-29T00:00:00+00:00",
+      "decision": "rejected",
+      "reasons": [
+        "same_area_qualified_origin"
+      ],
+      "representative_price": 107134.3,
+      "strength_score": 6.962714351946091
+    }
+  ],
+  "author_reason_already_explicit": true,
+  "repeat_author_question_required": false,
+  "blockers_in_order": [
+    {
+      "order": 1,
+      "kind": "evidence_compatibility",
+      "blocker": "The saved own-stop corpus is bound to old Q geometry. Current geometry supports independent_confirmed_PN_origins and foreign-confirmation attribution. Do not feed old Q witnesses into a current selector as newly verified evidence.",
+      "resolution": "Inject the current frozen geometry plus its causal context into a new feature adapter; preserve the existing 15-bar/1.5-ATR engineering measurement."
+    },
+    {
+      "order": 2,
+      "kind": "semantic_role",
+      "blocker": "A held departure is not automatically the initiating stop of the main move. Current working episodes can belong to prior historical contacts or later retests; those must not prove an earlier BSU reversal.",
+      "resolution": "Expose own-origin, historical-confirmation and later-retest evidence as separate timestamped fields before trying a preference model or comparator."
+    },
+    {
+      "order": 3,
+      "kind": "selection",
+      "blocker": "P107 is removed in same-area representative selection before final spacing; precise_mirror precedes structural strength. Changing final 1.5% spacing alone cannot restore the discarded origin.",
+      "resolution": "Only after role evidence is current and discriminative, test a context-sensitive representative comparator on complete neighborhood chains; never repeat an absolute own-stop-first priority."
+    }
+  ],
+  "next_code_experiment": {
+    "name": "current_origin_role_evidence_adapter",
+    "scope": "Diagnostic adapter and chronological evidence export; no scoring, admission or priority changes.",
+    "concrete_changes": [
+      "Create a new adapter accepting the frozen current geometry module instead of the hardcoded level_chop_context Q import.",
+      "Pass causally ready automatic_origin_events, automatic_origin_exclusions and independent_confirmed_PN_origins in one verified local index frame. Rebuild exact own-contact geometry and prior author ATR on each closed prefix.",
+      "Retain unchanged 15-bar/1.5-ATR helper settings and record earliest closed availability separately from BSU date; no feature becomes confirmed_inflection.",
+      "For each currently present exact endpoint of the current source-preference set, and its actual suppression-chain competitors, export own-held witness, strict-fast exit, LP-positive gain excluded, and working-episode contact role relative to BSU.",
+      "For later neighboring candidates, record whether their bar is a retest or LP of an already-known independent origin. Keep this a relationship observation, not a new global exclusion or an automatic winner.",
+      "Compare legacy/current evidence only where geometry or context dependencies differ; preserve all baseline decisions and scores."
+    ],
+    "acceptance_checks": [
+      "Aug29 own evidence must not be dated before its observed closed proof; Sep12 00:00 UTC is the old baseline to recheck, not a hardcoded detector date.",
+      "May19 later July/Sep retests must remain distinct from its failed own stop on May21.",
+      "No manual prices, dates, author labels or known pair outcomes enter the feature function.",
+      "Mirror/future-poison checks and known-time validation include independent PN context, not only raw OHLC.",
+      "94000 remains an unchanged valid selected baseline; absence of this one feature does not veto PN/mirror/limit foundations.",
+      "All selected identities, scores and decisions remain unchanged because this stage only adds evidence."
+    ],
+    "why_not_repeat_rejected_experiment": "The old binary priority corrected the direct May19 pair but moved Aug29 to Jun17/107724.9 then Jul9/108263.4, and lost94000. It did not distinguish originating movement roles among multiple own-departure candidates."
+  },
+  "not_yet_justified": [
+    "A universal duration or amplitude defining the main trend reversal.",
+    "A fixed 60-day extreme as the author definition of main movement.",
+    "A global mirror/PN veto, a global price blacklist or an own-stop bonus/absolute priority.",
+    "A claim that this diagnostic adapter itself solves final P107 selection."
+  ],
+  "primary_KB_contexts_checked": [
+    {
+      "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0002.md",
+      "sha256": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c",
+      "line_start": 609,
+      "line_end": 645,
+      "context_sha256": "a84865a5f5b0533b070e833226e558831be66f2f6495ed0bd64bf5e43d1ed572"
+    },
+    {
+      "path": "knowledge/catalog/lectures/5acffb0221301ca34485e8864a41661db8fda1964de2e242c9d72e5f691b0515/source_unit-0001.md",
+      "sha256": "38334cce12854af913978a482462631cdbb2e4c14797fb50006060b8d6e3a410",
+      "line_start": 489,
+      "line_end": 521,
+      "context_sha256": "70988b56d29a9364e92875715bb7f1f1468bdc4781ba7200bce68b48a9d6bd6a"
+    },
+    {
+      "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+      "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+      "line_start": 455,
+      "line_end": 493,
+      "context_sha256": "de8a032860d13edf19dc93a8a67a5be70168f74361b52496b20e0d8816738842"
+    }
+  ],
+  "source_bindings": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "802a7d4ab48ed77fa5fcd801d64a9133a2148b544abf6bec34d89a0dde20322a"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_review_resume_20261015/P107_next_step.json",
+      "sha256": "864696cf8cf2f51f8c621f836a89f8265c6b0dc664e4afcb4532caf2445943a3"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_review_resume_20261015/P107_read_only_trace.json",
+      "sha256": "2ed694d294606ab3400bbe901bf25561425c8d6f05e92918e8b42929c3a3559f"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_stop_selection_20261014/result.json",
+      "sha256": "5cedc72bd862d9311e56b9a71611fc324ef53ed61964802cf7c077e8aa410471"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_stop_selection_20261014/area_107_suppression_chains.json",
+      "sha256": "d7bd10ad407c45aa40960d2fbe5b5f254836e4e813a84810eaef288b1905ac79"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/origin_channel_role_20261015/snapshot.json",
+      "sha256": "7f6c34497423085191cf65d50754367cf025dd915e001b673415bfc44074bfdb"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/origin_channel_role_20261015/preselection.json",
+      "sha256": "03dd23a697cb28e7a0be3e35443f57133ed7f4b02adaa2abe4e2b305af13671e"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/origin_channel_role_20261015/candidate/engine/level_structure.py",
+      "sha256": "dbe306af6ff3c11c9ce4519b7d39ec2d9146880b3d8a8f356ce1f78f56e3acf8"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/origin_channel_role_20261015/candidate/engine/level_selection.py",
+      "sha256": "9043bb887e277842bed7f90e9953c5d4cb454fe07e395fdc12a84e043b246de1"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_origin_stop_20261014/own_stop_feature.py",
+      "sha256": "973fdf9ea3467b93ab193ae7d01af166303e117aed589bebb550aa4b24d1a407"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_origin_stop_20261014/author_instruction.json",
+      "sha256": "12c5145336375ba59709c8a0d85b24acb64dd4355607d127141773e9c4fb2528"
+    }
+  ],
+  "long_run_started": false,
+  "runtime_changed": false,
+  "model_changed": false,
+  "scores_changed": false,
+  "other_files_changed": false,
+  "primary_context_scope": "Only the distinction between originating historical event, meaningful reversal and later confirmation is used. Older lecture wording that LP strengthens a level is superseded by the later author prohibition; no LP strength is restored."
+}

@@ -1,0 +1,100 @@
+// This source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © dmdman
+//@version=4
+study("ATR",overlay=true)
+color clr0  = color.new(#000000,100)
+int days1   = input(defval = 5,    minval = 1,    title = "length (bars)")
+float chg1  = input(defval = 150., minval = 0.01, title = "upper deviation (%)")/100
+float chg2  = input(defval = 50.,  minval = 0.01, title = "lower deviation (%)")/100
+color clr1  = input(defval = color.gray,          title = "text color")
+bFilter1 = input(true, title="bar filter")
+
+//====================custom functions
+fDecNum(f1)=>
+    array.size(str.split(tostring(f1),"."))==1?0:str.length(array.get(str.split(tostring(f1),"."),1))
+fRound(f1)=>
+    round(f1*pow(10,fDecNum(syminfo.mintick)))/pow(10,fDecNum(syminfo.mintick))
+fFormat(f1)=>
+    float f2 = fRound(f1)
+    string f3 = ""
+    if array.size(str.split(tostring(f2),"."))==1 and syminfo.mintick<1
+        f3 := f3 + "." 
+    for int i1 = 1 to (1+fDecNum(syminfo.mintick)-fDecNum(f2))
+        f3:=f3+(i1==1?"":"0")
+    f3:=tostring(f2)+f3
+    f3
+fFormatSpace(f1,f2)=>
+    var f3 = 0
+    for i1 = 0 to array.size(f1)-1
+        f3:=max(f3,str.length(array.get(f1,i1)))
+    f4=""
+    for i1 = 0 to f3-str.length(f2)
+        f4:=" "+f4        
+    f4
+fArrGet(f1,f2)=>
+    array.size(f1)<f2?na:array.get(f1,array.size(f1)-1-f2)
+    
+//====================
+float hi0  = high
+float lo0  = low
+float atr0 = hi0-lo0
+var float atr1 = 0.
+var date1 = 0.
+sum1 = sum(hi0-lo0,days1)/days1
+bool bChk1 = sum(hi0-lo0>0?1:0,days1)==days1
+if bChk1
+    atr1 :=sum1
+    date1:=time
+bool cdn1 = 
+   bFilter1
+   ?
+   atr0<=atr1*chg1 and atr0>=atr1*chg2
+   :
+   true
+arr1 = array.new_float (days1,hi0)
+arr2 = array.new_float (days1,lo0)
+arr3 = array.new_float (days1,hi0-lo0)
+arr4 = array.new_string(days1,"")
+arr5 = array.new_string(days1,"")
+arr6 = array.new_string(days1,"")
+if cdn1[1] 
+    for i1 = 1 to days1
+        if cdn1[i1]
+            array.set(arr1,days1-i1,hi0[i1])
+            array.set(arr2,days1-i1,lo0[i1])
+            array.set(arr3,days1-i1,hi0[i1]-lo0[i1])
+            array.set(arr4,days1-i1,fFormat(hi0[i1]))
+            array.set(arr5,days1-i1,fFormat(lo0[i1]))
+            array.set(arr6,days1-i1,fFormat(hi0[i1]-lo0[i1]))
+        else
+            for i2 = i1 to 1 
+                if cdn1[i2]
+                    array.set(arr1,days1-i1,hi0[i2])
+                    array.set(arr2,days1-i1,lo0[i2])
+                    array.set(arr3,days1-i1,hi0[i2]-lo0[i2])
+                    array.set(arr4,days1-i1,fFormat(hi0[i2]))
+                    array.set(arr5,days1-i1,fFormat(lo0[i2]))
+                    array.set(arr6,days1-i1,fFormat(hi0[i2]-lo0[i2]))
+                    break
+    date1 :=time[1]
+    atr1  := array.avg(arr3)
+sl = fRound(atr1* input(0.2,step=0.05))
+ch  = fRound(abs(close-close[1])/atr1*100)
+
+var lbl1 = label.new(time,high,color=clr0,textcolor=clr1,textalign=text.align_right,xloc=xloc.bar_time)
+label.set_xy(lbl1,time+(time-time[3])*12,high)
+string str1 = ""
+for i1 = 1 to days1
+    str1 := str1 + "\n" + tostring(i1) + ": "
+       + fFormatSpace(arr4,fArrGet(arr4,days1-i1)) + fArrGet(arr4,days1-i1) 
+       + " | " 
+       + fFormatSpace(arr6,fArrGet(arr6,days1-i1)) + fArrGet(arr6,days1-i1)
+       + " | "
+       + fFormatSpace(arr5,fArrGet(arr5,days1-i1)) + fArrGet(arr5,days1-i1)
+str1 := str1 + "\n"  + "ATR(" + tostring(days1) + "): " + fFormat(atr1) + " | " + "SL: " + tostring(sl) + "\n"  + "for " + str.format("{0,date,dd.MM.yyyy}",date1)
+label.set_text(lbl1,str1)
+
+bgcolor(color.new(color.blue,70),offset=-1,show_last=1,title="заливка последнего подтвержденного бара")
+bgcolor(not(cdn1[1])?color.new(color.yellow,80):na,offset=-1,title="заливка баров не подходящих по фильтру")
+plot(atr1,offset=-99999,title="АТР")
+plot(ch,offset=-99999,title="последее макс.движение от пред.закрытия")

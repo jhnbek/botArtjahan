@@ -1,0 +1,829 @@
+{
+  "schema": "independent_supplied_Pine_ATR_D1_review_v1",
+  "scenario_id": 262,
+  "market_symbol": "BNBUSDT",
+  "level": "633.5731554090391",
+  "scope": "Read-only independent Decimal reproduction. No scenario_hourly_atr call, trading-rule changes or relabelling.",
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BNBUSDT_1d_1704067200000_1790467200000.json": "335696d9a127561ee294b3ae26b81fb5cd633db2bd3914fc2864b59eb1cc73d0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_d1_context_20261008/daily_observations.json": "466c6e96cca94dd4bb066a346d5a1be766b748bfea3e89c72d212d882efffb02",
+    "AGENTS.md": "22127009f0ae5ca4b00f9a595021dc3d2f932935a456f4e40e812b3795a116d4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/pending_author_questions.json": "731d87675d18109b2900cb879ac6a4ccd4738605d75e8fa5a6bff7d4bc7daa04",
+    "C:\\Users\\User\\Downloads\\ATR_Tradingview.txt": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512"
+  },
+  "script_sha256": "dc5105e8a2f01a2772b73aaeb0e5cc7c6375ff6ed7c0c062bbe713bd3637c571",
+  "primary_code_evidence": [
+    {
+      "lines": [
+        6,
+        10
+      ],
+      "quote": "int days1   = input(defval = 5,    minval = 1,    title = \"length (bars)\")\nfloat chg1  = input(defval = 150., minval = 0.01, title = \"upper deviation (%)\")/100\nfloat chg2  = input(defval = 50.,  minval = 0.01, title = \"lower deviation (%)\")/100\ncolor clr1  = input(defval = color.gray,          title = \"text color\")\nbFilter1 = input(true, title=\"bar filter\")"
+    },
+    {
+      "lines": [
+        43,
+        60
+      ],
+      "quote": "sum1 = sum(hi0-lo0,days1)/days1\nbool bChk1 = sum(hi0-lo0>0?1:0,days1)==days1\nif bChk1\n    atr1 :=sum1\n    date1:=time\nbool cdn1 = \n   bFilter1\n   ?\n   atr0<=atr1*chg1 and atr0>=atr1*chg2\n   :\n   true\narr1 = array.new_float (days1,hi0)\narr2 = array.new_float (days1,lo0)\narr3 = array.new_float (days1,hi0-lo0)\narr4 = array.new_string(days1,\"\")\narr5 = array.new_string(days1,\"\")\narr6 = array.new_string(days1,\"\")\nif cdn1[1] "
+    },
+    {
+      "lines": [
+        67,
+        91
+      ],
+      "quote": "            array.set(arr5,days1-i1,fFormat(lo0[i1]))\n            array.set(arr6,days1-i1,fFormat(hi0[i1]-lo0[i1]))\n        else\n            for i2 = i1 to 1 \n                if cdn1[i2]\n                    array.set(arr1,days1-i1,hi0[i2])\n                    array.set(arr2,days1-i1,lo0[i2])\n                    array.set(arr3,days1-i1,hi0[i2]-lo0[i2])\n                    array.set(arr4,days1-i1,fFormat(hi0[i2]))\n                    array.set(arr5,days1-i1,fFormat(lo0[i2]))\n                    array.set(arr6,days1-i1,fFormat(hi0[i2]-lo0[i2]))\n                    break\n    date1 :=time[1]\n    atr1  := array.avg(arr3)\nsl = fRound(atr1* input(0.2,step=0.05))\nch  = fRound(abs(close-close[1])/atr1*100)\n\nvar lbl1 = label.new(time,high,color=clr0,textcolor=clr1,textalign=text.align_right,xloc=xloc.bar_time)\nlabel.set_xy(lbl1,time+(time-time[3])*12,high)\nstring str1 = \"\"\nfor i1 = 1 to days1\n    str1 := str1 + \"\\n\" + tostring(i1) + \": \"\n       + fFormatSpace(arr4,fArrGet(arr4,days1-i1)) + fArrGet(arr4,days1-i1) \n       + \" | \" \n       + fFormatSpace(arr6,fArrGet(arr6,days1-i1)) + fArrGet(arr6,days1-i1)"
+    }
+  ],
+  "methodology": {
+    "length": 5,
+    "upper_deviation_fraction": "1.5",
+    "lower_deviation_fraction": "0.5",
+    "bar_filter": true,
+    "price_range": "High-Low, not True Range or Wilder RMA",
+    "historical_filter": "Each historical bar uses its OWN then-current inclusive five-range mean.",
+    "slot_repetition": "Rejected offsets search toward offset1, taking the nearest newer accepted bar. Slots can repeat; these are not five distinct accepted bars.",
+    "fallback": "If cdn1[1] is false and current five ranges are positive, atr1 remains CURRENT-inclusive mean and can change intrabar. Missing/zero windows carry the prior var value.",
+    "rounding": "Label fFormat and sl fRound use syminfo.mintick. Underlying ATR remains unrounded."
+  },
+  "on_28May": {
+    "date": "2026-05-28",
+    "atr": "14.64",
+    "own_range": "21.2",
+    "own_five_mean_for_filter": "16.22",
+    "accepted": true,
+    "previous_accepted": true,
+    "filter_lower": "8.110",
+    "filter_upper": "24.330",
+    "slots": [
+      {
+        "slot_offset": 1,
+        "nominal_date": "2026-05-27",
+        "selected_date": "2026-05-27",
+        "selected_range": "13.6",
+        "substituted": false,
+        "source_closed_at_ms": 1779926400000
+      },
+      {
+        "slot_offset": 2,
+        "nominal_date": "2026-05-26",
+        "selected_date": "2026-05-26",
+        "selected_range": "15.0",
+        "substituted": false,
+        "source_closed_at_ms": 1779840000000
+      },
+      {
+        "slot_offset": 3,
+        "nominal_date": "2026-05-25",
+        "selected_date": "2026-05-25",
+        "selected_range": "18.0",
+        "substituted": false,
+        "source_closed_at_ms": 1779753600000
+      },
+      {
+        "slot_offset": 4,
+        "nominal_date": "2026-05-24",
+        "selected_date": "2026-05-24",
+        "selected_range": "13.3",
+        "substituted": false,
+        "source_closed_at_ms": 1779667200000
+      },
+      {
+        "slot_offset": 5,
+        "nominal_date": "2026-05-23",
+        "selected_date": "2026-05-24",
+        "selected_range": "13.3",
+        "substituted": true,
+        "source_closed_at_ms": 1779667200000
+      }
+    ],
+    "branch": "filtered_previous_five_slots_with_repetition",
+    "pine_display_date": "2026-05-27",
+    "current_OHLC_participates_in_atr": false
+  },
+  "after_28May_close": {
+    "date": "2026-05-29",
+    "atr": "16.22",
+    "own_range": "0.0",
+    "own_five_mean_for_filter": "13.56",
+    "accepted": false,
+    "previous_accepted": true,
+    "filter_lower": null,
+    "filter_upper": null,
+    "slots": [
+      {
+        "slot_offset": 1,
+        "nominal_date": "2026-05-28",
+        "selected_date": "2026-05-28",
+        "selected_range": "21.2",
+        "substituted": false,
+        "source_closed_at_ms": 1780012800000
+      },
+      {
+        "slot_offset": 2,
+        "nominal_date": "2026-05-27",
+        "selected_date": "2026-05-27",
+        "selected_range": "13.6",
+        "substituted": false,
+        "source_closed_at_ms": 1779926400000
+      },
+      {
+        "slot_offset": 3,
+        "nominal_date": "2026-05-26",
+        "selected_date": "2026-05-26",
+        "selected_range": "15.0",
+        "substituted": false,
+        "source_closed_at_ms": 1779840000000
+      },
+      {
+        "slot_offset": 4,
+        "nominal_date": "2026-05-25",
+        "selected_date": "2026-05-25",
+        "selected_range": "18.0",
+        "substituted": false,
+        "source_closed_at_ms": 1779753600000
+      },
+      {
+        "slot_offset": 5,
+        "nominal_date": "2026-05-24",
+        "selected_date": "2026-05-24",
+        "selected_range": "13.3",
+        "substituted": false,
+        "source_closed_at_ms": 1779667200000
+      }
+    ],
+    "branch": "filtered_previous_five_slots_with_repetition",
+    "pine_display_date": "2026-05-28",
+    "current_OHLC_participates_in_atr": false,
+    "known_at_ms": 1780012800000,
+    "no_29May_future_OHLC_used": true
+  },
+  "trace": [
+    {
+      "date": "2026-05-19",
+      "atr": "20.86",
+      "own_range": "10.9",
+      "own_five_mean_for_filter": "18.38",
+      "accepted": true,
+      "previous_accepted": true,
+      "filter_lower": "9.190",
+      "filter_upper": "27.570",
+      "slots": [
+        {
+          "slot_offset": 1,
+          "nominal_date": "2026-05-18",
+          "selected_date": "2026-05-18",
+          "selected_range": "15.5",
+          "substituted": false,
+          "source_closed_at_ms": 1779148800000
+        },
+        {
+          "slot_offset": 2,
+          "nominal_date": "2026-05-17",
+          "selected_date": "2026-05-17",
+          "selected_range": "18.6",
+          "substituted": false,
+          "source_closed_at_ms": 1779062400000
+        },
+        {
+          "slot_offset": 3,
+          "nominal_date": "2026-05-16",
+          "selected_date": "2026-05-16",
+          "selected_range": "24.6",
+          "substituted": false,
+          "source_closed_at_ms": 1778976000000
+        },
+        {
+          "slot_offset": 4,
+          "nominal_date": "2026-05-15",
+          "selected_date": "2026-05-15",
+          "selected_range": "22.3",
+          "substituted": false,
+          "source_closed_at_ms": 1778889600000
+        },
+        {
+          "slot_offset": 5,
+          "nominal_date": "2026-05-14",
+          "selected_date": "2026-05-14",
+          "selected_range": "23.3",
+          "substituted": false,
+          "source_closed_at_ms": 1778803200000
+        }
+      ],
+      "branch": "filtered_previous_five_slots_with_repetition",
+      "pine_display_date": "2026-05-18",
+      "current_OHLC_participates_in_atr": false
+    },
+    {
+      "date": "2026-05-20",
+      "atr": "18.38",
+      "own_range": "14.2",
+      "own_five_mean_for_filter": "16.76",
+      "accepted": true,
+      "previous_accepted": true,
+      "filter_lower": "8.380",
+      "filter_upper": "25.140",
+      "slots": [
+        {
+          "slot_offset": 1,
+          "nominal_date": "2026-05-19",
+          "selected_date": "2026-05-19",
+          "selected_range": "10.9",
+          "substituted": false,
+          "source_closed_at_ms": 1779235200000
+        },
+        {
+          "slot_offset": 2,
+          "nominal_date": "2026-05-18",
+          "selected_date": "2026-05-18",
+          "selected_range": "15.5",
+          "substituted": false,
+          "source_closed_at_ms": 1779148800000
+        },
+        {
+          "slot_offset": 3,
+          "nominal_date": "2026-05-17",
+          "selected_date": "2026-05-17",
+          "selected_range": "18.6",
+          "substituted": false,
+          "source_closed_at_ms": 1779062400000
+        },
+        {
+          "slot_offset": 4,
+          "nominal_date": "2026-05-16",
+          "selected_date": "2026-05-16",
+          "selected_range": "24.6",
+          "substituted": false,
+          "source_closed_at_ms": 1778976000000
+        },
+        {
+          "slot_offset": 5,
+          "nominal_date": "2026-05-15",
+          "selected_date": "2026-05-15",
+          "selected_range": "22.3",
+          "substituted": false,
+          "source_closed_at_ms": 1778889600000
+        }
+      ],
+      "branch": "filtered_previous_five_slots_with_repetition",
+      "pine_display_date": "2026-05-19",
+      "current_OHLC_participates_in_atr": false
+    },
+    {
+      "date": "2026-05-21",
+      "atr": "16.76",
+      "own_range": "13.6",
+      "own_five_mean_for_filter": "14.56",
+      "accepted": true,
+      "previous_accepted": true,
+      "filter_lower": "7.280",
+      "filter_upper": "21.840",
+      "slots": [
+        {
+          "slot_offset": 1,
+          "nominal_date": "2026-05-20",
+          "selected_date": "2026-05-20",
+          "selected_range": "14.2",
+          "substituted": false,
+          "source_closed_at_ms": 1779321600000
+        },
+        {
+          "slot_offset": 2,
+          "nominal_date": "2026-05-19",
+          "selected_date": "2026-05-19",
+          "selected_range": "10.9",
+          "substituted": false,
+          "source_closed_at_ms": 1779235200000
+        },
+        {
+          "slot_offset": 3,
+          "nominal_date": "2026-05-18",
+          "selected_date": "2026-05-18",
+          "selected_range": "15.5",
+          "substituted": false,
+          "source_closed_at_ms": 1779148800000
+        },
+        {
+          "slot_offset": 4,
+          "nominal_date": "2026-05-17",
+          "selected_date": "2026-05-17",
+          "selected_range": "18.6",
+          "substituted": false,
+          "source_closed_at_ms": 1779062400000
+        },
+        {
+          "slot_offset": 5,
+          "nominal_date": "2026-05-16",
+          "selected_date": "2026-05-16",
+          "selected_range": "24.6",
+          "substituted": false,
+          "source_closed_at_ms": 1778976000000
+        }
+      ],
+      "branch": "filtered_previous_five_slots_with_repetition",
+      "pine_display_date": "2026-05-20",
+      "current_OHLC_participates_in_atr": false
+    },
+    {
+      "date": "2026-05-22",
+      "atr": "14.56",
+      "own_range": "15.9",
+      "own_five_mean_for_filter": "14.02",
+      "accepted": true,
+      "previous_accepted": true,
+      "filter_lower": "7.010",
+      "filter_upper": "21.030",
+      "slots": [
+        {
+          "slot_offset": 1,
+          "nominal_date": "2026-05-21",
+          "selected_date": "2026-05-21",
+          "selected_range": "13.6",
+          "substituted": false,
+          "source_closed_at_ms": 1779408000000
+        },
+        {
+          "slot_offset": 2,
+          "nominal_date": "2026-05-20",
+          "selected_date": "2026-05-20",
+          "selected_range": "14.2",
+          "substituted": false,
+          "source_closed_at_ms": 1779321600000
+        },
+        {
+          "slot_offset": 3,
+          "nominal_date": "2026-05-19",
+          "selected_date": "2026-05-19",
+          "selected_range": "10.9",
+          "substituted": false,
+          "source_closed_at_ms": 1779235200000
+        },
+        {
+          "slot_offset": 4,
+          "nominal_date": "2026-05-18",
+          "selected_date": "2026-05-18",
+          "selected_range": "15.5",
+          "substituted": false,
+          "source_closed_at_ms": 1779148800000
+        },
+        {
+          "slot_offset": 5,
+          "nominal_date": "2026-05-17",
+          "selected_date": "2026-05-17",
+          "selected_range": "18.6",
+          "substituted": false,
+          "source_closed_at_ms": 1779062400000
+        }
+      ],
+      "branch": "filtered_previous_five_slots_with_repetition",
+      "pine_display_date": "2026-05-21",
+      "current_OHLC_participates_in_atr": false
+    },
+    {
+      "date": "2026-05-23",
+      "atr": "14.02",
+      "own_range": "29.1",
+      "own_five_mean_for_filter": "16.74",
+      "accepted": false,
+      "previous_accepted": true,
+      "filter_lower": "8.370",
+      "filter_upper": "25.110",
+      "slots": [
+        {
+          "slot_offset": 1,
+          "nominal_date": "2026-05-22",
+          "selected_date": "2026-05-22",
+          "selected_range": "15.9",
+          "substituted": false,
+          "source_closed_at_ms": 1779494400000
+        },
+        {
+          "slot_offset": 2,
+          "nominal_date": "2026-05-21",
+          "selected_date": "2026-05-21",
+          "selected_range": "13.6",
+          "substituted": false,
+          "source_closed_at_ms": 1779408000000
+        },
+        {
+          "slot_offset": 3,
+          "nominal_date": "2026-05-20",
+          "selected_date": "2026-05-20",
+          "selected_range": "14.2",
+          "substituted": false,
+          "source_closed_at_ms": 1779321600000
+        },
+        {
+          "slot_offset": 4,
+          "nominal_date": "2026-05-19",
+          "selected_date": "2026-05-19",
+          "selected_range": "10.9",
+          "substituted": false,
+          "source_closed_at_ms": 1779235200000
+        },
+        {
+          "slot_offset": 5,
+          "nominal_date": "2026-05-18",
+          "selected_date": "2026-05-18",
+          "selected_range": "15.5",
+          "substituted": false,
+          "source_closed_at_ms": 1779148800000
+        }
+      ],
+      "branch": "filtered_previous_five_slots_with_repetition",
+      "pine_display_date": "2026-05-22",
+      "current_OHLC_participates_in_atr": false
+    },
+    {
+      "date": "2026-05-24",
+      "atr": "17.22",
+      "own_range": "13.3",
+      "own_five_mean_for_filter": "17.22",
+      "accepted": true,
+      "previous_accepted": false,
+      "filter_lower": "8.610",
+      "filter_upper": "25.830",
+      "slots": [],
+      "branch": "current_inclusive_rolling_mean_fallback",
+      "pine_display_date": "2026-05-24",
+      "current_OHLC_participates_in_atr": true
+    },
+    {
+      "date": "2026-05-25",
+      "atr": "14.06",
+      "own_range": "18.0",
+      "own_five_mean_for_filter": "17.98",
+      "accepted": true,
+      "previous_accepted": true,
+      "filter_lower": "8.990",
+      "filter_upper": "26.970",
+      "slots": [
+        {
+          "slot_offset": 1,
+          "nominal_date": "2026-05-24",
+          "selected_date": "2026-05-24",
+          "selected_range": "13.3",
+          "substituted": false,
+          "source_closed_at_ms": 1779667200000
+        },
+        {
+          "slot_offset": 2,
+          "nominal_date": "2026-05-23",
+          "selected_date": "2026-05-24",
+          "selected_range": "13.3",
+          "substituted": true,
+          "source_closed_at_ms": 1779667200000
+        },
+        {
+          "slot_offset": 3,
+          "nominal_date": "2026-05-22",
+          "selected_date": "2026-05-22",
+          "selected_range": "15.9",
+          "substituted": false,
+          "source_closed_at_ms": 1779494400000
+        },
+        {
+          "slot_offset": 4,
+          "nominal_date": "2026-05-21",
+          "selected_date": "2026-05-21",
+          "selected_range": "13.6",
+          "substituted": false,
+          "source_closed_at_ms": 1779408000000
+        },
+        {
+          "slot_offset": 5,
+          "nominal_date": "2026-05-20",
+          "selected_date": "2026-05-20",
+          "selected_range": "14.2",
+          "substituted": false,
+          "source_closed_at_ms": 1779321600000
+        }
+      ],
+      "branch": "filtered_previous_five_slots_with_repetition",
+      "pine_display_date": "2026-05-24",
+      "current_OHLC_participates_in_atr": false
+    },
+    {
+      "date": "2026-05-26",
+      "atr": "14.82",
+      "own_range": "15.0",
+      "own_five_mean_for_filter": "18.26",
+      "accepted": true,
+      "previous_accepted": true,
+      "filter_lower": "9.130",
+      "filter_upper": "27.390",
+      "slots": [
+        {
+          "slot_offset": 1,
+          "nominal_date": "2026-05-25",
+          "selected_date": "2026-05-25",
+          "selected_range": "18.0",
+          "substituted": false,
+          "source_closed_at_ms": 1779753600000
+        },
+        {
+          "slot_offset": 2,
+          "nominal_date": "2026-05-24",
+          "selected_date": "2026-05-24",
+          "selected_range": "13.3",
+          "substituted": false,
+          "source_closed_at_ms": 1779667200000
+        },
+        {
+          "slot_offset": 3,
+          "nominal_date": "2026-05-23",
+          "selected_date": "2026-05-24",
+          "selected_range": "13.3",
+          "substituted": true,
+          "source_closed_at_ms": 1779667200000
+        },
+        {
+          "slot_offset": 4,
+          "nominal_date": "2026-05-22",
+          "selected_date": "2026-05-22",
+          "selected_range": "15.9",
+          "substituted": false,
+          "source_closed_at_ms": 1779494400000
+        },
+        {
+          "slot_offset": 5,
+          "nominal_date": "2026-05-21",
+          "selected_date": "2026-05-21",
+          "selected_range": "13.6",
+          "substituted": false,
+          "source_closed_at_ms": 1779408000000
+        }
+      ],
+      "branch": "filtered_previous_five_slots_with_repetition",
+      "pine_display_date": "2026-05-25",
+      "current_OHLC_participates_in_atr": false
+    },
+    {
+      "date": "2026-05-27",
+      "atr": "15.1",
+      "own_range": "13.6",
+      "own_five_mean_for_filter": "17.8",
+      "accepted": true,
+      "previous_accepted": true,
+      "filter_lower": "8.90",
+      "filter_upper": "26.70",
+      "slots": [
+        {
+          "slot_offset": 1,
+          "nominal_date": "2026-05-26",
+          "selected_date": "2026-05-26",
+          "selected_range": "15.0",
+          "substituted": false,
+          "source_closed_at_ms": 1779840000000
+        },
+        {
+          "slot_offset": 2,
+          "nominal_date": "2026-05-25",
+          "selected_date": "2026-05-25",
+          "selected_range": "18.0",
+          "substituted": false,
+          "source_closed_at_ms": 1779753600000
+        },
+        {
+          "slot_offset": 3,
+          "nominal_date": "2026-05-24",
+          "selected_date": "2026-05-24",
+          "selected_range": "13.3",
+          "substituted": false,
+          "source_closed_at_ms": 1779667200000
+        },
+        {
+          "slot_offset": 4,
+          "nominal_date": "2026-05-23",
+          "selected_date": "2026-05-24",
+          "selected_range": "13.3",
+          "substituted": true,
+          "source_closed_at_ms": 1779667200000
+        },
+        {
+          "slot_offset": 5,
+          "nominal_date": "2026-05-22",
+          "selected_date": "2026-05-22",
+          "selected_range": "15.9",
+          "substituted": false,
+          "source_closed_at_ms": 1779494400000
+        }
+      ],
+      "branch": "filtered_previous_five_slots_with_repetition",
+      "pine_display_date": "2026-05-26",
+      "current_OHLC_participates_in_atr": false
+    },
+    {
+      "date": "2026-05-28",
+      "atr": "14.64",
+      "own_range": "21.2",
+      "own_five_mean_for_filter": "16.22",
+      "accepted": true,
+      "previous_accepted": true,
+      "filter_lower": "8.110",
+      "filter_upper": "24.330",
+      "slots": [
+        {
+          "slot_offset": 1,
+          "nominal_date": "2026-05-27",
+          "selected_date": "2026-05-27",
+          "selected_range": "13.6",
+          "substituted": false,
+          "source_closed_at_ms": 1779926400000
+        },
+        {
+          "slot_offset": 2,
+          "nominal_date": "2026-05-26",
+          "selected_date": "2026-05-26",
+          "selected_range": "15.0",
+          "substituted": false,
+          "source_closed_at_ms": 1779840000000
+        },
+        {
+          "slot_offset": 3,
+          "nominal_date": "2026-05-25",
+          "selected_date": "2026-05-25",
+          "selected_range": "18.0",
+          "substituted": false,
+          "source_closed_at_ms": 1779753600000
+        },
+        {
+          "slot_offset": 4,
+          "nominal_date": "2026-05-24",
+          "selected_date": "2026-05-24",
+          "selected_range": "13.3",
+          "substituted": false,
+          "source_closed_at_ms": 1779667200000
+        },
+        {
+          "slot_offset": 5,
+          "nominal_date": "2026-05-23",
+          "selected_date": "2026-05-24",
+          "selected_range": "13.3",
+          "substituted": true,
+          "source_closed_at_ms": 1779667200000
+        }
+      ],
+      "branch": "filtered_previous_five_slots_with_repetition",
+      "pine_display_date": "2026-05-27",
+      "current_OHLC_participates_in_atr": false
+    },
+    {
+      "date": "2026-05-29",
+      "atr": "16.22",
+      "own_range": "14.4",
+      "own_five_mean_for_filter": "16.44",
+      "accepted": true,
+      "previous_accepted": true,
+      "filter_lower": "8.220",
+      "filter_upper": "24.660",
+      "slots": [
+        {
+          "slot_offset": 1,
+          "nominal_date": "2026-05-28",
+          "selected_date": "2026-05-28",
+          "selected_range": "21.2",
+          "substituted": false,
+          "source_closed_at_ms": 1780012800000
+        },
+        {
+          "slot_offset": 2,
+          "nominal_date": "2026-05-27",
+          "selected_date": "2026-05-27",
+          "selected_range": "13.6",
+          "substituted": false,
+          "source_closed_at_ms": 1779926400000
+        },
+        {
+          "slot_offset": 3,
+          "nominal_date": "2026-05-26",
+          "selected_date": "2026-05-26",
+          "selected_range": "15.0",
+          "substituted": false,
+          "source_closed_at_ms": 1779840000000
+        },
+        {
+          "slot_offset": 4,
+          "nominal_date": "2026-05-25",
+          "selected_date": "2026-05-25",
+          "selected_range": "18.0",
+          "substituted": false,
+          "source_closed_at_ms": 1779753600000
+        },
+        {
+          "slot_offset": 5,
+          "nominal_date": "2026-05-24",
+          "selected_date": "2026-05-24",
+          "selected_range": "13.3",
+          "substituted": false,
+          "source_closed_at_ms": 1779667200000
+        }
+      ],
+      "branch": "filtered_previous_five_slots_with_repetition",
+      "pine_display_date": "2026-05-28",
+      "current_OHLC_participates_in_atr": false
+    }
+  ],
+  "three_red_bars": [
+    {
+      "open_time_ms": 1779753600000,
+      "close_time_ms": 1779840000000,
+      "open": 662.8,
+      "high": 667.9,
+      "low": 652.9,
+      "close": 655.8
+    },
+    {
+      "open_time_ms": 1779840000000,
+      "close_time_ms": 1779926400000,
+      "open": 655.8,
+      "high": 659.6,
+      "low": 646.0,
+      "close": 648.3
+    },
+    {
+      "open_time_ms": 1779926400000,
+      "close_time_ms": 1780012800000,
+      "open": 648.3,
+      "high": 648.9,
+      "low": 627.7,
+      "close": 638.1
+    }
+  ],
+  "author_path": {
+    "origin": "open26May, not high25May or high26May",
+    "origin_price": "662.8",
+    "target": "saved blue level",
+    "target_price": "633.5731554090391",
+    "path_price": "29.2268445909609",
+    "shortfall_to_two_ATR_on28May": "0.0531554090391",
+    "strictly_reaches_two_unrounded_ATR_on28May": false,
+    "net_three_body_price": "24.7",
+    "origin_to_final_low": "35.1",
+    "level_first_touched_D1_date": "2026-05-28",
+    "intraday_touch_time_unknown_from_D1": true,
+    "all_three_red_bars_known_at_ms": 1780012800000,
+    "three_red_D1_is_not_proof_of_no_intrabar_pullback": true
+  },
+  "denominator_comparison": [
+    {
+      "atr_chart_bar_date": "2026-05-26",
+      "pine_atr": "14.82",
+      "path_in_pine_atr": "1.972121767271315789473684210526315789474",
+      "old_prior_TR14": "18.8",
+      "path_in_old_prior_TR14": "1.554619393136218085106382978723404255319"
+    },
+    {
+      "atr_chart_bar_date": "2026-05-27",
+      "pine_atr": "15.1",
+      "path_in_pine_atr": "1.935552621917940397350993377483443708609",
+      "old_prior_TR14": "18.34285714285714285714285714285714285714",
+      "path_in_old_prior_TR14": "1.593363801687899532710280373831775700935"
+    },
+    {
+      "atr_chart_bar_date": "2026-05-28",
+      "pine_atr": "14.64",
+      "path_in_pine_atr": "1.996369166049241803278688524590163934426",
+      "old_prior_TR14": "17.70714285714285714285714285714285714286",
+      "path_in_old_prior_TR14": "1.650568068872338039532069382815651472368"
+    }
+  ],
+  "old_close_run_extremum": {
+    "origin": "high25May",
+    "price": "673.1",
+    "old_prior_TR14": "19.23571428571428571428571428571428571429",
+    "old_extremum_path_in_prior_TR14": "2.054867524223737838841440772372818418121",
+    "not_the_author_selected_three_red_open": true
+  },
+  "SL_discrepancy": {
+    "description_reported_by_parent": "10%",
+    "description_not_in_Pine_source": true,
+    "exact_Pine_expression": "sl = fRound(atr1* input(0.2,step=0.05))",
+    "default_fraction": "0.2 = 20%",
+    "raw_SL_at20percent": "2.928",
+    "raw_SL_at10percent": "1.464",
+    "actual_output_tick_rounded": true,
+    "does_not_change_ATR": true,
+    "user_chart_input_override_unknown": true
+  },
+  "all_checks_passed": true,
+  "checks": [
+    "download_and_saved_source_SHA_equal",
+    "exact28May_ATR_and_five_slot_dates",
+    "fallback24May17.22",
+    "28May_prefix_invariance",
+    "28May_current_OHLC_poison_invariance",
+    "29May_open16.22_without_future_OHLC",
+    "independent_priorTR14_matches_saved26to28May",
+    "three_red_bars_and_first_level_touch_date",
+    "fallback24May_changes_with_current_OHLC"
+  ],
+  "conclusions": [
+    "28May ATR14.64 gives path1.996369166..., approximately2 but strictly below2 without an authorized tolerance.",
+    "Freezing at first red open26May uses14.82; requesting28May and freezing26May are distinct denominators.",
+    "At29May open the closed-data value is16.22. Do not backdate it to the28May approach.",
+    "PriorTR14 is a different numerical convention; the old1.55 uses18.8 at26May, not the supplied script.",
+    "No automatic D1 detector, tolerance or stop rule was introduced."
+  ]
+}

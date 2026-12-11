@@ -1,0 +1,219 @@
+{
+  "decision": "inventory_only_no_native_activation",
+  "all_checks_passed": true,
+  "checks": {
+    "raw687": true,
+    "excluded_seeds253": true,
+    "closed701": true,
+    "local549_offset152": true,
+    "requested_asof_and_closed_context_cutoff_consistent": true,
+    "market_matches_local_OHLC": true,
+    "existing_available_ATR_identical_for_window": true,
+    "ATR_warmup_difference_explicit": true,
+    "all_certificates_missing_raw_non_PN": true,
+    "all_closed_prefixes_reproduced": true,
+    "full_event_coverage_retained": true,
+    "semantic_and_prefix_guards": true,
+    "input_hashes_still_current": true
+  },
+  "counts": {
+    "excluded_seeds": 253,
+    "current_raw": 687,
+    "local_missing_quotes": 4,
+    "local_pairs": 5,
+    "full_history_missing_quotes": 6,
+    "full_history_pairs": 7
+  },
+  "conclusion": "One wholly absent current-window pair94722.9/94749.9; one missing same-side contact group at existing raw62810;117884 is an already represented group. Two further groups require prewindow contacts and remain historical diagnostics.",
+  "source_aware_exact_quote_review": [
+    {
+      "price": 62810.5,
+      "exact_registry_records": [],
+      "top_level_journal_records": [],
+      "no_label_inference_from_nearby_price": true
+    },
+    {
+      "price": 69500.0,
+      "exact_registry_records": [],
+      "top_level_journal_records": [],
+      "no_label_inference_from_nearby_price": true
+    },
+    {
+      "price": 75620.9,
+      "exact_registry_records": [],
+      "top_level_journal_records": [],
+      "no_label_inference_from_nearby_price": true
+    },
+    {
+      "price": 94722.9,
+      "exact_registry_records": [],
+      "top_level_journal_records": [],
+      "no_label_inference_from_nearby_price": true
+    },
+    {
+      "price": 94749.9,
+      "exact_registry_records": [
+        {
+          "id": "LEVEL-J0045",
+          "target": {
+            "price": 94749.9,
+            "bsu": {
+              "index": 440,
+              "time": "2026-01-05T00:00:00+00:00"
+            },
+            "side": "resistance",
+            "review_mode": "inflection",
+            "symbol": "BTCUSDT",
+            "interval": "1d",
+            "exchange": "bybit",
+            "action": "hide_robot_level",
+            "record_id": null
+          },
+          "source": {
+            "path": "_knowledge_base/user_level_feedback.jsonl",
+            "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+            "line": 45,
+            "line_scope": "exact_text_or_record"
+          },
+          "wording": {
+            "note": "",
+            "reason_labels": [
+              "Внутри канала или рыночного шума"
+            ],
+            "reason_label": "Внутри канала или рыночного шума"
+          }
+        }
+      ],
+      "top_level_journal_records": [
+        {
+          "line": 45,
+          "record": {
+            "recorded_at": "2026-09-21T10:09:11.547871+00:00",
+            "action": "hide_robot_level",
+            "label": "human_rejected",
+            "training_signal": "negative",
+            "exchange": "bybit",
+            "symbol": "BTCUSDT",
+            "interval": "1d",
+            "price": 94749.9,
+            "side": "resistance",
+            "kb_status": "reject",
+            "kb_score": 8.25,
+            "basis_tags": [
+              "inflection",
+              "paranormal_bar",
+              "long_false_breakout_tail",
+              "two_bar_limit"
+            ],
+            "bsu": {
+              "index": 440,
+              "time": "2026-01-05T00:00:00+00:00"
+            },
+            "review_mode": "inflection",
+            "reason_codes": [
+              "внутри_канала"
+            ],
+            "reason_labels": [
+              "Внутри канала или рыночного шума"
+            ],
+            "reason_code": "внутри_канала",
+            "reason_label": "Внутри канала или рыночного шума",
+            "note": ""
+          }
+        }
+      ],
+      "no_label_inference_from_nearby_price": true
+    },
+    {
+      "price": 117884.0,
+      "exact_registry_records": [],
+      "top_level_journal_records": [],
+      "no_label_inference_from_nearby_price": true
+    }
+  ],
+  "september18_preference_status": {
+    "id": "P117_SEP18",
+    "status": "unknown",
+    "interpretation": "September18 is a different bar and price from the explicitly rejected September17. Its appearance as the algorithmic representative is insufficient for an author negative.",
+    "strict_pairwise_training_eligible": false,
+    "exact_origin_learning_eligible": false,
+    "constraints": [
+      "Never transfer the September17 rejection to September18 by proximity."
+    ],
+    "pairwise_label": null
+  },
+  "primary_contexts": [
+    {
+      "path": "knowledge/catalog/lectures/c7ad892004f41685886727618fae1b6c7de805fdee6b589bff89efeac594f2b7/source_unit-0001.md",
+      "lines": [
+        635,
+        711
+      ],
+      "meaning": "Two hits establish limit type; gaps and rebounds remain valid, precision and repetition affect strength."
+    },
+    {
+      "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/source_unit-0003.md",
+      "lines": [
+        97,
+        139
+      ],
+      "meaning": "Separated imperfect contacts can show holding; source gives examples, not the engine numerical tolerance."
+    }
+  ],
+  "author_scope_notes": [
+    "J45 exact94749.9 is an inflection-mode rejection for channel/noise; do not turn it into absence of a same-side limit group or automatic permission to select another quote of the pair.",
+    "No exact top-price registry/journal label found for other five quotes in this bounded corpus;117884 has explicit unknown pairwise status and accepted contact role on117896.7.",
+    "No new author BSU, working label, numerical limit tolerance, score, or LP bonus is assigned."
+  ],
+  "minimal_additive_route_proposal": {
+    "type": "independent_same_side_limit_group",
+    "seam": "discover native typed group profiles after existing foundation discovery; reserve every existing raw price and keep its original record unchanged",
+    "proof": "Same-kind ordinary pair containing actual historical quote; existing separated_stopping_group; closed-prefix reproduction; all foreign sources validated; all current owners guarded.",
+    "admission": "Separate existence_known clock and technical quote from author BSU; no PN/strong-origin requirement, no fake mirror tag. Preserve scoring and working guards; no automatic selection.",
+    "scope": "Only current-window certificates for a first isolated integration. Full701-only pairs are excluded from native proposal because changing window policy is not authorized.",
+    "expected_additions": 4,
+    "expected_original_profiles_unchanged": 687,
+    "risks": [
+      "Two coordinates of one94722.9/94749.9 group; preserve J45 scoped rejection and evaluate representative quality.",
+      "117884 duplicates already represented group; no new author level inferred.",
+      "62810.5 would expose a group missing at62810, but unchanged62810 record remains a separate existing-coordinate recovery gap.",
+      "General foreignsame-side association remains engineering scope; unsupportedLP2/chop owners remain refused."
+    ],
+    "estimated_work": "One isolated copy/additive admission route plus bounded saved-PN replay; full public run only after collateral/quality review."
+  },
+  "limitations": [
+    "Not a full history seed inventory: only253 current excluded endpoints scanned.",
+    "No PN graph recomputation, selector replay, scoring change or working availability proof.",
+    "Own geometry is diagnostic until exact foreign association/current owner guards pass; original sources remain intact.",
+    "Current native stopping/group tolerances are inherited engineering parameters, not newly claimed author thresholds.",
+    "Full history retains all savedPN events but that ledger is explicitly incomplete for every foundation type.",
+    "Full-vs-localATR differs only first10 local warmup entries; all available localATR values match.",
+    "The source-aware label scan is bounded to385registry records,246journal rows andv32; not exhaustive across all repository prose."
+  ],
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_native_integration_20261023/candidate/engine/level_discovery.py": "78fbc0c5df6b4f6b1afc4d95ded74968e7e3df9eb09c28768f88424df881593a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_native_integration_20261023/candidate/engine/level_structure.py": "44b95c85645fca3a8a5b45583d07476537565c64c07cacd004367b9ca5520bf6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_native_integration_20261023/candidate/engine/level_selection.py": "b08af333ee4ba868ea9a055a74f615842953c8028ce085a5b1e6d27b805c4960",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_native_integration_20261023/candidate/engine/level_evidence_strength.py": "962880cfe37e2fcb08c332eca4db9c9fca29e62d533f79d49e6c54d55d8b2b30",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_native_integration_20261023/candidate/engine/independent_mirror_certificate.py": "f43218df49ed976efde3500f6dd04ebcc4f286a2483669637eeff8cf18590a26",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_native_integration_20261023/candidate/engine/mirror_group_admission.py": "3631fa0be6dece51ace6f4225705101a0c6cb320bb010e040818d3b479606f9a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_native_integration_20261023/candidate/engine/level_history.py": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_native_integration_20261023/candidate/engine/continuation_context.py": "473c3c37b76ddb259563f654c0d1bd74e8d69bed6e892dddd131a2e2a3d6ec60",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_native_integration_20261023/candidate/engine/independent_limit_foundation.py": "5b7d581eb5bec2a44a38d7e83040befba2d58d8dff7fea1c5c038e7f4060fc67",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_roles_resume_20261023/limit_inventory/run_inventory.py": "632fd14274024b553e045078d93b56a6b68c5007539d6907caaf670e0b979bc5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_71805_mirror_20261023/mirror_experiment/inputs.json": "23e589d318789d7493d8d73a26d2f979a210ee3bc1e09ba992014b5f0c148cab",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_native_integration_20261023/integration/candidate/preselection.json": "8b944328932ceb1801e8c94e68381e4136f5f5298d05a48d10c8bd6980ac17ed",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_native_integration_20261023/integration/candidate/snapshot.json": "1b6a54df2b64d0085f732b85a628e8ba3b8a4ffff15786fbe091d375819eb610",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_native_integration_20261023/integration/candidate/historical_PN_context.json": "1f0cc4ec33950ba41dd0f0ba3d423c584ed79d7bed50e184b0775c8f854a10fa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_roles_resume_20261023/limit_inventory/inventory.json": "ae8a9e978dbcd9cbd07cf2f53f5582f6391704b4e3a9b758958dd67fce8de48b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/foundation_roles_resume_20261023/limit_inventory/controls.json": "b2613e25050d152c585a85d10a06e020c84331a6127d11d7a79952c591418344",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/levels/correction_registry.json": "c52af122f9d81dfa7d79f1c4ed215ae968f58ee1c5ec5fceb683059b0b1e7476",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_mar2_noise_20261023/source_preferences_v32.json": "7111ffe744b443728bfd9f7b2ca2b790083a5df59591055c9a70ada4c0263834",
+    "_knowledge_base/user_level_feedback.jsonl": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7",
+    "knowledge/catalog/lectures/c7ad892004f41685886727618fae1b6c7de805fdee6b589bff89efeac594f2b7/source_unit-0001.md": "ba748f6ca75b64adeb84f5c9ec728885343bff1603433e85dd78e6cd07317c04",
+    "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/source_unit-0003.md": "d5aa2593aa09bcfd4ce4b8d116bbee16517f38ac6a3038664d68e2aa664fc6d5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/separated_holding_rule_20261022/author_reply.json": "f81e0f911dcf486983d3acc505d9f55a2a405f3d4f9ffad74633cd85587cb675",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_native_integration_20261023/author_independent_foundations.json": "76de7195806d87b5299cfa1fb05a132afef5dedfa9c830c19b72b504146189ba"
+  }
+}

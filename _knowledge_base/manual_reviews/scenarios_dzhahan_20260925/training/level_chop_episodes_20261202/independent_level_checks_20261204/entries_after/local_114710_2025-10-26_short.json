@@ -1,0 +1,131 @@
+{
+  "job": {
+    "key": "local_114710_2025-10-26_short",
+    "market": "BTCUSDT",
+    "level": 114710.0,
+    "local": true,
+    "permission": 1761523200000,
+    "start": 1761523200000,
+    "end": 1761631200000,
+    "side": "short",
+    "day": "2025-10-26",
+    "daily": "training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+    "daily_digest": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f",
+    "role": "author_conditional_local",
+    "daily_evidence": [
+      {
+        "code": "false_breakout",
+        "dates": [
+          "2025-10-26"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "minutes": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/local_watch/market/bybit_linear_BTCUSDT_1m_1761523140000_1761717600000.json",
+      "sha256": "c1e64d7afca7ca332ef84e9353ec508663028e1bcf74859cc9be33c1c1307b5e"
+    },
+    "hourly": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1759968000000_1763251200000.json",
+      "sha256": "b7e6cf73d18763f2591686edf954084ad0867d0f379aaba73e9be7634873667c"
+    },
+    "daily": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+      "sha256": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+    }
+  },
+  "checked_minute_opens": 181,
+  "public_checks": 7,
+  "prerequisite_counts": {
+    "long": 1,
+    "short": 1
+  },
+  "original_cycle_deadline_utc": "2025-10-28T06:00:00+00:00",
+  "first_signal": {
+    "market": "BTCUSDT",
+    "direction": "long",
+    "entry": 114832.9,
+    "observed_at_ms": 1761534000000,
+    "utc": "2025-10-27T03:00:00+00:00",
+    "distance_pct": 0.10713974370150307,
+    "level": 114710.0,
+    "permission_ms": 1761523200000,
+    "setup": "post_chop_full_bar_confirmation",
+    "reason": "closed_full_H1_ended_chop",
+    "condition": {
+      "trigger": "full_closed_H1_ending_chop",
+      "execution_signal": true,
+      "confirmation_known_at_ms": 1761534000000,
+      "observed_price": 114832.9,
+      "exact_fill_assumed": false
+    }
+  },
+  "first_same_side": null,
+  "first_observed_prices_in_cap": [
+    {
+      "utc": "2025-10-27T00:00:00+00:00",
+      "price": 114498.3,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "near_D1_full_H1_or_one_ATR"
+    },
+    {
+      "utc": "2025-10-27T00:02:00+00:00",
+      "price": 114446.2,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "near_D1_full_H1_or_one_ATR"
+    },
+    {
+      "utc": "2025-10-27T00:03:00+00:00",
+      "price": 114606.5,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "near_D1_full_H1_or_one_ATR"
+    }
+  ],
+  "in_cap_prices_on_original_side": 13,
+  "wait_reasons": {
+    "near_D1_full_H1_or_one_ATR": 60,
+    "learned_wait": 120
+  },
+  "stops": {
+    "last_level_interaction": {
+      "stop": 114657.9,
+      "source": {
+        "reason": "last_closed_H1_interacting_with_level",
+        "anchor_open_times_ms": [
+          1761526800000
+        ],
+        "anchor_known_times_ms": [
+          1761530400000
+        ],
+        "extreme": 114658.0,
+        "tick_size": 0.1,
+        "buffer_ticks": 1,
+        "stop": 114657.9,
+        "historical_tick_size_assumed_current": true,
+        "variant": "last_level_interaction"
+      }
+    },
+    "confirmation_or_last_H1": {
+      "stop": 114775.9,
+      "source": {
+        "reason": "closed_confirming_H1_extreme",
+        "anchor_open_times_ms": [
+          1761530400000
+        ],
+        "anchor_known_times_ms": [
+          1761534000000
+        ],
+        "extreme": 114776.0,
+        "tick_size": 0.1,
+        "buffer_ticks": 1,
+        "stop": 114775.9,
+        "historical_tick_size_assumed_current": true,
+        "variant": "confirmation_or_last_H1"
+      }
+    }
+  }
+}

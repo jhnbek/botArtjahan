@@ -1,0 +1,2001 @@
+{
+  "schema": "bounded_additive_historical_foundation_independent_review_v1",
+  "date": "2026-10-13",
+  "decision": "Do not promote the additive experiment. Retain source facts and earliest-prefix measurements; reject its broad generic foundation/score/representative combination.",
+  "scope": "Read-only review of immutable candidate code and saved outputs. No new full discovery, runtime changes, labels, state or author questions.",
+  "source_context": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/historical_foundation_review.json",
+    "sha256": "b7bf6481edda0cdf94a319edaf05b292f33ae1e72b55ed6fa4c9c0227f31f590",
+    "note": "Contains the read primary context, direct author instruction, historical author contrasts and94 causal probes. No prior source conclusions rewritten."
+  },
+  "changed_code": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/engine/level_evidence_strength.py",
+      "sha256": "674bf155c556af46852838fb58cf7279291e06cd55f2b3cf2e8cec8624b3f0fe",
+      "prior_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/level_evidence_strength.py",
+      "prior_sha256": "de6d18092998a12c9cb49ad42a56eb9e8fd3c9b4aa6c3fd9300e834e047ab2ee",
+      "diff": "--- _knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/level_evidence_strength.py\n+++ _knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/engine/level_evidence_strength.py\n@@ -129,6 +129,32 @@\n     return min(groups, key=lambda g: (-g['density'], g['indices'][0])) if groups else None\n \n \n+def historical_stopping_support(bars, contacts, events, contexts):\n+    \"\"\"Historical ordinary stops, separate from one uninterrupted held group.\n+\n+    Existing contact geometry and stopping-context requirements are reused.\n+    No new gap, number-of-days or PN threshold is introduced. Later contacts\n+    never become known before their own close / confirmation.\n+    \"\"\"\n+    forbidden = {i for e in events if e.get('entry_context_only')\n+                 for i in e.get('indices', [e['index']])}\n+    result = []\n+    for event in contacts:\n+        i = event['index']\n+        context = contexts.get((i, event['kind']), {})\n+        if i in forbidden or not context.get('basis') or event.get('atr', 0) <= 0:\n+            continue\n+        known = max(i, event.get('known_index', i), context['known_index'])\n+        if known >= len(bars):\n+            continue\n+        direction = 1 if event['kind'] == 'H' else -1\n+        body_towards_boundary = max(0.0, direction * (bars[i].close-bars[i].open)) / event['atr']\n+        result.append({'index': i, 'kind': event['kind'], 'known_index': known,\n+                       'price': event['price'], 'basis': context['basis'],\n+                       'body_towards_boundary_ATR': body_towards_boundary})\n+    return result\n+\n+\n def origin_evidence(bars, level, profile, contexts, episodes, p, chop_runs=()):\n     \"\"\"Do not nominate a weak isolated exact wick using another bar's reaction.\n \n@@ -157,7 +183,25 @@\n     own_events = own + [e for e in profile['events'] if e.get('entry_context_only')]\n     own_reactions = ordinary_departures(bars, level.price, own_events, p,\n                                        contexts=contexts)\n-    valid = bool(own and (structural or own_reactions))\n+    historical = historical_stopping_support(bars, contacts, profile['events'], contexts)\n+    own_stop = next((e for e in historical if e['index'] == level.bsu_index), None)\n+    others = [e for e in historical if e['index'] != level.bsu_index]\n+    from .level_structure import paranormal_bar\n+    own_pn = bool(own and paranormal_bar(bars, level.bsu_index, own[0]['atr']))\n+    supporting_indices = {e['index'] for e in others}\n+    other_reactions = [episode for episode in episodes\n+                       if episode['best']['index'] in supporting_indices]\n+    historical_origin = bool(own_stop and others and (\n+        own_pn or (own_stop['body_towards_boundary_ATR'] > 0\n+                   and own_stop['body_towards_boundary_ATR'] >=\n+                       max(e['body_towards_boundary_ATR'] for e in others)\n+                   and other_reactions)))\n+    # An additive research foundation, not a veto over independently established\n+    # inflection/limit/ordinary-reaction evidence. Full-as-of comparisons cannot\n+    # prove an earlier activation; report current close conservatively. Separate\n+    # prefix probes establish earlier availability for reviewed examples only.\n+    historical_known = len(bars)-1 if historical_origin else None\n+    valid = bool(own and (structural or own_reactions or historical_origin))\n     first = own[0] if own else None\n     body = (abs(bars[first['index']].close - bars[first['index']].open) / first['atr']\n             if first and first['atr'] > 0 else None)\n@@ -183,6 +227,11 @@\n         body_sources.append((i, 'ordinary_reaction', best['known_index']))\n     if group:\n         body_sources.extend((i, 'dense_group', group['known_index']) for i in group['indices'])\n+    if len({e['index'] for e in historical}) >= 2:\n+        body_sources.extend((e['index'], 'historical_ordinary_stop', len(bars)-1)\n+                            for e in historical)\n+    if historical_origin:\n+        body_sources.append((level.bsu_index, 'additive_historical_origin', historical_known))\n     if valid and first:\n         origin_ready = []\n         if own_reactions:\n@@ -199,6 +248,13 @@\n     stopped_score = sum(sorted((m['magnitude'] for m in movements), reverse=True)[:2])\n     density_score = group['density'] if group else 0.0\n     return {'valid': valid, 'bsu_body_atr': body, 'dense_group': group,\n+            'historical_stops': historical,\n+            'historically_reinforced_origin': historical_origin,\n+            'historical_origin_known_index': historical_known,\n+            'historical_origin_availability': 'current_closed_snapshot_only_no_backdating',\n+            'historical_origin_engineering_interpretation': True,\n+            'own_PN': own_pn,\n+            'independent_original_foundation_valid': bool(own and (structural or own_reactions)),\n             'own_reactions': own_reactions, 'stopped_movements': movements,\n             'stopped_movement_score': stopped_score, 'density_score': density_score,\n             'arrival_strength_score': stopped_score,\n"
+    }
+  ],
+  "observed_rows": [
+    {
+      "price": 94000.0,
+      "qualified": {
+        "bsu_index": 182,
+        "bsu_time": "2025-04-22T00:00:00+00:00",
+        "decision": "kept",
+        "reasons": [],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 9.39800070191078,
+        "origin": {
+          "valid": true,
+          "own_PN": null,
+          "independent_original_foundation_valid": null,
+          "historically_reinforced_origin": null,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": null,
+          "historical_stops": null,
+          "body_strength_score": 2.5369168460515716,
+          "body_strength_evidence": [
+            {
+              "index": 182,
+              "known_index": 198,
+              "body_atr": 3.5740379050925855,
+              "weight": 1.7609436369727762,
+              "sources": [
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 194,
+              "known_index": 198,
+              "body_atr": 0.6751402122911624,
+              "weight": 0.7759732090787956,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 2.797995950389877
+        }
+      },
+      "additive": {
+        "bsu_index": 182,
+        "bsu_time": "2025-04-22T00:00:00+00:00",
+        "decision": "rejected",
+        "reasons": [
+          "too_close_to_stronger_level"
+        ],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": 94509.0,
+        "strength_score": 9.651758762755227,
+        "origin": {
+          "valid": true,
+          "own_PN": true,
+          "independent_original_foundation_valid": true,
+          "historically_reinforced_origin": true,
+          "historical_origin_known_index": 700,
+          "historical_origin_availability": "current_closed_snapshot_only_no_backdating",
+          "historical_stops": [
+            {
+              "index": 182,
+              "kind": "H",
+              "known_index": 182,
+              "price": 94000.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 3.5740379050925855
+            },
+            {
+              "index": 184,
+              "kind": "H",
+              "known_index": 184,
+              "price": 93985.8,
+              "basis": "incoming_stop",
+              "body_towards_boundary_ATR": 0.09781176515089532
+            },
+            {
+              "index": 191,
+              "kind": "L",
+              "known_index": 194,
+              "price": 94070.7,
+              "basis": "clean_hold",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 194,
+              "kind": "L",
+              "known_index": 194,
+              "price": 94100.0,
+              "basis": "clean_hold",
+              "body_towards_boundary_ATR": 0.6751402122911624
+            }
+          ],
+          "body_strength_score": 2.79067490689602,
+          "body_strength_evidence": [
+            {
+              "index": 182,
+              "known_index": 198,
+              "body_atr": 3.5740379050925855,
+              "weight": 1.7609436369727762,
+              "sources": [
+                "historical_ordinary_stop",
+                "additive_historical_origin",
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 184,
+              "known_index": 700,
+              "body_atr": 0.09781176515089532,
+              "weight": 0.15304018796866553,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 191,
+              "known_index": 700,
+              "body_atr": 1.0505541424418579,
+              "weight": 1.029731269923244,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 194,
+              "known_index": 198,
+              "body_atr": 0.6751402122911624,
+              "weight": 0.7759732090787956,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            }
+          ],
+          "strength_bonus": 3.0517540112343253
+        }
+      }
+    },
+    {
+      "price": 94509.0,
+      "qualified": {
+        "bsu_index": 449,
+        "bsu_time": "2026-01-14T00:00:00+00:00",
+        "decision": "rejected",
+        "reasons": [
+          "weak_price_origin"
+        ],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 9.755990656272676,
+        "origin": {
+          "valid": false,
+          "own_PN": null,
+          "independent_original_foundation_valid": null,
+          "historically_reinforced_origin": null,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": null,
+          "historical_stops": null,
+          "body_strength_score": 0.3671423368261537,
+          "body_strength_evidence": [
+            {
+              "index": 414,
+              "known_index": 419,
+              "body_atr": 0.17763850937655645,
+              "weight": 0.2647151164921852,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 441,
+              "known_index": 445,
+              "body_atr": 0.06408182133363816,
+              "weight": 0.10242722033396853,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 2.846135403715224
+        }
+      },
+      "additive": {
+        "bsu_index": 449,
+        "bsu_time": "2026-01-14T00:00:00+00:00",
+        "decision": "kept",
+        "reasons": [],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 10.597303679135253,
+        "origin": {
+          "valid": true,
+          "own_PN": true,
+          "independent_original_foundation_valid": false,
+          "historically_reinforced_origin": true,
+          "historical_origin_known_index": 700,
+          "historical_origin_availability": "current_closed_snapshot_only_no_backdating",
+          "historical_stops": [
+            {
+              "index": 389,
+              "kind": "L",
+              "known_index": 389,
+              "price": 94511.7,
+              "basis": "incoming_stop",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 414,
+              "kind": "H",
+              "known_index": 414,
+              "price": 94457.8,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 441,
+              "kind": "H",
+              "known_index": 441,
+              "price": 94405.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 449,
+              "kind": "L",
+              "known_index": 449,
+              "price": 94509.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.0
+            }
+          ],
+          "body_strength_score": 1.2084553596887309,
+          "body_strength_evidence": [
+            {
+              "index": 389,
+              "known_index": 700,
+              "body_atr": 0.2293284686545685,
+              "weight": 0.33152820995450893,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 414,
+              "known_index": 419,
+              "body_atr": 0.17763850937655645,
+              "weight": 0.2647151164921852,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 441,
+              "known_index": 445,
+              "body_atr": 0.06408182133363816,
+              "weight": 0.10242722033396853,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 449,
+              "known_index": 700,
+              "body_atr": 0.8104323378867053,
+              "weight": 0.8769271497342219,
+              "sources": [
+                "historical_ordinary_stop",
+                "additive_historical_origin"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 3.6874484265778014
+        }
+      }
+    },
+    {
+      "price": 94511.7,
+      "qualified": {
+        "bsu_index": 389,
+        "bsu_time": "2025-11-15T00:00:00+00:00",
+        "decision": "rejected",
+        "reasons": [
+          "weak_price_origin"
+        ],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 9.758263643407634,
+        "origin": {
+          "valid": false,
+          "own_PN": null,
+          "independent_original_foundation_valid": null,
+          "historically_reinforced_origin": null,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": null,
+          "historical_stops": null,
+          "body_strength_score": 0.3671423368261537,
+          "body_strength_evidence": [
+            {
+              "index": 414,
+              "known_index": 419,
+              "body_atr": 0.17763850937655645,
+              "weight": 0.2647151164921852,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 441,
+              "known_index": 445,
+              "body_atr": 0.06408182133363816,
+              "weight": 0.10242722033396853,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 2.846135403715224
+        }
+      },
+      "additive": {
+        "bsu_index": 389,
+        "bsu_time": "2025-11-15T00:00:00+00:00",
+        "decision": "rejected",
+        "reasons": [
+          "weak_price_origin"
+        ],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 10.599576666270213,
+        "origin": {
+          "valid": false,
+          "own_PN": false,
+          "independent_original_foundation_valid": false,
+          "historically_reinforced_origin": false,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": "current_closed_snapshot_only_no_backdating",
+          "historical_stops": [
+            {
+              "index": 389,
+              "kind": "L",
+              "known_index": 389,
+              "price": 94511.7,
+              "basis": "incoming_stop",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 414,
+              "kind": "H",
+              "known_index": 414,
+              "price": 94457.8,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 441,
+              "kind": "H",
+              "known_index": 441,
+              "price": 94405.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 449,
+              "kind": "L",
+              "known_index": 449,
+              "price": 94509.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.0
+            }
+          ],
+          "body_strength_score": 1.2084553596887309,
+          "body_strength_evidence": [
+            {
+              "index": 389,
+              "known_index": 700,
+              "body_atr": 0.2293284686545685,
+              "weight": 0.33152820995450893,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 414,
+              "known_index": 419,
+              "body_atr": 0.17763850937655645,
+              "weight": 0.2647151164921852,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 441,
+              "known_index": 445,
+              "body_atr": 0.06408182133363816,
+              "weight": 0.10242722033396853,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 449,
+              "known_index": 700,
+              "body_atr": 0.8104323378867053,
+              "weight": 0.8769271497342219,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 3.6874484265778014
+        }
+      }
+    },
+    {
+      "price": 107432.6,
+      "qualified": {
+        "bsu_index": 311,
+        "bsu_time": "2025-08-29T00:00:00+00:00",
+        "decision": "rejected",
+        "reasons": [
+          "weak_price_origin"
+        ],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 6.962714351946091,
+        "origin": {
+          "valid": false,
+          "own_PN": null,
+          "independent_original_foundation_valid": null,
+          "historically_reinforced_origin": null,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": null,
+          "historical_stops": null,
+          "body_strength_score": 0.5305949734619659,
+          "body_strength_evidence": [
+            {
+              "index": 258,
+              "known_index": 262,
+              "body_atr": 0.40412837860581047,
+              "weight": 0.5305949734619659,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 0.5305949734619659
+        }
+      },
+      "additive": {
+        "bsu_index": 311,
+        "bsu_time": "2025-08-29T00:00:00+00:00",
+        "decision": "rejected",
+        "reasons": [
+          "same_area_qualified_origin"
+        ],
+        "representative_price": 107134.3,
+        "representative_bsu_time": "2025-05-19T00:00:00+00:00",
+        "stronger_price": null,
+        "strength_score": 8.793992526410257,
+        "origin": {
+          "valid": true,
+          "own_PN": false,
+          "independent_original_foundation_valid": false,
+          "historically_reinforced_origin": true,
+          "historical_origin_known_index": 700,
+          "historical_origin_availability": "current_closed_snapshot_only_no_backdating",
+          "historical_stops": [
+            {
+              "index": 210,
+              "kind": "H",
+              "known_index": 210,
+              "price": 107292.4,
+              "basis": "incoming_stop",
+              "body_towards_boundary_ATR": 0.44575615713413297
+            },
+            {
+              "index": 217,
+              "kind": "L",
+              "known_index": 217,
+              "price": 107421.7,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.14394503260495325
+            },
+            {
+              "index": 258,
+              "kind": "L",
+              "known_index": 258,
+              "price": 107449.6,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.40412837860581047
+            },
+            {
+              "index": 311,
+              "kind": "L",
+              "known_index": 311,
+              "price": 107432.6,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 1.1559171186204973
+            },
+            {
+              "index": 364,
+              "kind": "L",
+              "known_index": 364,
+              "price": 107412.1,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.5453589105910971
+            },
+            {
+              "index": 366,
+              "kind": "L",
+              "known_index": 366,
+              "price": 107456.7,
+              "basis": "incoming_stop",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 378,
+              "kind": "H",
+              "known_index": 378,
+              "price": 107266.7,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.0
+            }
+          ],
+          "body_strength_score": 2.3618731479261337,
+          "body_strength_evidence": [
+            {
+              "index": 210,
+              "known_index": 700,
+              "body_atr": 0.44575615713413297,
+              "weight": 0.572728699199748,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 217,
+              "known_index": 700,
+              "body_atr": 0.14394503260495325,
+              "weight": 0.2189018333186932,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 258,
+              "known_index": 262,
+              "body_atr": 0.40412837860581047,
+              "weight": 0.5305949734619659,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 311,
+              "known_index": 700,
+              "body_atr": 1.1559171186204973,
+              "weight": 1.0880583495211713,
+              "sources": [
+                "historical_ordinary_stop",
+                "additive_historical_origin"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 364,
+              "known_index": 700,
+              "body_atr": 0.5453589105910971,
+              "weight": 0.6665809454848826,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 366,
+              "known_index": 700,
+              "body_atr": 0.6853029169783089,
+              "weight": 0.7839907589629497,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 378,
+              "known_index": 700,
+              "body_atr": 1.558265582655827,
+              "weight": 1.2738147984049624,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 2.3618731479261337
+        }
+      }
+    },
+    {
+      "price": 107134.3,
+      "qualified": {
+        "bsu_index": 209,
+        "bsu_time": "2025-05-19T00:00:00+00:00",
+        "decision": "rejected",
+        "reasons": [
+          "weak_price_origin"
+        ],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 8.901423159509255,
+        "origin": {
+          "valid": false,
+          "own_PN": null,
+          "independent_original_foundation_valid": null,
+          "historically_reinforced_origin": null,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": null,
+          "historical_stops": null,
+          "body_strength_score": 1.1873379487061941,
+          "body_strength_evidence": [
+            {
+              "index": 255,
+              "known_index": 265,
+              "body_atr": 0.6370400000000038,
+              "weight": 0.7452364017519592,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 314,
+              "known_index": 324,
+              "body_atr": 0.32224734872114935,
+              "weight": 0.442101546954235,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 1.2377967239193373
+        }
+      },
+      "additive": {
+        "bsu_index": 209,
+        "bsu_time": "2025-05-19T00:00:00+00:00",
+        "decision": "kept",
+        "reasons": [],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 8.995814716078122,
+        "origin": {
+          "valid": true,
+          "own_PN": true,
+          "independent_original_foundation_valid": false,
+          "historically_reinforced_origin": true,
+          "historical_origin_known_index": 700,
+          "historical_origin_availability": "current_closed_snapshot_only_no_backdating",
+          "historical_stops": [
+            {
+              "index": 209,
+              "kind": "H",
+              "known_index": 209,
+              "price": 107134.3,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 255,
+              "kind": "L",
+              "known_index": 255,
+              "price": 107220.3,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.6370400000000038
+            },
+            {
+              "index": 312,
+              "kind": "L",
+              "known_index": 323,
+              "price": 107300.0,
+              "basis": "clean_hold",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 314,
+              "kind": "L",
+              "known_index": 323,
+              "price": 107202.0,
+              "basis": "clean_hold",
+              "body_towards_boundary_ATR": 0.0
+            }
+          ],
+          "body_strength_score": 1.2817295052750601,
+          "body_strength_evidence": [
+            {
+              "index": 209,
+              "known_index": 700,
+              "body_atr": 0.40984814299791245,
+              "weight": 0.536493103523101,
+              "sources": [
+                "historical_ordinary_stop",
+                "additive_historical_origin"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 255,
+              "known_index": 265,
+              "body_atr": 0.6370400000000038,
+              "weight": 0.7452364017519592,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 312,
+              "known_index": 700,
+              "body_atr": 0.11728248702834601,
+              "weight": 0.1812956115722324,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 314,
+              "known_index": 324,
+              "body_atr": 0.32224734872114935,
+              "weight": 0.442101546954235,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            }
+          ],
+          "strength_bonus": 1.3321882804882033
+        }
+      }
+    },
+    {
+      "price": 117896.7,
+      "qualified": {
+        "bsu_index": 261,
+        "bsu_time": "2025-07-10T00:00:00+00:00",
+        "decision": "rejected",
+        "reasons": [
+          "weak_price_origin"
+        ],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 4.7468305784109734,
+        "origin": {
+          "valid": false,
+          "own_PN": null,
+          "independent_original_foundation_valid": null,
+          "historically_reinforced_origin": null,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": null,
+          "historical_stops": null,
+          "body_strength_score": 0.47294221197037933,
+          "body_strength_evidence": [
+            {
+              "index": 331,
+              "known_index": 336,
+              "body_atr": 0.3499719258843363,
+              "weight": 0.47294221197037933,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 1.0819259289832885
+        }
+      },
+      "additive": {
+        "bsu_index": 261,
+        "bsu_time": "2025-07-10T00:00:00+00:00",
+        "decision": "rejected",
+        "reasons": [
+          "same_area_qualified_origin"
+        ],
+        "representative_price": 117884.0,
+        "representative_bsu_time": "2025-09-18T00:00:00+00:00",
+        "stronger_price": null,
+        "strength_score": 6.2595445399089815,
+        "origin": {
+          "valid": true,
+          "own_PN": true,
+          "independent_original_foundation_valid": false,
+          "historically_reinforced_origin": true,
+          "historical_origin_known_index": 700,
+          "historical_origin_availability": "current_closed_snapshot_only_no_backdating",
+          "historical_stops": [
+            {
+              "index": 261,
+              "kind": "H",
+              "known_index": 261,
+              "price": 117896.7,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 2.298291329724333
+            },
+            {
+              "index": 291,
+              "kind": "H",
+              "known_index": 291,
+              "price": 117900.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 331,
+              "kind": "H",
+              "known_index": 331,
+              "price": 117884.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.3499719258843363
+            }
+          ],
+          "body_strength_score": 1.9856561734683873,
+          "body_strength_evidence": [
+            {
+              "index": 261,
+              "known_index": 700,
+              "body_atr": 2.298291329724333,
+              "weight": 1.512713961498008,
+              "sources": [
+                "historical_ordinary_stop",
+                "additive_historical_origin"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 291,
+              "known_index": 700,
+              "body_atr": 0.08578661901179167,
+              "weight": 0.13524300492781774,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 331,
+              "known_index": 336,
+              "body_atr": 0.3499719258843363,
+              "weight": 0.47294221197037933,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 2.5946398904812966
+        }
+      }
+    },
+    {
+      "price": 117884.0,
+      "qualified": {
+        "bsu_index": 331,
+        "bsu_time": "2025-09-18T00:00:00+00:00",
+        "decision": "kept",
+        "reasons": [],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 9.372205518057141,
+        "origin": {
+          "valid": true,
+          "own_PN": null,
+          "independent_original_foundation_valid": null,
+          "historically_reinforced_origin": null,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": null,
+          "historical_stops": null,
+          "body_strength_score": 0.8382945309650034,
+          "body_strength_evidence": [
+            {
+              "index": 293,
+              "known_index": 295,
+              "body_atr": 0.2567301777096189,
+              "weight": 0.36535231899462406,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 331,
+              "known_index": 336,
+              "body_atr": 0.3499719258843363,
+              "weight": 0.47294221197037933,
+              "sources": [
+                "ordinary_reaction",
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 1.4472782479779127
+        }
+      },
+      "additive": {
+        "bsu_index": 331,
+        "bsu_time": "2025-09-18T00:00:00+00:00",
+        "decision": "kept",
+        "reasons": [],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 10.519567160560525,
+        "origin": {
+          "valid": true,
+          "own_PN": false,
+          "independent_original_foundation_valid": true,
+          "historically_reinforced_origin": false,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": "current_closed_snapshot_only_no_backdating",
+          "historical_stops": [
+            {
+              "index": 261,
+              "kind": "H",
+              "known_index": 261,
+              "price": 117896.7,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 2.298291329724333
+            },
+            {
+              "index": 291,
+              "kind": "H",
+              "known_index": 291,
+              "price": 117900.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 293,
+              "kind": "L",
+              "known_index": 293,
+              "price": 117855.3,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.2567301777096189
+            },
+            {
+              "index": 331,
+              "kind": "H",
+              "known_index": 331,
+              "price": 117884.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.3499719258843363
+            }
+          ],
+          "body_strength_score": 1.9856561734683873,
+          "body_strength_evidence": [
+            {
+              "index": 261,
+              "known_index": 700,
+              "body_atr": 2.298291329724333,
+              "weight": 1.512713961498008,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 291,
+              "known_index": 700,
+              "body_atr": 0.08578661901179167,
+              "weight": 0.13524300492781774,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 293,
+              "known_index": 295,
+              "body_atr": 0.2567301777096189,
+              "weight": 0.36535231899462406,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 331,
+              "known_index": 336,
+              "body_atr": 0.3499719258843363,
+              "weight": 0.47294221197037933,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop",
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 2.5946398904812966
+        }
+      }
+    },
+    {
+      "price": 74900.0,
+      "qualified": {
+        "bsu_index": 510,
+        "bsu_time": "2026-03-16T00:00:00+00:00",
+        "decision": "kept",
+        "reasons": [],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 18.851550284717234,
+        "origin": {
+          "valid": true,
+          "own_PN": null,
+          "independent_original_foundation_valid": null,
+          "historically_reinforced_origin": null,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": null,
+          "historical_stops": null,
+          "body_strength_score": 2.3209148979821617,
+          "body_strength_evidence": [
+            {
+              "index": 510,
+              "known_index": 696,
+              "body_atr": 0.9500635754077509,
+              "weight": 0.9694274721520613,
+              "sources": [
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 554,
+              "known_index": 561,
+              "body_atr": 0.3189922165899149,
+              "weight": 0.4384188861290638,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 693,
+              "known_index": 696,
+              "body_atr": 1.765092681036039,
+              "weight": 1.3514874258301004,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 3.667700036424786
+        }
+      },
+      "additive": {
+        "bsu_index": 510,
+        "bsu_time": "2026-03-16T00:00:00+00:00",
+        "decision": "kept",
+        "reasons": [],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 19.20064181027941,
+        "origin": {
+          "valid": true,
+          "own_PN": false,
+          "independent_original_foundation_valid": true,
+          "historically_reinforced_origin": false,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": "current_closed_snapshot_only_no_backdating",
+          "historical_stops": [
+            {
+              "index": 510,
+              "kind": "H",
+              "known_index": 696,
+              "price": 74900.0,
+              "basis": "incoming_stop",
+              "body_towards_boundary_ATR": 0.9500635754077509
+            },
+            {
+              "index": 538,
+              "kind": "H",
+              "known_index": 538,
+              "price": 74868.2,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 1.6739824785544795
+            },
+            {
+              "index": 554,
+              "kind": "L",
+              "known_index": 554,
+              "price": 74900.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.3189922165899149
+            },
+            {
+              "index": 693,
+              "kind": "L",
+              "known_index": 694,
+              "price": 74919.6,
+              "basis": "clean_hold",
+              "body_towards_boundary_ATR": 1.765092681036039
+            },
+            {
+              "index": 694,
+              "kind": "L",
+              "known_index": 694,
+              "price": 75000.5,
+              "basis": "clean_hold",
+              "body_towards_boundary_ATR": 0.0
+            }
+          ],
+          "body_strength_score": 2.6700064235443364,
+          "body_strength_evidence": [
+            {
+              "index": 510,
+              "known_index": 696,
+              "body_atr": 0.9500635754077509,
+              "weight": 0.9694274721520613,
+              "sources": [
+                "historical_ordinary_stop",
+                "price_origin"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 538,
+              "known_index": 700,
+              "body_atr": 1.6739824785544795,
+              "weight": 1.3185189977142362,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 554,
+              "known_index": 561,
+              "body_atr": 0.3189922165899149,
+              "weight": 0.4384188861290638,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 693,
+              "known_index": 696,
+              "body_atr": 1.765092681036039,
+              "weight": 1.3514874258301004,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 694,
+              "known_index": 700,
+              "body_atr": 0.2329022631186248,
+              "weight": 0.3360002870264034,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            }
+          ],
+          "strength_bonus": 4.0167915619869605
+        }
+      }
+    },
+    {
+      "price": 111968.0,
+      "qualified": {
+        "bsu_index": 212,
+        "bsu_time": "2025-05-22T00:00:00+00:00",
+        "decision": "kept",
+        "reasons": [],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 17.280262768760334,
+        "origin": {
+          "valid": true,
+          "own_PN": null,
+          "independent_original_foundation_valid": null,
+          "historically_reinforced_origin": null,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": null,
+          "historical_stops": null,
+          "body_strength_score": 1.9526756287214244,
+          "body_strength_evidence": [
+            {
+              "index": 212,
+              "known_index": 219,
+              "body_atr": 0.8390496973689641,
+              "weight": 0.8967848121319881,
+              "sources": [
+                "ordinary_reaction",
+                "dense_group",
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 260,
+              "known_index": 260,
+              "body_atr": 1.096756563200849,
+              "weight": 1.0558908165894363,
+              "sources": [
+                "dense_group"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 284,
+              "known_index": 294,
+              "body_atr": 0.2733460488425131,
+              "weight": 0.3853535087256796,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": false
+            }
+          ],
+          "strength_bonus": 6.47979641827377
+        }
+      },
+      "additive": {
+        "bsu_index": 212,
+        "bsu_time": "2025-05-22T00:00:00+00:00",
+        "decision": "kept",
+        "reasons": [],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 17.280262768760334,
+        "origin": {
+          "valid": true,
+          "own_PN": false,
+          "independent_original_foundation_valid": true,
+          "historically_reinforced_origin": false,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": "current_closed_snapshot_only_no_backdating",
+          "historical_stops": [
+            {
+              "index": 212,
+              "kind": "H",
+              "known_index": 219,
+              "price": 111968.0,
+              "basis": "incoming_stop",
+              "body_towards_boundary_ATR": 0.8390496973689641
+            },
+            {
+              "index": 260,
+              "kind": "H",
+              "known_index": 260,
+              "price": 111999.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 1.096756563200849
+            },
+            {
+              "index": 284,
+              "kind": "L",
+              "known_index": 284,
+              "price": 111950.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.2733460488425131
+            },
+            {
+              "index": 303,
+              "kind": "L",
+              "known_index": 303,
+              "price": 111945.2,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.7633644241812539
+            },
+            {
+              "index": 359,
+              "kind": "H",
+              "known_index": 359,
+              "price": 111962.3,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 368,
+              "kind": "H",
+              "known_index": 368,
+              "price": 111935.8,
+              "basis": "incoming_stop",
+              "body_towards_boundary_ATR": 0.1844797658753912
+            },
+            {
+              "index": 371,
+              "kind": "L",
+              "known_index": 371,
+              "price": 112112.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.3432097520531533
+            }
+          ],
+          "body_strength_score": 1.9526756287214244,
+          "body_strength_evidence": [
+            {
+              "index": 212,
+              "known_index": 219,
+              "body_atr": 0.8390496973689641,
+              "weight": 0.8967848121319881,
+              "sources": [
+                "ordinary_reaction",
+                "dense_group",
+                "historical_ordinary_stop",
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 260,
+              "known_index": 260,
+              "body_atr": 1.096756563200849,
+              "weight": 1.0558908165894363,
+              "sources": [
+                "dense_group",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 284,
+              "known_index": 294,
+              "body_atr": 0.2733460488425131,
+              "weight": 0.3853535087256796,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 303,
+              "known_index": 700,
+              "body_atr": 0.7633644241812539,
+              "weight": 0.8431744530682374,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 359,
+              "known_index": 700,
+              "body_atr": 0.5126879023626572,
+              "weight": 0.6368199234476721,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 368,
+              "known_index": 700,
+              "body_atr": 0.1844797658753912,
+              "weight": 0.27379338359033456,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 371,
+              "known_index": 700,
+              "body_atr": 0.3432097520531533,
+              "weight": 0.46550555582571596,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            }
+          ],
+          "strength_bonus": 6.47979641827377
+        }
+      }
+    },
+    {
+      "price": 81787.0,
+      "qualified": {
+        "bsu_index": 560,
+        "bsu_time": "2026-05-05T00:00:00+00:00",
+        "decision": "rejected",
+        "reasons": [
+          "too_close_to_stronger_level"
+        ],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": 80607.9,
+        "strength_score": 8.586126670918942,
+        "origin": {
+          "valid": true,
+          "own_PN": null,
+          "independent_original_foundation_valid": null,
+          "historically_reinforced_origin": null,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": null,
+          "historical_stops": null,
+          "body_strength_score": 1.4522687269751504,
+          "body_strength_evidence": [
+            {
+              "index": 560,
+              "known_index": 573,
+              "body_atr": 0.5408052116718046,
+              "weight": 0.6624899924044969,
+              "sources": [
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 567,
+              "known_index": 577,
+              "body_atr": 0.6926987319144182,
+              "weight": 0.7897787345706535,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 2.051006227673437
+        }
+      },
+      "additive": {
+        "bsu_index": 560,
+        "bsu_time": "2026-05-05T00:00:00+00:00",
+        "decision": "rejected",
+        "reasons": [
+          "too_close_to_stronger_level"
+        ],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": 80607.9,
+        "strength_score": 8.73612336422389,
+        "origin": {
+          "valid": true,
+          "own_PN": false,
+          "independent_original_foundation_valid": true,
+          "historically_reinforced_origin": true,
+          "historical_origin_known_index": 700,
+          "historical_origin_availability": "current_closed_snapshot_only_no_backdating",
+          "historical_stops": [
+            {
+              "index": 560,
+              "kind": "H",
+              "known_index": 573,
+              "price": 81787.0,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.5408052116718046
+            },
+            {
+              "index": 562,
+              "kind": "H",
+              "known_index": 562,
+              "price": 81671.0,
+              "basis": "incoming_stop",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 567,
+              "kind": "H",
+              "known_index": 567,
+              "price": 81768.1,
+              "basis": "incoming_stop",
+              "body_towards_boundary_ATR": 0.0
+            }
+          ],
+          "body_strength_score": 1.6022654202800974,
+          "body_strength_evidence": [
+            {
+              "index": 560,
+              "known_index": 573,
+              "body_atr": 0.5408052116718046,
+              "weight": 0.6624899924044969,
+              "sources": [
+                "historical_ordinary_stop",
+                "additive_historical_origin",
+                "price_origin"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 562,
+              "known_index": 700,
+              "body_atr": 0.722204689138426,
+              "weight": 0.8124866857094439,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 567,
+              "known_index": 577,
+              "body_atr": 0.6926987319144182,
+              "weight": 0.7897787345706535,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 2.201002920978384
+        }
+      }
+    },
+    {
+      "price": 80607.9,
+      "qualified": {
+        "bsu_index": 395,
+        "bsu_time": "2025-11-21T00:00:00+00:00",
+        "decision": "kept",
+        "reasons": [],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 9.248652284271563,
+        "origin": {
+          "valid": true,
+          "own_PN": null,
+          "independent_original_foundation_valid": null,
+          "historically_reinforced_origin": null,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": null,
+          "historical_stops": null,
+          "body_strength_score": 0.4752191400193418,
+          "body_strength_evidence": [
+            {
+              "index": 395,
+              "known_index": 401,
+              "body_atr": 0.3520522759365781,
+              "weight": 0.4752191400193418,
+              "sources": [
+                "ordinary_reaction",
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 1.9778206165586696
+        }
+      },
+      "additive": {
+        "bsu_index": 395,
+        "bsu_time": "2025-11-21T00:00:00+00:00",
+        "decision": "kept",
+        "reasons": [],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 9.248652284271563,
+        "origin": {
+          "valid": true,
+          "own_PN": false,
+          "independent_original_foundation_valid": true,
+          "historically_reinforced_origin": false,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": "current_closed_snapshot_only_no_backdating",
+          "historical_stops": [
+            {
+              "index": 395,
+              "kind": "L",
+              "known_index": 401,
+              "price": 80607.9,
+              "basis": "rejection_tail",
+              "body_towards_boundary_ATR": 0.3520522759365781
+            }
+          ],
+          "body_strength_score": 0.4752191400193418,
+          "body_strength_evidence": [
+            {
+              "index": 395,
+              "known_index": 401,
+              "body_atr": 0.3520522759365781,
+              "weight": 0.4752191400193418,
+              "sources": [
+                "ordinary_reaction",
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 1.9778206165586696
+        }
+      }
+    },
+    {
+      "price": 120321.0,
+      "qualified": {
+        "bsu_index": 273,
+        "bsu_time": "2025-07-22T00:00:00+00:00",
+        "decision": "rejected",
+        "reasons": [
+          "too_close_to_stronger_level"
+        ],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": 119844.9,
+        "strength_score": 4.024886437295401,
+        "origin": {
+          "valid": true,
+          "own_PN": null,
+          "independent_original_foundation_valid": null,
+          "historically_reinforced_origin": null,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": null,
+          "historical_stops": null,
+          "body_strength_score": 1.43776361577064,
+          "body_strength_evidence": [
+            {
+              "index": 273,
+              "known_index": 283,
+              "body_atr": 0.8439627339476441,
+              "weight": 0.9001452131944337,
+              "sources": [
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 274,
+              "known_index": 284,
+              "body_atr": 0.4109433175091857,
+              "weight": 0.5376184025762062,
+              "sources": [
+                "ordinary_reaction"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 2.30794446622925
+        }
+      },
+      "additive": {
+        "bsu_index": 273,
+        "bsu_time": "2025-07-22T00:00:00+00:00",
+        "decision": "rejected",
+        "reasons": [
+          "too_close_to_stronger_level"
+        ],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": 119844.9,
+        "strength_score": 4.188455676566479,
+        "origin": {
+          "valid": true,
+          "own_PN": false,
+          "independent_original_foundation_valid": true,
+          "historically_reinforced_origin": true,
+          "historical_origin_known_index": 700,
+          "historical_origin_availability": "current_closed_snapshot_only_no_backdating",
+          "historical_stops": [
+            {
+              "index": 273,
+              "kind": "H",
+              "known_index": 274,
+              "price": 120321.0,
+              "basis": "clean_hold",
+              "body_towards_boundary_ATR": 0.8439627339476441
+            },
+            {
+              "index": 274,
+              "kind": "H",
+              "known_index": 274,
+              "price": 120194.7,
+              "basis": "clean_hold",
+              "body_towards_boundary_ATR": 0.0
+            },
+            {
+              "index": 294,
+              "kind": "H",
+              "known_index": 294,
+              "price": 120280.0,
+              "basis": "incoming_stop",
+              "body_towards_boundary_ATR": 0.5847088263564351
+            }
+          ],
+          "body_strength_score": 1.6013328550417176,
+          "body_strength_evidence": [
+            {
+              "index": 273,
+              "known_index": 283,
+              "body_atr": 0.8439627339476441,
+              "weight": 0.9001452131944337,
+              "sources": [
+                "historical_ordinary_stop",
+                "additive_historical_origin",
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 274,
+              "known_index": 284,
+              "body_atr": 0.4109433175091857,
+              "weight": 0.5376184025762062,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": false
+            },
+            {
+              "index": 294,
+              "known_index": 700,
+              "body_atr": 0.5847088263564351,
+              "weight": 0.701187641847284,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 2.471513705500328
+        }
+      }
+    },
+    {
+      "price": 119844.9,
+      "qualified": {
+        "bsu_index": 279,
+        "bsu_time": "2025-07-28T00:00:00+00:00",
+        "decision": "kept",
+        "reasons": [],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 4.403077969389182,
+        "origin": {
+          "valid": true,
+          "own_PN": null,
+          "independent_original_foundation_valid": null,
+          "historically_reinforced_origin": null,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": null,
+          "historical_stops": null,
+          "body_strength_score": 0.6765381923456248,
+          "body_strength_evidence": [
+            {
+              "index": 279,
+              "known_index": 284,
+              "body_atr": 0.556527855016521,
+              "weight": 0.6765381923456248,
+              "sources": [
+                "ordinary_reaction",
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 1.418139160646843
+        }
+      },
+      "additive": {
+        "bsu_index": 279,
+        "bsu_time": "2025-07-28T00:00:00+00:00",
+        "decision": "kept",
+        "reasons": [],
+        "representative_price": null,
+        "representative_bsu_time": null,
+        "stronger_price": null,
+        "strength_score": 4.994616316806207,
+        "origin": {
+          "valid": true,
+          "own_PN": false,
+          "independent_original_foundation_valid": true,
+          "historically_reinforced_origin": false,
+          "historical_origin_known_index": null,
+          "historical_origin_availability": "current_closed_snapshot_only_no_backdating",
+          "historical_stops": [
+            {
+              "index": 278,
+              "kind": "H",
+              "known_index": 279,
+              "price": 119784.0,
+              "basis": "clean_hold",
+              "body_towards_boundary_ATR": 0.4649333770603288
+            },
+            {
+              "index": 279,
+              "kind": "H",
+              "known_index": 279,
+              "price": 119844.9,
+              "basis": "clean_hold",
+              "body_towards_boundary_ATR": 0.0
+            }
+          ],
+          "body_strength_score": 1.2680765397626503,
+          "body_strength_evidence": [
+            {
+              "index": 278,
+              "known_index": 700,
+              "body_atr": 0.4649333770603288,
+              "weight": 0.5915383474170255,
+              "sources": [
+                "historical_ordinary_stop"
+              ],
+              "contributes_to_score": true
+            },
+            {
+              "index": 279,
+              "known_index": 284,
+              "body_atr": 0.556527855016521,
+              "weight": 0.6765381923456248,
+              "sources": [
+                "ordinary_reaction",
+                "historical_ordinary_stop",
+                "price_origin"
+              ],
+              "contributes_to_score": true
+            }
+          ],
+          "strength_bonus": 2.0096775080638682
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "A1",
+      "category": "eligibility_regression",
+      "code": "additive_candidate/engine/level_evidence_strength.py:189-205",
+      "detail": "94509 own PN range classification is true while every admitted historical stop has zero directional arriving body, and independent_original_foundation_valid is false. The ownPN OR branch nevertheless admits the candidate. This is not a classifier arithmetic bug: PN class alone plus sparse other stops is too broad as a generic price-origin foundation for this corpus. The author has not authorized every PN wick in a recurrent area as an independent stronger level.",
+      "do_not_carry_forward": "Do not promote ownPN+any ordinary supporting contact as a proven universal standalone foundation. Do not silently add an arriving-body threshold or blacklist94509 to repair this example. Separate PN classification, quality of the actual selected extreme, and historical support."
+    },
+    {
+      "id": "A2",
+      "category": "eligibility_vs_score",
+      "code": "additive_candidate/engine/level_selection.py:415",
+      "detail": "Before new body credit94509 already had score9.755990656272676 versus94000 score9.39800070191078, but was correctly excluded for weak_price_origin. After eligibility expansion its score10.597303679135253 exceeds94000 score9.651758762755227. Thus broad body credit increases the difference, while the decisive newly enabled mechanism is origin eligibility followed by existing score spacing. This pair-only arithmetic is not a complete counterfactual rerun.",
+      "do_not_carry_forward": "Do not claim a top2 weight adjustment alone repairs94000. Preserve independent origin validation and review price choice before ranking."
+    },
+    {
+      "id": "A3",
+      "category": "foundation_passes_but_merge_loses",
+      "code": "additive_candidate/engine/level_selection.py:398-413",
+      "detail": "107432.6 and117896.7 now have valid historical foundations but are removed by same_area_qualified_origin in favour of107134.3 May19 and117884.0 September18 respectively. The older profile_priority order is independent of the new historical foundation quality and of its earliest causal witness. The author-approved original reference is therefore still lost despite the new supporting evidence.",
+      "do_not_carry_forward": "Do not increase level score to fix a pre-spacing representative veto. Do not move107432 BSU to July7 or117896 BSU to September18 simply because those contacts are confirmed."
+    },
+    {
+      "id": "A4",
+      "category": "broad_score_source_change",
+      "code": "additive_candidate/engine/level_evidence_strength.py:230-234; body_strength_evidence:27-48",
+      "detail": "Every historical ordinary stopping contact earns the existing continuous ABSOLUTE body strength if at least two stops exist, even when the historical foundation is false and even when directional arriving body is zero. For107432, November4 has body1.558265582655827ATR but arriving body0 and enters top2, replacing the specifically cited May20/July7 support. No new numerical weight is introduced, but the set of eligible credit sources changes substantially. That broad source expansion is not the same as merely restoring the two reviewed foundations.",
+      "do_not_carry_forward": "Keep source-specific diagnostic historical bars, but do not promote blanket historical-stop body credit as confirmed author ranking. Isolate admission, supporting evidence, and quality ordering in the next experiment."
+    },
+    {
+      "id": "A5",
+      "category": "independent_existing_regressions",
+      "code": "qualified_experiment/snapshot.json; additive_experiment/snapshot.json",
+      "detail": "81787 remains suppressed by80607.9 and120321 by119844.9. Both were already lost in qualified, and both have valid original foundations. Additive reinforcement cannot by itself fix these final representative/spacing failures.74900 and111968 remain kept, so avoiding the v1 global largest-body veto is a genuine local protection but not a full-corpus success.",
+      "do_not_carry_forward": "Do not declare the author levels restored based only on origin.valid or on preserving74900/111968."
+    },
+    {
+      "id": "A6",
+      "category": "causality_scope_correct_but_not_earliest",
+      "code": "additive_candidate/engine/level_evidence_strength.py:200-205",
+      "detail": "The additive experiment conservatively marks the newly inferred historical foundation at the supplied last closed bar and does not backdate a full-future predicate. This fixes the specific v1 availability claim. It does not implement earliest-prefix witness latching; the separately saved causal probes remain the only evidence for earlier availability.",
+      "do_not_carry_forward": "Do not present snapshot historical_origin_known_index as the earliest recognition time. Distinguish conservative current-as-of evidence from the earliest verified prefix."
+    }
+  ],
+  "boundary_for_next_model": {
+    "preserve": [
+      "Canonical author ATR and PN High-Low1.8 class, independent of how useful a particular extreme is as a level.",
+      "Historical ordinary stops as dated evidence, separated from dense held groups and LP entry context.",
+      "Confirmed original BSU and earliest prefix witnesses for the reviewed107432 and117896 areas.",
+      "Already valid independent own reaction, limit and inflection foundations."
+    ],
+    "do_not_promote": [
+      "origin-v1 global largest-body representative veto.",
+      "additive ownPN+any historical stop as a universally sufficient quality foundation.",
+      "Blanket top2 absolute-body bonus over all ordinary history as if it were explicitly author-approved ranking.",
+      "Unreviewed profile_priority representative selection that discards the two restored original origins.",
+      "Manual price/date overrides or score changes chosen solely to recover this small set."
+    ],
+    "next_bounded_step": "Keep admission and strength-credit experiments separate. Diagnose source-grounded representative quality at each exact candidate price, with early/full origin versus sparse/local/inside-channel contrasts, and require all preserved author-level and deletion regressions before any promotion."
+  },
+  "verification": {
+    "code_sha256": {
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/author_scale.py": "d7b18cf5c2adb8da2820421d2ed143da380c9e6c5df5fd8aeaf077d3f33b64e7",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/pn.py": "52e66552496b6828e111b6cd7fa8440d034ac348b1b7ee83bfe44c1e2284e827",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/snapshot.py": "97f1a817a35780ad446d65f27d9057c3317ec4e12a596ba6928b62597970e2d8",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/__init__.py": "76af2cc49c8bf854010174baa627bc0c2a343d410aee368110a01dae09545cfc",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/engine/detector_prototype.py": "188429ee109559fc4f1fde13bfcdac2e94190317875f39d190b69da24eb56c1a",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/engine/level_discovery.py": "8be6658ab6debe903b5482a7ad2bef018630b61e95a6f407e370115b93c83fef",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/engine/level_evidence_strength.py": "674bf155c556af46852838fb58cf7279291e06cd55f2b3cf2e8cec8624b3f0fe",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/engine/level_history.py": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/engine/level_origin_context.py": "96b587d99f047392376d067f760c130d049211c02830126cb514c749aff9d878",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/engine/level_selection.py": "28594227bde7b6813c4b7e93beace96f17bacbac40f62568d50085c104876d0c",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/engine/level_structure.py": "edaed61caf6061e2859ef957e3d6c831f8642835f35e7435a6435758dcff2024",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/engine/scn002_strict_kb_backtest.py": "baa6736b1d37d3bb94751e22c2f8bb9895f72f9449dddde9d9a5851b88d9a3c6",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_candidate/engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/author_scale.py": "d7b18cf5c2adb8da2820421d2ed143da380c9e6c5df5fd8aeaf077d3f33b64e7",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/pn.py": "52e66552496b6828e111b6cd7fa8440d034ac348b1b7ee83bfe44c1e2284e827",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/snapshot.py": "97f1a817a35780ad446d65f27d9057c3317ec4e12a596ba6928b62597970e2d8",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/__init__.py": "76af2cc49c8bf854010174baa627bc0c2a343d410aee368110a01dae09545cfc",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/detector_prototype.py": "188429ee109559fc4f1fde13bfcdac2e94190317875f39d190b69da24eb56c1a",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/level_discovery.py": "8be6658ab6debe903b5482a7ad2bef018630b61e95a6f407e370115b93c83fef",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/level_evidence_strength.py": "de6d18092998a12c9cb49ad42a56eb9e8fd3c9b4aa6c3fd9300e834e047ab2ee",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/level_history.py": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/level_origin_context.py": "96b587d99f047392376d067f760c130d049211c02830126cb514c749aff9d878",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/level_selection.py": "28594227bde7b6813c4b7e93beace96f17bacbac40f62568d50085c104876d0c",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/level_structure.py": "edaed61caf6061e2859ef957e3d6c831f8642835f35e7435a6435758dcff2024",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/scn002_strict_kb_backtest.py": "baa6736b1d37d3bb94751e22c2f8bb9895f72f9449dddde9d9a5851b88d9a3c6",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_candidate/engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts_sha256": {
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/historical_foundation_review.json": "b7bf6481edda0cdf94a319edaf05b292f33ae1e72b55ed6fa4c9c0227f31f590",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_experiment/snapshot.json": "8baf83f18576ad712a1937b4afda516a687a1537f1c2f895079abca0009c1cbb",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_experiment/preselection.json": "67014e962eef23a325ced7d369f7e60710251e10bd1e6867961de9d380ac87b0",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/additive_experiment/code_binding.json": "e4b90339b48c4b831e23d1552bb571a76713a04e12baf0ed1f94786c460c906c",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_experiment/snapshot.json": "081b5e71190043f2c91c42aa709a7e06b956a95d923d2d4965eb9b1b8daffbd2",
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_revision_20261013/qualified_experiment/code_binding.json": "ae77c4fccd1ee2c810931f394766fe4a117e47f3e2fd11d1e45e0f17efe6b63e"
+    },
+    "code_unchanged_during_review": true,
+    "only_changed_candidate_module": true,
+    "snapshot_107432_valid_but_merge_reject": true,
+    "snapshot_117896_valid_but_merge_reject": true,
+    "94000_pair_old_score_94509_already_higher": true,
+    "no_candidate_or_production_changed": true
+  },
+  "production_promoted": false
+}

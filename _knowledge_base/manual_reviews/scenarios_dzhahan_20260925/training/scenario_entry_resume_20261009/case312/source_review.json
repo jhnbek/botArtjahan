@@ -1,0 +1,170 @@
+{
+  "schema": "case312_author_and_primary_scope_review_v1",
+  "created_at_utc": "2026-10-09T03:40:15.267605+00:00",
+  "scenario_id": 312,
+  "original_images": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1D_312.jpg",
+      "sha256": "5be3a010dacc620e01b3982f651f62fcea5ea58737f44d3551a55784d1c8a570",
+      "viewed_by_reviewer": true
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_312.jpg",
+      "sha256": "6b86a3bd892e78721a5381ab303c512e6dd0c9f4781d14ca85d4396c86985420",
+      "viewed_by_reviewer": true
+    }
+  ],
+  "original_caption": {
+    "authority": "original_author_image_text_visually_read",
+    "daily_long": "ПОДХОД ПН БАРОМ К УРОВНЮ",
+    "daily_short": "ЗАКРЫТИЕ ЗА УРОВНЕМ",
+    "hourly": "ТВХ: ПОСЛЕ ТОГО КАК БУДЕТ ПРОЙДЕН 1 АТР ПОД УРОВНЕМ",
+    "timing_arrow_is_daily_close_not_execution": true
+  },
+  "saved_author_followup": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_h1_atr_corrections_20260928.json",
+    "sha256": "2817a3315287995e7fa70f2ececf7e0a08680728546405e579e5fc3ae5040513",
+    "json_pointer": "/instructions/8",
+    "authority": "exact_saved_author_text_field_not_independently_reverified_chat_verbatim",
+    "instruction": {
+      "scenario_id": 312,
+      "direction": "short",
+      "condition": "one H1 ATR below working level",
+      "author_text": "твх после того как будет пройден 1атр(часовика) от уровня в шорт"
+    },
+    "general_text": "есть 1АТР на дневке, есть 1АТР на часовике. В данном случае на часовиках нужно счиитать средний АТР от часовых баров. Как считать АТР - эта информация есть в базе данных. У тебя есть информация по размерам барам из биржи, считай оттуда"
+  },
+  "primary_context": {
+    "path": "knowledge/catalog/lectures/9377d3ab8d3e5f2af6180dedba667dfacc6f6d7cc8077915c95c579c69ebe277/source_unit-0003.md",
+    "sha256": "4e669e3cf5d4d92011c3500554a83c5edd8f9284ec293c2ea74886cd409e2b9d",
+    "context_read_lines": [
+      539,
+      607
+    ],
+    "relevant_lines": [
+      565,
+      571,
+      589
+    ],
+    "excerpts": {
+      "565": "Говори, говори, говори\\. Слушай, если на дневном таймфрейме мы увидели, что он уже от АР прошел\\. Где от АР прошел? На дневном таймфрейме нет\\. Почему он прошел? А, это просто ты сблизил\\. Да, но от АР считается не вот это вот все, а от вчерашнего закрытия сколько он прошел? Вот столько\\. А когда закроется этот бар,",
+      "571": "Тогда мы будем его учитывать как размер бара для ATR\\. Но именно сколько он прошел сегодня ATR, он прошел ATR отсюда сюда\\. Точка ATR, нулевая точка, считается от закрытия прошлого дня и до текущей цены\\. И скрипт, который я сбросил сегодня в чат, это как раз называется ATR\\.",
+      "589": "Тут уже указано 5 баров за последние 5 дней\\. И не включая паранормальные бары, это что более 1,5 АТРа в данном случае здесь\\. И не включая в расчет АТРа паранормально маленькие, что является 50% АТРа\\. И для стопа использовать 10% от АТРа, то есть 0,1\\. Это в программе так, здесь 0,1\\. И тогда мы можем видеть\\.\\.\\."
+    },
+    "interpretation": "The unfinished bar enters the ATR scale only after close. The lecture separately describes daily distance from the previous close; case312 explicitly measures its H1 ATR entry distance from the working level. Do not replace the latter origin with daily close."
+  },
+  "latest_formula": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+    "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+    "context_read_lines": [
+      1,
+      100
+    ],
+    "relevant_lines": [
+      6,
+      7,
+      8,
+      38,
+      40,
+      43,
+      60,
+      80
+    ],
+    "interpretation": "Latest supplied Pine defaults supersede the old report statement that only an excerpt was available. Last closed H1 author ATR is used; no TR14 fallback or trigger-hour future OHLC."
+  },
+  "earlier_status": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_entry_audit_20261002/README.md",
+      "sha256": "309436358f5a57f56ea7fdac2ea41bd2f0ef3605077f587f4e7e962ceedaf44e",
+      "lines": [
+        3,
+        11,
+        13
+      ],
+      "status": "Only retrospective H1 reachability; exact minute explicitly unknown."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/main_work_resume_20261007/README.md",
+      "sha256": "f9837bd957e270624c058a390dedb394fc2ce814143793b4b34e534da4d43b4c",
+      "lines": [
+        32,
+        42
+      ],
+      "status": "WAIT01:00 confirmed; synthetic threshold SHORT proved only executable branch, not actual minute."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/PN_boundary_predictions.json",
+      "sha256": "8d5e94d366825104f5e7030f03641b68b347076b465c2abda25d44ef4323a133",
+      "status": "Latest W only checks00:00/01:00 for312; both WAIT, does not resolve the minute."
+    }
+  ],
+  "historical_context_index": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/correction_context.py",
+    "command": "correction_context.py --scenario312",
+    "actual_result": "ValueError: stale_correction_source: knowledge_bot/scenario_entry_execution.py",
+    "resolution": "Read A10 correction group, actual saved author file and primary source directly. Historical index/code bindings not rewritten."
+  },
+  "old_M1_caches": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/minutes/cache/bybit_linear_TAOUSDT_1m_1745107200000_1745139600000.json",
+      "sha256": "d3c2010eb5713b2b0d49ae07507933fb2d8c695c49dd3508dcf758bd5b19a324",
+      "identity": {
+        "symbol": "TAOUSDT",
+        "category": "linear",
+        "interval": "1m",
+        "start_ms": 1745107200000,
+        "end_ms_exclusive": 1745139600000,
+        "base_url": "https://api.bybit.com"
+      },
+      "overlaps_required_window": false
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/retry_data/cache/bybit_linear_TAOUSDT_1m_1743206400000_1743487200000.json",
+      "sha256": "c8964b44585a7427d67b99aac241b0cb3dc046d53dc6138e5eb392cfb0db0f04",
+      "identity": {
+        "symbol": "TAOUSDT",
+        "category": "linear",
+        "interval": "1m",
+        "start_ms": 1743206400000,
+        "end_ms_exclusive": 1743487200000,
+        "base_url": "https://api.bybit.com"
+      },
+      "overlaps_required_window": false
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/retry_data/cache/bybit_linear_TAOUSDT_1m_1745107200000_1745388000000.json",
+      "sha256": "2fd7cae658db152ec34c34e6b780f857a5285211454a21d14bc7a45f77a4be42",
+      "identity": {
+        "symbol": "TAOUSDT",
+        "category": "linear",
+        "interval": "1m",
+        "start_ms": 1745107200000,
+        "end_ms_exclusive": 1745388000000,
+        "base_url": "https://api.bybit.com"
+      },
+      "overlaps_required_window": false
+    }
+  ],
+  "old_M1_window_available": false,
+  "new_M1_download": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/scenario_entry_resume_20261009/case312/minute_history.json",
+    "sha256": "41e7b4bab380ed626aa3769cb8c16ae8c5c0c011d1cdbd279743559f854e37f6",
+    "source": "Bybit public GET /v5/market/kline",
+    "symbol": "TAOUSDT",
+    "category": "linear",
+    "start_ms": 1741046400000,
+    "end_ms_exclusive": 1741154400000,
+    "bars": 1800,
+    "ordinary_attempt": "WinError10013 permission denied; approved read-only network retry succeeded",
+    "prior_artifacts_rewritten": false
+  },
+  "no_new_author_rule_or_runtime_changes": true,
+  "no_teacher_label_changes": true,
+  "scope": "Resolve previously missing actual-minute evidence for existing entry rule; no level work,260 or adhesion work.",
+  "remaining_limitations": [
+    "Original chart has no exact execution arrow or tick timestamp. New M1 replay establishes observed quote time, not the author actual fill.",
+    "Retrospective M1 low can identify a minute interval that reached the threshold but is never an earlier live quote input.",
+    "This previously observed test scenario is diagnostic, not fresh independent quality or profitability evaluation.",
+    "Original D1 caption names a PN approach. Current global range1.8 authorATR classifies the signal D1 non-PN (range63.27/ATR43.174=1.4655); this task does not force a new vote or override the later global definition."
+  ]
+}

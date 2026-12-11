@@ -1,0 +1,1291 @@
+{
+  "folds": [
+    {
+      "held_out_source_group": "BTC_20260703",
+      "train_group_ids": [
+        "ETH_20260725",
+        "XRP_20260721",
+        "ZEC_20260819",
+        "scenario150",
+        "scenario197",
+        "scenario264",
+        "scenario37"
+      ],
+      "train_sample_count": 18,
+      "model": {
+        "schema": "research_h1_adhesion_boundary_context_v1",
+        "heads": {
+          "range_expansion": {
+            "feature": "range_over_prior3_median",
+            "stop_reason": "range_expansion",
+            "status": "separable_training_boundaries",
+            "positive_max": 1.17857142857146,
+            "negative_min": 1.8461538461538558,
+            "threshold": 1.17857142857146,
+            "feasible_interval": {
+              "lower": 1.17857142857146,
+              "lower_inclusive": true,
+              "upper": 1.8461538461538558,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 16,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          },
+          "level_departure": {
+            "feature": "outgoing_close_over_prefix_span",
+            "stop_reason": "level_departure",
+            "status": "separable_training_boundaries",
+            "positive_max": 0.07073331508665942,
+            "negative_min": 0.3989213016042567,
+            "threshold": 0.07073331508665942,
+            "feasible_interval": {
+              "lower": 0.07073331508665942,
+              "lower_inclusive": true,
+              "upper": 0.3989213016042567,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 16,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          }
+        },
+        "training_sample_count": 18,
+        "numerical_equality_tolerance": {
+          "relative": 1e-12,
+          "absolute": 1e-12,
+          "purpose": "floating_point_equality_not_trading_margin"
+        },
+        "combination_rule": "stop_if_any_head_stops_continue_only_if_both_continue_else_unknown",
+        "other_cause_stops_are_not_continuation_labels": true,
+        "prior3_is_research_convention_not_author_rule": true,
+        "feature_conventions_selected_after_training_analysis": true,
+        "training_only": true,
+        "research_only": true,
+        "validated": false,
+        "adhesion_classifier": false,
+        "automatic_order_execution_allowed": false
+      },
+      "predictions": [
+        {
+          "sample_id": "BTC_20260703_append_2",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.7760484219628335,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1783108800000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        }
+      ]
+    },
+    {
+      "held_out_source_group": "ETH_20260725",
+      "train_group_ids": [
+        "BTC_20260703",
+        "XRP_20260721",
+        "ZEC_20260819",
+        "scenario150",
+        "scenario197",
+        "scenario264",
+        "scenario37"
+      ],
+      "train_sample_count": 17,
+      "model": {
+        "schema": "research_h1_adhesion_boundary_context_v1",
+        "heads": {
+          "range_expansion": {
+            "feature": "range_over_prior3_median",
+            "stop_reason": "range_expansion",
+            "status": "both_boundary_classes_required",
+            "positive_max": 1.0000000000000542,
+            "negative_min": null,
+            "threshold": null,
+            "feasible_interval": null,
+            "training_counts": {
+              "continue": 16,
+              "stop": 0
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          },
+          "level_departure": {
+            "feature": "outgoing_close_over_prefix_span",
+            "stop_reason": "level_departure",
+            "status": "separable_training_boundaries",
+            "positive_max": 0.07073331508665942,
+            "negative_min": 0.3989213016042567,
+            "threshold": 0.07073331508665942,
+            "feasible_interval": {
+              "lower": 0.07073331508665942,
+              "lower_inclusive": true,
+              "upper": 0.3989213016042567,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 16,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 0,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          }
+        },
+        "training_sample_count": 17,
+        "numerical_equality_tolerance": {
+          "relative": 1e-12,
+          "absolute": 1e-12,
+          "purpose": "floating_point_equality_not_trading_margin"
+        },
+        "combination_rule": "stop_if_any_head_stops_continue_only_if_both_continue_else_unknown",
+        "other_cause_stops_are_not_continuation_labels": true,
+        "prior3_is_research_convention_not_author_rule": true,
+        "feature_conventions_selected_after_training_analysis": true,
+        "training_only": true,
+        "research_only": true,
+        "validated": false,
+        "adhesion_classifier": false,
+        "automatic_order_execution_allowed": false
+      },
+      "predictions": [
+        {
+          "sample_id": "ETH_20260725_append_2",
+          "label": "continue",
+          "boundary_decision": "unknown",
+          "reason": "context_heads_do_not_jointly_support_continuation",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "unknown",
+              "reason": "no_separable_training_boundary_limit",
+              "feature": "range_over_prior3_median",
+              "feature_value": 1.17857142857146,
+              "threshold": null,
+              "stop_bound": null
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1784995200000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        },
+        {
+          "sample_id": "ETH_20260725_excluded_third_bar",
+          "label": "stop",
+          "boundary_decision": "unknown",
+          "reason": "context_heads_do_not_jointly_support_continuation",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "unknown",
+              "reason": "no_separable_training_boundary_limit",
+              "feature": "range_over_prior3_median",
+              "feature_value": 1.8461538461538558,
+              "threshold": null,
+              "stop_bound": null
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1784998800000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        }
+      ]
+    },
+    {
+      "held_out_source_group": "XRP_20260721",
+      "train_group_ids": [
+        "BTC_20260703",
+        "ETH_20260725",
+        "ZEC_20260819",
+        "scenario150",
+        "scenario197",
+        "scenario264",
+        "scenario37"
+      ],
+      "train_sample_count": 15,
+      "model": {
+        "schema": "research_h1_adhesion_boundary_context_v1",
+        "heads": {
+          "range_expansion": {
+            "feature": "range_over_prior3_median",
+            "stop_reason": "range_expansion",
+            "status": "separable_training_boundaries",
+            "positive_max": 1.17857142857146,
+            "negative_min": 1.8461538461538558,
+            "threshold": 1.17857142857146,
+            "feasible_interval": {
+              "lower": 1.17857142857146,
+              "lower_inclusive": true,
+              "upper": 1.8461538461538558,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 13,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          },
+          "level_departure": {
+            "feature": "outgoing_close_over_prefix_span",
+            "stop_reason": "level_departure",
+            "status": "separable_training_boundaries",
+            "positive_max": 0.07073331508665942,
+            "negative_min": 0.3989213016042567,
+            "threshold": 0.07073331508665942,
+            "feasible_interval": {
+              "lower": 0.07073331508665942,
+              "lower_inclusive": true,
+              "upper": 0.3989213016042567,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 13,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          }
+        },
+        "training_sample_count": 15,
+        "numerical_equality_tolerance": {
+          "relative": 1e-12,
+          "absolute": 1e-12,
+          "purpose": "floating_point_equality_not_trading_margin"
+        },
+        "combination_rule": "stop_if_any_head_stops_continue_only_if_both_continue_else_unknown",
+        "other_cause_stops_are_not_continuation_labels": true,
+        "prior3_is_research_convention_not_author_rule": true,
+        "feature_conventions_selected_after_training_analysis": true,
+        "training_only": true,
+        "research_only": true,
+        "validated": false,
+        "adhesion_classifier": false,
+        "automatic_order_execution_allowed": false
+      },
+      "predictions": [
+        {
+          "sample_id": "XRP_20260721_append_2",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.6419753086419597,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1784624400000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        },
+        {
+          "sample_id": "XRP_20260721_append_3",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.6790123456790201,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1784628000000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        },
+        {
+          "sample_id": "XRP_20260721_append_4",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.7530864197530861,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1784631600000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        },
+        {
+          "sample_id": "XRP_20260721_append_5",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.9382716049382783,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1784635200000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        }
+      ]
+    },
+    {
+      "held_out_source_group": "ZEC_20260819",
+      "train_group_ids": [
+        "BTC_20260703",
+        "ETH_20260725",
+        "XRP_20260721",
+        "scenario150",
+        "scenario197",
+        "scenario264",
+        "scenario37"
+      ],
+      "train_sample_count": 17,
+      "model": {
+        "schema": "research_h1_adhesion_boundary_context_v1",
+        "heads": {
+          "range_expansion": {
+            "feature": "range_over_prior3_median",
+            "stop_reason": "range_expansion",
+            "status": "separable_training_boundaries",
+            "positive_max": 1.17857142857146,
+            "negative_min": 1.8461538461538558,
+            "threshold": 1.17857142857146,
+            "feasible_interval": {
+              "lower": 1.17857142857146,
+              "lower_inclusive": true,
+              "upper": 1.8461538461538558,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 15,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          },
+          "level_departure": {
+            "feature": "outgoing_close_over_prefix_span",
+            "stop_reason": "level_departure",
+            "status": "separable_training_boundaries",
+            "positive_max": 0.07073331508665942,
+            "negative_min": 0.3989213016042567,
+            "threshold": 0.07073331508665942,
+            "feasible_interval": {
+              "lower": 0.07073331508665942,
+              "lower_inclusive": true,
+              "upper": 0.3989213016042567,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 15,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          }
+        },
+        "training_sample_count": 17,
+        "numerical_equality_tolerance": {
+          "relative": 1e-12,
+          "absolute": 1e-12,
+          "purpose": "floating_point_equality_not_trading_margin"
+        },
+        "combination_rule": "stop_if_any_head_stops_continue_only_if_both_continue_else_unknown",
+        "other_cause_stops_are_not_continuation_labels": true,
+        "prior3_is_research_convention_not_author_rule": true,
+        "feature_conventions_selected_after_training_analysis": true,
+        "training_only": true,
+        "research_only": true,
+        "validated": false,
+        "adhesion_classifier": false,
+        "automatic_order_execution_allowed": false
+      },
+      "predictions": [
+        {
+          "sample_id": "ZEC_20260819_append_2",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.8030690537084575,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1787137200000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        },
+        {
+          "sample_id": "ZEC_20260819_append_3",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.8286445012787814,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1787140800000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        }
+      ]
+    },
+    {
+      "held_out_source_group": "scenario150",
+      "train_group_ids": [
+        "BTC_20260703",
+        "ETH_20260725",
+        "XRP_20260721",
+        "ZEC_20260819",
+        "scenario197",
+        "scenario264",
+        "scenario37"
+      ],
+      "train_sample_count": 16,
+      "model": {
+        "schema": "research_h1_adhesion_boundary_context_v1",
+        "heads": {
+          "range_expansion": {
+            "feature": "range_over_prior3_median",
+            "stop_reason": "range_expansion",
+            "status": "separable_training_boundaries",
+            "positive_max": 1.17857142857146,
+            "negative_min": 1.8461538461538558,
+            "threshold": 1.17857142857146,
+            "feasible_interval": {
+              "lower": 1.17857142857146,
+              "lower_inclusive": true,
+              "upper": 1.8461538461538558,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 15,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 0,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          },
+          "level_departure": {
+            "feature": "outgoing_close_over_prefix_span",
+            "stop_reason": "level_departure",
+            "status": "both_boundary_classes_required",
+            "positive_max": 0.0,
+            "negative_min": null,
+            "threshold": null,
+            "feasible_interval": null,
+            "training_counts": {
+              "continue": 15,
+              "stop": 0
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          }
+        },
+        "training_sample_count": 16,
+        "numerical_equality_tolerance": {
+          "relative": 1e-12,
+          "absolute": 1e-12,
+          "purpose": "floating_point_equality_not_trading_margin"
+        },
+        "combination_rule": "stop_if_any_head_stops_continue_only_if_both_continue_else_unknown",
+        "other_cause_stops_are_not_continuation_labels": true,
+        "prior3_is_research_convention_not_author_rule": true,
+        "feature_conventions_selected_after_training_analysis": true,
+        "training_only": true,
+        "research_only": true,
+        "validated": false,
+        "adhesion_classifier": false,
+        "automatic_order_execution_allowed": false
+      },
+      "predictions": [
+        {
+          "sample_id": "scenario150_append_2",
+          "label": "continue",
+          "boundary_decision": "unknown",
+          "reason": "context_heads_do_not_jointly_support_continuation",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.6235294117647062,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "unknown",
+              "reason": "no_separable_training_boundary_limit",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.07073331508665942,
+              "threshold": null,
+              "stop_bound": null
+            }
+          },
+          "known_at_ms": 1742896800000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        },
+        {
+          "sample_id": "scenario150_append_3",
+          "label": "continue",
+          "boundary_decision": "unknown",
+          "reason": "context_heads_do_not_jointly_support_continuation",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.447058823529414,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "unknown",
+              "reason": "no_separable_training_boundary_limit",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": null,
+              "stop_bound": null
+            }
+          },
+          "known_at_ms": 1742900400000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        },
+        {
+          "sample_id": "scenario150_append_4",
+          "label": "stop",
+          "boundary_decision": "unknown",
+          "reason": "context_heads_do_not_jointly_support_continuation",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.5058823529411753,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "unknown",
+              "reason": "no_separable_training_boundary_limit",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.3989213016042567,
+              "threshold": null,
+              "stop_bound": null
+            }
+          },
+          "known_at_ms": 1742904000000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        }
+      ]
+    },
+    {
+      "held_out_source_group": "scenario197",
+      "train_group_ids": [
+        "BTC_20260703",
+        "ETH_20260725",
+        "XRP_20260721",
+        "ZEC_20260819",
+        "scenario150",
+        "scenario264",
+        "scenario37"
+      ],
+      "train_sample_count": 16,
+      "model": {
+        "schema": "research_h1_adhesion_boundary_context_v1",
+        "heads": {
+          "range_expansion": {
+            "feature": "range_over_prior3_median",
+            "stop_reason": "range_expansion",
+            "status": "separable_training_boundaries",
+            "positive_max": 1.17857142857146,
+            "negative_min": 1.8461538461538558,
+            "threshold": 1.17857142857146,
+            "feasible_interval": {
+              "lower": 1.17857142857146,
+              "lower_inclusive": true,
+              "upper": 1.8461538461538558,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 14,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          },
+          "level_departure": {
+            "feature": "outgoing_close_over_prefix_span",
+            "stop_reason": "level_departure",
+            "status": "separable_training_boundaries",
+            "positive_max": 0.07073331508665942,
+            "negative_min": 0.3989213016042567,
+            "threshold": 0.07073331508665942,
+            "feasible_interval": {
+              "lower": 0.07073331508665942,
+              "lower_inclusive": true,
+              "upper": 0.3989213016042567,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 14,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          }
+        },
+        "training_sample_count": 16,
+        "numerical_equality_tolerance": {
+          "relative": 1e-12,
+          "absolute": 1e-12,
+          "purpose": "floating_point_equality_not_trading_margin"
+        },
+        "combination_rule": "stop_if_any_head_stops_continue_only_if_both_continue_else_unknown",
+        "other_cause_stops_are_not_continuation_labels": true,
+        "prior3_is_research_convention_not_author_rule": true,
+        "feature_conventions_selected_after_training_analysis": true,
+        "training_only": true,
+        "research_only": true,
+        "validated": false,
+        "adhesion_classifier": false,
+        "automatic_order_execution_allowed": false
+      },
+      "predictions": [
+        {
+          "sample_id": "scenario197_append_2",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.7000000000000055,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1771790400000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        },
+        {
+          "sample_id": "scenario197_append_3",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.6999999999999778,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1771794000000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        },
+        {
+          "sample_id": "scenario197_append_4",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.75,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1771797600000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        }
+      ]
+    },
+    {
+      "held_out_source_group": "scenario264",
+      "train_group_ids": [
+        "BTC_20260703",
+        "ETH_20260725",
+        "XRP_20260721",
+        "ZEC_20260819",
+        "scenario150",
+        "scenario197",
+        "scenario37"
+      ],
+      "train_sample_count": 18,
+      "model": {
+        "schema": "research_h1_adhesion_boundary_context_v1",
+        "heads": {
+          "range_expansion": {
+            "feature": "range_over_prior3_median",
+            "stop_reason": "range_expansion",
+            "status": "separable_training_boundaries",
+            "positive_max": 1.17857142857146,
+            "negative_min": 1.8461538461538558,
+            "threshold": 1.17857142857146,
+            "feasible_interval": {
+              "lower": 1.17857142857146,
+              "lower_inclusive": true,
+              "upper": 1.8461538461538558,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 16,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          },
+          "level_departure": {
+            "feature": "outgoing_close_over_prefix_span",
+            "stop_reason": "level_departure",
+            "status": "separable_training_boundaries",
+            "positive_max": 0.07073331508665942,
+            "negative_min": 0.3989213016042567,
+            "threshold": 0.07073331508665942,
+            "feasible_interval": {
+              "lower": 0.07073331508665942,
+              "lower_inclusive": true,
+              "upper": 0.3989213016042567,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 16,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          }
+        },
+        "training_sample_count": 18,
+        "numerical_equality_tolerance": {
+          "relative": 1e-12,
+          "absolute": 1e-12,
+          "purpose": "floating_point_equality_not_trading_margin"
+        },
+        "combination_rule": "stop_if_any_head_stops_continue_only_if_both_continue_else_unknown",
+        "other_cause_stops_are_not_continuation_labels": true,
+        "prior3_is_research_convention_not_author_rule": true,
+        "feature_conventions_selected_after_training_analysis": true,
+        "training_only": true,
+        "research_only": true,
+        "validated": false,
+        "adhesion_classifier": false,
+        "automatic_order_execution_allowed": false
+      },
+      "predictions": [
+        {
+          "sample_id": "scenario264_append_2",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 1.0000000000000542,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1776823200000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        }
+      ]
+    },
+    {
+      "held_out_source_group": "scenario37",
+      "train_group_ids": [
+        "BTC_20260703",
+        "ETH_20260725",
+        "XRP_20260721",
+        "ZEC_20260819",
+        "scenario150",
+        "scenario197",
+        "scenario264"
+      ],
+      "train_sample_count": 16,
+      "model": {
+        "schema": "research_h1_adhesion_boundary_context_v1",
+        "heads": {
+          "range_expansion": {
+            "feature": "range_over_prior3_median",
+            "stop_reason": "range_expansion",
+            "status": "separable_training_boundaries",
+            "positive_max": 1.17857142857146,
+            "negative_min": 1.8461538461538558,
+            "threshold": 1.17857142857146,
+            "feasible_interval": {
+              "lower": 1.17857142857146,
+              "lower_inclusive": true,
+              "upper": 1.8461538461538558,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 14,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          },
+          "level_departure": {
+            "feature": "outgoing_close_over_prefix_span",
+            "stop_reason": "level_departure",
+            "status": "separable_training_boundaries",
+            "positive_max": 0.07073331508665942,
+            "negative_min": 0.3989213016042567,
+            "threshold": 0.07073331508665942,
+            "feasible_interval": {
+              "lower": 0.07073331508665942,
+              "lower_inclusive": true,
+              "upper": 0.3989213016042567,
+              "upper_inclusive": false
+            },
+            "training_counts": {
+              "continue": 14,
+              "stop": 1
+            },
+            "skipped_other_stop_reason": 1,
+            "missing_training_features": 0,
+            "threshold_convention": "smallest_observed_limit_preserving_train_continuations",
+            "label_scope": "continuation_or_this_cause_of_stopping_the_supplied_group",
+            "research_only": true,
+            "training_only": true,
+            "validated": false
+          }
+        },
+        "training_sample_count": 16,
+        "numerical_equality_tolerance": {
+          "relative": 1e-12,
+          "absolute": 1e-12,
+          "purpose": "floating_point_equality_not_trading_margin"
+        },
+        "combination_rule": "stop_if_any_head_stops_continue_only_if_both_continue_else_unknown",
+        "other_cause_stops_are_not_continuation_labels": true,
+        "prior3_is_research_convention_not_author_rule": true,
+        "feature_conventions_selected_after_training_analysis": true,
+        "training_only": true,
+        "research_only": true,
+        "validated": false,
+        "adhesion_classifier": false,
+        "automatic_order_execution_allowed": false
+      },
+      "predictions": [
+        {
+          "sample_id": "scenario37_append_2",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.7342215988779748,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1752706800000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        },
+        {
+          "sample_id": "scenario37_append_3",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.5191093969144486,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1752710400000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        },
+        {
+          "sample_id": "scenario37_append_4",
+          "label": "continue",
+          "boundary_decision": "continue",
+          "reason": "both_context_heads_continue",
+          "reason_type": null,
+          "head_scores": {
+            "range_expansion": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "range_over_prior3_median",
+              "feature_value": 0.5517180925666167,
+              "threshold": 1.17857142857146,
+              "stop_bound": 1.8461538461538558
+            },
+            "level_departure": {
+              "boundary_decision": "continue",
+              "reason": "within_observed_continuation_support",
+              "feature": "outgoing_close_over_prefix_span",
+              "feature_value": 0.0,
+              "threshold": 0.07073331508665942,
+              "stop_bound": 0.3989213016042567
+            }
+          },
+          "known_at_ms": 1752714000000,
+          "research_only": true,
+          "validated": false,
+          "adhesion_confirmed": null,
+          "entry": null,
+          "automatic_order_execution_allowed": false,
+          "label_scope": "continuation_of_the_supplied_group_not_general_adhesion"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "samples": 19,
+    "correct_decided": 14,
+    "incorrect_decided": 0,
+    "unknown": 5
+  },
+  "independent_validation": false,
+  "feature_design_used_all_these_train_groups": true,
+  "each_stop_mechanism_has_one_author_example": true
+}

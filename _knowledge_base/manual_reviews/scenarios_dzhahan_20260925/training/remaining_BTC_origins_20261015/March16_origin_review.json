@@ -1,0 +1,613 @@
+{
+  "schema": "March16_74900_author_origin_read_only_review_v1",
+  "recorded_utc": "2026-10-15T11:01:27.313383+00:00",
+  "scope": "Source and frozen-geometry audit only; no candidate edits, no detector or full replay.",
+  "conclusion": {
+    "author_binding": "March16 is explicitly recorded as inflection_bsu in the saved structured author review, not merely inferred by matching74900 to OHLC. Exact raw High74900 at March16 is separately verified. Original verbatim chat is not present in these reviewed records.",
+    "current_origin": "One candidate74900 survives with Apr29Low as BSU; March16 is not an independent surviving candidate at merge/spacing time.",
+    "blocked_role": "March16High is classified as foreign LP2 at74456.2 and74565.9 and suppressed as raw origin/contact; same-price exact vote is consequently only Apr29.",
+    "additional_unresolved_gate": "Saved raw anchor ablations also lack March16 before foreign-origin constraints. Removing foreign LP2 is not demonstrated sufficient to create a valid inflection.",
+    "September15": "The separately author-approved74919.6/September15 event remains valid supervision; no revocation is inferred from the March16 historical foundation."
+  },
+  "source_assertions": [
+    {
+      "path": "_knowledge_base/manual_reviews/spacing_and_rejections_20260924/review.json",
+      "json_pointer": "/levels/5",
+      "lines": [
+        179,
+        218
+      ],
+      "source_kind": "preserved_structured_author_review_summary_not_original_verbatim_chat",
+      "exact_saved_statement": "Подтверждения 15 и 16 сентября, 29 апреля и 16 марта. Бар 16 марта также является изломом тренда.",
+      "explicit_inflection_bsu_date": "2026-03-16",
+      "touch_roles": [
+        {
+          "date": "2026-09-15",
+          "role": "confirmation"
+        },
+        {
+          "date": "2026-09-16",
+          "role": "confirmation"
+        },
+        {
+          "date": "2026-04-29",
+          "role": "confirmation"
+        },
+        {
+          "date": "2026-03-16",
+          "role": "inflection_bsu"
+        }
+      ],
+      "exact_saved_prior_review_constraint": "Не отменяет ранее одобренный БСУ робота 15 сентября в той же ценовой области; мартовский излом хранится как отдельное историческое событие.",
+      "not_a_verbatim_chat_claim": true
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/user_corrections_20260924/review.json",
+      "json_pointer": "/levels/6",
+      "source_kind": "preserved_structured_author_review_summary",
+      "exact_saved_statement": "Подтверждения 15 и 16 сентября, 29 апреля и 16 марта. Бар 16 марта также является изломом тренда.",
+      "explicit_inflection_bsu_date": "2026-03-16",
+      "not_independent_new_author_confirmation": true
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/channel_review_20260922/review.json",
+      "json_pointer": "/cases/3",
+      "lines": [
+        43,
+        49
+      ],
+      "source_kind": "preserved_structured_author_review_summary",
+      "record": {
+        "id": "case_04",
+        "user_item": 4,
+        "user_price_approx": 74900,
+        "robot_price": 74919.6,
+        "bsu_date": "2026-09-15",
+        "decision": "accept_inflection",
+        "expected_inflection": true,
+        "expected_types": [
+          "inflection",
+          "channel_boundary"
+        ],
+        "historical_evidence": [
+          {
+            "date": "2026-03-16",
+            "role": "inflection_and_channel_boundary",
+            "price": 74900
+          },
+          {
+            "date": "2026-04-29",
+            "role": "boundary_confirmation",
+            "price": 74900
+          }
+        ],
+        "reason": "Правильный уровень. 16 марта — излом и граница канала, 29 апреля подтверждает эту границу. Граница канала может одновременно быть изломом."
+      },
+      "not_a_verbatim_chat_claim": true
+    },
+    {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "source_kind": "exact_preserved_journal_records_not_verified_chat_transcript",
+      "records": [
+        {
+          "line": 23,
+          "recorded_at": "2026-09-11T06:22:27.197816+00:00",
+          "action": "hide_robot_level",
+          "price": 74900.0,
+          "note": "",
+          "reason_codes": [
+            "запиленный",
+            "внутри_канала",
+            "нет_реакции"
+          ]
+        },
+        {
+          "line": 131,
+          "recorded_at": "2026-09-23T11:02:14.289280+00:00",
+          "action": "add_manual_level",
+          "price": 74900.1854123812,
+          "note": "",
+          "reason_codes": [
+            "сильная_реакция",
+            "лимитный",
+            "зеркальный"
+          ]
+        },
+        {
+          "line": 169,
+          "recorded_at": "2026-09-24T10:41:02.711381+00:00",
+          "action": "remove_manual_level",
+          "price": 73767.74198594979,
+          "note": null,
+          "reason_codes": null
+        },
+        {
+          "line": 211,
+          "recorded_at": "2026-09-24T11:13:38.991378+00:00",
+          "action": "update_manual_level",
+          "price": 74900.1854123812,
+          "note": "Уровень 74 900 предпочтительнее близкого 73 768: расстояние около 1,5%, один бар может пересечь оба уровня; 73 768 удалён из активной разметки.",
+          "reason_codes": [
+            "сильная_реакция",
+            "лимитный",
+            "зеркальный"
+          ]
+        },
+        {
+          "line": 213,
+          "recorded_at": "2026-09-24T11:38:17.184259+00:00",
+          "action": "restore_robot_level",
+          "price": 74900.0,
+          "note": "Снято устаревшее скрытие: пользователь явно оставил более сильный уровень 74 900 вместо 73 768. Ручная линия и остальные удаления сохранены.",
+          "reason_codes": null
+        },
+        {
+          "line": 230,
+          "recorded_at": "2026-09-25T06:12:57.097487+00:00",
+          "action": "hide_robot_level",
+          "price": 76200.9,
+          "note": "выбор сделан в пользу более сильнего 74 900",
+          "reason_codes": [
+            "другое"
+          ]
+        }
+      ],
+      "meaning": "The restore and pair preferences supersede old74900 hidden visibility. They do not themselves specify March16; that date comes from structured reviewL07."
+    }
+  ],
+  "v11_preference_scope": [
+    {
+      "id": "P749_73768",
+      "relation_scope": "working_space_selection_not_origin_validity",
+      "author_explicitly_assigned_this_BSU": true,
+      "exact_origin_learning_eligible": false,
+      "author_source_ids": [
+        "J169",
+        "J211",
+        "J213",
+        "spacing_and_rejections_20260924_levels_5",
+        "spacing_and_rejections_20260924_retired_levels_0"
+      ],
+      "constraints": [
+        "No universal1.5percent cutoff is inferred from this pair.",
+        "March16 origin does not cancel the separately approved September15 event at74919.6."
+      ]
+    },
+    {
+      "id": "P749_76200",
+      "relation_scope": "stronger_level_selection",
+      "author_explicitly_assigned_this_BSU": true,
+      "exact_origin_learning_eligible": true,
+      "author_source_ids": [
+        "J230",
+        "J211"
+      ],
+      "constraints": []
+    }
+  ],
+  "price_binding_caution": "Manual74900.1854123812 is an approximate drawn line. Exact74900 is supported by both March16High and Apr29Low. A price-only match does not satisfy the author March16 type/origin target. Sep15Low74919.6 is distinct and should remain separately source-bound.",
+  "raw_bars": [
+    {
+      "global_index": 509,
+      "local_index": 357,
+      "open_time": "2026-03-15T00:00:00Z",
+      "open_time_ms": 1773532800000,
+      "open": 71178.0,
+      "high": 73217.2,
+      "low": 70811.9,
+      "close": 72777.5,
+      "actual_close_time_ms": 1773619200000
+    },
+    {
+      "global_index": 510,
+      "local_index": 358,
+      "open_time": "2026-03-16T00:00:00Z",
+      "open_time_ms": 1773619200000,
+      "open": 72777.5,
+      "high": 74900.0,
+      "low": 72226.3,
+      "close": 74854.7,
+      "actual_close_time_ms": 1773705600000
+    },
+    {
+      "global_index": 511,
+      "local_index": 359,
+      "open_time": "2026-03-17T00:00:00Z",
+      "open_time_ms": 1773705600000,
+      "open": 74854.7,
+      "high": 76053.9,
+      "low": 73323.9,
+      "close": 73861.6,
+      "actual_close_time_ms": 1773792000000
+    },
+    {
+      "global_index": 512,
+      "local_index": 360,
+      "open_time": "2026-03-18T00:00:00Z",
+      "open_time_ms": 1773792000000,
+      "open": 73861.6,
+      "high": 74640.2,
+      "low": 70452.0,
+      "close": 71213.7,
+      "actual_close_time_ms": 1773878400000
+    },
+    {
+      "global_index": 554,
+      "local_index": 402,
+      "open_time": "2026-04-29T00:00:00Z",
+      "open_time_ms": 1777420800000,
+      "open": 76300.0,
+      "high": 77860.0,
+      "low": 74900.0,
+      "close": 75750.0,
+      "actual_close_time_ms": 1777507200000
+    },
+    {
+      "global_index": 693,
+      "local_index": 541,
+      "open_time": "2026-09-15T00:00:00Z",
+      "open_time_ms": 1789430400000,
+      "open": 78158.1,
+      "high": 78226.1,
+      "low": 74919.6,
+      "close": 75608.0,
+      "actual_close_time_ms": 1789516800000
+    },
+    {
+      "global_index": 694,
+      "local_index": 542,
+      "open_time": "2026-09-16T00:00:00Z",
+      "open_time_ms": 1789516800000,
+      "open": 75608.0,
+      "high": 76529.1,
+      "low": 75000.5,
+      "close": 76169.9,
+      "actual_close_time_ms": 1789603200000
+    }
+  ],
+  "frozen_selected_record": {
+    "price": 74900.0,
+    "bsu_index": 554,
+    "bsu_time": "2026-04-29T00:00:00+00:00",
+    "decision": "kept",
+    "reasons": [],
+    "strength_score": 10.681335900478896,
+    "confirmed_inflection": false,
+    "reaction_episodes": [
+      {
+        "index": 554,
+        "end_index": 561,
+        "best": {
+          "index": 554,
+          "known_index": 561,
+          "kind": "L",
+          "distance_atr": 3.7665440963240444,
+          "efficiency": 0.9628740029060252,
+          "quality": 3.62670739114959,
+          "stopping_context": {
+            "basis": "rejection_tail",
+            "tail_atr": 0.49298797109350484,
+            "arrival_atr": 1.3467851384426242,
+            "hold_indices": [],
+            "known_index": 554,
+            "formation_chop": []
+          },
+          "entry_gain_excluded_atr": 0.0
+        }
+      },
+      {
+        "index": 694,
+        "end_index": 699,
+        "best": {
+          "index": 694,
+          "known_index": 699,
+          "kind": "L",
+          "distance_atr": 4.841167205504436,
+          "efficiency": 0.9841919881355666,
+          "quality": 3.9367679525422665,
+          "stopping_context": {
+            "basis": "rejection_tail",
+            "tail_atr": 0.2518030340711266,
+            "arrival_atr": 0.48951338804609135,
+            "hold_indices": [],
+            "known_index": 694,
+            "formation_chop": []
+          },
+          "entry_gain_excluded_atr": 0.0
+        }
+      }
+    ]
+  },
+  "frozen_structure": {
+    "kind": "L",
+    "bsu_index": 402,
+    "bsu_time": "2026-04-29T00:00:00+00:00",
+    "contact_count": 2,
+    "precise_contact_count": 1,
+    "exact_price_contact_count": 1,
+    "exact_price_indices": [
+      402
+    ],
+    "qualified_index": 542,
+    "qualified_time": "2026-09-16T00:00:00+00:00",
+    "mirror_pair": null,
+    "chopping_runs": [],
+    "rejection_reasons": [],
+    "price_selection": {
+      "rule": "exact_majority_then_reinforced_round_origin_then_clean_limit_group",
+      "retrospective_as_of": "2026-09-22T00:00:00+00:00",
+      "alternatives": [
+        {
+          "price": 74900.0,
+          "exact_contacts": 1,
+          "first_time": "2026-04-29T00:00:00+00:00"
+        }
+      ],
+      "near_touches_have_no_exact_price_vote": true,
+      "false_breakouts_have_no_vote": true
+    }
+  },
+  "frozen_March_foreign_events": [
+    {
+      "index": 358,
+      "indices": [
+        358,
+        359
+      ],
+      "kind": "H",
+      "price": 74900.0,
+      "role": "false_breakout_two_bar",
+      "known_index": 359,
+      "known_time": "2026-03-17T00:00:00+00:00",
+      "known_at_ms": 1773792000000,
+      "context_source": "research_causally_retained_PN_subset",
+      "origin_index": 15,
+      "origin_kind": "L",
+      "origin_price": 74456.2,
+      "origin_time": "2025-04-07T00:00:00+00:00",
+      "origin_known_index": 17,
+      "origin_known_at_ms": 1744243200000,
+      "confirms_level": false,
+      "entry_context_only": true,
+      "positive_strength_contribution": false,
+      "protected_origin_price": 74456.2,
+      "protected_origin_time": "2025-04-07T00:00:00+00:00"
+    },
+    {
+      "index": 358,
+      "indices": [
+        358,
+        359
+      ],
+      "kind": "H",
+      "price": 74900.0,
+      "role": "false_breakout_two_bar",
+      "known_index": 359,
+      "known_time": "2026-03-17T00:00:00+00:00",
+      "known_at_ms": 1773792000000,
+      "context_source": "research_causally_retained_PN_subset",
+      "origin_index": 17,
+      "origin_kind": "L",
+      "origin_price": 74565.9,
+      "origin_time": "2025-04-09T00:00:00+00:00",
+      "origin_known_index": 316,
+      "origin_known_at_ms": 1770076800000,
+      "confirms_level": false,
+      "entry_context_only": true,
+      "positive_strength_contribution": false,
+      "protected_origin_price": 74565.9,
+      "protected_origin_time": "2025-04-09T00:00:00+00:00"
+    }
+  ],
+  "foreign_LP2_raw_geometry": [
+    {
+      "foreign_price": 74456.2,
+      "previous_Mar15_high": 73217.2,
+      "previous_bar_below_line": true,
+      "Mar16_open_below": true,
+      "Mar16_close_above": true,
+      "Mar17_close_return_below": true,
+      "Mar16_piercing_percent": 0.5960551303988204,
+      "role": "qualified foreign two-bar geometry, not an author rejection of own74900",
+      "available_after_return_close_UTC": "2026-03-18T00:00:00+00:00"
+    },
+    {
+      "foreign_price": 74565.9,
+      "previous_Mar15_high": 73217.2,
+      "previous_bar_below_line": true,
+      "Mar16_open_below": true,
+      "Mar16_close_above": true,
+      "Mar17_close_return_below": true,
+      "Mar16_piercing_percent": 0.448060038167597,
+      "role": "qualified foreign two-bar geometry, not an author rejection of own74900",
+      "available_after_return_close_UTC": "2026-03-18T00:00:00+00:00"
+    }
+  ],
+  "September15_geometry_only": [
+    {
+      "index": 541,
+      "kind": "L",
+      "price": 74919.6,
+      "role": "chop",
+      "known_index": 541,
+      "origin_index": 14,
+      "origin_price": 77083.5,
+      "context_source": "research_causally_retained_PN_subset"
+    }
+  ],
+  "saved_raw_anchor_modes_March16": {
+    "disabled": [],
+    "raw_large": [],
+    "ordinary_large": [],
+    "ordinary_strong": []
+  },
+  "code_scope": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate_own/engine/level_structure.py",
+      "lines": [
+        137,
+        146
+      ],
+      "meaning": "Raw exclusion matches timestamp and wick kind in merge_atr*ATR around suppressed contact price; no own/foreign origin distinction. March16High74900 has exact suppressed contact identity, so excluded."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate_own/engine/level_structure.py",
+      "lines": [
+        149,
+        195
+      ],
+      "meaning": "Existing own-line exception concerns only subsequent confirmation of preknown exact ownPN and foreignLP1; explicitly excludes LP2/chop and creates no BSU. It cannot already rescue March16 newfoundation."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate_own/engine/level_discovery.py",
+      "lines": [
+        967,
+        1017
+      ],
+      "meaning": "Final anchors and additional own-leg evidence require raw origin admissibility. The own-leg ranking witness cannot bypass this foreignLP2 veto."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate_own/engine/level_discovery.py",
+      "lines": [
+        1023,
+        1031
+      ],
+      "meaning": "Fractal/raw wick candidates are also filtered by contact_is_excluded before clustering."
+    }
+  ],
+  "primary_KB_context": [
+    {
+      "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+      "lines": [
+        455,
+        473
+      ],
+      "interpretation": "Choose the historical foundation/event, not merely the nearest right-hand bar."
+    },
+    {
+      "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+      "lines": [
+        511,
+        527
+      ],
+      "interpretation": "Keep foundation on the left and later confirmations on the right. This supports distinguishing March16 foundation from Apr29 confirmation, once own foundation is independently established."
+    },
+    {
+      "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0002.md",
+      "lines": [
+        637,
+        679
+      ],
+      "interpretation": "A meaningful inflection needs reversal context; a later failed extension wick must not replace the original level. This forbids moving March16 basis to March17High76053.9 merely because it is higher."
+    }
+  ],
+  "authority_limits": [
+    "Do not reuse older lecture statements at origin-quality479-491 claiming LP strengthens a level; later explicit author constraints override those claims.",
+    "Do not turn the saved March16 label into blanket authorization to create BSU on every foreign LP2 wick. Separate own foundation/type proof from classification relative to another price.",
+    "Do not treat current frozen classification as grounds to delete September15 author-positive.",
+    "No new universal1.5%/2% spacing threshold follows from the74900 versus73768 choice."
+  ],
+  "minimal_fix_validation_requirements": [
+    "First explain missing raw March16 inflection/context, independently of later foreignLP exclusions.",
+    "Any bounded own-origin route must preserve foreignLP2 events at their own prices, timestamps and no-strength policy.",
+    "Keep March16 exact own origin distinct from Apr29 later confirmation and September15 separate event.",
+    "Do not manufacture March17 wick as origin, and do not backdate later reversal evidence to March16.",
+    "Compare origin-aware identity/type metrics; selected74900 price alone is already kept and does not prove correction."
+  ],
+  "checks": [
+    {
+      "name": "source_L07_explicit_March16_inflection_BSU",
+      "passed": true
+    },
+    {
+      "name": "same_price_raw_March_high_April_low",
+      "passed": true
+    },
+    {
+      "name": "selected_origin_is_Apr29",
+      "passed": true
+    },
+    {
+      "name": "only_one74900_candidate_and_noMarch16_origin",
+      "passed": true
+    },
+    {
+      "name": "September15_separate_positive",
+      "passed": true
+    },
+    {
+      "name": "March16_two_foreign_PN_LP2_sources",
+      "passed": true
+    },
+    {
+      "name": "foreign_geometry_74456.2",
+      "passed": true
+    },
+    {
+      "name": "foreign_geometry_74565.9",
+      "passed": true
+    },
+    {
+      "name": "March16_absent_from_all_saved_raw_anchor_modes",
+      "passed": true
+    }
+  ],
+  "full_replay_run": false,
+  "runtime_changed": false,
+  "code_changed": false,
+  "state_changed": false,
+  "source_bindings": [
+    {
+      "path": "_knowledge_base/manual_reviews/spacing_and_rejections_20260924/review.json",
+      "sha256": "2dfd852ac819a07980be0d781985b7bfbb2fed6bab0f30eee890d7d05843aa16"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/channel_review_20260922/review.json",
+      "sha256": "579af1158a76bd040d372157d1039a8f1c437b704872e595c19ff72b53362346"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/user_corrections_20260924/review.json",
+      "sha256": "45f2ccddd0f72f9cd3e5e7d7ef7a583b9364bb879de57c93e908a5aaf659050c"
+    },
+    {
+      "path": "_knowledge_base/user_level_feedback.jsonl",
+      "sha256": "cf126cb5830f5ba14ff5d857b9414d093ab620b70a747eaecb3e1c792fc85ba7"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+      "sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/source_preferences_v11.json",
+      "sha256": "08df77cce1231f1aa837ba4daba1f0f1143bb3fa1a1b95ada840cba2940f8fbb"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/own_origin/preselection.json",
+      "sha256": "03dd23a697cb28e7a0be3e35443f57133ed7f4b02adaa2abe4e2b305af13671e"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/own_origin/snapshot.json",
+      "sha256": "a1b89172229c4c4566ff119e432a9fe0cfa03110efd2958e9200723c61f4faf9"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/anchor_ablation.json",
+      "sha256": "8188b0a7ebd1a9821d4ed41db8b8ee9c80fc6f9cfe90406d25ddfd2a70c4dd4e"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate_own/engine/level_discovery.py",
+      "sha256": "2d2a786a554495682926bd5e42c394e4cd4c889bcd64734c94a82842ee40e876"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate_own/engine/level_structure.py",
+      "sha256": "dbe306af6ff3c11c9ce4519b7d39ec2d9146880b3d8a8f356ce1f78f56e3acf8"
+    },
+    {
+      "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+      "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe"
+    },
+    {
+      "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0002.md",
+      "sha256": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c"
+    }
+  ]
+}

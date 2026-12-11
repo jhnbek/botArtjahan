@@ -1,0 +1,150 @@
+{
+  "job": {
+    "key": "LINKUSDT_2026-06-25_7.11_long",
+    "local": false,
+    "role": "autonomous_working_price_after_D1_LP",
+    "market": "LINKUSDT",
+    "level": 7.11,
+    "side": "long",
+    "permission": 1782432000000,
+    "start": 1782432000000,
+    "end": 1782540000000,
+    "daily": "training/bybit_history/bybit_linear_LINKUSDT_1d_1704067200000_1790467200000.json",
+    "daily_digest": "ec710b52f6437c31c6bba760d042cc336e634eb6619271fead475a0e8e35c8b9",
+    "hourly": "training/bybit_history/bybit_linear_LINKUSDT_1h_1780704000000_1783296000000.json",
+    "hourly_digest": "085b04e36f8a8c4eec0c754bd9b3283b5a91c391c9d97ec7aeeab40babaf8565",
+    "clock": "LINKUSDT_2026-06-25",
+    "scenario_ids": [
+      250
+    ],
+    "origin": "2026-06-05",
+    "methods": [
+      "native",
+      "qualified_combined"
+    ],
+    "day": "2026-06-25",
+    "D1_evidence": [
+      {
+        "code": "false_breakout",
+        "dates": [
+          "2026-06-25"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "minutes": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/independent_level_checks_20261204/market/bybit_linear_LINKUSDT_1m_1782431940000_1782540000000.json",
+      "sha256": "40238ea649d9ad6bdaaff8980614dd411ce8500b8373d281cc10cec024f7d815"
+    },
+    "hourly": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_LINKUSDT_1h_1780704000000_1783296000000.json",
+      "sha256": "085b04e36f8a8c4eec0c754bd9b3283b5a91c391c9d97ec7aeeab40babaf8565"
+    },
+    "daily": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_LINKUSDT_1d_1704067200000_1790467200000.json",
+      "sha256": "ec710b52f6437c31c6bba760d042cc336e634eb6619271fead475a0e8e35c8b9"
+    }
+  },
+  "checked_minute_opens": 782,
+  "public_checks": 28,
+  "prerequisite_counts": {
+    "long": 1,
+    "short": 1
+  },
+  "original_cycle_deadline_utc": "2026-06-27T06:00:00+00:00",
+  "first_signal": {
+    "market": "LINKUSDT",
+    "direction": "long",
+    "entry": 7.127,
+    "observed_at_ms": 1782478860000,
+    "utc": "2026-06-26T13:01:00+00:00",
+    "distance_pct": 0.2390998593530163,
+    "level": 7.11,
+    "permission_ms": 1782432000000,
+    "setup": "full_bar_confirmation",
+    "reason": "causal_full_bar_beyond_level",
+    "condition": {
+      "trigger_met": true,
+      "setup_confirmed": true,
+      "status": "observed_price_in_entry_zone",
+      "confirmation_known_at_ms": 1782450000000,
+      "observed_price": 7.127,
+      "observed_at_ms": 1782478860000,
+      "observation_source": "observed_price_event",
+      "entry_zone": {
+        "lower": 7.12422,
+        "upper": 7.131329999999999,
+        "min_distance_fraction": 0.002,
+        "max_distance_fraction": 0.003
+      },
+      "policy": "wait_for_level_proximity",
+      "timeout_rule_specified": false,
+      "exact_fill_assumed": false,
+      "automatic_order_execution_allowed": false
+    }
+  },
+  "first_same_side": {
+    "market": "LINKUSDT",
+    "direction": "long",
+    "entry": 7.127,
+    "observed_at_ms": 1782478860000,
+    "utc": "2026-06-26T13:01:00+00:00",
+    "distance_pct": 0.2390998593530163,
+    "level": 7.11,
+    "permission_ms": 1782432000000,
+    "setup": "full_bar_confirmation",
+    "reason": "causal_full_bar_beyond_level",
+    "condition": {
+      "trigger_met": true,
+      "setup_confirmed": true,
+      "status": "observed_price_in_entry_zone",
+      "confirmation_known_at_ms": 1782450000000,
+      "observed_price": 7.127,
+      "observed_at_ms": 1782478860000,
+      "observation_source": "observed_price_event",
+      "entry_zone": {
+        "lower": 7.12422,
+        "upper": 7.131329999999999,
+        "min_distance_fraction": 0.002,
+        "max_distance_fraction": 0.003
+      },
+      "policy": "wait_for_level_proximity",
+      "timeout_rule_specified": false,
+      "exact_fill_assumed": false,
+      "automatic_order_execution_allowed": false
+    }
+  },
+  "first_observed_prices_in_cap": [
+    {
+      "utc": "2026-06-26T02:12:00+00:00",
+      "price": 7.131,
+      "action": "wait",
+      "setup": "daily_false_breakout",
+      "reason": "no_strict_prerequisite_majority"
+    },
+    {
+      "utc": "2026-06-26T03:39:00+00:00",
+      "price": 7.119,
+      "action": "wait",
+      "setup": "wait",
+      "reason": "extended_first_breakout_just_closed"
+    },
+    {
+      "utc": "2026-06-26T03:40:00+00:00",
+      "price": 7.13,
+      "action": "wait",
+      "setup": "wait",
+      "reason": "extended_first_breakout_just_closed"
+    }
+  ],
+  "in_cap_prices_on_original_side": 17,
+  "wait_reasons": {
+    "daily_LP_waiting_for_level_proximity": 179,
+    "no_strict_prerequisite_majority": 8,
+    "extended_first_breakout_just_closed": 60,
+    "joint_model_entry_readiness": 60,
+    "causal_full_bar_beyond_level": 474
+  },
+  "stops": {}
+}

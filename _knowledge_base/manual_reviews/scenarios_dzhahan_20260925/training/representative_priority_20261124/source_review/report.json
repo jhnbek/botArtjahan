@@ -1,0 +1,290 @@
+{
+  "schema": "representative_priority_source_review_v1",
+  "scope": "Bounded source audit only; no candidate, runtime, model, source-preference or trading changes by this review.",
+  "active_candidate": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_chop_end_20261124/candidate",
+  "source_preferences": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_88560_group_20261124/source_preferences_v46.json",
+    "sha256": "54100710414fb124845dd23a6e7afa1a888dce2b2e5913e9234b9635fcbde651"
+  },
+  "observed_collision": [
+    {
+      "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_chop_end_20261124/replays/2026-01-14/selection_audit.json",
+      "json_pointer": "/6",
+      "price": 88740.0,
+      "bsu_index": 153,
+      "bsu_time": "2025-03-24T00:00:00+00:00",
+      "decision": "kept",
+      "reasons": [],
+      "representative_price": null,
+      "own_score": 4.73125112231437,
+      "score_scope": "independent_own_level_comparison",
+      "priority_profile": {
+        "exact_price_contact_count": 1,
+        "reinforced_round_origin": null,
+        "clean_limit_group": null,
+        "precise_mirror": {
+          "indices": [
+            26,
+            153
+          ],
+          "first_time": "2024-11-17T00:00:00+00:00",
+          "second_time": "2025-03-24T00:00:00+00:00",
+          "price_gap": 4.30000000000291,
+          "gap_atr": 0.0016323493683198613,
+          "known_index": 153,
+          "formation_atr": 5446.6799999999985
+        },
+        "bsu_index": 153,
+        "price": 88740.0
+      }
+    },
+    {
+      "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_chop_end_20261124/replays/2026-01-14/selection_audit.json",
+      "json_pointer": "/483",
+      "price": 88560.1,
+      "bsu_index": 162,
+      "bsu_time": "2025-04-02T00:00:00+00:00",
+      "decision": "rejected",
+      "reasons": [
+        "same_area_qualified_origin"
+      ],
+      "representative_price": 88740.0,
+      "own_score": 10.876898195374046,
+      "score_scope": "independent_own_level_comparison",
+      "priority_profile": {
+        "exact_price_contact_count": 1,
+        "reinforced_round_origin": null,
+        "clean_limit_group": null,
+        "precise_mirror": {
+          "indices": [
+            162,
+            393
+          ],
+          "first_time": "2025-04-02T00:00:00+00:00",
+          "second_time": "2025-11-19T00:00:00+00:00",
+          "price_gap": 11.5,
+          "gap_atr": 0.004225455614344504,
+          "known_index": 393,
+          "formation_atr": 2721.6
+        },
+        "bsu_index": 162,
+        "price": 88560.1
+      }
+    }
+  ],
+  "observed_collision_source_sha256": "844d6f6549ccc7453d4adeb017b5271c276543779ee271be0aa5510f231a45a3",
+  "conclusions": [
+    "This January collision is not mirror versus non-mirror: all fields before mirror chronology are equal.88740 wins because known_index153 precedes393, before own scores4.73125112231437 versus10.8769 are compared.",
+    "No inspected primary or saved author source establishes that precise mirror always outranks a stronger existing level, or that earlier confirmation must beat greater independently assessed strength.",
+    "Saved author rules already support choosing stronger nearby levels and evaluating each level independently. They justify a bounded working-selection experiment comparing own strength before mirror-confirmation chronology; they do not prove that the current numeric score is universally correct.",
+    "The proposed chronology-only trial is distinct from the rejected20261014 structural-score-before-mirror-type trial and from moving admission before merging. Preserve mirror-type/exact/round/held-group priorities, discovery ordering, eligibility and all subsequent filters; use existing score only.",
+    "Chronology still governs evidence availability. Reordering a closed-history tie-break must not change known_at, backdate group availability, transfer reactions, or consume22?23January evidence on14January.",
+    "No direct author88740-versus88560 pair was found in v46. The existing88560 acceptance and group explanation must not be asked again or converted to a permanent price veto of88740.",
+    "No new author question is required before this bounded engineering test. A genuinely new question would concern an unresolved dated comparison after the source-grounded test, with exact bars and current evidence; do not ask the author to approve an internal numeric score or repeat whether88560 is a level."
+  ],
+  "prior_experiments": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_neighbor_priority_20261014/README.md",
+      "status": "rejected",
+      "change": "structural_score_before_precise_mirror_class",
+      "result": "107432.6 still lost through other representatives;26 selected,5/9 positive and2/66 negative precise facts. Not the same as own_score_before_mirror_confirmation_date."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_stop_selection_20261014/README.md",
+      "status": "rejected",
+      "change": "absolute_own_stop_priority",
+      "result": "Lost accepted94000; improved a pair but not final selection."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/eligible_representative_20261026/README.md",
+      "status": "rejected_at_v34",
+      "change": "move_salience_admission_before_representative",
+      "result": "Returned83755.3 and then-rejected88560.1.88560 negative later superseded in v38; do not treat this historical rejection as current negative label."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_group_representative_20261029/README.md",
+      "status": "accepted_bounded",
+      "change": "eligible_independent_stopping_group_can_replace_an_inadmissible_mirror_representative",
+      "result": "Added88560.1 only at that full history. Not an all-scores-first or chronology rule."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/README.md",
+      "status": "accepted_bounded",
+      "change": "own_comparison_score_used_after_existing_early_features",
+      "result": "Preserved early priorities; specifically left ordering as not universally optimal."
+    }
+  ],
+  "new_author_question_required": false,
+  "source_checks": {
+    "all_saved_source_hash_bindings_match": true,
+    "both_compared_rows_found": true,
+    "both_have_one_exact_contact": true,
+    "both_no_round_or_clean_group": true,
+    "both_have_precise_mirror": true,
+    "88740_not_named_in_v46": true
+  },
+  "limitations": [
+    "This is a bounded review of relevant primary lecture sections, current v46 and named experiments, not complete semantic audit of all385 records.",
+    "No independent historical selection pass is claimed. Current v46 success cannot close historical J0242 or theJanuary22?23strength consumer.",
+    "Primary historical LP bonus language is context only; later saved author scopes and current own LP/chop classifications remain authoritative."
+  ],
+  "sources": [
+    {
+      "id": "A20261015_NEIGHBOR_STRONGEST_REAFFIRMED",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_97963_roles_20261015/author_neighbor_reaffirmation.json",
+      "sha256": "1003116357887b395d18decf26a081ff1da9ec4b3fc1af0301fd8bb2c6567e5c",
+      "sha256_matches_saved_binding": true,
+      "json_pointer": "/exact_user_text",
+      "quote": "насчёт того что робот вернул линию 76200.  же тебе говорил, что уровни не должны быть слишком близко друг к другу (выбираем сильнейших в таких случаях)",
+      "authority": "saved_direct_author_reply"
+    },
+    {
+      "id": "A20261120_INDEPENDENT_LEVEL_STRENGTH",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/author_independent_strength.json",
+      "sha256": "3ccce1912db147bfe363356d7a825e05984246dfb7cbcf2ad3f62a83e60c557c",
+      "sha256_matches_saved_binding": true,
+      "json_pointer": "/verbatim",
+      "quote": "касание 15 сентября не должно подавляться и-за распила, когда мы сравниваем силу уровня, мы должны сравнивать их так, будто бы другого уровня не существует",
+      "authority": "saved_direct_author_reply"
+    },
+    {
+      "id": "A20261016_JUNE16_WEAK_AUG29_STRONG_REACTION",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_reaction_priority_20261016/author_instruction.json",
+      "sha256": "17304a4eb6cecce04f1dcc03fa2f1138fb1456797789e2d5595d8c27b441183a",
+      "sha256_matches_saved_binding": true,
+      "json_pointer": "/quote",
+      "quote": "у уровня от 16 июня нету сильной реакции от уровня и это видно (разве там есть сильное начало движения? нету.)\n\nя вижу всего лишь два бара, которые совпадают с этим уромнем.\n\nа у ровня от 29 авугста мы видим сильное движение цены от этого уровня",
+      "authority": "saved_direct_author_reply"
+    },
+    {
+      "id": "A20261029_KEEP_ROBOT88560_REMOVE_AUTHOR89828",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_88560_choice_20261029/author_reply.json",
+      "sha256": "0e552c2d30f1d4fdd20124ecf0e4d59ff2d1c12eeff21d0b4ecd291febf17a31",
+      "sha256_matches_saved_binding": true,
+      "json_pointer": "/verbatim",
+      "quote": "я передумал, нужно удалить мой авторсий уровень 89 828 и оставить уровень робота 88 560",
+      "authority": "saved_direct_author_reply"
+    },
+    {
+      "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+      "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+      "line_start": 35,
+      "line_end": 53,
+      "authority": "primary_lecture",
+      "excerpt": "<a id=\"e-709eba152dd0e81bc22f6a1a3770f2382a0e016d560f13ba47da6a032576e43d\"></a>\n\n## 00:02:08.150 - 00:02:30.750\n\nМы обсуждали моменты такие, как, к примеру, зеркальный уровень\\. У него усиливающий фактор – это цена зеркала близка\\. То есть два бара, которые бьют в одну цену, один снизу, один сверху\\. То есть чем ближе цена этих двух баров, тем сильнее уровень зеркальный\\.\n\n[Открыть кадр](../../../blobs/b0/b00f7e610c1283199a13cef0a7629cc17c6673d843f5f7ae842d221b33516d6f)\n\n<a id=\"e-ac151f6a6f1df556899973cc79236043d7b08b9eee00aaf1f3c850b513b62e5c\"></a>\n\n## 00:02:31.850 - 00:02:46.310\n\nТо есть это именно то, что усиливает данный уровень, то есть это подходит к зеркальному уровню\\. Например, то, что усиливает лимитный уровень, это когда то, что мы обсуждали, чем четче бьет цена\\.\n\n<a id=\"e-4e06b87a7cd4f11a9e5119bd990949d17c43028d17240fd34145067fb0003e1a\"></a>\n\n## 00:02:46.700 - 00:03:14.960\n\nтем сильнее лимит\\. Или чем больше этих ударов, тем сильнее лимит\\. И чем меньше баров между каждым из ударов в одну точку, тем сильнее лимит\\. Но это присуще именно только этому уровню\\. Например, как паранормальный бар\\. Когда более трех АТАров, это усиливает данный уровень\\. Но есть факторы, которые усиливают абсолютно любой уровень, который мы раньше обсуждали\\.",
+      "supports": "Mirror price proximity is a strength factor of the mirror; this does not specify unconditional rank against another stronger level.",
+      "expected_sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+      "sha256_matches_saved_binding": true
+    },
+    {
+      "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+      "sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+      "line_start": 57,
+      "line_end": 87,
+      "authority": "primary_lecture",
+      "excerpt": "## 00:03:15.790 - 00:04:01.070\n\nАбсолютно любой уровень его усиливает, и напишем усиливающие факторы любого уровня\\. То есть вообще неважно, какой это уровень, его усиливает\\. Это если уровень встречался раньше\\. Такой вид уровня сам по себе есть, но если, к примеру, сейчас включу эту штуку, сам по себе такой уровень есть, это вид уровня встречался раньше\\.\n\n[Открыть кадр](../../../blobs/a2/a27a6156e0578de89f12f27f73be805249f70926b60a252da853caf1e93ba29d)\n\n<a id=\"e-66a6e242eadd428f2a2245d326bba248b0c6b2c71b52c14287f30201d942ff3f\"></a>\n\n## 00:04:01.470 - 00:04:30.470\n\nНо если, к примеру, мы видим, что подошли и\\.\\.\\. Давайте барами нарисуем, так лучше будет\\. Было сильное движение, например, и произошел излом через ложный пробой, например\\. И оказывается, например, что раньше по этой цене, например, был паранормальный бар\\. Ну, когда\\-то это был уровень паранормального бара, может, два года назад\\.\n\n[Открыть кадр](../../../blobs/a9/a920d711afbe3dff0b60362f8d30c20b397f5da4618b5ff6d8b09d8199aaf665)\n\n[Открыть кадр](../../../blobs/5e/5e0afe3a695718c1e6368d1cc20276f19ccea8728dc3f7600405c30596fe9deb)\n\n[Открыть кадр](../../../blobs/0f/0fd0e3a6bfdd283ca020308000a9391ea08508f6d61a0f7d7a6a00746e0e7ac7)\n\n<a id=\"e-6fe49bbc205fe5e134cf5226834265a10f0bbc2f954ecdd434f4142e44c7c8a6\"></a>\n\n## 00:04:31.050 - 00:05:01.550\n\nа сейчас это другой уровень, но он встречался раньше\\. То есть это усиливающий фактор любого уровня, абсолютно неважно, какой раньше был и какой сейчас, и это усиливающий фактор\\. Мы по ним быстро пройдемся, это не сложная информация, это уровень встречался раньше\\. Потом второй усиливающий фактор, это любое дополнительное касание в ту же цену уровня\\. Например, был излом тренда,\n\n[Открыть кадр](../../../blobs/a9/a9e6fb104a681a842e494689f7038bbe0265baa1a0a55e89dedc5b88011e167b)\n\n<a id=\"e-3785307b4f07b76550d6de699b1a6a0eb84375ec95217a4035317fce17f64945\"></a>\n\n## 00:05:02.640 - 00:05:31.930\n\nИли уровень паранормального бара, к примеру\\. Паранормальный бар\\. И там, например, подтвержден ложным пробоем\\. Есть ложный пробой и паранормальный бар\\. И потом появилось еще одно касание в будущем\\. Это усилило уровень\\. То есть любое дополнительное касание, абсолютно каждое дополнительное касание, которое будет после этого в эту же цену, это усиливает уровень\\.",
+      "supports": "Historical occurrence and subsequent contacts strengthen any type. Prior occurrence is evidence, not a universal earliest-confirmation comparator.",
+      "expected_sha256": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+      "sha256_matches_saved_binding": true
+    },
+    {
+      "path": "knowledge/catalog/lectures/06ca3887841f9e2265955874739ec0eb31b333e5984d93298a019b65f5fba6ce/source_unit-0001.md",
+      "sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+      "line_start": 461,
+      "line_end": 481,
+      "authority": "primary_lecture",
+      "excerpt": "<a id=\"e-83efd26f36202b22434e2ba2c54f0ed40f54855b771426539018c381799ba55a\"></a>\n\n## 00:29:50.090 - 00:30:20.120\n\nМы не берем уровень ближайший правый бар\\. Нет, нам не интересно\\. Нам нужна точка, в которой произошло историческое событие\\. А почему паранормальный бар? Не просто потому, что это в теории, что паранормальный бар – это уровень\\. Нет, что здесь произошло? Тут было накопление, и отсюда вышло вот это накопление, и полетели\\.\n\n<a id=\"e-a396d87c560ebd85771012a2ba2e41f19d8d1ca1aa2e08611e71ab8dd0f7e22b\"></a>\n\n## 00:30:21.030 - 00:30:48.780\n\nПочему именно здесь остановились? Вот это надо себе задать вопрос\\. А мы не знаем, почему именно здесь стало интересно кому\\-то останавливать движение\\. Но именно эта точка, в которой произошло это историческое событие, и не пошли ниже\\. Именно там мы остановили это сильное падение после накопления\\. То эта точка, она и есть уровень\\. Это остановка сильного падения, паранормальный бар\\. И после этого встали в накопление\\.\n\n[Открыть кадр](../../../blobs/83/8392e2d5682abe657da69d109832a3074ab845d4d2db273fc5ac793da24bd363)\n\n<a id=\"e-6dd64dd995764b55a8bfda5e471a88eb793064ec453dfa9311ae8a7b1e7657df\"></a>\n\n## 00:30:49.060 - 00:31:14.480\n\nТо есть мы всегда проводим уровень слева и смотрим на подтверждение уровню справа\\. Бывает такое, что уровень не подтверждается в текущий момент, но в какой\\-то момент, когда он уже подтверждается, мы имеем право его торговать\\. В данном случае, то этот уровень, он подтверждается, и даже вчера его подтвердили ложным пробоем\\. Ложный пробой – это тоже подтверждение уровня\\.\n\n<a id=\"e-a8709ea8f017c316de41b25390fd8901da021ea8a0ef882aeb61e47e56e17b98\"></a>",
+      "supports": "Choose the meaningful historical originating event, then later confirmation. Left-to-right construction does not establish earliest mirror known_index as a strength override.",
+      "expected_sha256": "c3ae9e7a7cbbaaeacf411727aad49bece8e08d882880176a5ba181383e9532fe",
+      "sha256_matches_saved_binding": true
+    },
+    {
+      "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0003.md",
+      "sha256": "7a327d9b54b917e895516746e5704e694074cadf4a22f66377306c78c5dda7d9",
+      "line_start": 55,
+      "line_end": 85,
+      "authority": "primary_lecture",
+      "excerpt": "## 01:27:51.230 - 01:28:16.750\n\nпробили и затем подтвердили эту же цену снизу, ударив в ту же цену, и начинается там какое\\-то движение\\. То это уже зеркальный уровень\\. При наличии два касания в одну и ту же цену, как, например, вот это касание сверху ударили, и вот это касание вот этим баром снизу ударили, то наличие два касания в одну и ту же цену – это зеркальный уровень\\. Это тоже из сильных уровней\\.\n\n[Открыть кадр](../../../blobs/ad/ad6783aff0f0828032a687ecc31caf3cb38e65fbe77b57dcddd963b435e88ef8)\n\n<a id=\"e-e9ddf2e22c44305b1876fed9550fa89fec7fa8e747838cd51ce39ade81a37996\"></a>\n\n## 01:28:17.580 - 01:28:41.620\n\nНо самый сильный – это уровень излома\\. Дальше остальные уровни\\. Не будет такого, что мы идем от сильного к слабому\\. Но самый сильный уровень – важно понимать, что это излом\\. Потом идет зеркальный, а потом остальные\\. Остальные тоже сильные\\. Мы про них поговорим, но важно понимать, что излом – это самый сильный\\.\n\n<a id=\"e-639e42f0ab23402039043cd58d58a332791b48fec2522934527a82f6a3894fca\"></a>\n\n## 01:28:43.240 - 01:28:59.180\n\nДругие уровни, например, как зеркальный, если в нем будет много касаний, наличие ложного пробоя, например, и еще дополнительное касание, то это уровень зеркальный, который станет сильнее, чем\\.\\.\\.\n\n<a id=\"e-d1a88ca18013a1bc006c3b66d5bfcc7b1fa39fe2c87d1814813fdbcb8d075253\"></a>\n\n## 01:28:59.980 - 01:29:41.720\n\nПочему? Потому что появились в нем факторы, которые усилили этот уровень в разы\\. И про силу уровня потом поговорим, что такое усилили уровень, когда поговорим про факторы, усиливающие уровень\\. Зеркальный уровень даже есть на биткоине\\. Сейчас посмотрим график\\. То есть ранее был просто бар\\. Ранее был просто бар\\. И все\\. Ранее был уровень чуть\\-чуть в другом месте\\.\n\n[Открыть кадр](../../../blobs/25/257cac1fc7f41e6f50e9262e109ad534d881179aa78ec64698a0a272573546d1)\n\n<a id=\"e-456d2529297c0582140987d6269626e9dcf363116dbb233f0ae96eceeee51bfa\"></a>\n\n## 01:29:42.860 - 01:30:04.380\n\nА это был просто хвост\\. Но появилось касание в ту же цену, с другой стороны, с обратной\\. То есть ударили в ту же цену, что и вот этот бар\\. И тем самым появился зеркальный уровень\\. Это сильный уровень\\. То внимание будет именно, и наше внимание будет именно у этой цены, когда цена\\.\\.\\.",
+      "supports": "The lecture gives a general type hierarchy but immediately allows strengthening factors to change relative strength; an earlier ordinary wick may later become a mirror. It does not require earliest mirror confirmation to win.",
+      "expected_sha256": null,
+      "sha256_matches_saved_binding": null
+    },
+    {
+      "path": "knowledge/catalog/lectures/83a8e3f4243c508cee12c083f8a7aa508c4d4938b520b97991a9b745f3cd9a37/source_unit-0001.md",
+      "sha256": "1aa1d1317d2d4dc3c3befd0bf0b5d9f99ece3af3446ade0b13ae824458335209",
+      "line_start": 683,
+      "line_end": 687,
+      "authority": "primary_lecture",
+      "excerpt": "<a id=\"e-2d2ef40839007feff045cc859ca0c58b878b5f447ae16642e7c0e8c3663be6fe\"></a>\n\n## 00:48:27.340 - 00:48:52.040\n\nЭто ожидался рост именно в этот день, вот этот бар\\. Это сделка, которая была на днях, я видео записывал насчет нее\\. Но это пробой, по сути это пробой, потому что у нас есть уровень, он зеркальный\\. Вот этот бар, этот бар, это зеркальный уровень, локальный, но и зеркальный\\. Сильный уровень, нет, не сильный, слабенький уровень, локальный уровень, вот этот посильнее\\.",
+      "supports": "Concrete primary example expressly calls a mirror weak/local and another level stronger.",
+      "expected_sha256": null,
+      "sha256_matches_saved_binding": null
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_neighbor_priority_20261014/README.md",
+      "sha256": "09d2b03fb619f57039450010e84619792e259262ceecc195552aacf92f3a6810",
+      "line_start": 11,
+      "line_end": 26,
+      "authority": "saved_research_summary",
+      "excerpt": "Исходные решения, причины отказов и победители совпали полностью. Для 138 замен\nна соседа сохранён первый решающий критерий: точное зеркало — 50; дата его\nподтверждения — 30; структурная сила — 39; возраст опоры — 17; круглая опора — 2.\n\n107 432,6 / 29 августа проигрывает 107 134,3 / 19 мая по признаку точного зеркала,\nкоторый проверяется раньше силы. Это инженерный приоритет: база описывает точность\nкак усиление зеркального уровня, но не устанавливает его абсолютного превосходства.\nУ выбранной автором линии структурная сила 12,0927 против 7,2459 у соседа.\nОднако следующий этап использует другой показатель: 6,9627 против 8,9014.\nНельзя обещать исправление, сравнив только первую пару чисел.\n\nПроверен один заранее определённый вариант: существующая структурная сила раньше\nпризнака точного зеркала, без новых весов, ценовых исключений и обучения на метках.\nОн **не принят**. 107 432,6 уступает уже 107 421,7, а тот проигрывает при финальном\nрасстоянии 107 113,8. В обеих версиях 26 выбранных опор: 5 из 9 точных сохранённых\nавтором и 2 из 66 точных отклонённых. Неизвестные опоры не считались ошибками.",
+      "supports": "Prior audit explicitly calls precise-mirror priority engineering and rejects the broader structural-score-before-mirror-type experiment.",
+      "expected_sha256": null,
+      "sha256_matches_saved_binding": null
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/README.md",
+      "sha256": "a391490a7ffd8e728cdfe00d7bcef591250fa6605721113c03d80911389e5fc0",
+      "line_start": 3,
+      "line_end": 16,
+      "authority": "saved_research_summary",
+      "excerpt": "Исправлено применение уже подтверждённого правила: сила каждой линии оценивается отдельно от соседних. При равных ранних признаках представитель области выбирается по этой оценке. Собственный подтверждённый ПН-бар включён в прежнюю непрерывную оценку размера; коэффициенты, определение ПН и условия допуска уровня не изменены.\n\n| Проверка | Результат |\n|---|---|\n| Все исходные кандидаты | 687; native геометрия и допуск сохранены |\n| Свежая дневная история | 701 закрытый D1; полный PN и catalog пересчитаны |\n| Авторские проверки v39 | Все проходят |\n| Прежние области | 15 рабочих и 16 каталожных сохранены |\n| Рабочие линии | 19 → 21 |\n| Торговая модель | Не изменена и не переобучена |\n\n111968 и117896.7 больше не вытесняются. У117896.7 оценка5.24683→6.75954; 74900=20.11759 против76053.9=8.14239. Сентябрьские касания74900 сохранены; собственные LP/распил76053.9 не отменены. Новые веса и ценовые исключения не добавлены.\n\nДве новые рабочие линии114061.7 и116123 ещё требуют содержательной проверки. Замены65770→65769.3 и67307.3→67300.1 проверены по тем же авторским группам. У67300.1 выбор основан на собственной доказанной группе, а не на самом большом балле; порядок прохода отбора не объявлен универсально оптимальным.",
+      "supports": "Independent own strength is used after early priorities; ordering was not declared universally optimal.",
+      "expected_sha256": null,
+      "sha256_matches_saved_binding": null
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/eligible_representative_20261026/README.md",
+      "sha256": "61b327dd0cfbdc574c46cf36c89b1784ff3de18ed119b9a9d046322a917554c8",
+      "line_start": 3,
+      "line_end": 18,
+      "authority": "saved_research_summary",
+      "excerpt": "Проверен перенос уже существующей проверки самостоятельного основания\nперед выбором представителя близких цен. Предикат, веса, порядок приоритетов,\nПН/ATR и исходные 687 кандидатов сохранены. Это проверка порядка выполнения,\nа не новое авторское правило.\n\nПолный расчёт 701 закрытого D1 дал 22 рабочих уровня вместо 20: вернулись\n83 755,3 / минимум 1 декабря 2025 и 88 560,1 / максимум 2 апреля 2025.\nОба ранее отвергнуты автором; актуальная v34 обнаружила обе ошибки.\nНи один прежний рабочий уровень не исчез, все баллы остались прежними.\nВариант **отклонён** и не активирован.\n\nВыяснено: собственные основания этих двух линий уже проходят текущую\nпроверку качества, а раньше их скрывали другие, также негодные представители.\nПоэтому одна перестановка проверок не завершает исправление. Для 67 307,9\nсуществующий допуск действительно не подтверждён, а 67 307,3 имеет своё\nзеркальное подтверждение. Но общий перенос одновременно выявляет старые",
+      "supports": "Admission-before-merge experiment rejected under v34; later v38 supersedes its88560 negative, but other returned weak line remains a regression concern.",
+      "expected_sha256": null,
+      "sha256_matches_saved_binding": null
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_stop_selection_20261014/README.md",
+      "sha256": "526fc709f2adbe033d3ecfb44a7375414ae119aee4aae9865e70e4d91d08f566",
+      "line_start": 3,
+      "line_end": 8,
+      "authority": "saved_research_summary",
+      "excerpt": "Проверена одна заранее заданная инженерная гипотеза: опоры с наблюдаемым\n`own_stop_feature.status=observed` идут первой группой при выборе представителя\nобласти и затем при окончательном расстоянии между линиями. Внутри обеих групп\nполностью сохранены прежние сравнения. Такой абсолютный приоритет **не задан\nавтором** и проверялся только в изолированной абляции. В рабочую версию он\nне перенесён.",
+      "supports": "Absolute own-stop priority was explicitly an engineering experiment.",
+      "expected_sha256": null,
+      "sha256_matches_saved_binding": null
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_stop_selection_20261014/README.md",
+      "sha256": "526fc709f2adbe033d3ecfb44a7375414ae119aee4aae9865e70e4d91d08f566",
+      "line_start": 45,
+      "line_end": 48,
+      "authority": "saved_research_summary",
+      "excerpt": "Одновременно потерян правильный94000 / High22апреля2025: его вытесняет94070,7 /\nLow1мая2025. Отвергнутый95700,1 /3мая2025 (J237) исчезает, но86753 /29декабря2025\n(J185) остаётся.58042,6 /25июня,81787 /5мая,123742,2 /13августа и125849,7 /\n5октября сохраняются. Это основание не принимать гипотезу.",
+      "supports": "Absolute own-stop trial lost accepted94000 and was rejected.",
+      "expected_sha256": null,
+      "sha256_matches_saved_binding": null
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_chop_end_20261124/candidate/engine/level_structure.py",
+      "sha256": "91ca8cf19345c0c329461dc7287bb6a1171566a17f7cb762727f704d1ef4cea9",
+      "line_start": 730,
+      "line_end": 744,
+      "authority": "active_research_code",
+      "excerpt": "\n    Discovery callers keep the original structural score. Working comparison\n    supplies independent own-level strength only for the existing score\n    tie-break; exact support, round/group and mirror priorities stay intact.\n    \"\"\"\n    score = profile['strength_score'] if comparison_strength is None else comparison_strength\n    if not isfinite(score):\n        raise ValueError('profile comparison strength must be finite')\n    mirror=profile.get('precise_mirror')\n    group=profile.get('clean_limit_group')\n    return (-profile['exact_price_contact_count'],not bool(profile.get('reinforced_round_origin')),not bool(group),\n            -len(group['indices']) if group else 0,\n            group['indices'][0] if group else float('inf'),not bool(mirror),\n            mirror['known_index'] if mirror else float('inf'),\n            -score,profile['bsu_index'],profile['price'])",
+      "supports": "Active structural comparator puts precise-mirror known_index before comparison_strength.",
+      "expected_sha256": null,
+      "sha256_matches_saved_binding": null
+    }
+  ]
+}

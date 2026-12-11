@@ -1,0 +1,113 @@
+{
+  "status": "case38_H1_LONG_context_filters_opposite_entries_verified",
+  "updated_utc": "2026-10-09T05:05:46.601198+00:00",
+  "report": "h1_direction38_resume_20261009/README.md",
+  "author_source": "h1_direction38_resume_20261009/author_instruction.json",
+  "retest_variant_source": "h1_direction38_resume_20261009/author_retest_variant.json",
+  "primary_KB": "h1_direction38_resume_20261009/case38_KB_context.json",
+  "reviewed_context_scope": "h1_direction38_resume_20261009/source_scope.json",
+  "review_inputs": "h1_direction38_resume_20261009/hourly_direction_review_inputs.json",
+  "D1_counts_unchanged": {
+    "long": 2,
+    "short": 2
+  },
+  "H1_confirmed_direction": "long",
+  "H1_named_prerequisites": [
+    "Прилипание к уровню после закрытия дневки",
+    "Отсутствие хорошей реакции на часовой ложный пробой",
+    "Ближний ретест через ложный пробой"
+  ],
+  "retest_via_LP_stronger_than_plain": true,
+  "retest_counted_once": true,
+  "numeric_weight_invented": false,
+  "H1_known_at_ms": 1752130800000,
+  "H1_time_derived_from_closed_bars": true,
+  "raw_SHORT_observations_suppressed": 187,
+  "SHORT_signal_episodes_removed": 1,
+  "first_LONG": {
+    "utc": "2025-07-10T07:09:00+00:00",
+    "price": 2810.88,
+    "action": "long"
+  },
+  "no_entry_created_from_WAIT": true,
+  "minute_opens": 1800,
+  "minute_public_calls": 1840,
+  "minute_report": "h1_direction38_resume_20261009/minute_report.json",
+  "boundary_report": "h1_direction38_resume_20261009/boundary_report.json",
+  "boundary_scores": {
+    "previous": {
+      "states": 2433,
+      "positive_states": 393,
+      "correct": 34,
+      "opposite": 0,
+      "unknown_not_scored": 1920,
+      "wait_targets": 120,
+      "signals_on_wait": 2
+    },
+    "current": {
+      "states": 2433,
+      "positive_states": 393,
+      "correct": 34,
+      "opposite": 0,
+      "unknown_not_scored": 1920,
+      "wait_targets": 120,
+      "signals_on_wait": 1
+    }
+  },
+  "other403_cases_unchanged": true,
+  "full_tests": 1313,
+  "full_tests_report": "h1_direction38_resume_20261009/full_tests_verification.json",
+  "model_and_labels_unchanged": true,
+  "model_sha256": "00f70deddf7b287e7993919d8bed2732e9972f0c9597f230f47d74fc8db4597c",
+  "automatic_qualitative_detector": false,
+  "automatic_context_invalidation_detector": false,
+  "source_reviewed_context_lifecycle_within_original_30h": true,
+  "pending_author_questions": [],
+  "remaining": [
+    {
+      "id": "case346_prebreakout_D1_close_family",
+      "status": "source_review_complete_implementation_pending",
+      "scenario_ids": [
+        346
+      ],
+      "task": "Evaluate the originally annotated immediate D1-close SHORT before level breakout; do not apply LP/195 distance rules outside their scope.",
+      "source": "entry_family_resume_20261009/next_case346_source_review.json"
+    },
+    {
+      "id": "other_learned_wait_contexts",
+      "status": "remaining_source_and_M1_review",
+      "task": "Continue remaining source-verified scenario cases; do not call every missed H1 grid point a missed trade.",
+      "report": "scenario_entry_resume_20261009/learned_wait_candidates.json"
+    },
+    {
+      "id": "automatic_entry_family_transfer",
+      "status": "remaining",
+      "scenario_ids": [
+        74,
+        380
+      ],
+      "task": "Generalize family selection from source context; current reviewed execution is not autonomous family recognition."
+    },
+    {
+      "id": "automatic_D1_context_transfer",
+      "status": "remaining_source_bound_context",
+      "scenario_ids": [
+        38,
+        145,
+        215,
+        262,
+        264,
+        273,
+        307
+      ],
+      "task": "Validate general accumulation, rounding, approach and reaction recognition without inventing votes."
+    },
+    {
+      "id": "automatic_H1_context_transfer",
+      "status": "remaining_source_reviewed_context",
+      "task": "Generalize qualitative adhesion, LP reaction and nearby-retest-through-LP recognition and genuine context changes; do not infer numeric reaction thresholds or strength weights from this reviewed example.",
+      "source": "h1_direction38_resume_20261009/source_scope.json"
+    }
+  ],
+  "profitability_evaluated": false
+}

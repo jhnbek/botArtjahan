@@ -1,0 +1,117 @@
+{
+  "job": {
+    "key": "case_64",
+    "market": "BTCUSDT",
+    "level": 106706.83903097564,
+    "permission": 1747785600000,
+    "start": 1747807200000,
+    "end": 1747893600000,
+    "side": "long",
+    "daily": "training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+    "hourly": "training/bybit_history/bybit_linear_BTCUSDT_1h_1746489600000_1748908800000.json",
+    "local": false,
+    "daily_digest": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f",
+    "hourly_digest": "bd6c2830beab2b9747e56f037c9f0d55bc38f9451bed24c307450e97e6e3c745"
+  },
+  "sources": {
+    "minutes": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/independent_level_checks_20261204/market/bybit_linear_BTCUSDT_1m_1747807140000_1747893600000.json",
+      "sha256": "59ffde5a8e43d65a1ff8ead6b715d9be070a14a378cfb83944afa6f2e8c62607"
+    },
+    "hourly": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1h_1746489600000_1748908800000.json",
+      "sha256": "bd6c2830beab2b9747e56f037c9f0d55bc38f9451bed24c307450e97e6e3c745"
+    },
+    "daily": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BTCUSDT_1d_1704067200000_1790467200000.json",
+      "sha256": "485b286280381ebfd2bfc86b06a45017be999c8c320e0aef0311249afb17617f"
+    }
+  },
+  "checked_minute_opens": 84,
+  "public_checks": 4,
+  "prerequisite_counts": {
+    "long": 1,
+    "short": 0
+  },
+  "original_cycle_deadline_utc": "2025-05-22T06:00:00+00:00",
+  "first_signal": {
+    "market": "BTCUSDT",
+    "direction": "long",
+    "entry": 106969.1,
+    "observed_at_ms": 1747812180000,
+    "utc": "2025-05-21T07:23:00+00:00",
+    "distance_pct": 0.24577709489476943,
+    "level": 106706.83903097564,
+    "permission_ms": 1747785600000,
+    "setup": "failed_D1_rejection_then_near_close_beyond_level",
+    "reason": "failed_D1_rejection_then_near_close_beyond_level",
+    "condition": {
+      "trigger_met": true,
+      "setup_confirmed": true,
+      "status": "observed_price_in_entry_zone",
+      "confirmation_known_at_ms": 1747807200000,
+      "observed_price": 106969.1,
+      "observed_at_ms": 1747812180000,
+      "observation_source": "observed_price_event",
+      "entry_zone": {
+        "lower": 106920.25270903758,
+        "upper": 107026.95954806855,
+        "min_distance_fraction": 0.002,
+        "max_distance_fraction": 0.003
+      },
+      "policy": "wait_for_level_proximity",
+      "timeout_rule_specified": false,
+      "exact_fill_assumed": false,
+      "automatic_order_execution_allowed": false,
+      "trigger": "observed_return_after_full_H1"
+    }
+  },
+  "first_same_side": {
+    "market": "BTCUSDT",
+    "direction": "long",
+    "entry": 106969.1,
+    "observed_at_ms": 1747812180000,
+    "utc": "2025-05-21T07:23:00+00:00",
+    "distance_pct": 0.24577709489476943,
+    "level": 106706.83903097564,
+    "permission_ms": 1747785600000,
+    "setup": "failed_D1_rejection_then_near_close_beyond_level",
+    "reason": "failed_D1_rejection_then_near_close_beyond_level",
+    "condition": {
+      "trigger_met": true,
+      "setup_confirmed": true,
+      "status": "observed_price_in_entry_zone",
+      "confirmation_known_at_ms": 1747807200000,
+      "observed_price": 106969.1,
+      "observed_at_ms": 1747812180000,
+      "observation_source": "observed_price_event",
+      "entry_zone": {
+        "lower": 106920.25270903758,
+        "upper": 107026.95954806855,
+        "min_distance_fraction": 0.002,
+        "max_distance_fraction": 0.003
+      },
+      "policy": "wait_for_level_proximity",
+      "timeout_rule_specified": false,
+      "exact_fill_assumed": false,
+      "automatic_order_execution_allowed": false,
+      "trigger": "observed_return_after_full_H1"
+    }
+  },
+  "first_observed_prices_in_cap": [
+    {
+      "utc": "2025-05-21T07:23:00+00:00",
+      "price": 106969.1,
+      "action": "long",
+      "setup": "failed_D1_rejection_then_near_close_beyond_level",
+      "reason": "failed_D1_rejection_then_near_close_beyond_level"
+    }
+  ],
+  "in_cap_prices_on_original_side": 1,
+  "wait_reasons": {
+    "breakout_entry_too_far_from_level": 60,
+    "await_full_D1_after_daily_chop": 16,
+    "causal_full_bar_beyond_level": 7
+  },
+  "stops": {}
+}

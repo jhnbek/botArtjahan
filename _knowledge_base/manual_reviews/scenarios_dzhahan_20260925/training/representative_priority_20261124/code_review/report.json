@@ -1,0 +1,143 @@
+{
+  "schema": "independent_representative_priority_code_review_v1",
+  "verdict": "no_blocking_defect_found",
+  "reviewed_file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/level_structure.py",
+  "reviewed_sha256": "a959e01ae1070c7ffbf4d6e7e19883658669427350cb70f4c36f47d14b829903",
+  "baseline_file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_chop_end_20261124/candidate/engine/level_structure.py",
+  "baseline_sha256": "91ca8cf19345c0c329461dc7287bb6a1171566a17f7cb762727f704d1ef4cea9",
+  "changed_python_files": [
+    "engine/level_structure.py"
+  ],
+  "only_target_function_ast_changed": true,
+  "findings": [],
+  "review_evidence": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/level_structure.py",
+      "lines": [
+        737,
+        751
+      ],
+      "finding": "Default comparison_strength=None returns the legacy10-element priority tuple exactly. Explicit finite score swaps only positions6/7, own score before mirror known_index; earlier six fields and final BSU/price ties are retained."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/level_discovery.py",
+      "lines": [
+        1108,
+        1113
+      ],
+      "finding": "Discovery consensus calls min(..., key=profile_priority) without override, so the new working branch is not taken."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/level_selection.py",
+      "lines": [
+        564,
+        574,
+        645,
+        652,
+        653
+      ],
+      "finding": "Only working-selection invocation supplies comparison_strength. Its profiles are calculated independently from the passed closed history; native admission reasons and weak-channel rejection are checked before sorting eligible."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/independent_strength.py",
+      "lines": [
+        72,
+        76,
+        95,
+        139,
+        140
+      ],
+      "finding": "Own-profile producer validates contiguous bars closed by as_of_ms, builds geometry from those bars, and records current own score and cutoff; comparator neither reads bars nor changes clocks."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/level_structure.py",
+      "lines": [
+        598,
+        616
+      ],
+      "finding": "Precise mirror known_index is generated from the max known_index of its two ordinary contacts. Reordering does not alter this proof or its selection."
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/level_selection.py",
+      "lines": [
+        654,
+        698
+      ],
+      "finding": "Same-area matching, bounded origin replacements, rejection recording and following spacing filters are untouched."
+    }
+  ],
+  "existing_tests": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/priority_checks.json",
+    "sha256": "191de5db041dd78b735331b17d18d1b0599ba8bd245f00f52cb82c4aae4901fb",
+    "passed": 11,
+    "all_checks_passed": true,
+    "bound_source_hashes_match": {
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/check_priority.py": true,
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/level_structure.py": true,
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_chop_end_20261124/replays/2026-01-14/selection_audit.json": true,
+      "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_chop_end_20261124/replays/current/selection_audit.json": true
+    },
+    "rerun_by_reviewer": false
+  },
+  "closed_profile_checks": [
+    {
+      "date": "2026-01-14",
+      "closed_count": 449,
+      "rows": 563,
+      "mirror_count": 347,
+      "mirror_index_availability_violations": [],
+      "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_chop_end_20261124/replays/2026-01-14/selection_audit.json",
+      "source_sha256": "844d6f6549ccc7453d4adeb017b5271c276543779ee271be0aa5510f231a45a3"
+    },
+    {
+      "date": "current",
+      "closed_count": 701,
+      "rows": 690,
+      "mirror_count": 350,
+      "mirror_index_availability_violations": [],
+      "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_chop_end_20261124/replays/current/selection_audit.json",
+      "source_sha256": "231763675e2df08ca0bff0f4699f30d8ad33c29751a3989056f68477ef6cfe58"
+    }
+  ],
+  "limitations": [
+    "Helper has no as_of parameter and relies on existing producer/caller contract. This change is not a new availability validator; replay inputs must remain verified closed-history profiles.",
+    "The11 helper checks establish tuple ordering, not full population selection or historical author compliance. Ongoing full/current andJanuary replays remain necessary to assess changed representatives and downstream spacing.",
+    "Exact-price contact, reinforced-round, clean-limit-group and mirror-type priorities still precede strength. The implementation does not establish universal score-first selection.",
+    "level_selection.py:646 still says early-mirror priorities are preserved; the inherited comment now overstates chronology preservation in working comparison. Nonblocking documentation nit; code and reviewed function docstring are explicit. Do not modify bound producers while current replays run."
+  ],
+  "mutations": "Only code_review/report.json, code_review/check_guard_cache.py and code_review/guard_cache_report.json written; candidate, producers, prior tests and existing results untouched.",
+  "PN_guard_cache_review": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/code_review/guard_cache_report.json",
+    "sha256": "da9f30d6803dfd12d8e0450d1f62443c3c0813c1c238bb246668716244734edc",
+    "all_checks_passed": true,
+    "call_counts": {
+      "profile_priority_default": 0,
+      "profile_priority_comparison_override": 0,
+      "working_selection": 0,
+      "full_discovery": 0
+    },
+    "representative_frames": [
+      {
+        "closed_count": 180,
+        "seconds": 0.7000647997483611,
+        "fresh_params_sha256": "e9859c682e61e73e9f62dea90b2e44afb9afc23a49e8680801ed3f03ed3c6192",
+        "cached_params_sha256": "e9859c682e61e73e9f62dea90b2e44afb9afc23a49e8680801ed3f03ed3c6192",
+        "events": 72,
+        "constraints": 63,
+        "retained_PN": 11
+      },
+      {
+        "closed_count": 394,
+        "seconds": 6.293144000694156,
+        "fresh_params_sha256": "90a213e55da9022534b70791ab2a2911459c825d0d3f5dfe59cb5e54d7ed9459",
+        "cached_params_sha256": "90a213e55da9022534b70791ab2a2911459c825d0d3f5dfe59cb5e54d7ed9459",
+        "events": 286,
+        "constraints": 204,
+        "retained_PN": 25
+      }
+    ],
+    "static_call_path": "LateContactAttribution.guarded_prefix -> build_historical_PN_context / pending_reversal_origins / prior_origin_false_breakouts / closed_guard / structure_params; no working-selection invocation. All candidate occurrences of comparison_strength consist of the helper definition and the eligible working-selection call.",
+    "reuse_recommended_for_this_change": true,
+    "scope": "Two freshly reproduced guard frames plus inspected unchanged producer path; not full136-frame rerun and not selection reuse."
+  }
+}

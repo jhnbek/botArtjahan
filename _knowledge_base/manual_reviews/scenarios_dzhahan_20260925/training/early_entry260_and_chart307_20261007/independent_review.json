@@ -1,0 +1,60 @@
+{
+  "status": "independent_review_passed",
+  "blocking_findings": [],
+  "runtime_module_sha256": "a7663bc26fbfb0d92d135cfb6a614619f35f12982ebeff2b2ac3685c0b781f51",
+  "code_sha256": {
+    "knowledge_bot/scenario_full_h1_zone_tie.py": "a7663bc26fbfb0d92d135cfb6a614619f35f12982ebeff2b2ac3685c0b781f51",
+    "knowledge_bot/scenario_daily_tie_confirmation.py": "016a19ee46d8a6e8f3d12d981885a186caefcd42f73f6b2159daa456e5e36e68",
+    "knowledge_bot/scenario_prerequisite_majority.py": "bb3dc6331220fdeae3c0874deac396f30a986ecd7dfa3a9570580b2d31b95d61",
+    "knowledge_bot/scenario_confirmation_zone_policy.py": "2677dbc72e12de95839b7af8943e33672f181707acf53eb2aebf584a3ae0b032",
+    "knowledge_bot/scenario_reviewed_reverse_lp_atr.py": "faf780f2af56ca499932a9aa5edbecb0749a48e417d70711658c0cb51d1e0689"
+  },
+  "script_sha256": "29febfb7bfad77cf75dbd7a27626d7ac744ef1e6a580ad25bf0780c9c7eb02ee",
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/case260_diagnostic.json": "bf520e0b7267d9929a944fa049485877215e86ad3db091b526ad6ee47fd0ab7e"
+  },
+  "public_causality_checks": {
+    "input_mutation_absent": true,
+    "closed_feed_prefix_exact_parity": true,
+    "poisoned_current_and_future_OHLC_exact_parity": true,
+    "positive_tie_only_restoration": true,
+    "unchanged_votes_cycle_expiry_and_model_direction": true,
+    "synthetic_zone_probes": [
+      {
+        "distance_fraction": 0.0019,
+        "action": "wait",
+        "synthetic_not_fill": true
+      },
+      {
+        "distance_fraction": 0.0025,
+        "action": "long",
+        "synthetic_not_fill": true
+      },
+      {
+        "distance_fraction": 0.0031,
+        "action": "wait",
+        "synthetic_not_fill": true
+      },
+      {
+        "distance_fraction": -0.0025,
+        "action": "wait",
+        "synthetic_not_fill": true
+      }
+    ]
+  },
+  "inspected_contracts": [
+    "The adapter restores only the already executable full_bar_confirmation family whose sole current veto is a positive D1 tie.",
+    "It checks an exact-time base and quote, the original 30-hour D1 lifetime, recomputed equal nonzero known D1 votes, and unchanged direction.",
+    "Fresh H1 confirmation must close at the current cutoff and have its entire range strictly beyond the supplied level band.",
+    "The observed signed quote must lie in the original selected 0.2-0.3 percent zone; candle extremes never substitute for observation.",
+    "Other WAIT gates, unrelated or executing families, consumed cycles and explicit prior entry restrictions remain in the inherited public chain.",
+    "No case ID, date, price constant, new learned threshold, model refit or opposite-family direction substitution appears in runtime.",
+    "The existing 307 short remains unresolved author supervision; preserving its output does not endorse that trade."
+  ],
+  "limitations": [
+    "Full-H1 evidence is deliberately required to be fresh at the current closed-hour cutoff; later confirmation reuse is not added.",
+    "The corpus H1 boundary replay is not a tick replay; the 260 actual M1 window begins at 05:00 UTC.",
+    "This is still a research runtime and a partial prerequisite registry, not automatic order authorization."
+  ],
+  "automatic_orders_allowed": false
+}

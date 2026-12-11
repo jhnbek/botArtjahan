@@ -1,0 +1,217 @@
+{
+  "schema": "independent_minimum_clock_review_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "114710.0_current_score_unchanged": true,
+    "114710.0_current_episode_qualities_unchanged": true,
+    "prefix278_clock_correct": true,
+    "prefix329_clock_correct": true,
+    "prefix330_clock_correct": true,
+    "116123.0_current_score_unchanged": true,
+    "116123.0_current_episode_qualities_unchanged": true,
+    "conditional_episode_end2_known5": true,
+    "H_L_symmetric_qualities_and_clocks": true,
+    "default_threshold_no_late_group_dependency": true,
+    "physical_end_preserves_separate_later_episode": true,
+    "composition_uses_later_existing_delay": true,
+    "composition_uses_later_minimum_proof": true,
+    "malformed_or_future_group_0_uses_default": true,
+    "malformed_or_future_group_1_uses_default": true,
+    "malformed_or_future_group_2_uses_default": true,
+    "malformed_or_future_group_3_uses_default": true,
+    "malformed_or_future_group_4_uses_default": true,
+    "malformed_or_future_group_5_uses_default": true,
+    "malformed_or_future_group_6_uses_default": true,
+    "proof_after_asof_unavailable": true,
+    "earliest_independently_enabling_native_proof_used": true,
+    "candidate_sources_unchanged_during_review": true,
+    "existing_independent_limit_clock_source_unchanged": true
+  },
+  "diagnostics": {
+    "114710.0": [
+      {
+        "index": 276,
+        "end_index": 278,
+        "best": {
+          "index": 276,
+          "known_index": 330,
+          "kind": "L",
+          "distance_atr": 1.5481680716370907,
+          "efficiency": 1.0,
+          "quality": 1.5481680716370907,
+          "reaction_end_index": 278,
+          "reaction_end_time": "2025-07-27T00:00:00+00:00",
+          "known_time": "2025-09-17T00:00:00+00:00",
+          "known_at_ms": 1758153600000,
+          "minimum_evidence": {
+            "basis": "clean_limit_group",
+            "known_index": 330,
+            "indices": [
+              276,
+              325,
+              329,
+              330
+            ],
+            "kind": "L"
+          },
+          "stopping_context": {
+            "basis": "rejection_tail",
+            "tail_atr": 0.9532915668973679,
+            "arrival_atr": 0.562731656115724,
+            "hold_indices": [],
+            "known_index": 276,
+            "formation_chop": []
+          },
+          "entry_gain_excluded_atr": 0.0
+        }
+      }
+    ],
+    "114710_prefix278": [],
+    "114710_prefix329": [],
+    "114710_prefix330": [
+      {
+        "index": 276,
+        "end_index": 278,
+        "best": {
+          "index": 276,
+          "known_index": 330,
+          "kind": "L",
+          "distance_atr": 1.5481680716370907,
+          "efficiency": 1.0,
+          "quality": 1.5481680716370907,
+          "reaction_end_index": 278,
+          "reaction_end_time": "2025-07-27T00:00:00+00:00",
+          "known_time": "2025-09-17T00:00:00+00:00",
+          "known_at_ms": 1758153600000,
+          "minimum_evidence": {
+            "basis": "clean_limit_group",
+            "known_index": 330,
+            "indices": [
+              276,
+              325,
+              329,
+              330
+            ],
+            "kind": "L"
+          },
+          "stopping_context": {
+            "basis": "rejection_tail",
+            "tail_atr": 0.9532915668973679,
+            "arrival_atr": 0.562731656115724,
+            "hold_indices": [],
+            "known_index": 276,
+            "formation_chop": []
+          },
+          "entry_gain_excluded_atr": 0.0
+        }
+      }
+    ],
+    "116123.0": [
+      {
+        "index": 356,
+        "end_index": 360,
+        "best": {
+          "index": 356,
+          "known_index": 360,
+          "kind": "H",
+          "distance_atr": 2.4964695769632197,
+          "efficiency": 1.0,
+          "quality": 2.4964695769632197,
+          "stopping_context": {
+            "basis": "rejection_tail",
+            "tail_atr": 0.21333476596877068,
+            "arrival_atr": 0.5566811976832235,
+            "hold_indices": [],
+            "known_index": 356,
+            "formation_chop": []
+          },
+          "entry_gain_excluded_atr": 0.0
+        }
+      },
+      {
+        "index": 371,
+        "end_index": 378,
+        "best": {
+          "index": 371,
+          "known_index": 378,
+          "kind": "H",
+          "distance_atr": 4.112214715471753,
+          "efficiency": 0.7668493107753058,
+          "quality": 3.0673972431012233,
+          "stopping_context": {
+            "basis": "rejection_tail",
+            "tail_atr": 0.5599811771032901,
+            "arrival_atr": 0.6929178851131066,
+            "hold_indices": [],
+            "known_index": 371,
+            "formation_chop": []
+          },
+          "entry_gain_excluded_atr": 0.0
+        }
+      }
+    ]
+  },
+  "scope": "Read-only candidate review with real114710 prefixes and synthetic consumer contracts. No PN/full selector replay.",
+  "recommendation": "Bounded clock correction passes these controls. It preserves scores and physical episodes while delaying conditional evidence. Full population/public verification remains root scope.",
+  "required_corrections": [],
+  "limitations": [
+    "reaction_minimum is an adapter over trusted native clean_limit_group/reinforced_round_origin producers, not a public independent group-certification API. It checks index/side shape but does not reprove contact geometry or external timestamps. Do not pass arbitrary foreign/group payloads as admitted evidence.",
+    "The existing delayed-limit clock was not regenerated through PN discovery. Composition is tested at the consumer boundary using two controlled valid-clock returns; the underlying helper source is byte unchanged.",
+    "This corrects availability provenance. It does not resolve116123 versus114710 comparative reaction quality or authorize an entry."
+  ],
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/author_scale.py": "d7b18cf5c2adb8da2820421d2ed143da380c9e6c5df5fd8aeaf077d3f33b64e7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/pn.py": "52e66552496b6828e111b6cd7fa8440d034ac348b1b7ee83bfe44c1e2284e827",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/snapshot.py": "d738405aff3188f3e25fbca05fe2387b233156b5b917bd76045501a64e6b9a10",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/__init__.py": "76af2cc49c8bf854010174baa627bc0c2a343d410aee368110a01dae09545cfc",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/breakout_attribution.py": "b7e0b7571255ad90b4f6471b311b1501c16ecaf12e83367463cc773c953331c0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/breakout_chain.py": "b78a13cf9be554a09ef10ac73eefa4fe36593a2754711d31f8cb0ef1cc634f38",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/breakout_path.py": "abd5d5c3185f324152f47664a4d77b9251bc891d19261112b6ee8a73643c9a5d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/channel_origin_role.py": "3bc73ca0c7b11b03395027893f59422e54bf3ccec79a799b0e765febdcd78414",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/channel_reaction_evidence.py": "4f6bd66d9bebeafd0f18b7a0bea6be81e41ad778ac39dac097733e541bc2dea2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/continuation_context.py": "473c3c37b76ddb259563f654c0d1bd74e8d69bed6e892dddd131a2e2a3d6ec60",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/current_leg_context.py": "f9c88ba4e883deea65b508c27f3f99ea5042113a2c39fab3f6ca8be2b1d590d5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/delayed_limit_group.py": "f994387bbb8f222430e9e7951414091ebbb3a678b4da40d967381725be10f0b2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/detector_prototype.py": "188429ee109559fc4f1fde13bfcdac2e94190317875f39d190b69da24eb56c1a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/enclosed_local_selection.py": "d9737721cc299c9c1932a85cfca59855d0d3d247519993f1689f1e5c3fa375f8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/formation_catalog.py": "5e4ae0b49c071e4215f0459ab2ee193b68aab601b1c1ec7eba517722131f5296",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/fresh_retest_context.py": "bf15bc61260d823a56658679031b471b86f9ec4ce7e4b285e877968aaea4b1b4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/held_boundary_priority.py": "4d6f8a369f5917a34d633d177410f60d3b9bbb7c76256c0b6eb18b3d210e4987",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/held_PN_limit_group.py": "b72ee80030ba4b4d2f661eaa8ff16dcce2f5a03d8c0d0815b14eb8e3098cfd61",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/held_salience_clock.py": "923a7e82c21bee7439cc999608ebb9f2b884a35b37e2bb86fc01c3c808a49e94",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/historical_foreign_contact_context.py": "0d2813002e490d4597f4e02d9764cebefc4ea43e095952d4e63cc1eb3decb26b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/historical_mirror_observation.py": "c7cc5e0d863ccbbbbd0b651d90f7d87e6737f6b01c7e28ca9f892cda66b2f4e3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/historical_mirror_relation.py": "3d3f2751da931b7bc919ad72f3e7e62caf0ec57031a95f70194544dc90a6ddb4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/historical_PN_context.py": "4d903f7d2bba88b88cb707aaef3cf4ddbc0cfa96ad7b0e0a3d84d5cfaf8e9aa9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/historical_PN_lineage.py": "fc208337dd4a897ecfe8b9fc237232b45b9906104ba3fa669a92d429c7af7fc7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/independent_limit_clock.py": "ce0f543d80dc6b45f28898d78e55fd05c07ccb92c4574bf99f30f472a30bc2f5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/independent_limit_foundation.py": "4ab8571a00e0c879d8b5db2dfa27d504d2ace417e70d0938ead0da57c2bc3bd5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/independent_mirror_certificate.py": "f43218df49ed976efde3500f6dd04ebcc4f286a2483669637eeff8cf18590a26",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/independent_strength.py": "f102ad3e82e4ed7a4ce4ae662d11cddb068aa99eea016a5e18b0ca19f5345f6e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/level_discovery.py": "45d8b05e4893204835d207366f3bd386b456bff24f85d7047e463e49477a210b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/level_evidence_strength.py": "8426b56dbc3ec7717d5de422a0b0509d733ea6cc78a65856a09ab7f78c29ae34",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/level_history.py": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/level_origin_context.py": "d82be3fb58d3a5963b1e18b843413af27f60c18cb098278c5685a755fea70b2f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/level_selection.py": "d267bb3833d8ffd59119c46995ee5d71fcd654f4c805ede21591c7ba1e269979",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/level_structure.py": "83a247b27e1e87e7fb24b528408a0a156d56ef327f598332cb001a891f119329",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/limit_group_admission.py": "bbd7ba2c3c25be2010acd4b25b3fc86bd27dad1d65f4555399f4517888d692b4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/local_chop_selection.py": "9a76f6c96f54ab5ad248005e33d628423a160395b41d121191b739d2e96e45a7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/mirror_confirmation_evidence.py": "eca59d312adbb4c7e05e4fb619b2ad0811ce4026c8a1c07b4ab6dd524f6b892a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/mirror_group_admission.py": "3631fa0be6dece51ace6f4225705101a0c6cb320bb010e040818d3b479606f9a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/neighbor_spacing.py": "0f92fbe3cf005a3c920ba4eff21b585f22453ff6131338a1829fff278341a42f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/origin_salience.py": "dd78dca0ee95e9a026591185c747b38fa0118b1fe7033a7d37c77046f160c48a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/own_group_representative.py": "6ee8dad659c1d3f50e6732326e4f200443ada6cf320263c709ac94bfbe81b334",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/reaction_credit_context.py": "c534e5a1ac68f3943a442fb637b01368ff1b3533c2dc858311d513d21f306a09",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/reaction_minimum_clock.py": "fff10bfd362e34959d6f63209860309de5a346df5629fc9a60a4fdb573e0ac5c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/reaction_termination.py": "555f7455c12a219ce6dc388a346d31f39ba3dd3151b7386adf241b045403dee6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/scn002_strict_kb_backtest.py": "baa6736b1d37d3bb94751e22c2f8bb9895f72f9449dddde9d9a5851b88d9a3c6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/candidate/engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/clock_review/verify.py": "03ab26572b895f02928aac2e9539217596cbfd88d1c1124a18f7a776d564a612",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/selector_input.json": "a19d26ddcfd8dadbdd858e7d6de2d86698c328afe2a5d5d877f3aa52253f205d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/public_result/snapshot.json": "903941ef261af9793b26d87a928b69d7df7e4f493767f1a0885db89b938b1ebb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_strength_selection_20261120/public_result/preselection.json": "f96805cbc34764ec04afff0aae111da458676891169a2d8056e91b089ad589d7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/episode_review/evidence.json": "0a36960b6d205dc00d588270cf636a29e93f3b614f1d3587aed2c6f612d2c116",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/own_reaction_quality_20261120/episode_review/report.json": "6c69a928fbf01c06de8cc4c2a5aefc2d68494013dec5fa2a0bd28e8618e073c3"
+  }
+}

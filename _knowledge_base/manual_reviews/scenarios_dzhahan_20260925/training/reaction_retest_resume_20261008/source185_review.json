@@ -1,0 +1,453 @@
+{
+  "schema": "source_bound_185_no_reaction_timing_review_v1",
+  "scenario_id": 185,
+  "scope": "Read-only source and closed-history review; no runtime, model, active review mapping, label or state change.",
+  "original_captions": [
+    {
+      "source_kind": "original_author_image_manually_read",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1D_185.jpg",
+      "caption_transcription": "15 марта 2026 doge\n1) поджатие снизу\n2) закрытие возле уровня\n3) если завтра будет отсутствие реакции на лп, то берем в лонг",
+      "scope_note": "Conditional next-day LONG; the caption does not specify a first-H1/repeated-close recognition rule or03:00 arming time. Listed original prerequisites are historical caption evidence, not an instruction to restore superseded near-close votes on LP.",
+      "sha256": "ce03818669f4ea999934af37472c260a05d67a556115d77112bfa441a9648afe"
+    },
+    {
+      "source_kind": "original_author_image_manually_read",
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_185.jpg",
+      "caption_transcription": "1) нету отката после сильного роста\n2) накопление возле уровня\nтвх: как будет пройден 1 атр на часовике",
+      "marker_transcription": "закрытие дневки",
+      "scope_note": "The arrow marks daily close, not a direct timestamped entry. Qualitative accumulation is contextual evidence; no adhesion work or new accumulation detector is authorized by this review.",
+      "sha256": "4f2c74ae23a450015340e7cc31b6a3086ea2801239a5306c2b4c41fcae03d9b0"
+    }
+  ],
+  "findings": [
+    {
+      "id": "185_F01",
+      "status": "confirmed_attribution_gap",
+      "finding": "03:00 is an assistant-selected reviewed-prefix boundary, not an explicit author requirement to wait three H1 bars.",
+      "evidence": "build_review_inputs.py:43 fixes ((185,3),(307,6));49 computes known=permission+hours*HOUR;50-52 includes that closed prefix;66-68 calls it reviewed context excluding entry H1. The source author instruction states one H1 ATR after long breakout and gives no exact known_at.",
+      "safe_interpretation": "Retain historical review provenance. Do not convert03:00 into a universal three-bar no-reaction rule or imply author confirmation of the exact time."
+    },
+    {
+      "id": "185_F02",
+      "status": "confirmed_distinction",
+      "finding": "The first H1 closes above the line and its upper mapped bound at01:00.02:00 closes below;03:00 closes above again. None of the first three H1 is entirely above the line.",
+      "safe_interpretation": "A close above, a full H1 above, a no-reaction premise, cancellation of the prior LP side and observed one-H1-ATR execution are distinct conditions. Their equivalence is not established by the original caption."
+    },
+    {
+      "id": "185_F03",
+      "status": "primary_KB_supports_context_not_exact_arming",
+      "finding": "The primary lecture describes absence of expected reverse movement, shallow pullback and nearby retest; another example mentions failure to update lows plus return/close above. It does not uniquely choose01:00 or03:00 for this example.",
+      "safe_interpretation": "Do not introduce a universal preserved-D1-low test, two-close test, three-bar minimum, arbitrary ATR reaction coefficient or automatic nearby-retest anchor.30% in the lecture is relative to a specified initial movement, not30%ATR or0.3% level distance."
+    },
+    {
+      "id": "185_F04",
+      "status": "causal_trigger_preserved",
+      "finding": "The original and later explicit author correction independently require one H1 ATR after a LONG breakout. Before03:00, hourly highs do not reach the corresponding level-plus-prior-closed-H1-ATR thresholds.",
+      "safe_interpretation": "Earlier recognition of no reaction would not itself authorize an entry at01:00.03:00 H1 ATR belongs to the closed02:00-03:00 bar; the03:00-04:00 high must not be used before its observation/close. Actual historical M1 execution and its price are a separate replay result."
+    }
+  ],
+  "pending_author_question_assessment": {
+    "question_already_sent_by_parent": true,
+    "additional_question_needed": false,
+    "answer_received_by_this_review": false,
+    "question_scope_summary_not_verbatim": "For185/307, is no-reaction context armed after the first H1 close back above the level, even though the next H1 closes below, or is repeat confirmation/another condition needed before waiting for one H1 ATR?",
+    "assessment": "The pending question addresses a genuine missing recognition/arming criterion; it does not repeat the already established ATR execution rule. Existing instructions do not select between these first-close/repeated-close interpretations. No condition should be changed merely to reproduce the former entry time."
+  },
+  "recommended_next_action": "Keep the confirmed one-H1-ATR rule, original30h D1 lifetime and current source-bound review while recording causal close/retest observations. Apply the pending author's recognition/invalidation answer before replacing manual no-reaction arming. This report supplies no new trading threshold.",
+  "runtime_models_state_modified": false,
+  "old_source_audits_modified": false,
+  "automatic_no_reaction_detector_claimed": false,
+  "automatic_order_execution_allowed": false,
+  "created_at_utc": "2026-10-08T08:53:51.754658+00:00",
+  "closed_market_observations": {
+    "market_symbol": "DOGEUSDT",
+    "market_category": "linear",
+    "level": 0.09791392365024373,
+    "level_bounds": [
+      0.09789621408852171,
+      0.09793163641565024
+    ],
+    "signal_D1": {
+      "open_time_ms": 1773532800000,
+      "close_time_ms": 1773619200000,
+      "open": 0.09598,
+      "high": 0.09808,
+      "low": 0.09436,
+      "close": 0.09735
+    },
+    "signal_D1_known_at_utc": "2026-03-16T00:00:00+00:00",
+    "prior_closed_D1_bars": [
+      {
+        "open_time_ms": 1773273600000,
+        "close_time_ms": 1773360000000,
+        "open": 0.09282,
+        "high": 0.09582,
+        "low": 0.09173,
+        "close": 0.09469
+      },
+      {
+        "open_time_ms": 1773360000000,
+        "close_time_ms": 1773446400000,
+        "open": 0.09469,
+        "high": 0.10196,
+        "low": 0.0945,
+        "close": 0.0959
+      },
+      {
+        "open_time_ms": 1773446400000,
+        "close_time_ms": 1773532800000,
+        "open": 0.0959,
+        "high": 0.09638,
+        "low": 0.09393,
+        "close": 0.09598
+      },
+      {
+        "open_time_ms": 1773532800000,
+        "close_time_ms": 1773619200000,
+        "open": 0.09598,
+        "high": 0.09808,
+        "low": 0.09436,
+        "close": 0.09735
+      }
+    ],
+    "closed_H1_00_to_04": [
+      {
+        "open_time_ms": 1773619200000,
+        "close_time_ms": 1773622800000,
+        "open": 0.09735,
+        "high": 0.09818,
+        "low": 0.0972,
+        "close": 0.09794,
+        "interval_utc": [
+          "2026-03-16T00:00:00+00:00",
+          "2026-03-16T01:00:00+00:00"
+        ],
+        "known_at_ms": 1773622800000,
+        "close_above_level": true,
+        "close_above_upper_level_bound": true,
+        "whole_bar_above_level": false,
+        "D1_low_not_updated": true,
+        "closed_H1_ATR_available_at_open": 0.0013099999999999974,
+        "observed_high_would_reach_open_ATR_threshold": false,
+        "closed_H1_ATR_at_close": 0.001124,
+        "one_ATR_threshold_for_next_hour": 0.09903792365024373,
+        "ATR_method": "author_pine_5_150_50_last_closed_bar_v1",
+        "high_not_available_until_close_without_intrabar_source": true
+      },
+      {
+        "open_time_ms": 1773622800000,
+        "close_time_ms": 1773626400000,
+        "open": 0.09794,
+        "high": 0.09814,
+        "low": 0.09726,
+        "close": 0.09759,
+        "interval_utc": [
+          "2026-03-16T01:00:00+00:00",
+          "2026-03-16T02:00:00+00:00"
+        ],
+        "known_at_ms": 1773626400000,
+        "close_above_level": false,
+        "close_above_upper_level_bound": false,
+        "whole_bar_above_level": false,
+        "D1_low_not_updated": true,
+        "closed_H1_ATR_available_at_open": 0.001124,
+        "observed_high_would_reach_open_ATR_threshold": false,
+        "closed_H1_ATR_at_close": 0.0011880000000000029,
+        "one_ATR_threshold_for_next_hour": 0.09910192365024374,
+        "ATR_method": "author_pine_5_150_50_last_closed_bar_v1",
+        "high_not_available_until_close_without_intrabar_source": true
+      },
+      {
+        "open_time_ms": 1773626400000,
+        "close_time_ms": 1773630000000,
+        "open": 0.09759,
+        "high": 0.09845,
+        "low": 0.09701,
+        "close": 0.09809,
+        "interval_utc": [
+          "2026-03-16T02:00:00+00:00",
+          "2026-03-16T03:00:00+00:00"
+        ],
+        "known_at_ms": 1773630000000,
+        "close_above_level": true,
+        "close_above_upper_level_bound": true,
+        "whole_bar_above_level": false,
+        "D1_low_not_updated": true,
+        "closed_H1_ATR_available_at_open": 0.0011880000000000029,
+        "observed_high_would_reach_open_ATR_threshold": false,
+        "closed_H1_ATR_at_close": 0.0011780000000000041,
+        "one_ATR_threshold_for_next_hour": 0.09909192365024373,
+        "ATR_method": "author_pine_5_150_50_last_closed_bar_v1",
+        "high_not_available_until_close_without_intrabar_source": true
+      },
+      {
+        "open_time_ms": 1773630000000,
+        "close_time_ms": 1773633600000,
+        "open": 0.09809,
+        "high": 0.10141,
+        "low": 0.09779,
+        "close": 0.09998,
+        "interval_utc": [
+          "2026-03-16T03:00:00+00:00",
+          "2026-03-16T04:00:00+00:00"
+        ],
+        "known_at_ms": 1773633600000,
+        "close_above_level": true,
+        "close_above_upper_level_bound": true,
+        "whole_bar_above_level": false,
+        "D1_low_not_updated": true,
+        "closed_H1_ATR_available_at_open": 0.0011780000000000041,
+        "observed_high_would_reach_open_ATR_threshold": true,
+        "closed_H1_ATR_at_close": 0.0012560000000000043,
+        "one_ATR_threshold_for_next_hour": 0.09916992365024374,
+        "ATR_method": "author_pine_5_150_50_last_closed_bar_v1",
+        "high_not_available_until_close_without_intrabar_source": true
+      }
+    ],
+    "post_D1_min_low_through03": 0.09701,
+    "D1_low": 0.09436,
+    "prices_unrounded_for_comparisons": true,
+    "history_bars_not_looked_ahead_for_ATR": true
+  },
+  "existing_review_binding": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/review_inputs.json",
+    "source_ref": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/source_review_185.json",
+    "source_sha256": "04b89bffe6bcb56a94b8f11a1519ceda1ce17e649f5380806a1639ee82ba35b9",
+    "daily_known_at_ms": 1773619200000,
+    "known_at_ms": 1773630000000,
+    "known_at_utc": "2026-03-16T03:00:00+00:00",
+    "reviewed_H1_count": 3,
+    "no_false_breakout_reaction_confirmed": true,
+    "entry_trigger": "observed_one_H1_ATR",
+    "qualitative_supervision_from_author": true,
+    "exact_known_time_explicitly_author_confirmed": false,
+    "market_OHLC_binding_verified": true
+  },
+  "prepared_anchor": {
+    "decision_time_ms": 1773630000000,
+    "entry_resolution": "pre_hour_proxy_not_exact_intrabar_entry",
+    "authored_entry_time_window_ms": [
+      1773630000000,
+      1773633600000
+    ],
+    "entry_label_source": "author_condition_derived_one_H1_ATR_from_level",
+    "author_exact_execution_hour_verified": false,
+    "annotated_daily_event_open_time_ms": 1773532800000,
+    "source_daily_anchor": "author_corrected_post_daily_close_entry",
+    "reference_entry_price": 0.09809,
+    "note": "These are saved project alignment fields; the old correction_evidence ATR method label is historical and is not used for current ATR calculations. The original image arrow is the daily-close marker."
+  },
+  "author_evidence": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_h1_atr_corrections_20260928.json",
+      "source_kind": "saved_explicit_author_message",
+      "sha256": "2817a3315287995e7fa70f2ececf7e0a08680728546405e579e5fc3ae5040513",
+      "excerpts": [
+        {
+          "lines": [
+            3,
+            7
+          ],
+          "text": "  \"source\": \"Explicit current author message\",\n  \"atr_timeframe\": \"1H\",\n  \"atr_data_source\": \"exchange H1 OHLC\",\n  \"atr_method_source\": \"local knowledge database as explicitly directed by author\",\n  \"author_general_text\": \"есть 1АТР на дневке, есть 1АТР на часовике. В данном случае на часовиках нужно счиитать средний АТР от часовых баров. Как считать АТР - эта информация есть в базе данных. У тебя есть информация по размерам барам из биржи, считай оттуда\","
+        },
+        {
+          "lines": [
+            31,
+            36
+          ],
+          "text": "    {\n      \"scenario_id\": 185,\n      \"direction\": \"long\",\n      \"condition\": \"one H1 ATR above working level after long breakout\",\n      \"author_text\": \"твх после того как будет пройден 1атр(часовика) после пробития уровня в лонг\"\n    },"
+        }
+      ]
+    }
+  ],
+  "primary_KB_context": [
+    {
+      "path": "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0001.md",
+      "source_kind": "primary_lecture_transcript",
+      "sha256": "cd885fa7cc73ea54a1db9308c133f543dbcbc16da59dfa6c1ff8ebec6ad9fd6e",
+      "excerpts": [
+        {
+          "lines": [
+            383,
+            407
+          ],
+          "text": "## 00:21:59.850 - 00:22:34.880\n\nотсутствие реакции на ложный пробой и насколько эта предпосылка важна\\. Теперь представим, что есть уровень и идет движение к уровню\\. Давайте вот так сделаем, пусть будет покрасивее то, что может привести к продолжению\\. И представим такую ситуацию, здесь происходит ложный пробой\\. Все ожидали тут, например, продолжение пробой и случился ложный пробой\\. То что должно здесь произойти?\n\n[Открыть кадр](../../../blobs/84/8458ec80d6d69aed1fe7cb40a6bbfbc1694c0337a09902a021e871792bbd5f0b)\n\n[Открыть кадр](../../../blobs/9f/9f44a9f1c438cdecc1f2d1feaa5f58809e5b7fbf76f1f1b9bac48774c63bf732)\n\n[Открыть кадр](../../../blobs/25/258758441b47451a97e13a63893a34fa7567e48f6c0efff68008dc43513cb53c)\n\n[Открыть кадр](../../../blobs/d2/d2529895e1cbdaa10b98e2e46e4fc190216a7dc5b891d53d1f9b17ca21dcc62f)\n\n[Открыть кадр](../../../blobs/5c/5c198293c8d55700e06215eef365a5aef254b47e783a9cb0e37d20f2bd5b8e01)\n\n<a id=\"e-12cb70219cc1b0ef671cfb257631da4490c635b8ea6f64c05c1b86fd1ca429ac\"></a>\n\n## 00:22:35.820 - 00:23:04.570\n\nдолжно произойти сильное движение в обратную сторону\\. Это реакция\\. За счет того, что люди начинают закрывать свои лонги, видя, что движение не смогло продолжиться и закрепиться выше уровня\\. А представим такую ситуацию\\. Сделали ложный пробой, но на место того, чтобы произошло вот такое движение после ложного пробоя, он начинает здесь крутиться возле уровня и идти на ближний ретест\\.\n\n<a id=\"e-22918188001ee9612ec97662ea6624a991cb553f8072dde63f83db3399836068\"></a>\n\n## 00:23:05.650 - 00:23:32.020\n\nто это отсутствие реакции на ложный пробой\\. И сейчас рассмотрим, насколько глубоко или неглубоко может считаться, есть реакция или нет реакции\\. Теперь рассмотрим здесь этот момент\\. Почему это ведет к пробою? Ну, во\\-первых, давайте рассмотрим ситуацию вот так\\. Мы понимаем, что здесь люди, которые покупали, они будут выходить\\."
+        },
+        {
+          "lines": [
+            563,
+            585
+          ],
+          "text": "## 00:31:37.160 - 00:32:06.110\n\nвсе равно идет разворот, идет в сторону уровня\\. То есть это как раз нет реакции на ложный пробой\\. Это скриншот я сделал сегодня, то есть это свежий график, вы можете сегодня тоже наблюдать, завтра, послезавтра\\. То есть это сегодняшний день, он тусует возле уровня уже несколько часов\\. И поэтому этот график интересный, надо смотреть уже локально, что там будет на часовике, потому что есть другие предпосылки, которые нам подскажут, заходить или нет\\.\n\n[Открыть кадр](../../../blobs/f6/f6d86ebcde25c7f998f4209fdb4d6e08209e875289a2656f4179319a227cd65b)\n\n[Открыть кадр](../../../blobs/af/af56aee97ca004024f6533a592553171707299a734b8898e7c581a246b995067)\n\n<a id=\"e-7081be06949ab22f4ed0a1d7951379017162deecbff9bf97a49540f4b93daff6\"></a>\n\n## 00:32:06.470 - 00:32:38.620\n\nМы их рассмотрим потом\\. Это отсутствие реакции на ложный пробой, это то, что ведет к пробою уровня или к продолжению\\. И теперь рассмотрим это как в комплексе, как это может смотреться\\. И сильная предпосылка или сильная картинка для пробоя, это, например, есть уровень, ложный пробой, неглубокий откат, возврат на ближний ретест\\.\n\n[Открыть кадр](../../../blobs/49/49d2d9a47edf245cee337042c307dc330bc1d96e585e8a898f9c17c38cd93e72)\n\n[Открыть кадр](../../../blobs/a8/a81728488fb238d355aa769635188ee4da2bebaf0a76db0723db6aaefd1732b0)\n\n<a id=\"e-498e41ad8b32c72891e2e7b6654034db6b8bcb5957fb151746ac71fdb03661a7\"></a>\n\n## 00:32:39.220 - 00:33:11.140\n\nто это большая вероятность пробоя\\. То есть это ближний ретест вместе с отсутствием реакции на ложный пробой\\. То есть был ложный пробой, и начинается какой\\-то отскок неглубокий и возвращается на ближний ретест\\. Это уже два в одном\\. Ближний ретест, отсутствие реакции на ложный пробой, это то, что ведет к пробою\\. И пойдем дальше по остальным предпосылкам, какую возьмем\\."
+        },
+        {
+          "lines": [
+            601,
+            625
+          ],
+          "text": "## 00:33:46.640 - 00:34:20.520\n\nЭто считается глубокий откат или неглубокий\\. Теперь рассмотрим такую ситуацию\\. Как понять глубокий или неглубокий откат? Предположим, у нас есть уровень и идет какое\\-то движение\\. Если даже это движение просто такое прямое и происходит ложный пробой, то как понять откат? Это считается глубокий, это и есть реакция на ложный пробой\\. Если возвращается, как понять?\n\n<a id=\"e-6138fcc6ca9f5650121ca9b64b2fa76d387a5f12e4a16ff27971a2a1d41195f5\"></a>\n\n## 00:34:20.910 - 00:34:48.640\n\nЭто все\\-таки пошла реакция и просто вернулись обратно спустя какое\\-то время, когда люди уже продали\\. Это понять можно в данной картинке\\. То есть картинки могут быть разные, сейчас рассмотрим несколько\\. То это глубокий откат\\. Почему? Потому что это движение в 100%, а тут продали половину этого движения\\. То логика та же, что и в ближнем ретесте\\.\n\n[Открыть кадр](../../../blobs/02/0215b163389e51d14770eb0041a67ba5c3311f036ea7d4124f5fbd5600bf2502)\n\n<a id=\"e-1dbfe502a342a497977638f61d25d43eff7b9fde22df26efd4209afa94f49293\"></a>\n\n## 00:34:49.980 - 00:35:13.060\n\nнеглубокий откат это то есть в пределах 30 процентов например мы берем вот это движение за сто процентов как и в ближнем ретесте и 30 процентов это где\\-то вот здесь то есть если после ложного пробоя где\\-то здесь начнет разворачиваться найти на ближний ретест это уже отсутствие реакция на ложный пробой это один из вариантов\n\n[Открыть кадр](../../../blobs/82/821afb0979ed40ca0389051de9fc6deb9587a47181b1ffffa3f833fe02c52d7e)\n\n<a id=\"e-87a0fa56eb7dd7672953b542f131622fad91dc864d73ea3d9c2c93f85956ccb2\"></a>\n\n## 00:35:13.520 - 00:35:47.340\n\nА также, как понять силу картинки, возможно, не взять сразу на следующий день, но силу картинки, вот как в суше\\. В суше там есть откат, и он, возможно, больше, чем 30%\\. Но когда есть, например, давайте вот просто движение, движение и какая\\-то коррекция, потом пробили, пошли дальше, постояли\\. Рынок не может идти постоянно в одну сторону\\."
+        }
+      ]
+    },
+    {
+      "path": "knowledge/catalog/lectures/20dee445cff73c0b6e9820009610618d3d45d6cab70e1e16a40916275c37d52c/transcript_segment-0003.md",
+      "source_kind": "primary_lecture_transcript",
+      "sha256": "4c2b47be71851e6df6517a5566c4aae3781263491a7e132d0140e9d57da977cb",
+      "excerpts": [
+        {
+          "lines": [
+            693,
+            701
+          ],
+          "text": "## 02:21:57.780 - 02:22:25.400\n\nНесколько пунктов\\. Это накопление, это есть, вот оно\\. Потом второй момент, это нет реакции на ложный пробой\\. Вот ложный пробой был\\. А почему был ложный пробой? Это не значит, что надо было торговать этот ложный пробой\\. Хотя и можно было торговать ложный пробой\\.\n\n<a id=\"e-9ddec3bb688174f234f60860318a81303d47cb2b003173aeaf4123ed1a4fa1dc\"></a>\n\n## 02:22:27.180 - 02:23:00.150\n\nВсе, что открытие далеко от уровня, это уже из предпосылок к ложному пробою\\. Вот закрытие прошлого дня далеко от уровня, полетели к уровню, получили ложный пробой\\. Но реакции не было\\. Не обновили ЛАИ после ложного пробоя, идет на ближний ретест\\. То это к пробою\\. Теперь нет реакции на ложный пробой\\. Также ближний тест\\. И также закрылись еще выше уровня\\. То это к продолжению\\."
+        }
+      ]
+    },
+    {
+      "path": "knowledge/catalog/lectures/68b149bb85ef14d2adb891a9a12f82cce9f08c543d98c6abc5d2586d8beec3f4/transcript_segment-0001.md",
+      "source_kind": "primary_lecture_transcript",
+      "sha256": "6c007be9a773e3f6c7225b7e8cb5a1111010980a076b1f6105047ee2764d3916",
+      "excerpts": [
+        {
+          "lines": [
+            151,
+            163
+          ],
+          "text": "## 00:10:04.850 - 00:10:32.630\n\nА мы видим, что, например, на часовом таймфрейме был резкий подход\\. Это то, что ведет к развороту\\. И потом начинает, например, затухать волатильность\\. И в течение 5 бар, от 10 баров до 10 баров возвращается обратно к уровню\\. То мы уже понимаем, что, скорее всего, в ближайший час будет пробой\\. Потому что вернулись в течение 10 баров до 10 баров\\.\n\n[Открыть кадр](../../../blobs/e4/e4b49f144294f46d5899a08aaf431524a7652a31e7d7cc22e937daf614abed42)\n\n[Открыть кадр](../../../blobs/6e/6ed7f86763f38d2c45c0e701314fb9d6d1ff97f293e91ed9c2e0ed81e5e7c3c8)\n\n<a id=\"e-79a8c871103add66e7a2bd8da0c95fd0bf7957c1404c8b0dbe8b697a8ea948b4\"></a>\n\n## 00:10:34.300 - 00:11:00.180\n\nОдин бар, второй бар, третий бар, четвертый, пятый, шестой\\. Шесть баров, и на седьмой можно ожидать пробой\\. И уже на седьмом баре, когда\\.\\.\\. То есть мы не знаем, это на третьем баре будет, на втором сразу же, или на девятом баре, мы не знаем\\. Мы знаем, что если вернулись в течение десяти баров к уровню, то это уже ведет к пробою\\. Это из предпосылок к пробою\\."
+        },
+        {
+          "lines": [
+            211,
+            227
+          ],
+          "text": "## 00:13:38.690 - 00:14:08.350\n\nА что именно входит в ближний ретест, условия ближнего ретеста, это не просто возврат в течение 10 баров, это еще после того, как были до этого\\. То есть первый раз дошли до определенной отметки и сделали паузу, и начали отлипать наверх\\. То возврат к этой же цене, но с условием, что откат был\\.\\.\\.\n\n[Открыть кадр](../../../blobs/7c/7cda10ca36fce7aaeb5a03ab614910bb1f5b813b69cc2a4bfaef0c2754105411)\n\n<a id=\"e-4971bb2ae6fc7fe0f0090b173747e6bc0c100d7d002a72a48a05d92ae3491318\"></a>\n\n## 00:14:08.750 - 00:14:38.940\n\nне глубже, чем 30% от первоначального движения, то есть вот возьмем, что откатились вот до этой отметки\\. То есть было такое движение вниз, и начали отскакивать обратно наверх, и возвращается в течение менее чем 10 баров, вернулись обратно туда же, где были\\. То что мы берем? Мы берем вот это движение, которое было сверху вниз за значение 100%\\.\n\n<a id=\"e-0d24b14dfb6388411470973eed6a20d14d98edb091d19ca201fa74fa62525a7e\"></a>\n\n## 00:14:42.700 - 00:15:18.160\n\nЭто движение 100%\\. То есть, к примеру, началось падение с отметки, например, пусть будет 11 долларов\\. Это цена, откуда началось вот это падение\\. Это цена 11 долларов\\. Хорошо\\. Пришли сюда, и это цена 10 долларов\\. То есть прошли от верха до низа 1 доллар\\. То этот 1 доллар, он берется за движение в 100%\\."
+        }
+      ]
+    }
+  ],
+  "implementation_provenance": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/build_review_inputs.py",
+      "source_kind": "historical_assistant_review_builder",
+      "sha256": "b9cf098025532ca63cc34f2e7d4329783bd80792a1ffba359a10ce33a78583f9",
+      "excerpts": [
+        {
+          "lines": [
+            1,
+            5
+          ],
+          "text": "\"\"\"Bind already reviewed reverse-LP examples to their exact closed market bars.\n\nThe source images and old direct author instruction supply qualitative labels.\nThis is supervised research input, not an automatic no-reaction detector. No\nparameter is fitted to test307; the family and ATR rule are supported by train185."
+        },
+        {
+          "lines": [
+            43,
+            52
+          ],
+          "text": "    for sid, hours in ((185, 3), (307, 6)):\n        case = cases[sid]\n        assert author[sid]['direction'] == 'long'\n        daily = load_case_history(COLLECTION, case, 'daily')\n        hourly = load_case_history(COLLECTION, case, 'hourly')\n        permission = case['signal_d1_open_time_ms'] + DAY\n        known = permission + hours * HOUR\n        bars = [b for b in hourly if permission <= b['open_time_ms'] < known]\n        assert len(bars) == hours\n        assert all(b['close_time_ms'] <= known for b in bars)"
+        },
+        {
+          "lines": [
+            60,
+            83
+          ],
+          "text": "        record = dict(scenario_id=sid, split=case['split'],\n            provenance='existing author images and direct saved ATR correction; manually inspected',\n            direct_author_text=author[sid]['author_text'],\n            interpretation=(\n                'D1 caption explicitly permits LONG if tomorrow has no LP reaction. H1 caption: no pullback after strong rise, accumulation near level, one H1 ATR entry.' if sid == 185 else\n                'H1 caption: no reaction to LP, nearby retest through LP, LONG after one H1 ATR.'),\n            reviewed_context_known_at_ms=known,\n            reviewed_context_excludes_entry_H1=True,\n            closed_prefix_only=True, automatic_detector_claimed=False,\n            training_basis_scenario_id=185,\n            test_used_for_parameter_fitting=False,\n            test_is_author_reviewed_not_blind=True,\n            source_sha256=local_sources)\n        record_path = OUT / f'source_review_{sid}.json'\n        write(record_path, record)\n        records.append(record)\n        inputs[str(sid)] = dict(schema='author_reviewed_reverse_LP_ATR_v1',\n            explicit_author_supervision=True, source_ref=record_path.relative_to(ROOT).as_posix(),\n            source_sha256=sha(record_path), market_symbol=case['market_symbol'],\n            market_category=case['market_category'], level=case['level'], level_bounds=bounds,\n            direction='long', signal_daily_bar={k: signal[k] for k in FIELDS},\n            daily_known_at_ms=permission, known_at_ms=known,\n            hourly_bars=[{k: b[k] for k in FIELDS} for b in bars],\n            no_false_breakout_reaction_confirmed=True, entry_trigger='observed_one_H1_ATR')"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+      "source_kind": "current_research_runtime",
+      "sha256": "9fac06f2bfe874c4b2070f308abc0e12536d20d2126bb278faa01c496b93ba29",
+      "excerpts": [
+        {
+          "lines": [
+            73,
+            104
+          ],
+          "text": "    permission = signal_daily_open + DAY\n    known = review.get(\"known_at_ms\")\n    if (type(review.get(\"daily_known_at_ms\")) is not int\n            or review[\"daily_known_at_ms\"] != permission\n            or type(known) is not int or known % HOUR\n            or not permission + HOUR <= known < permission + SCENARIO_LIFETIME_MS):\n        raise ValueError(\"reverse_LP_review_invalid_known_time\")\n    d = closed_prefix(daily, permission, DAY)\n    if _bar(d[-1], signal_daily_open, DAY) != _bar(\n            review.get(\"signal_daily_bar\"), signal_daily_open, DAY):\n        raise ValueError(\"reverse_LP_review_signal_D1_mismatch\")\n    rows = review.get(\"hourly_bars\")\n    if not isinstance(rows, list) or len(rows) != (known - permission) // HOUR:\n        raise ValueError(\"reverse_LP_review_requires_complete_post_D1_H1_sequence\")\n    context = dict(direction=side, known_at_ms=known, daily_known_at_ms=permission,\n        source_ref=review[\"source_ref\"], source_sha256=review[\"source_sha256\"],\n        source_bytes_verification_required_by_caller=True,\n        explicit_author_supervision=True, automatic_no_reaction_detector=False,\n        reviewed_H1_count=len(rows), hourly_bars_verified=False)\n    # A future review neither inspects future OHLC nor changes a base action.\n    if cutoff < known:\n        return context, d\n    h = closed_prefix(hourly, cutoff, HOUR, limit=len(hourly))\n    by_open = {b[\"open_time_ms\"]: b for b in h}\n    checked = []\n    for index, expected in enumerate(rows):\n        opening = permission + index * HOUR\n        declared = _bar(expected, opening, HOUR)\n        if _bar(by_open.get(opening), opening, HOUR) != declared:\n            raise ValueError(\"reverse_LP_review_closed_H1_OHLC_mismatch\")\n        checked.append(declared)\n    return {**context, \"hourly_bars_verified\": True, \"hourly_bars\": checked}, d"
+        },
+        {
+          "lines": [
+            155,
+            177
+          ],
+          "text": "    if reverse_lp_atr_review is None:\n        return dict(base)\n    context, d = _review_context(reverse_lp_atr_review, daily, hourly, level, bounds,\n        cutoff, signal_daily_open, market_symbol, market_category)\n    result = apply_setup_expiry(base, setup_known_at_ms=permission, observed_at_ms=at)\n    rule = dict(rule_version=RULE_VERSION, applies=False, execution_signal=False,\n        review=context, original_D1_known_at_ms=permission, observed_at_ms=at,\n        direction=context[\"direction\"], previous_setup_cycle=base.get(\"setup_cycle\"),\n        previous_predicted_direction=base.get(\"predicted_direction\"),\n        general_reverse_LP_selector_implemented=False, exact_fill_assumed=False,\n        automatic_order_execution_allowed=False)\n\n    def unchanged(status, **details):\n        return {**result, \"reviewed_reverse_lp_atr\": {**rule, \"status\": status, **details}}\n\n    if not result[\"setup_expiry\"][\"active\"]:\n        return unchanged(\"original_D1_scenario_not_active\")\n    if result.get(\"execution_signal\"):\n        return unchanged(\"existing_execution_family_preserved\")\n    if result.get(\"duplicate_signal_suppressed\"):\n        return unchanged(\"already_consumed_signal_preserved\")\n    if cutoff < context[\"known_at_ms\"]:\n        return unchanged(\"reviewed_H1_evidence_not_yet_closed\")"
+        },
+        {
+          "lines": [
+            210,
+            241
+          ],
+          "text": "    lp = assess_daily_false_breakout(daily, hourly, level, cutoff, signal_daily_open,\n        near_close_fraction=.003, pn_timeframe=\"D1\", level_bounds=bounds, price_event=event,\n        daily_scale_method=daily_scale_method)\n    if (lp.get(\"status\") != \"daily_false_breakout_return_side_lost\"\n            or lp.get(\"former_direction\") != opposite):\n        return unchanged(\"reviewed_opposite_D1_LP_failure_not_reproduced\")\n    counted = count_prerequisites(ledger.get(\"facts\", []), permission)\n    if (assessment.get(\"counts\") != counted[\"counts\"]\n            or any(type(x) is not int for x in (assessment.get(\"counts\") or {}).values())\n            or assessment.get(\"votes\") != counted[\"votes\"]\n            or assessment.get(\"chosen_direction\") != counted[\"chosen_direction\"]):\n        raise ValueError(\"reverse_LP_base_D1_assessment_mismatch\")\n    if (not any(v[\"prerequisite_id\"] == \"D1.false_breakout\" and v[\"direction\"] == opposite\n                for v in counted[\"votes\"])\n            or counted[\"counts\"][side] == 0\n            or counted[\"counts\"][side] < counted[\"counts\"][opposite]):\n        return unchanged(\"D1_votes_do_not_allow_reviewed_reverse_direction\",\n                         prerequisite_counts=counted[\"counts\"])\n    prior = assess_prior_atr_chop(hourly, level, cutoff, signal_daily_open, side,\n                                 level_bounds=bounds)\n    rule.update(applies=True, original_LP_direction=opposite,\n        original_LP_invalidated_at_ms=lp[\"invalidated_at_ms\"],\n        prerequisite_counts=counted[\"counts\"], prior_atr_chop=prior,\n        D1_votes_unchanged=True, original_LP_trigger_reused=False)\n    if prior[\"block_ATR_entry\"]:\n        return unchanged(\"wait_full_H1_after_prior_ATR_and_chop\")\n    atr = closed_hourly_atr(hourly, cutoff)[\"value\"]\n    sign = 1 if side == \"long\" else -1\n    price = None if event is None else event[\"price\"]\n    distance = None if price is None else sign * (price - level)\n    reached = distance is not None and (\n        distance >= atr or math.isclose(distance, atr, rel_tol=1e-12))"
+        }
+      ]
+    },
+    {
+      "path": "knowledge_bot/scenario_author_atr.py",
+      "source_kind": "current_author_ATR_implementation",
+      "sha256": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f",
+      "excerpts": [
+        {
+          "lines": [
+            6,
+            16
+          ],
+          "text": "\"\"\"Causal port of the author's supplied ATR: five High-Low ranges, 50–150% filter.\n\nThe value belongs to the LAST CLOSED bar, as in the existing project H1 API.\nIt is not the live indicator value on the next unfinished bar. Prices and\ntimestamps of unfinished bars cannot contribute to the calculation. No stop\nmultiplier, trading threshold, rounding or order execution is included.\n\nTen consecutive closed positive-range bars make the Pine rolling means and\nprior-slot filters independent of earlier ``var``/``na`` initialization.\nShorter histories and zero ranges explicitly abstain; the original stateful\nzero-range/startup behavior is not replaced with an invented fallback."
+        },
+        {
+          "lines": [
+            23,
+            27
+          ],
+          "text": "METHOD = 'author_pine_5_150_50_last_closed_bar_v1'\nSOURCE_PATH = ('_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/'\n               'context_and_signal_resume_20261008/author_ATR_Tradingview.txt')\nSOURCE_SHA256 = 'ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512'\nREQUIRED_CLOSED_BARS = 10"
+        }
+      ]
+    }
+  ],
+  "active_context_at_read": {
+    "runtime_entry_function": "knowledge_bot.active_scenario_model.predict_active_scenario",
+    "current_reverse_LP_review_path": "direction_entry_260_307_20261007/review_inputs.json",
+    "manifest_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/ACTIVE_SCENARIO_MODEL.json",
+    "model_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/model.json",
+    "model_sha256": "f25776cc4013b8bda642b6c601bf712f889c175c7a4725654c1fea1ee4662bd5",
+    "feature_schema": "joint_closed_context_author_ATR_003percent_v2",
+    "old_prior_TR14_not_used_by_this_review": true
+  },
+  "registry_navigation": {
+    "context_index_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/context_index.json",
+    "entry_correction_group": "A10",
+    "purpose": "Locate direct185 ATR instruction and primary closed-ATR context; index and assistant summaries are not substituted for primary author quotes."
+  },
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1D_185.jpg": "ce03818669f4ea999934af37472c260a05d67a556115d77112bfa441a9648afe",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_185.jpg": "4f2c74ae23a450015340e7cc31b6a3086ea2801239a5306c2b4c41fcae03d9b0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/ACTIVE_SCENARIO_MODEL.json": "7eda54f04c0df2722835ef5ceab01fd41ea431d0c74885c46d32d7d811675cc9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/context_index.json": "069ee9f06bc2ccd52efa62b980e5e7255cd28f8fa184542ef4de9f7c6a28d023",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/entries/correction_groups.json": "f718b24c8ffa878e4b95bd5759127b8a63b02e5719257da99c07a264e99fce23",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_h1_atr_corrections_20260928.json": "2817a3315287995e7fa70f2ececf7e0a08680728546405e579e5fc3ae5040513",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_DOGEUSDT_1d_1704067200000_1790467200000.json": "a356b8f58b44efb8fd7dbf9f4e7ce1a126fb5516cbb36ed63d4662f41bffc6fa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_DOGEUSDT_1h_1771977600000_1775174400000.json": "21d9a81ee3e1e3a583dd5080adeb91bd641f8d20a2bd1fda896d8f3fea9dc603",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/model.json": "f25776cc4013b8bda642b6c601bf712f889c175c7a4725654c1fea1ee4662bd5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/build_review_inputs.py": "b9cf098025532ca63cc34f2e7d4329783bd80792a1ffba359a10ce33a78583f9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/review_inputs.json": "657e900866f0def940db7ea1c67881e0e4728cb8ec088960c2231c5aefd2705a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/source_review_185.json": "04b89bffe6bcb56a94b8f11a1519ceda1ce17e649f5380806a1639ee82ba35b9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_readiness_resume_20261008/next185_307_source_scope.json": "049988ccdf794a563370a791345abe61baf1f0344d120a24ef6db9e27fccccb7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/TRAINING_STATE.json": "cbf4f7d59d492ac11d198b3eb5cb635c10fb28dec42b013c2d13a2d2fc4edd9b",
+    "knowledge/catalog/lectures/20dee445cff73c0b6e9820009610618d3d45d6cab70e1e16a40916275c37d52c/transcript_segment-0003.md": "4c2b47be71851e6df6517a5566c4aae3781263491a7e132d0140e9d57da977cb",
+    "knowledge/catalog/lectures/68b149bb85ef14d2adb891a9a12f82cce9f08c543d98c6abc5d2586d8beec3f4/transcript_segment-0001.md": "6c007be9a773e3f6c7225b7e8cb5a1111010980a076b1f6105047ee2764d3916",
+    "knowledge/catalog/lectures/86d7d1424431851a9554d4ab731f287d9e708c3a8149943e8312192f55cbb1b8/transcript_segment-0001.md": "cd885fa7cc73ea54a1db9308c133f543dbcbc16da59dfa6c1ff8ebec6ad9fd6e",
+    "knowledge_bot/scenario_author_atr.py": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f",
+    "knowledge_bot/scenario_reviewed_reverse_lp_atr.py": "9fac06f2bfe874c4b2070f308abc0e12536d20d2126bb278faa01c496b93ba29"
+  },
+  "checks": {
+    "source_review_SHA_matches_active_review_input": true,
+    "original_images_SHA_match_prepared_case": true,
+    "actual_daily_and_hourly_cache_SHA_match_prepared_case": true,
+    "manual_H1_prefix_exactly_matches_closed_history": true,
+    "first_close01_above_next02_below_repeat03_above": true,
+    "first_three_highs_below_their_causal_one_ATR_threshold": true,
+    "literal_author_ATR_recomputed_from_closed_H1_only": true,
+    "no_authored_exact_three_hour_rule_claimed": true
+  }
+}

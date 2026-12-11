@@ -1,0 +1,32 @@
+{
+  "schema": "general_positive_D1_tie_chop_ATR_scope_application_v2",
+  "source_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/author_general_chop_rule.json",
+  "source_sha256": "2fef717ff6bd3a4cf2962bdeb56e8829f847f15de9ec6d413360c53730480331",
+  "author_question": "Для новых примеров уточню общее правило. Если на дневке равенство предпосылок лонг/шорт, затем на часовике начался распил и цена прошла 1 H1 ATR от уровня — этого достаточно для входа в сторону движения? Или дополнительно обязательно подтвердить отсутствие реакции на ложный пробой либо ближний ретест? №185/307 уже исправлены; сейчас речь о переносе правила на другие ситуации. Правило №195 с ожиданием закрепления и зоны сохраняется.",
+  "author_answer_verbatim": "первый ответ, но при распиле часто первая ТВХ может закрвыаться стопом. Поэтому рассмотри вторую или третью попытку входа, чтобы было меньше стопов (стоп лоссов",
+  "interpretation": "The exact general question does not require a D1 LP, a unique LP side, or lost LP return. Positive D1 tie plus causally observed H1 chop and a current quote one author H1 ATR from the level suffice, subject to preserved higher-priority obligations.",
+  "direction": "Current observed price above level selects LONG; below level selects SHORT; exact equality selects neither. Model direction and original LP side do not select this direction.",
+  "preserved": [
+    "Distinct confirmed original-D1 votes; positive equality excludes zero-evidence tie.",
+    "Closed H1 chop; current quote only; supplied author ATR on last closed H1.",
+    "Supplement-only; already executable entries retain their family and trigger.",
+    "Full-H1 zone/retest/prior195 obligations, including released prior episode pending zone.",
+    "Original30h deadline, existing consume_once policy and final resolved-D1 guard.",
+    "No new D1 votes, no IDs or per-case family reviews."
+  ],
+  "supersedes": {
+    "source_fields": [
+      "implementation_scope_separate_from_verbatim.selected_route"
+    ],
+    "reason": "Initial LP-only conservative application was narrower than the exact general author question. This is a corrected implementation reading, not a new invented author quote.",
+    "helper_sha256": "fec81a5d58c7a0c9f68ade085102ed85e4c3832fb0b481b83146fff5eb622ba6",
+    "tests_sha256": "fa6984ca7157b074bb5c8a10d9b2ea85ab13be236436893a96d29737f8086e2f",
+    "focused_report_sha256": "cecde8b4b7ad7673ff53ad0a0868dec38ef90730c945051c1379fd35b4daa9b3",
+    "archive_directory": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/superseded_initial_LP_scope",
+    "initial_full_corpus_not_run": true
+  },
+  "LP_observer": "Remains unchanged as an independent observational tool. Its unique-LP candidate direction is not an entry-family gate for the general runtime route.",
+  "repeated_attempts": "Second/third attempts remain separate research; not a production policy.",
+  "original_source_file_unchanged": true,
+  "automatic_order_execution_allowed": false
+}

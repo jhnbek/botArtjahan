@@ -1,0 +1,31 @@
+{
+  "schema": "PN_exact_decimal_boundary_fix_v1",
+  "created_at_utc": "2026-10-08T11:59:59.744739+00:00",
+  "source_sha256": {
+    "knowledge_bot/detector_prototype.py": "47d6e9dbb6c69a0c1e328dd16046539519ba7bedc6525e771e60ef6d79508227",
+    "knowledge_bot/paranormal_scale.py": "0780c47a1c7ac74af7ff766504ec67194bf33874080f854a88528e293196abdd",
+    "tests/test_paranormal_body.py": "84e74fa841730c9e5b5cda4ceaaf6e6e1976da8ecced1fa91c79c68676f9b6b6",
+    "tests/test_paranormal_scale.py": "c075f38233d14a9985b48fd99a30897e65c409d4d308a412d7283cec33c56f11"
+  },
+  "source_changed_during_tests": false,
+  "exit_code": 1,
+  "test_modules": [
+    "tests.test_paranormal_body",
+    "tests.test_paranormal_scale"
+  ],
+  "test_log": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/level_PN_decimal_boundary_tests.log",
+  "test_log_sha256": "b3e7ac195151926ebd28a237dad91de103864754a4b1eb1300b386c3e91986c4",
+  "correction": "Replaces all ULP/relative tolerance with Decimal(str(high))-Decimal(str(low)) >= Decimal(1.8)*Decimal(str(author_atr)); finite positive prices and strictly positive range required. Local Decimal precision covers operand exponent span exactly. Author ATR itself unchanged.",
+  "supersedes": [
+    "Prior ULP-boundary description in levels_detector_timeframe_fix.json; prior source SHA only, previous runs are historical."
+  ],
+  "adversarial_tests": [
+    "High==Low at1e20 returnsFalse",
+    "Float-source decimal width20000 at1e20 vs1.8*13000 returnsFalse",
+    "Exact integer-source width16384 vs1.8*10000 returnsFalse",
+    "Ordinary decimal1.8 inclusive and next decimal value below rejected",
+    "Mirrored prices preserve both outcomes"
+  ],
+  "decimal_vs_float_note": "float1e20-(1e20-16384)=16384 but str of observed endpoints denotes decimal width20000. Classification intentionally follows observed decimal endpoints, so ATR10000 isTrue and ATR13000 isFalse; no hidden rounding tolerance.",
+  "no_model_state_or_old_report_writes": true
+}

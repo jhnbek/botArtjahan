@@ -1,0 +1,47 @@
+{
+  "schema": "independent_PN_public_evaluator_static_review_v1",
+  "created_at_utc": "2026-10-08T12:10:28.707094+00:00",
+  "blocking_findings": [],
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/paranormal_range18_20261008/evaluate_revision.py": "8a261eead157792770bcfbbfd4f1f76034611043494f41ab2837f83c643c0dca",
+    "knowledge_bot/active_scenario_model.py": "58af0976ad072e4507758f2758cc17d50b3baa72cdc8dc2b38e7ea3d073df6d8",
+    "knowledge_bot/train_market_scenario_models.py": "93e3c2bccd6c846833fea98096da191bdf40cf91c08b815b7d7d5deaafaccffd"
+  },
+  "checks": [
+    {
+      "lines": [
+        45,
+        64
+      ],
+      "description": "Records checkpoint, candidate manifest/model, labels, previous boundary predictions, review sources and archived case-producer context."
+    },
+    {
+      "lines": [
+        65,
+        94
+      ],
+      "description": "Every call uses current public active API with candidate W manifest, verified market identity/history, original level and closed cutoff quote. No teacher direction is supplied; source-bound contexts remain explicitly reviewed. Case38 checks accumulation/PN distinction and prohibits SHORT."
+    },
+    {
+      "lines": [
+        95,
+        119
+      ],
+      "description": "Previous/current comparison preserves labels/splits. Unknown targets are not scored as failed trades; report states that scores are not win rate."
+    },
+    {
+      "lines": [
+        112,
+        124
+      ],
+      "description": "All runtime/source SHA rechecked before exclusive-create outputs. Publisher must separately validate full suite, fit and feature parity before activating."
+    }
+  ],
+  "limitations": [
+    "2433 selected closed-H1-boundary observations, not a fresh continuous market sample.",
+    "Boundary last-closed-price quotes do not prove fills, PnL or earliest M1/tick entries; no consume_once sequence is tested here.",
+    "Prior V predictions and original labels must retain their checkpoint hashes; planned publisher validates all1797 old bindings.",
+    "This is a static review; completion and emitted result hashes require the separate current evaluation run to finish."
+  ],
+  "runtime_or_state_modified": false
+}

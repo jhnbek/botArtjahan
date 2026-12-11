@@ -1,0 +1,257 @@
+{
+  "status": "scoped_research_candidate_evaluated_on_historical_30h_policy_selection",
+  "created_utc": "2026-10-02T06:22:10.789655+00:00",
+  "scenario_count": 404,
+  "replayed_states": 2433,
+  "summary": {
+    "train": {
+      "states": 1515,
+      "positive_boundary_labels": 266,
+      "baseline_correct_boundary_actions": 28,
+      "candidate_correct_boundary_actions": 29,
+      "verified_waits": 88,
+      "baseline_signals_on_verified_waits": 0,
+      "candidate_signals_on_verified_waits": 0
+    },
+    "validation": {
+      "states": 480,
+      "positive_boundary_labels": 60,
+      "baseline_correct_boundary_actions": 3,
+      "candidate_correct_boundary_actions": 3,
+      "verified_waits": 14,
+      "baseline_signals_on_verified_waits": 0,
+      "candidate_signals_on_verified_waits": 0
+    },
+    "test": {
+      "states": 438,
+      "positive_boundary_labels": 72,
+      "baseline_correct_boundary_actions": 4,
+      "candidate_correct_boundary_actions": 4,
+      "verified_waits": 14,
+      "baseline_signals_on_verified_waits": 0,
+      "candidate_signals_on_verified_waits": 0
+    }
+  },
+  "changes": [
+    {
+      "scenario_id": 143,
+      "split": "train",
+      "cutoff_ms": 1759276800000,
+      "utc": "2025-10-01T00:00:00+00:00",
+      "label": "long",
+      "baseline_action": "wait",
+      "candidate_action": "long",
+      "price": 74.16,
+      "level": 73.9710458522413,
+      "rule": {
+        "rule_version": "pre_D1_confirmed_reclaim_at_permission_candidate_v1",
+        "applies": true,
+        "direction": "long",
+        "daily_permission_ms": 1759276800000,
+        "decision_time_ms": 1759276800000,
+        "level_bounds": [
+          73.91528640992044,
+          74.02684735778836
+        ],
+        "family_selection_is_research_convention": true,
+        "before_LP2_body_requirement_is_research_convention": true,
+        "author_thresholds_used": {
+          "opposite_body_ATR": 0.5,
+          "zone_min": 0.002,
+          "zone_max": 0.003
+        },
+        "exact_fill_assumed": false,
+        "automatic_order_execution_allowed": false,
+        "closed_two_bar_reclaim": {
+          "kind": "false_breakout_two_bar",
+          "bars": [
+            {
+              "open_time_ms": 1759269600000,
+              "close_time_ms": 1759273200000,
+              "open_time": "2025-09-30T22:00:00Z",
+              "close_time": "2025-09-30T23:00:00Z",
+              "open": 74.26,
+              "high": 74.55,
+              "low": 73.35,
+              "close": 73.5,
+              "volume": 6020.84,
+              "turnover": 445667.8909
+            },
+            {
+              "open_time_ms": 1759273200000,
+              "close_time_ms": 1759276800000,
+              "open_time": "2025-09-30T23:00:00Z",
+              "close_time": "2025-10-01T00:00:00Z",
+              "open": 73.5,
+              "high": 74.56,
+              "low": 73.34,
+              "close": 74.16,
+              "volume": 4392.94,
+              "turnover": 325523.2095
+            }
+          ],
+          "known_at_ms": 1759276800000
+        },
+        "confirmation_price": 74.16,
+        "episode_start_ms": 1759240800000,
+        "earlier_full_H1_beyond_band": [
+          {
+            "open_time_ms": 1759258800000,
+            "known_at_ms": 1759262400000,
+            "high": 76.14,
+            "low": 74.08
+          },
+          {
+            "open_time_ms": 1759262400000,
+            "known_at_ms": 1759266000000,
+            "high": 76.29,
+            "low": 74.86
+          }
+        ],
+        "earlier_closed_opposite_bodies": [
+          {
+            "open_time_ms": 1759244400000,
+            "known_at_ms": 1759248000000,
+            "body": 2.5,
+            "atr_at_bar_open": 1.917999999999995,
+            "body_atr": 1.3034410844629856
+          },
+          {
+            "open_time_ms": 1759266000000,
+            "known_at_ms": 1759269600000,
+            "body": 1.8499999999999943,
+            "atr_at_bar_open": 2.4280000000000057,
+            "body_atr": 0.7619439868204242
+          }
+        ],
+        "unavailable_historical_ATR": [],
+        "context_frozen_at_D1": true,
+        "status": "closed_pre_D1_reclaim_in_observed_zone",
+        "observed_at_ms": 1759276800000,
+        "observed_price": 74.16,
+        "distance_fraction": 0.002554433908317666,
+        "observed_price_holds_beyond_band": true,
+        "execution_signal": true,
+        "trigger": "closed_pre_D1_reclaim_in_observed_zone"
+      },
+      "caption": {
+        "scenario_id": 143,
+        "split": "train",
+        "source_image": "images/1H_143.jpg",
+        "source_image_sha256": "ffedf481d5b0b897699864af58814cb862108b8ed8195b27c3fc3b53080a698b",
+        "original_image_viewed": true,
+        "observed_caption_verbatim": [
+          "ТВХ: сразу после закрытия дневки или как только один бар закрепится над уровнем или будет пройден 1 атр на часовике",
+          "закрытие дневки"
+        ],
+        "allowed_alternatives": [
+          {
+            "family": "immediate_D1",
+            "description": "Immediately after D1 closes."
+          },
+          {
+            "family": "full_H1",
+            "description": "Once a bar fixes above the level."
+          },
+          {
+            "family": "one_H1_ATR",
+            "description": "One H1 ATR has been traversed."
+          }
+        ],
+        "prerequisite_tags": [],
+        "family_positive_label_usable": true,
+        "ambiguity_and_limits": [
+          "Three alternatives are explicitly permitted. The existing training anchor selected immediate_D1, but that does not invalidate a later permitted alternative."
+        ]
+      }
+    }
+  ],
+  "structurally_eligible_scenario_ids": [
+    143
+  ],
+  "checks": {
+    "all_2433_frozen_states_reproduced": true,
+    "changed_only_143": true,
+    "only_structurally_eligible_case_143": true,
+    "no_additional_signals_on_verified_waits": true,
+    "previous_minute_cases_outside_new_structural_scope": true,
+    "prior_145_129_195_173_181_283_312_boundary_actions_preserved": true,
+    "every_expired_state_waits": true,
+    "setup_cycles_preserved": true,
+    "lifetime_remains_30_hours": true,
+    "old_model_weights_unchanged": true
+  },
+  "family_selection_is_conservative_research_convention": true,
+  "author_did_not_define_this_entire_conjunction_as_universal_rule": true,
+  "later_129_exclusion_and_195_zone_policy_not_integrated_here": true,
+  "unchanged_129_195_outputs_are_historical_preservation_not_latest_acceptance": true,
+  "model_fitted": false,
+  "test_used_for_fitting": false,
+  "automatic_order_execution_allowed": false,
+  "fresh_full_minute_replay_run": false,
+  "minute_reuse_reason": "New rule runs only at exact D1 permission. Structural scan excludes every one of the 11 preserved minute cases; dedicated real tests preserve283 explicit policy and historical129/195 defaults.",
+  "prior_minute_count": 1680,
+  "boundary_scores_are_not_profit_or_full_trade_recall": true,
+  "source": {
+    "files": {
+      "frozen_predictions": {
+        "path": "C:\\Projects\\bot_treiding\\botArtjahan\\_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\entry_revision_20261002\\predictions.jsonl",
+        "sha256": "266450f2549e63a6c2b70e2c4bee3fee15877491570454998825b31c5bb369d2"
+      },
+      "current_30h": {
+        "path": "C:\\Projects\\bot_treiding\\botArtjahan\\_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\scenario_expiry_30h_20261002\\boundary_states.json",
+        "sha256": "f29b41e10c35b6e57a69edadf10400e566a1c42301f6528f65e9699cf636ce43"
+      },
+      "current_30h_report": {
+        "path": "C:\\Projects\\bot_treiding\\botArtjahan\\_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\scenario_expiry_30h_20261002\\report.json",
+        "sha256": "b68677a29ef3145fbff939a1de4408aef7c26371a40ac0e85559b59fb4b2d849"
+      },
+      "feature_states": {
+        "path": "C:\\Projects\\bot_treiding\\botArtjahan\\_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\unified_setup_candidate\\feature_states.jsonl",
+        "sha256": "f17abf2fd9c5416870a1ce13be38b1dffb68623037d4bf2706b14c3247919ca2"
+      },
+      "model": {
+        "path": "C:\\Projects\\bot_treiding\\botArtjahan\\_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\unified_setup_candidate\\model.json",
+        "sha256": "519fe364caf607d4803540511b3f7afced20e41d925aeeb10cc3e16dc32013bd"
+      },
+      "author_expiry": {
+        "path": "C:\\Projects\\bot_treiding\\botArtjahan\\_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\author_setup_expiry_30h_20261002.json",
+        "sha256": "42ff3cb782abec11c569de7e6e99126dbd624bfa5bb4a5e074faf7103bb9d58e"
+      },
+      "author_zone": {
+        "path": "C:\\Projects\\bot_treiding\\botArtjahan\\_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\author_confirmation_zone_283_20261002.json",
+        "sha256": "2856124574af89165481e56849427041d11ba92e7fc4fc7d876a8f582841ec66"
+      },
+      "fitting_captions": {
+        "path": "C:\\Projects\\bot_treiding\\botArtjahan\\_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\entry_family_candidate\\fitting_caption_labels.json",
+        "sha256": "82a8bbe043b7e8ed3df4cc90589aedb60d05f1925f00759f26c9fe4906209ed0"
+      },
+      "prior_minutes": {
+        "path": "C:\\Projects\\bot_treiding\\botArtjahan\\_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\author_283_zone_20261002\\evaluation\\minute_replay.json",
+        "sha256": "179d2481a3b8d08855a64b474f617774afe1efb94a323555f890cdcd3034f852"
+      },
+      "remaining_audit": {
+        "path": "C:\\Projects\\bot_treiding\\botArtjahan\\_knowledge_base\\manual_reviews\\scenarios_dzhahan_20260925\\training\\remaining_entry_audit_20261002\\verification.json",
+        "sha256": "aa74c68a1fb02636180759aca4fcb1a79056c59d4226a5570095d6a69178fef4"
+      }
+    },
+    "code_sha256": {
+      "scenario_pre_daily_reclaim.py": "ee0110e7bcbda40c881036f198b16f90c552ac5b1557a0033069161003074501",
+      "scenario_confirmation_zone_policy.py": "2677dbc72e12de95839b7af8943e33672f181707acf53eb2aebf584a3ae0b032",
+      "scenario_setup_expiry.py": "8d18b9233b777161828ac7fd84279255b492cf37d13a91d4e740fc6803947e4f",
+      "scenario_hourly_false_breakout.py": "f6ded69971a3d070f6e6634dcade330cc19ecc46cd40efd073715c64d5ac2bbd",
+      "scenario_hourly_atr.py": "bcdfa41daca51c4eb968ef13f2fe6a1f1b4a36ccb5bb1916228c1b31079fdb47",
+      "scenario_entry_execution.py": "9fab996aeeaa13a1f20d34b307fec9ba767183c029c2d84e19b7c8bd9ebadaf8",
+      "scenario_prior_atr_chop.py": "41977ddec3edd2d38e03c416c16452cb1d35540b3e0359a3f848b124f4efedc0",
+      "scenario_entry_revision.py": "4e80938b29dd030507974139baa1665a18ceb587f996c7b9cd0f5fb10470ad35",
+      "scenario_pre_daily_chop_confirmation.py": "74b664458cca43d4b2f152a8161e489ebc5144e6449b2f6bf5ce8afa3dde3a6b",
+      "scenario_extended_confirmation_retest.py": "19346730ea2a324c8f3828b3f7870b13b6e7c3b49c54e90d2dd8eb18d2b3df38",
+      "daily_false_breakout_pipeline.py": "63021ef448cc8cfa41cb61c353284e6e74501447546d105eb3b29cae47a2d2c7",
+      "scenario_breakout_state.py": "5dabd90b3a84b66b2e63a6cd2e8d066300a3a9ac4396adff7517c8057e7dca38",
+      "scenario_prerequisites.py": "86cce76b3a6cf93ec1fb8de497d1d2b22e2b9b90039ba340ea0f7a8d4e4f9ae5",
+      "level_structure.py": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30"
+    },
+    "test_sha256": "66f7a6b9a1f6defe31515c9072ec67c12eee2fc2df520c1eb50a958c72775851",
+    "script_sha256": "7f4cc6d28db3f5363a13cdcea0b2ef6be289347f3dc645096894454a979acd54"
+  }
+}

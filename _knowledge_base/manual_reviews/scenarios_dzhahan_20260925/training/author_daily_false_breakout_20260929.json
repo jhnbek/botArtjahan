@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source": "Explicit user teaching and two follow-up answers in this conversation,2026-09-29",
+  "author_teaching": {
+    "156": "ТВХ сразу после закрытия дневки, т.к. на дневке образовался ложный пробой. Если после закрытия дневки до уровня далеко, ждём приближения цены к уровню на расстояние0.2-0.3% от уровня и заходим.",
+    "171": "Если цена не приблизилась к уровню на расстояние0.2-0.3%, можем увеличить допуск до0.5%, т.к. ложный пробой с большим ПН-баром. Проверить на других сценариях, при ухудшении общего качества не применять.",
+    "177": "После ложного пробоя дневка закрылась очень близко к уровню; после открытия новой дневки цена может сначала сходить вниз. Ждём либо полного закрепления одного бара над уровнем, либо прохождения1ATR на часовике.",
+    "292": "Закрытие дневки, ТВХ сразу после закрытия. Первый бар опускается к уровню, там вроде бы есть0.2-0.3%. Почему ожидание?",
+    "310": "Шорта не должно быть: на дневке чёткий ложный пробой сверху от уровня, значит берём только лонг."
+  },
+  "clarifications": {
+    "171_latest_decision": "Если минимум находится в 1,3% от уровня, в сделку не входим: расстояние слишком большое.",
+    "171_entry_window_override": "wait",
+    "171_original_label_preserved_for_audit_only": true,
+    "very_near_D1_close_maximum_fraction": 0.003,
+    "boundary_is_inclusive": true,
+    "near_boundary_answer": "Да, не более0,3%",
+    "paranormal_timeframe": "D1",
+    "paranormal_timeframe_answer": "На дневном D1"
+  },
+  "runtime_requirements": [
+    "Identify the closed signal D1 false-breakout using actual bars, no scenario-ID routing",
+    "Preserve its direction constraint while its returned side remains valid",
+    "Separate D1 permission/readiness from the actual observed-price trigger",
+    "For initial close <=0.3% from level: full closed H1 beyond level OR observed price one closed-H1 ATR beyond level",
+    "For distant close: wait for an observed price0.2-0.3% on the returned side",
+    "Do not wait for the entry H1 to close or use its future final colour",
+    "0.5% D1-PN widening is experimental, disabled by default pending quality comparison"
+  ],
+  "project_conventions_not_new_author_rules": [
+    "Mirror to SHORT under the earlier author symmetry instruction",
+    "Cancel this D1 setup after a later closed H1 closes back through the level; allow other independently selected setups",
+    "PN body threshold remains1.6 prior ATR under the existing contract; D1 prerequisite scale uses14 prior true ranges",
+    "For the widening experiment only, wait at least one closed post-D1 H1 and require no past H1 range intersection with the base zone",
+    "Range intersections are retrospective reachability evidence, never an exact order fill"
+  ],
+  "original_labels_changed": false,
+  "new_rules_use_observed_test_examples_for_author_teaching": true,
+  "weights_or_normalization_fitted_on_test": false,
+  "automatic_order_execution_allowed": false
+}

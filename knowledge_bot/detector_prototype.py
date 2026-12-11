@@ -1,12 +1,21 @@
 from __future__ import annotations
 
+try:
+    from .false_breakout_context import separated_prebar, continues_crossing, qualifying_two_bar_return
+except ImportError:
+    from false_breakout_context import separated_prebar, continues_crossing, qualifying_two_bar_return
 import argparse
 import json
 import sys
 from dataclasses import dataclass
+from decimal import Decimal, localcontext
 from pathlib import Path
 from typing import Any
 from math import isfinite, isclose
+try:
+    from .paranormal_scale import prior_author_atr_observation
+except ImportError:
+    from paranormal_scale import prior_author_atr_observation
 
 
 NEAR_RETEST_BARS = 10
@@ -34,22 +43,34 @@ BREAKOUT_CLOSE_VERY_NEAR_LEVEL_ATR = 0.10
 CLOSE_AT_EXTREME_FRACTION = 0.20
 CONSOLIDATION_LOOKBACK = 5
 FALSE_BREAKOUT_LUFT_ATR = 0.02
-PARANORMAL_BODY_ATR = 1.6
+PARANORMAL_RANGE_ATR = 1.8
 
 
-def is_paranormal_body(opening: float, closing: float, atr: float,
-                       minimum: float = PARANORMAL_BODY_ATR) -> bool:
-    """User rule: real body >= 1.6 prior ATR; wicks/gaps cannot substitute.
+def is_paranormal_range(high: float, low: float, author_atr: float) -> bool:
+    """Current author/primary-KB rule: full High-Low >=1.8 author ATR.
 
-    Backtests may require a larger body, but cannot relax the shared minimum.
+    The caller must supply the author formula at the prior closed bar. This
+    classification alone neither grants a reversal vote nor permits an entry.
     """
-    if not isfinite(minimum) or minimum < PARANORMAL_BODY_ATR:
-        raise ValueError(f'Paranormal body threshold must be at least {PARANORMAL_BODY_ATR:g} ATR')
-    if not all(isfinite(v) for v in (opening, closing, atr)) or atr <= 0:
+    try:
+        if (any(type(v) not in (int, float) or not isfinite(v) or v <= 0
+                for v in (high,low,author_atr)) or high <= low):
+            return False
+        values = tuple(Decimal(str(v)) for v in (high,low,author_atr))
+        # Compare the observed decimal prices; no price-size tolerance is used.
+        # Sufficient precision keeps subtraction/product exact even across large
+        # exponent differences, independently of the caller's Decimal context.
+        with localcontext() as context:
+            context.prec = max(28, max(v.adjusted() for v in values)
+                               - min(v.as_tuple().exponent for v in values) + 4)
+            return values[0]-values[1] >= Decimal('1.8')*values[2]
+    except OverflowError:
         return False
-    body = abs(closing-opening)
-    threshold = minimum*atr
-    return body >= threshold or isclose(body, threshold, rel_tol=1e-12, abs_tol=0)
+
+
+def is_paranormal_body(*args, **kwargs):
+    """Retired API: opening/closing must never be reinterpreted as high/low."""
+    raise ValueError('paranormal_body_rule_retired_use_high_low_author_ATR')
 
 
 STRUCTURAL_LEVEL_BASIS = {
@@ -1171,7 +1192,8 @@ def detect_false_breakout_reversal(raw_config: dict[str, Any], symbol: str | Non
     approach_range = candle_range(latest)
     approach_range_atr = approach_range / atr
     approach_body_atr = abs(latest.close-latest.open)/atr
-    paranormal_bar_to_level = is_paranormal_body(latest.open, latest.close, atr)
+    pn_scale = prior_author_atr_observation(candles, len(candles)-1)
+    paranormal_bar_to_level = is_paranormal_range(latest.high, latest.low, pn_scale['value'])
     sharp_approach = bool(raw_config.get("sharp_approach")) or (approach_bars_count is not None and approach_bars_count <= 3) or paranormal_bar_to_level
     distance_travelled = optional_float(raw_config.get("distance_travelled_toward_level"), "false_breakouts[].distance_travelled_toward_level")
     atr_consumed_before_level = optional_float(raw_config.get("atr_consumed_before_level"), "false_breakouts[].atr_consumed_before_level")
@@ -1183,12 +1205,18 @@ def detect_false_breakout_reversal(raw_config: dict[str, Any], symbol: str | Non
     no_consolidation_at_level = bool(raw_config.get("no_consolidation_at_level")) or not closes_consolidate_near_level(candles, level_price, atr)
     luft = false_breakout_luft(atr, tick_size)
     sweep_detected, returned_beyond_level, lp_tail_abs = detect_sweep(latest, direction, level_price, luft)
-    strong_return = bool(raw_config.get("strong_return")) or returned_beyond_level and close_at_direction_extreme(latest, direction)
+    prebar_clear = separated_prebar(candles, len(candles)-1, level_price)
+    raw_sweep_detected = sweep_detected
+    sweep_detected = sweep_detected and prebar_clear
+    returned_beyond_level = returned_beyond_level and prebar_clear
+    strong_return = prebar_clear and (bool(raw_config.get("strong_return")) or returned_beyond_level and close_at_direction_extreme(latest, direction))
 
     hard_rejects: list[str] = []
     weakness_factors: list[str] = []
     strength_factors: list[str] = []
     manual_review_needed = ["level_strength", "sweep_meaningfulness", "hidden_accumulation"]
+    if raw_sweep_detected and not prebar_clear:
+        hard_rejects.append("LP_requires_preceding_non_crossing_bar")
 
     if not bool(raw_config.get("level_valid", True)):
         hard_rejects.append("candidate_level_invalid")
@@ -1273,10 +1301,14 @@ def detect_false_breakout_reversal(raw_config: dict[str, Any], symbol: str | Non
             "approach_range_atr": round(approach_range_atr, 4),
             "approach_body_atr": round(approach_body_atr, 4),
             "paranormal_bar_to_level": paranormal_bar_to_level,
+            "paranormal_ATR_observation": pn_scale,
+            "paranormal_range_ATR": approach_range/pn_scale['value'] if pn_scale['value'] else None,
+            "paranormal_minimum_range_ATR": PARANORMAL_RANGE_ATR,
             "atr_consumed_before_level": round(atr_consumed_before_level, 4) if atr_consumed_before_level is not None else None,
             "bars_since_last_contact": bars_since_last_contact,
             "far_retest": far_retest,
             "no_consolidation_at_level": no_consolidation_at_level,
+            "prebar_non_crossing": prebar_clear,
             "sweep_detected": sweep_detected,
             "returned_beyond_level": returned_beyond_level,
             "lp_tail_atr": round(lp_tail_abs / atr, 4),

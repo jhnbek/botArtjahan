@@ -1,0 +1,97 @@
+{
+  "schema": "author_intraday_accumulation_PN_pullback_exception_source_v1",
+  "scenario_id": 38,
+  "authority": "latest_direct_author_chat_answer",
+  "recorded_date": "2026-10-08",
+  "author_answer_exact": "посмотри в базе данных, когда бар считается пн?\n\nдругой момент: я посмотрел часовик, на часовике есть накопление внутри этой дневки. А по правилу из баы данных ,если бар даже и был пн на дневке, но внутри этого бара на часовике было накопление, то в данном случае у нас не работает правило \"после пн бара будет откат\"",
+  "quote_preservation": "Verbatim wording, paragraph break, spelling and punctuation supplied by root from the current user message; no normalization.",
+  "previous_question_context": "The prior question contrasted removing or retaining the old PN approach premise. The author instead confirms the accumulation exception and asks to inspect the primary PN definition; the reply is not a binary confirmation of either numeric classifier.",
+  "case_binding": {
+    "market_symbol": "ETHUSDT",
+    "market_category": "linear",
+    "level": 2789.0877801958122,
+    "signal_daily_bar": {
+      "open_time_ms": 1752019200000,
+      "close_time_ms": 1752105600000,
+      "open": 2614.43,
+      "high": 2795.19,
+      "low": 2588.66,
+      "close": 2768.01
+    },
+    "known_at_ms": 1752105600000
+  },
+  "causal_scope": {
+    "intraday_interval_start_ms": 1752019200000,
+    "intraday_interval_end_ms_exclusive": 1752105600000,
+    "source_observation": "H1 accumulation inside the original closed D1, not H1 on the entry day.",
+    "exact_accumulation_H1_subsequence_supplied_by_author": false,
+    "manual_author_annotation": true,
+    "automatic_accumulation_detector_claimed": false,
+    "known_at_ms_is_causal_binding_not_new_author_timestamp": true
+  },
+  "interpretation_separate_from_quote": {
+    "intraday_accumulation_confirmed": true,
+    "PN_expected_pullback_SHORT_premise_applicable": false,
+    "PN_class_retracted": false,
+    "numeric_PN_threshold_confirmed_by_this_answer": false,
+    "numeric_PN_threshold_changed": false,
+    "automatic_LONG_vote_added_for_accumulation": false,
+    "automatic_entry_permission_from_accumulation_alone": false,
+    "original_rounding_LONG_premise_preserved": true,
+    "compression_LONG_premise_preserved": true,
+    "D1_false_breakout_SHORT_premise_preserved": true,
+    "close_at_extreme_LONG_premise": false,
+    "close_at_extreme_reason": "The upper wick is 17.6976168771974% of the real body, exceeding the independent author limit of 10%; accumulation does not waive this size condition.",
+    "resolved_corrected_caption_counts": {
+      "long": 2,
+      "short": 1
+    },
+    "resolved_corrected_caption_LONG": [
+      "поджатие снизу",
+      "закругление"
+    ],
+    "resolved_corrected_caption_SHORT": [
+      "ложный пробой"
+    ],
+    "count_scope": "This original five-item caption as corrected by the later wick rule and current accumulation exception; not a claim that the generic ledger can detect every author premise.",
+    "runtime_implementation_scope": "Source-bound context only. The current ledger has no generic PN-approach vote; this review prevents restoring an inapplicable historical PN SHORT premise and supports accurate case context, not removal of an existing automatic PN vote."
+  },
+  "supersession": {
+    "supersedes_pending_choice_for_PN_pullback_SHORT_applicability": true,
+    "does_not_choose_new_PN_classifier": true,
+    "old_PN_and_source_context_reports_preserved": true,
+    "prior_report": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/pn38_source_check.json",
+      "sha256": "43e939687d613dec929c6ac2afb1f84b476b8bf7e03089cfa198057a5c6d15e7"
+    }
+  },
+  "original_rounding_source": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/general_chop_minute_audit_20261008/author_rounding38_context.json",
+    "sha256": "ff85b17eb855d5961df33ad622e527818699ba9954aec82e7687fc053803d9ea"
+  },
+  "strict_wick_rule_source": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_wick_body_20261002/author_instruction.json",
+    "sha256": "623f796861d2511f2cbcd6c6f15f1a5f098f17ec740a0a92146ccbfb2121f138"
+  },
+  "primary_KB_exception": [
+    {
+      "path": "knowledge/catalog/lectures/a596b3431b6f215ca6d00b62f7cc1c54fa2cca6621538e28e787fbb578eca455/transcript_segment-0001.md",
+      "sha256": "73a3541da965b60d25056066ac8c01bd4d3e52886c5db1500744c5e50fead7af",
+      "lines": [
+        233,
+        275
+      ]
+    },
+    {
+      "path": "knowledge/catalog/lectures/9365be85e0b90fca870479aa3d9f0faf0c9183a9e5c8858a517ba35c7e4a0383/transcript_segment-0002.md",
+      "sha256": "2fed5af1c2a3e821b2b441fd4b28250caca3dd547de04bfaac44d1dcac6b2002",
+      "lines": [
+        479,
+        487
+      ]
+    }
+  ],
+  "runtime_changed_by_this_file": false,
+  "labels_changed": false,
+  "automatic_order_execution_allowed": false
+}

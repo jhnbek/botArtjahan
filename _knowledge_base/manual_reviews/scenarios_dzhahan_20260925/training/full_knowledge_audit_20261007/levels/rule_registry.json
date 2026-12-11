@@ -1,0 +1,1067 @@
+[
+  {
+    "id": "L01",
+    "classification": "KB_supported",
+    "claim": "Реальная цена хвоста; построение слева направо; точные повторения важнее близких цен.",
+    "primary_topics": [
+      "left_to_right",
+      "exact_price_priority",
+      "compact_contacts"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "def profile_priority",
+        "hits": [
+          {
+            "line": 543,
+            "text": "def profile_priority(profile):"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "def exact_price",
+        "hits": [
+          {
+            "line": 48,
+            "text": "def exact_price(first, second):"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/price_consensus_20260923/README.md",
+        "sha256": "6683b26a91cd7b4f45a5d4e99b149b2a592e1269abb883d77e70311c053d02b4",
+        "bytes": 11202,
+        "needle": "Цена уровня",
+        "hits": [
+          {
+            "line": 27,
+            "text": "- Цена уровня — реальная цена хвоста, а не среднее между хвостами."
+          }
+        ]
+      }
+    ],
+    "limits": "Точный порядок разрешения равенства после числа касаний — инженерная конвенция."
+  },
+  {
+    "id": "L02",
+    "classification": "confirmed_author_override",
+    "claim": "ЛП — контекст входа; не основание, не касание, не усиление уровня.",
+    "primary_topics": [
+      "old_lp_confirmation_overridden",
+      "channel_boundary_old_lp_override"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "false breakouts are ENTRY",
+        "hits": [
+          {
+            "line": 405,
+            "text": "    # Explicit user rule: false breakouts are ENTRY context only. They cannot"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/detector_prototype.py",
+        "sha256": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+        "bytes": 108366,
+        "needle": "Keep their count",
+        "hits": [
+          {
+            "line": 553,
+            "text": "    # Keep their count as evidence, without adding level structure or strength."
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/strong_levels_algorithm_20260923/rule_clarification.json",
+        "sha256": "1c4aaa4ca35f43ed34d19a14592871d5bf734e0e7fb4174f9339a6c0f27e0a4c",
+        "bytes": 3825,
+        "needle": "не подтверждает",
+        "hits": [
+          {
+            "line": 3,
+            "text": "  \"rule\": \"Ложный пробой не подтверждает и не усиливает уровень. Это индикатор для точки входа в сделку.\","
+          },
+          {
+            "line": 29,
+            "text": "    \"ЛП не подтверждает границы канала\","
+          }
+        ]
+      }
+    ],
+    "limits": "Старая KB допускает подтверждение существования уровня через ЛП; позднее прямое указание пользователя имеет приоритет."
+  },
+  {
+    "id": "L03",
+    "classification": "KB_supported",
+    "claim": "Лимит минимум два обычных удержанных контакта; зеркало — контакты с противоположных сторон.",
+    "primary_topics": [
+      "limit_minimum_two",
+      "mirror_with_luft"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "limit = any",
+        "hits": [
+          {
+            "line": 409,
+            "text": "    limit = any(len({e['index'] for e in by_kind[kind]}) >= 2 for kind in by_kind)"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "mirror_pair = None",
+        "hits": [
+          {
+            "line": 410,
+            "text": "    mirror_pair = None"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/strong_levels_algorithm_20260923/README.md",
+        "sha256": "11aa6cc8d740682763e8cd35a8ce82070668f0b921d0d261db3b9e4bccce8906",
+        "bytes": 18070,
+        "needle": "В лимитном уровне",
+        "hits": [
+          {
+            "line": 53,
+            "text": "  В лимитном уровне нужны как минимум два обычных касания с одной стороны."
+          }
+        ]
+      }
+    ],
+    "limits": "Допуски контактов не становятся дословными числами KB."
+  },
+  {
+    "id": "L04",
+    "classification": "inferred_convention",
+    "claim": "Точный люфт: прокол0.01ATR; особый зеркальный0.02ATR и2.5% размаха; контакт0.08ATR/0.15%.",
+    "primary_topics": [
+      "mirror_with_luft"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "penetration_atr:",
+        "hits": [
+          {
+            "line": 22,
+            "text": "    penetration_atr: float = 0.01"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "mirror_overlap_range_fraction:",
+        "hits": [
+          {
+            "line": 30,
+            "text": "    mirror_overlap_range_fraction: float = 0.025"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "touch_atr:",
+        "hits": [
+          {
+            "line": 20,
+            "text": "    touch_atr: float = 0.08"
+          },
+          {
+            "line": 23,
+            "text": "    confirmed_near_touch_atr: float = 0.06"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/strong_levels_algorithm_20260923/rule_clarification.json",
+        "sha256": "1c4aaa4ca35f43ed34d19a14592871d5bf734e0e7fb4174f9339a6c0f27e0a4c",
+        "bytes": 3825,
+        "needle": "threshold_is_user_confirmed",
+        "hits": [
+          {
+            "line": 23,
+            "text": "    \"threshold_is_user_confirmed\": false"
+          }
+        ]
+      },
+      {
+        "path": "_knowledge_base/manual_reviews/bsu_distance_20260924/README.md",
+        "sha256": "128f1429a189653f59de12b1f83fce13fe50a77d4e2f63a2661ffe329b946a50",
+        "bytes": 7854,
+        "needle": "Числа",
+        "hits": [
+          {
+            "line": 26,
+            "text": "Числа — проверяемые параметры реализации по ручному разбору, а не дословные"
+          }
+        ]
+      }
+    ],
+    "limits": "Пользователь подтвердил принцип малого люфта, не универсальное численное значение; пример323 не задаёт всем инструментам порог0.1%."
+  },
+  {
+    "id": "L05",
+    "classification": "confirmed_author_override",
+    "claim": "История дневных уровней ограничена18 календарными месяцами.",
+    "primary_topics": [],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_history.py",
+        "sha256": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d",
+        "bytes": 5892,
+        "needle": "DAILY_LEVEL_MONTHS =",
+        "hits": [
+          {
+            "line": 20,
+            "text": "DAILY_LEVEL_MONTHS = 18"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/price_consensus_20260923/README.md",
+        "sha256": "6683b26a91cd7b4f45a5d4e99b149b2a592e1269abb883d77e70311c053d02b4",
+        "bytes": 11202,
+        "needle": "Срок 18 месяцев задан",
+        "hits": [
+          {
+            "line": 71,
+            "text": "даты. Остальные таймфреймы этим правилом не обрезаются. Срок 18 месяцев задан"
+          }
+        ]
+      }
+    ],
+    "limits": "Не цитата KB; начальный прогрев ATR полностью внутри окна — сохранённая реализация."
+  },
+  {
+    "id": "L06",
+    "classification": "confirmed_author_override",
+    "claim": "Минимум1.5% между рабочими автоматическими уровнями; более сильная цена сохраняется.",
+    "primary_topics": [
+      "ordinary_reaction"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_discovery.py",
+        "sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+        "bytes": 73686,
+        "needle": "min_level_distance_fraction:",
+        "hits": [
+          {
+            "line": 114,
+            "text": "    min_level_distance_fraction: float = 0.015"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/level_selection.py",
+        "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+        "bytes": 18945,
+        "needle": "def enforce_minimum_spacing",
+        "hits": [
+          {
+            "line": 39,
+            "text": "def enforce_minimum_spacing(levels, min_fraction, score_by_price):"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/working_selection_20260924/README.md",
+        "sha256": "39f94d07a79f6178db752d77948adcf4b0afc9f8f017b0b2c1ebbd1d0553e435",
+        "bytes": 10908,
+        "needle": "Явно заданный",
+        "hits": [
+          {
+            "line": 66,
+            "text": "Пороги реакции и веса силы — проверяемая реализация требований. Явно заданный"
+          }
+        ]
+      }
+    ],
+    "limits": "Авторский порог применяется ко всем типам; диагностические кандидаты±1% — отдельный режим."
+  },
+  {
+    "id": "L07",
+    "classification": "confirmed_author_override",
+    "claim": "Паранормальность по телу>=1.6ATR; прежние1.8 из лекции, диапазонные пороги и2.5 больше не определяют текущий тип.",
+    "primary_topics": [],
+    "implementation": [
+      {
+        "path": "knowledge_bot/detector_prototype.py",
+        "sha256": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+        "bytes": 108366,
+        "needle": "PARANORMAL_BODY_ATR",
+        "hits": [
+          {
+            "line": 37,
+            "text": "PARANORMAL_BODY_ATR = 1.6"
+          },
+          {
+            "line": 41,
+            "text": "                       minimum: float = PARANORMAL_BODY_ATR) -> bool:"
+          },
+          {
+            "line": 46,
+            "text": "    if not isfinite(minimum) or minimum < PARANORMAL_BODY_ATR:"
+          },
+          {
+            "line": 47,
+            "text": "        raise ValueError(f'Paranormal body threshold must be at least {PARANORMAL_BODY_ATR:g} ATR')"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "def paranormal_bar",
+        "hits": [
+          {
+            "line": 371,
+            "text": "def paranormal_bar(bars, index, atr, lookback=20):"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/paranormal_body_1_6_20260925/README.md",
+        "sha256": "655158166ff33e4fd2c0a0c5bb2b2cbf0261558ea2cce309ec157754a71e8dbc",
+        "bytes": 2256,
+        "needle": "1.6",
+        "hits": [
+          {
+            "line": 5,
+            "text": "**`abs(Close − Open) >= 1.6 × ATR`**."
+          }
+        ]
+      }
+    ],
+    "limits": "ATR14 предыдущихTR — сохранённая формализация; движение излома2.5ATR является другим правилом."
+  },
+  {
+    "id": "L08",
+    "classification": "confirmed_author_override",
+    "claim": "GAP/проторговка/хвостЛП не создают самостоятельный рабочий уровень.",
+    "primary_topics": [
+      "old_lp_confirmation_overridden"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/detector_prototype.py",
+        "sha256": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+        "bytes": 108366,
+        "needle": "DISABLED_LEVEL_BASIS",
+        "hits": [
+          {
+            "line": 64,
+            "text": "DISABLED_LEVEL_BASIS = {"
+          },
+          {
+            "line": 512,
+            "text": "    excluded_basis_tags = sorted(set(basis_tags).intersection(DISABLED_LEVEL_BASIS))"
+          },
+          {
+            "line": 513,
+            "text": "    basis_tags = [tag for tag in basis_tags if tag not in DISABLED_LEVEL_BASIS]"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/bar_rules_20260925/README.md",
+        "sha256": "ba9ab8122f24aa427329a48e8fd16557563da25cbcf3f9e0ee88c922f65de7d8",
+        "bytes": 9133,
+        "needle": "ГЭП, проторговка",
+        "hits": [
+          {
+            "line": 69,
+            "text": "ГЭП, проторговка и уровень от ложного пробоя не используются как основания"
+          }
+        ]
+      }
+    ],
+    "limits": "Не отменяет анализ накопления/проторговки как контекста у уже существующего уровня."
+  },
+  {
+    "id": "L09",
+    "classification": "inferred_convention",
+    "claim": "Подтверждённый излом:20баров экстремума, контекст60,0.06ATR,2.5ATR подход/разворот, эффективность0.55.",
+    "primary_topics": [
+      "ordinary_reaction"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_discovery.py",
+        "sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+        "bytes": 73686,
+        "needle": "inflection_context_lookback:",
+        "hits": [
+          {
+            "line": 140,
+            "text": "    inflection_context_lookback: int = 60  # distinguish a new extreme from a local range wave"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/level_discovery.py",
+        "sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+        "bytes": 73686,
+        "needle": "inflection_min_efficiency:",
+        "hits": [
+          {
+            "line": 139,
+            "text": "    inflection_min_efficiency: float = 0.55  # net close move / travelled close path"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/inflection_algorithm_v2/README.md",
+        "sha256": "c7e60ebcd39675bfb728d38c80f5452532cc783a3ef77f49111a3f7cbf9a2d9d",
+        "bytes": 3644,
+        "needle": "Порог эффективности",
+        "hits": [
+          {
+            "line": 36,
+            "text": "канала и допуски. Порог эффективности 0,55 и окно 20 являются новой проверяемой"
+          }
+        ]
+      },
+      {
+        "path": "_knowledge_base/manual_reviews/inflection_context_v3_20260922/README.md",
+        "sha256": "b48db9612e437efe2d5f0ec6fe21686d14f0e80ee7cfb789cec46e1a974fc88d",
+        "bytes": 8572,
+        "needle": "Окна и допуски",
+        "hits": [
+          {
+            "line": 13,
+            "text": "Окна и допуски — проверяемые параметры реализации. Фильтр широкого диапазона не является полноценным построителем всех каналов и не гарантирует правильность на других участках."
+          }
+        ]
+      }
+    ],
+    "limits": "Качественно сильная остановка поддержана KB; точные окна и фильтры не доказаны универсально."
+  },
+  {
+    "id": "L10",
+    "classification": "inferred_convention",
+    "claim": "Смена самостоятельной БСУ подтверждается закрытием, а не появлением более дальнего хвоста;40баров/1ATR.",
+    "primary_topics": [
+      "left_to_right"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_origin_context.py",
+        "sha256": "445c7f141a312a48c28ebc522bb2b2dd84156c2832f142d304359e5743085cd7",
+        "bytes": 10086,
+        "needle": "def pending_reversal_origins",
+        "hits": [
+          {
+            "line": 11,
+            "text": "def pending_reversal_origins(bars, params, structure_params, context_at,"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/level_discovery.py",
+        "sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+        "bytes": 73686,
+        "needle": "inflection_replacement_window:",
+        "hits": [
+          {
+            "line": 141,
+            "text": "    inflection_replacement_window: int = 40  # nearby BSUs in the same evolving reversal"
+          },
+          {
+            "line": 530,
+            "text": "            if new_kind != kind or not i < j <= i+p.inflection_replacement_window:"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/inflection_context_v3_20260922/README.md",
+        "sha256": "b48db9612e437efe2d5f0ec6fe21686d14f0e80ee7cfb789cec46e1a974fc88d",
+        "bytes": 8572,
+        "needle": "Ближайший более глубокий",
+        "hits": [
+          {
+            "line": 9,
+            "text": "3. Ближайший более глубокий подтверждённый разворот того же направления может заменить старый: расстояние не более 1 ATR старого БСУ, не более 40 баров между БСУ, без другого подтверждённого противоположного структурного разворота между ними. Обязательно закрытие за хвостом старого БСУ. Новый статус возникает только после появления обоих доказательств."
+          }
+        ]
+      },
+      {
+        "path": "_knowledge_base/manual_reviews/anchor_size_review_20260925/README.md",
+        "sha256": "caf14d8e0d72f9dd770b78ee7a17991af198e48c1796eccb948d122ad6019d0d",
+        "bytes": 11334,
+        "needle": "Самостоятельная смена",
+        "hits": [
+          {
+            "line": 28,
+            "text": "4. **Самостоятельная смена БСУ.** Если новый бар отдельно подтвердил разворот,"
+          }
+        ]
+      }
+    ],
+    "limits": "Пользовательские примеры задают смысл и время подтверждения; численные пределы конвенциональны."
+  },
+  {
+    "id": "L11",
+    "classification": "inferred_convention",
+    "claim": "Чистая плотная лимитная группа:3контакта, последовательная пара,0.02ATR и0.1% полный разброс.",
+    "primary_topics": [
+      "compact_contacts",
+      "limit_precision_frequency"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "def clean_limit_group",
+        "hits": [
+          {
+            "line": 341,
+            "text": "def clean_limit_group(contacts, price, p):"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/clean_limit_group_20260924/README.md",
+        "sha256": "88813205a2c799cacdc51ed9df3395b966b4e73ea47eb6bfd8b1c34ac91f9bbb",
+        "bytes": 4733,
+        "needle": "параметры реализации",
+        "hits": [
+          {
+            "line": 14,
+            "text": "  и 0,1% цены одновременно; это параметры реализации, а не константы пользователя;"
+          }
+        ]
+      }
+    ],
+    "limits": "Отдельный приоритет группы, не универсальное требование минимум3 вместо2 для любого лимита."
+  },
+  {
+    "id": "L12",
+    "classification": "KB_supported",
+    "claim": "Круглая цена усиливает существующую структуру; округление не создаёт новую цену.",
+    "primary_topics": [
+      "round_strength"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "def round_price_context",
+        "hits": [
+          {
+            "line": 53,
+            "text": "def round_price_context(price):"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/price_consensus_20260923/README.md",
+        "sha256": "6683b26a91cd7b4f45a5d4e99b149b2a592e1269abb883d77e70311c053d02b4",
+        "bytes": 11202,
+        "needle": "Сетка и",
+        "hits": [
+          {
+            "line": 42,
+            "text": "  диапазоне шаг 100, поэтому 74 900 распознаётся как круглая цена. Сетка и"
+          }
+        ]
+      }
+    ],
+    "limits": "Сетка3значащих разряда и+0.5 балла — inferred_convention."
+  },
+  {
+    "id": "L13",
+    "classification": "confirmed_author_override",
+    "claim": "Ранний круглыйПН с лимитом, зеркалом/реакцией и дальнейшим подтверждением получает приоритет.",
+    "primary_topics": [
+      "round_strength",
+      "mirror_with_luft"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "def reinforced_round_origin",
+        "hits": [
+          {
+            "line": 377,
+            "text": "def reinforced_round_origin(bars, price, seed_index, kind, contacts, p, atrs):"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/round_origin_20260924/README.md",
+        "sha256": "8c6780d9b11ce6e74be25d2262f63678662e87c832d44e449267dd209c8adfe3",
+        "bytes": 4267,
+        "needle": "В алгоритм внесено",
+        "hits": [
+          {
+            "line": 3,
+            "text": "В алгоритм внесено пояснение пользователя по уровню 94 000. Ранее круглая цена"
+          }
+        ]
+      }
+    ],
+    "limits": "Специальная последовательность авторскогоL12; текущийПН определяется1.6 по телу."
+  },
+  {
+    "id": "L14",
+    "classification": "inferred_convention",
+    "claim": "Обычная реакция2ATR за10баров, для чистойгруппы/круглого основания1.5ATR; эффективность0.55.",
+    "primary_topics": [
+      "ordinary_reaction"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_discovery.py",
+        "sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+        "bytes": 73686,
+        "needle": "working_min_reaction_atr:",
+        "hits": [
+          {
+            "line": 116,
+            "text": "    working_min_reaction_atr: float = 2.0"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/level_selection.py",
+        "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+        "bytes": 18945,
+        "needle": "minimum=1.5",
+        "hits": [
+          {
+            "line": 258,
+            "text": "        minimum=1.5 if profile.get('clean_limit_group') or profile.get('reinforced_round_origin') else p.working_min_reaction_atr"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/working_selection_20260924/README.md",
+        "sha256": "39f94d07a79f6178db752d77948adcf4b0afc9f8f017b0b2c1ebbd1d0553e435",
+        "bytes": 10908,
+        "needle": "Пороги реакции",
+        "hits": [
+          {
+            "line": 66,
+            "text": "Пороги реакции и веса силы — проверяемая реализация требований. Явно заданный"
+          }
+        ]
+      }
+    ],
+    "limits": "Исторический85211.1 показывает возможный пропуск из-за этих чисел; снижение порога без оценки всей выдачи не обосновано."
+  },
+  {
+    "id": "L15",
+    "classification": "inferred_convention",
+    "claim": "Приход0.5ATR/3бара, хвост0.2ATR, удержание≤3бара; исключение LP из обычного отхода.",
+    "primary_topics": [
+      "ordinary_reaction"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_selection.py",
+        "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+        "bytes": 18945,
+        "needle": "def stopping_contexts",
+        "hits": [
+          {
+            "line": 68,
+            "text": "def stopping_contexts(bars, price, events, p, runs=()):"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/level_selection.py",
+        "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+        "bytes": 18945,
+        "needle": "def ordinary_departures",
+        "hits": [
+          {
+            "line": 142,
+            "text": "def ordinary_departures(bars, price, events, p, minimum=None, *, contexts=None):"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/clean_reaction_selection_20260925/README.md",
+        "sha256": "cd64270c20e8d567df1e13811647375cc2312e4ab22d434850375150411f090b",
+        "bytes": 10031,
+        "needle": "инженерные пороги",
+        "hits": [
+          {
+            "line": 50,
+            "text": "Это инженерные пороги для дальнейшей проверки, а не дословные численные"
+          }
+        ]
+      }
+    ],
+    "limits": "Качественное требование сильной остановки подтверждено; числа не цитаты."
+  },
+  {
+    "id": "L16",
+    "classification": "KB_supported",
+    "claim": "Распил/неопределённость ухудшают пригодность уровня; после нового обычного подтверждения восстановление возможно.",
+    "primary_topics": [
+      "chop_direction_unknown",
+      "chop_not_tradeable"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "def chopping_runs",
+        "hits": [
+          {
+            "line": 309,
+            "text": "def chopping_runs(bars, price, p=None, atrs=None, start=0):"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/level_selection.py",
+        "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+        "bytes": 18945,
+        "needle": "def interaction_chopping",
+        "hits": [
+          {
+            "line": 123,
+            "text": "def interaction_chopping(bars, price, events, atrs, p):"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/restored_early_mirror_20260924/README.md",
+        "sha256": "c3cf05dc7e04d9b8c5b3d6b74710a938418f5c3cb84e5b78564fca16090bbc13",
+        "bytes": 1612,
+        "needle": "Отменены",
+        "hits": [
+          {
+            "line": 7,
+            "text": "Отменены последующие изменения плотности групп, возрастных весов и определения"
+          }
+        ]
+      },
+      {
+        "path": "_knowledge_base/manual_reviews/clean_reaction_selection_20260925/README.md",
+        "sha256": "cd64270c20e8d567df1e13811647375cc2312e4ab22d434850375150411f090b",
+        "bytes": 10031,
+        "needle": "Распил проверяется",
+        "hits": [
+          {
+            "line": 25,
+            "text": "3. **Распил проверяется возле формирования и среди взаимодействий с ценой.**"
+          }
+        ]
+      }
+    ],
+    "limits": "Численная реализация телами+повторными хвостами и0.08ATR — конвенция. Нельзя самовольно вернуть отменённый вариант всемHigh-Low."
+  },
+  {
+    "id": "L17",
+    "classification": "inferred_convention",
+    "claim": "Каналы:30/60/90баров,≥60%закрытий, повторные контакты и чередование; внутренние слабые цены ослабляются.",
+    "primary_topics": [
+      "channel_boundary_old_lp_override"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "def attach_channels",
+        "hits": [
+          {
+            "line": 554,
+            "text": "def attach_channels(bars, profiles, p, atrs):"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/level_selection.py",
+        "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+        "bytes": 18945,
+        "needle": "weak_channel_interior",
+        "hits": [
+          {
+            "line": 327,
+            "text": "                details.update(decision='rejected', reasons=[*details['reasons'], 'weak_channel_interior'])"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/strong_levels_algorithm_20260923/README.md",
+        "sha256": "11aa6cc8d740682763e8cd35a8ce82070668f0b921d0d261db3b9e4bccce8906",
+        "bytes": 18070,
+        "needle": "0 из 10",
+        "hits": [
+          {
+            "line": 112,
+            "text": "10 описанных пользователем каналов при допуске 0,1% и пересечении дат (0 из 10)."
+          }
+        ]
+      }
+    ],
+    "limits": "Полная валидация границ десяти авторских каналов не установлена."
+  },
+  {
+    "id": "L18",
+    "classification": "inferred_convention",
+    "claim": "Плавная сила тела2.5*r/(r+1.5), два разных бара; приход и тело раздельно.",
+    "primary_topics": [
+      "ordinary_reaction"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_evidence_strength.py",
+        "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+        "bytes": 8634,
+        "needle": "def progressive_body_strength",
+        "hits": [
+          {
+            "line": 10,
+            "text": "def progressive_body_strength(body_atr):"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/progressive_body_strength_20260925/README.md",
+        "sha256": "ef9a595bf898e6740ba888383990515a8c421f8f2e6c6d0a305e1ef652680e5e",
+        "bytes": 6558,
+        "needle": "Формула и её коэффициенты",
+        "hits": [
+          {
+            "line": 17,
+            "text": "неограниченный вес. Формула и её коэффициенты — выбранная настройка алгоритма,"
+          }
+        ]
+      }
+    ],
+    "limits": "Плавное усиление при большем теле автором подтверждено; численный закон не задан."
+  },
+  {
+    "id": "L19",
+    "classification": "inferred_convention",
+    "claim": "Несколько подтверждённых типов у одной линии дают+0.5 за дополнительный тип без дубликатов.",
+    "primary_topics": [
+      "limit_minimum_two",
+      "mirror_with_luft"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_selection.py",
+        "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+        "bytes": 18945,
+        "needle": "def level_type_confluence",
+        "hits": [
+          {
+            "line": 12,
+            "text": "def level_type_confluence(bars, level, profile):"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/type_confluence_20260925/README.md",
+        "sha256": "4981f830f1645b43690eb5d73502b7c2f1ae0af03cfed4ad3c4f88701f864053",
+        "bytes": 3445,
+        "needle": "Коэффициент 0,5",
+        "hits": [
+          {
+            "line": 20,
+            "text": "Коэффициент 0,5 выбран при реализации; пользователь не задавал его численно."
+          }
+        ]
+      }
+    ],
+    "limits": "Качественное совмещение типов авторское; коэффициент не обучен и не цитата."
+  },
+  {
+    "id": "L20",
+    "classification": "confirmed_author_override",
+    "claim": "Отменённые возрастные веса и экспериментальная глобальная плотность не возвращаются автоматически.",
+    "primary_topics": [
+      "limit_precision_frequency"
+    ],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "def profile_priority",
+        "hits": [
+          {
+            "line": 543,
+            "text": "def profile_priority(profile):"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/restored_early_mirror_20260924/README.md",
+        "sha256": "c3cf05dc7e04d9b8c5b3d6b74710a938418f5c3cb84e5b78564fca16090bbc13",
+        "bytes": 1612,
+        "needle": "Отменены последующие",
+        "hits": [
+          {
+            "line": 7,
+            "text": "Отменены последующие изменения плотности групп, возрастных весов и определения"
+          }
+        ]
+      }
+    ],
+    "limits": "Возврат возможен лишь как отдельный согласованный эксперимент, не как механическая синхронизация сKB."
+  },
+  {
+    "id": "L21",
+    "classification": "confirmed_author_override",
+    "claim": "Ручные scoped удаления/возвраты учитываются до отбора; непомеченные цены не объявляются одобренными.",
+    "primary_topics": [],
+    "implementation": [
+      {
+        "path": "knowledge_bot/level_selection.py",
+        "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+        "bytes": 18945,
+        "needle": "explicit_user_rejection",
+        "hits": [
+          {
+            "line": 267,
+            "text": "            reasons.append('explicit_user_rejection')"
+          }
+        ]
+      },
+      {
+        "path": "knowledge_bot/level_structure.py",
+        "sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+        "bytes": 32558,
+        "needle": "def contact_is_excluded",
+        "hits": [
+          {
+            "line": 136,
+            "text": "def contact_is_excluded(bar, price, kind, atr, p):"
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [
+      {
+        "path": "_knowledge_base/manual_reviews/bsu_distance_20260924/README.md",
+        "sha256": "128f1429a189653f59de12b1f83fce13fe50a77d4e2f63a2661ffe329b946a50",
+        "bytes": 7854,
+        "needle": "не самообучение",
+        "hits": [
+          {
+            "line": 43,
+            "text": "Это явные ручные ограничения расчёта, не самообучение. Самостоятельный расчёт"
+          }
+        ]
+      },
+      {
+        "path": "_knowledge_base/manual_reviews/working_selection_20260924/README.md",
+        "sha256": "39f94d07a79f6178db752d77948adcf4b0afc9f8f017b0b2c1ebbd1d0553e435",
+        "bytes": 10908,
+        "needle": "до отбора",
+        "hits": [
+          {
+            "line": 61,
+            "text": "7. Сохранённые удаления учитываются **до отбора**, а не только скрывают линии:"
+          },
+          {
+            "line": 86,
+            "text": "| Зеркальных/лимитных кандидатов до отбора | 73 | 95 |"
+          }
+        ]
+      }
+    ],
+    "limits": "Статистика с ручными ограничениями отделена от обобщающего алгоритма."
+  },
+  {
+    "id": "L22",
+    "classification": "not_established",
+    "claim": "Качество входов на авторской синей линии не доказывает качество автоматического поиска уровней.",
+    "primary_topics": [],
+    "implementation": [
+      {
+        "path": "knowledge_bot/scenario_level_band.py",
+        "sha256": "1df4a24a073a43919e922004db164a4736d1ea0da24b3e5991e64c7fc8b2a33a",
+        "bytes": 7060,
+        "needle": "calibration, never a claim of a live level detector",
+        "hits": [
+          {
+            "line": 5,
+            "text": "it is retrospective calibration, never a claim of a live level detector."
+          }
+        ]
+      }
+    ],
+    "author_or_revision_evidence": [],
+    "limits": "338 level/anchor/alignment артефактов включены в provenanceinventory; снимки не превращаются в causalleveldiscovery."
+  }
+]

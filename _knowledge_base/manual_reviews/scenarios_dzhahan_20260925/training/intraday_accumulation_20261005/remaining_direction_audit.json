@@ -1,0 +1,618 @@
+{
+  "schema": "remaining_blocked_direction_author_evidence_audit_v1",
+  "audit_date": "2026-10-05",
+  "scope": "Read-only audit of the twelve baseline-correct boundary signals blocked by the 2026-10-02 partial direction registry. No runtime, labels, model weights or checkpoint changed.",
+  "primary_images_personally_viewed": [
+    "images/1D_33.jpg",
+    "images/1H_33.jpg",
+    "images/1D_64.jpg",
+    "images/1D_103.jpg",
+    "images/1H_103.jpg",
+    "images/1D_137.jpg",
+    "images/1D_138.jpg",
+    "images/1D_143.jpg",
+    "images/1H_143.jpg",
+    "images/1D_146.jpg",
+    "images/1H_146.jpg",
+    "images/1D_262.jpg",
+    "images/1D_272.jpg",
+    "images/1H_272.jpg",
+    "images/1D_276.jpg",
+    "images/1H_276.jpg",
+    "images/1D_282.jpg",
+    "images/1D_359.jpg",
+    "images/1H_359.jpg"
+  ],
+  "implementation_constraints": [
+    "Explicit image captions can supply source-bound supervised prerequisite labels. They do not establish autonomous detector accuracy or unseen performance.",
+    "Keep one semantic close-location prerequisite: do not count near-level, on-level and beyond-level simultaneously for the same D1. A false-breakout return close is not an additional close-beyond vote.",
+    "Do not derive extra votes from the future move, entry direction label, H1 trigger or the several pairs in one compression.",
+    "Preserve all explicit opposing captions, even when frozen numeric PN geometry disagrees; report that disagreement instead of choosing the profitable interpretation.",
+    "H1 may resolve an explicitly documented D1 conflict while preserving existing distance, expiry and execution gates. A strict opposing majority must not be overridden solely to restore a label.",
+    "Scenario282 is test and359 is validation. These author-reviewed cases are diagnostic supervision, not untouched validation data for subsequently altered rules."
+  ],
+  "findings": [
+    {
+      "scenario_id": 64,
+      "priority": 1,
+      "author_D1_quotes": [
+        "1) отсутствие реакции на лп",
+        "2) закрытие дневки за уровнем",
+        "ИТОГ: пробой"
+      ],
+      "author_H1_quote_source": "training/entry_family_candidate/fitting_caption_labels.json",
+      "author_H1_quotes": [
+        "ТВХ: сразу после закрепления бара выше уровня"
+      ],
+      "safe_next_step": "Add source-bound LONG close-beyond-level fact for this crossing D1. Lack of reaction to the preceding LP is an independently named concept, but its general numerical detector requires temporal definition.",
+      "new_author_question_needed_for_scoped_label": false,
+      "do_not_infer": "Do not manufacture compression or count the bar's ordinary positive body as another prerequisite.",
+      "source_D1_image": "images/1D_64.jpg",
+      "source_H1_image": "images/1H_64.jpg",
+      "saved_visual_review": "visual_analysis/scenario_analysis.jsonl:64",
+      "split": "train",
+      "baseline_subset_counts": {
+        "long": 0,
+        "short": 0
+      },
+      "market_geometry": {
+        "level": 106706.83903097564,
+        "OHLC": {
+          "open": 105538.0,
+          "high": 107292.4,
+          "low": 104125.4,
+          "close": 106808.2
+        },
+        "body_prior_ATR": 0.4073084085177719,
+        "paranormal": false,
+        "body_wick_qualifies": false,
+        "compression": {
+          "long": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          },
+          "short": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": 103,
+      "priority": 1,
+      "author_D1_quotes": [
+        "1)ПОДЖАТИЕ СНИЗУ",
+        "2) ЗАКРЫТИЕ НА УРОВНЕ",
+        "ПРОБОЙ В ШОРТ"
+      ],
+      "author_H1_quotes": [
+        "НАКОПЛЕНИЕ",
+        "твх сразу после закрытия этого бара"
+      ],
+      "direction_caption_correction": "training/user_scope.json direction_overrides.103=long; author confirmation2026-09-28 explicitly treats SHORT caption as typo.",
+      "safe_next_step": "Restore the explicitly named LONG compression in a reviewed label. Existing four-bar sequence already confirms LONG but its incoming-side convention discards it solely because the last close is slightly beyond the line. Audit that convention for a general extension without counting close-near and close-beyond twice.",
+      "new_author_question_needed_for_scoped_label": false,
+      "do_not_infer": "The generic meaning of a selected H1 arrow is not a new reusable trigger. Do not revive the already resolved SHORT typo.",
+      "source_D1_image": "images/1D_103.jpg",
+      "source_H1_image": "images/1H_103.jpg",
+      "saved_visual_review": "visual_analysis/scenario_analysis.jsonl:103",
+      "split": "train",
+      "baseline_subset_counts": {
+        "long": 0,
+        "short": 0
+      },
+      "market_geometry": {
+        "level": 38.82816196834271,
+        "OHLC": {
+          "open": 34.971,
+          "high": 39.8,
+          "low": 34.673,
+          "close": 38.843
+        },
+        "body_prior_ATR": 1.2419923933464716,
+        "paranormal": false,
+        "body_wick_qualifies": false,
+        "compression": {
+          "long": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "confirmed"
+          },
+          "short": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": 137,
+      "priority": 1,
+      "author_D1_quotes": [
+        "1) поджатие снизу",
+        "2) закрытие над уровнем"
+      ],
+      "author_H1_quote_source": "training/entry_family_candidate/fitting_caption_labels.json",
+      "author_H1_quotes": [
+        "закрытие дневки, твх сразу после закрытия дневки"
+      ],
+      "safe_next_step": "Two distinct source-bound LONG facts exist: compression and close-beyond-level. The numeric compression sequence passes but the crossing-day side guard discards it. The current D1 is numerically PN, so retain that possible opposing context when evaluating a broader registry instead of adding only a convenient one-sided fact.",
+      "new_author_question_needed_for_scoped_label": false,
+      "do_not_infer": "No text here establishes accumulation inside this PN D1, and its wick geometry does not qualify for close-at-extreme.",
+      "source_D1_image": "images/1D_137.jpg",
+      "source_H1_image": "images/1H_137.jpg",
+      "saved_visual_review": "visual_analysis/scenario_analysis.jsonl:137",
+      "split": "train",
+      "baseline_subset_counts": {
+        "long": 0,
+        "short": 0
+      },
+      "market_geometry": {
+        "level": 509.2948519013061,
+        "OHLC": {
+          "open": 447.96,
+          "high": 528.58,
+          "low": 444.35,
+          "close": 515.85
+        },
+        "body_prior_ATR": 1.8557872539831315,
+        "paranormal": true,
+        "body_wick_qualifies": false,
+        "compression": {
+          "long": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "confirmed"
+          },
+          "short": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": 138,
+      "priority": 1,
+      "author_D1_quotes": [
+        "1) поджатие снизу",
+        "2) закрытие за уровнем",
+        "лонг если будет хорошая твх"
+      ],
+      "author_H1_quote_source": "training/entry_family_candidate/fitting_caption_labels.json",
+      "author_H1_quotes": [
+        "закрытие дневки",
+        "ТВХ"
+      ],
+      "safe_next_step": "Add source-bound LONG close-beyond-level fact. Compression is also explicitly named, but the fixed current four-bar sequence does not pass; locate the author's intended interval before changing the automatic detector.",
+      "new_author_question_needed_for_scoped_label": false,
+      "do_not_infer": "Good entry is not a new numeric zone tolerance or reusable H1 trigger; preserve current execution gates.",
+      "source_D1_image": "images/1D_138.jpg",
+      "source_H1_image": "images/1H_138.jpg",
+      "saved_visual_review": "visual_analysis/scenario_analysis.jsonl:138",
+      "split": "train",
+      "baseline_subset_counts": {
+        "long": 0,
+        "short": 0
+      },
+      "market_geometry": {
+        "level": 390.21940362192623,
+        "OHLC": {
+          "open": 342.54,
+          "high": 424.81,
+          "low": 341.02,
+          "close": 405.1
+        },
+        "body_prior_ATR": 1.1135493878173748,
+        "paranormal": false,
+        "body_wick_qualifies": false,
+        "compression": {
+          "long": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          },
+          "short": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": 143,
+      "priority": 1,
+      "author_D1_quotes": [
+        "1) закрытие на уровне",
+        "2) поджатие к уровню"
+      ],
+      "author_H1_quotes": [
+        "твх: сразу после закрытия дневки или как только один бар закрепится над уровнем или будет пройден 1 атр на часовике"
+      ],
+      "safe_next_step": "Source-bound LONG compression is justified. The existing sequence confirms and only the incoming-side guard rejects the closing crossing. Existing reviewed pre-D1 reclaim execution remains independently required. Resolve close-on versus calculated close-beyond as one location concept, not two votes.",
+      "new_author_question_needed_for_scoped_label": false,
+      "source_D1_image": "images/1D_143.jpg",
+      "source_H1_image": "images/1H_143.jpg",
+      "saved_visual_review": "visual_analysis/scenario_analysis.jsonl:143",
+      "split": "train",
+      "baseline_subset_counts": {
+        "long": 0,
+        "short": 0
+      },
+      "market_geometry": {
+        "level": 73.9710458522413,
+        "OHLC": {
+          "open": 72.09,
+          "high": 77.39,
+          "low": 63.55,
+          "close": 74.16
+        },
+        "body_prior_ATR": 0.4043532858936779,
+        "paranormal": false,
+        "body_wick_qualifies": false,
+        "compression": {
+          "long": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "confirmed"
+          },
+          "short": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": 276,
+      "priority": 2,
+      "author_D1_quotes": [
+        "в лонг: 1) закрытие за уровнем",
+        "в шорт: 1) подход к уровню пн баром",
+        "ситуация 50 на 50. Поэтому наблюдаем за часовиком"
+      ],
+      "author_H1_quotes": [
+        "откат от уровня",
+        "твх: сразу после закрытия этого бара"
+      ],
+      "safe_next_step": "Record the explicit supervised D1 tie and its selected closed-H1 pullback evidence. The marked07:00-08:00 H1 is wholly above the line, but full-H1 and LP are not explicitly named by this H1 caption. A scoped binding to the selected bar is supportable; a general pullback detector cannot be inferred from that alone.",
+      "new_author_question_needed_for_scoped_label": false,
+      "numeric_PN_disagreement": "Current prior-TR scale gives1.4034316899454213 bodyATR, below1.6. Do not silently force the general PN detector or reuse the existing145PN-only review validator as-is.",
+      "do_not_infer": "Adding only LONG close-beyond while omitting the explicit opposing PN caption would destroy the author's50/50 meaning.",
+      "source_D1_image": "images/1D_276.jpg",
+      "source_H1_image": "images/1H_276.jpg",
+      "saved_visual_review": "visual_analysis/scenario_analysis.jsonl:276",
+      "split": "train",
+      "baseline_subset_counts": {
+        "long": 0,
+        "short": 0
+      },
+      "market_geometry": {
+        "level": 3376.441329287847,
+        "OHLC": {
+          "open": 3347.05,
+          "high": 3395.7,
+          "low": 3347.04,
+          "close": 3390.4
+        },
+        "body_prior_ATR": 1.4034316899454213,
+        "paranormal": false,
+        "body_wick_qualifies": false,
+        "compression": {
+          "long": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          },
+          "short": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": 282,
+      "priority": 1,
+      "author_D1_quotes": [
+        "1) ближний ретест",
+        "2) закругление снизу",
+        "3) поджатие снизу",
+        "4) закрытие за уровнем"
+      ],
+      "author_H1_quote_source": "visual_analysis/scenario_analysis.jsonl:282",
+      "author_H1_quotes_from_saved_review": [
+        "ТВХ: сразу после закрытия дневки, т.к. было очень много признаков в лонг на дневном ТФ"
+      ],
+      "safe_next_step": "Four explicit distinct LONG concepts are present. Close-beyond and compression have direct current geometric support; near-retest and rounding require broader historical intervals before automatic detection. Preserve this case as reviewed test diagnostics, not a fresh untouched test success.",
+      "new_author_question_needed_for_scoped_label": false,
+      "source_D1_image": "images/1D_282.jpg",
+      "source_H1_image": "images/1H_282.jpg",
+      "saved_visual_review": "visual_analysis/scenario_analysis.jsonl:282",
+      "split": "test",
+      "baseline_subset_counts": {
+        "long": 0,
+        "short": 0
+      },
+      "market_geometry": {
+        "level": 25.86594357605652,
+        "OHLC": {
+          "open": 25.278,
+          "high": 26.356,
+          "low": 24.896,
+          "close": 25.932
+        },
+        "body_prior_ATR": 0.5405596882748844,
+        "paranormal": false,
+        "body_wick_qualifies": false,
+        "compression": {
+          "long": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "confirmed"
+          },
+          "short": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": 359,
+      "priority": 2,
+      "author_D1_quotes": [
+        "в шорт: 1) закрытие за уровнем 2) общая ситуация в шорт 3) поджатие сверху",
+        "в лонг: 1) длинное без откатное движение 2) подход к уровню пн баром"
+      ],
+      "author_H1_quotes": [
+        "после сильного движения был откат, потом опять шорт и распил уровня и после распила закрепление под уровнем",
+        "Твх сразу после закрытия дневки"
+      ],
+      "safe_next_step": "Explicit reviewed author count is3SHORT versus2LONG. Closing below and SHORT compression can be measured; broad SHORT context, long nonpullback approach and PN assertion need separately bounded review evidence. Last23:00-00:00 H1 is wholly below the level and already closed at D1 close.",
+      "new_author_question_needed_for_scoped_label": false,
+      "numeric_PN_disagreement": "Current D1 bodyATR0.9950980392156883 is not PN under1.6. Do not promote a detector by treating the caption as numerical verification.",
+      "do_not_infer": "Do not replace all five explicit author concepts with only the two easiest SHORT features and then claim complete premise counting.",
+      "source_D1_image": "images/1D_359.jpg",
+      "source_H1_image": "images/1H_359.jpg",
+      "saved_visual_review": "visual_analysis/scenario_analysis.jsonl:359",
+      "split": "validation",
+      "baseline_subset_counts": {
+        "long": 0,
+        "short": 0
+      },
+      "market_geometry": {
+        "level": 0.27868507804714865,
+        "OHLC": {
+          "open": 0.2967,
+          "high": 0.299,
+          "low": 0.2659,
+          "close": 0.2764
+        },
+        "body_prior_ATR": 0.9950980392156883,
+        "paranormal": false,
+        "body_wick_qualifies": false,
+        "compression": {
+          "long": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          },
+          "short": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "confirmed"
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": 33,
+      "priority": 2,
+      "author_D1_quotes": [
+        "1) ложный пробой",
+        "2)предыдущий бар подошел пн баром к уровню"
+      ],
+      "author_H1_quotes": [
+        "ТВХ: как только бар закрепился под уровнем.",
+        "почему не взяли сразу после закрытия дневки? потому что около уровня было ещё и накопление"
+      ],
+      "safe_next_step": "PN approach belongs to the PREVIOUS D1,2025-08-12, not signalD1. That prior body passes the1.6 threshold at1.7745868514728904. Add one source-bound independent PN-approach SHORT vote; current2LONG:1SHORT becomes2:2. Explicit closed-H1-below policy can resolve it at02:00UTC; fresh H1 is wholly below level.",
+      "new_author_question_needed_for_scoped_label": false,
+      "do_not_infer": "Do not discard LONG compression/near-close votes simply to prioritize LP. Do not turn the previous PN into a close-at-extreme vote; its wick/body13.75% fails that geometry.",
+      "source_D1_image": "images/1D_33.jpg",
+      "source_H1_image": "images/1H_33.jpg",
+      "saved_visual_review": "visual_analysis/scenario_analysis.jsonl:33",
+      "split": "train",
+      "baseline_subset_counts": {
+        "long": 2,
+        "short": 1
+      },
+      "market_geometry": {
+        "level": 4754.636789425966,
+        "OHLC": {
+          "open": 4589.34,
+          "high": 4785.43,
+          "low": 4562.61,
+          "close": 4748.51
+        },
+        "body_prior_ATR": 0.7056949498212316,
+        "paranormal": false,
+        "body_wick_qualifies": false,
+        "compression": {
+          "long": {
+            "reason": "author_compression_sequence",
+            "sequence_status": "confirmed"
+          },
+          "short": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": 146,
+      "priority": 1,
+      "author_D1_quotes": [
+        "1) ЛОЖНЫЙ ПРОБОЙ БЕРЕМ В ЛОНГ",
+        "СИТУАЦИЯ В ШОРТ: 1) ПОДЖАТИЕ СВЕРХУ 2) ЗАКРЫТИЕ НА УРОВНЕ",
+        "P.S. НА ДНЕВКЕ МЫ ВИДИМ, ЧТО СИТУАЦИЯ В ШОРТ НЕ СРАБОТАЛА, ПОЭТОМУ БЕРЕМ В ЛОНГ"
+      ],
+      "author_H1_quotes": [
+        "СРАЗУ ПОСЛЕ ЗАКРЫТИЯ ДНЕВКИ ИДЁТ РЕАКЦИЯ НА ЛП И БАР ЗАКРЕПЛЯЕТСЯ НАД УРОВНЕМ. СРАЗУ ПОСЛЕ ЗАКРЕПЛЕНИЯ БАРА НАД УРОВНЕМ МОЖНО БРАТЬ В ЛОНГ."
+      ],
+      "safe_next_step": "There is no independently named extra LONG D1 premise to add blindly. Existing subset1:1 can use an explicitly scoped author H1-full-confirmation policy at01:00UTC; actual00:00-01:00 H1 is wholly above. Review temporal retirement of failed prior SHORT context rather than counting absence of failure as invented permanent LONG votes.",
+      "new_author_question_needed_for_scoped_H1_policy": false,
+      "do_not_infer": "Caption's prior SHORT context must not become an additional current SHORT compression vote without aligning its intended prior interval.",
+      "source_D1_image": "images/1D_146.jpg",
+      "source_H1_image": "images/1H_146.jpg",
+      "saved_visual_review": "visual_analysis/scenario_analysis.jsonl:146",
+      "split": "train",
+      "baseline_subset_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "market_geometry": {
+        "level": 34.5530239943566,
+        "OHLC": {
+          "open": 35.33,
+          "high": 36.23,
+          "low": 34.52,
+          "close": 34.61
+        },
+        "body_prior_ATR": 0.299109792284866,
+        "paranormal": false,
+        "body_wick_qualifies": false,
+        "compression": {
+          "long": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          },
+          "short": {
+            "reason": "sequence_not_confirmed",
+            "sequence_status": "not_confirmed"
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": 272,
+      "priority": 1,
+      "author_D1_quotes": [
+        "1) подход к уровню пн баром",
+        "2) ложный пробой",
+        "если с открытия нового дня будет откат, то берем в лонг"
+      ],
+      "author_H1_quotes": [
+        "ложный пробой и закрытие в лонг",
+        "твх: сразу после закрытия этого бара"
+      ],
+      "safe_next_step": "Existing1:1 subset can use the same closed-H1-LP conflict resolver as145, through a source-bound policy whose validator permits a D1LP setup. Actual first H1 closes a fresh LONG LP at01:00UTC. This needs no invented D1 vote and should preserve original expiry/distance gates.",
+      "new_author_question_needed_for_scoped_H1_policy": false,
+      "numeric_PN_disagreement": "Author calls signalD1PN but frozen bodyATR1.2162430500397132 is below1.6. Keep this discrepancy explicit instead of adding an unverified automatic PN vote.",
+      "source_D1_image": "images/1D_272.jpg",
+      "source_H1_image": "images/1H_272.jpg",
+      "saved_visual_review": "visual_analysis/scenario_analysis.jsonl:272",
+      "split": "train",
+      "baseline_subset_counts": {
+        "long": 1,
+        "short": 1
+      },
+      "market_geometry": {
+        "level": 4512.658300267585,
+        "OHLC": {
+          "open": 4603.1,
+          "high": 4609.2,
+          "low": 4501.4,
+          "close": 4515.6
+        },
+        "body_prior_ATR": 1.2162430500397132,
+        "paranormal": false,
+        "body_wick_qualifies": false,
+        "compression": {
+          "long": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          },
+          "short": {
+            "reason": "sequence_not_confirmed",
+            "sequence_status": "not_confirmed"
+          }
+        }
+      }
+    },
+    {
+      "scenario_id": 262,
+      "priority": 3,
+      "author_D1_quotes": [
+        "1) ложный пробой"
+      ],
+      "safe_next_step": "No additional independent LONG prerequisite or explicit conflict-resolution instruction was found in the D1 source. The LP is already counted once. Audit current approach-context semantics and broader method before overriding2SHORT:1LONG; ask only if that audit cannot resolve the conflict.",
+      "new_author_question_may_be_needed": true,
+      "do_not_infer": "Do not double-count the LP return above support as close-beyond or add the marked LONG entry as a prerequisite.",
+      "source_D1_image": "images/1D_262.jpg",
+      "source_H1_image": "images/1H_262.jpg",
+      "saved_visual_review": "visual_analysis/scenario_analysis.jsonl:262",
+      "split": "train",
+      "baseline_subset_counts": {
+        "long": 1,
+        "short": 2
+      },
+      "market_geometry": {
+        "level": 633.5731554090391,
+        "OHLC": {
+          "open": 648.3,
+          "high": 648.9,
+          "low": 627.7,
+          "close": 638.1
+        },
+        "body_prior_ATR": 0.5760387252924523,
+        "paranormal": false,
+        "body_wick_qualifies": false,
+        "compression": {
+          "long": {
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed"
+          },
+          "short": {
+            "reason": "author_compression_sequence",
+            "sequence_status": "confirmed"
+          }
+        }
+      }
+    }
+  ],
+  "recommended_order": [
+    "Source-bound positive labels for named close-beyond/compression in64,103,137,138,143,282; audit automatic compression crossing-day exclusion in parallel.",
+    "Source-bound closed-H1 policies for existing conflicts146(fullH1) and272(LP), preserving WAIT/expiry/strict-majority behavior.",
+    "Add independently named previous-D1 PN approach in33; resolve resulting tie with explicitly named fullH1below.",
+    "Reconcile historical PN captions versus frozenATR for276/359/272; keep2761:1 and3593:2 author evidence complete if using supervised records.",
+    "Keep262 unresolved until broader source-backed contextual reasoning is established; no invented additional LP vote."
+  ],
+  "all_saved_findings_are_diagnostic": true,
+  "automatic_order_execution_allowed": false,
+  "source_sha256_relative_to_collection": {
+    "images/1D_103.jpg": "183d143d15aef549bfe6534a730202364177641aac3fa6f716afe2636e96e3d7",
+    "images/1D_137.jpg": "f4a84c13e57189714ad28ed6ffd65ad9f99d6a7a3471ddbe23125217f3b72409",
+    "images/1D_138.jpg": "8f40a91c5482a8513789cb84624c14dc51d6c4007d5da755d3b9ae56fab243a0",
+    "images/1D_143.jpg": "0bf702b9b0e171cc4d0bf56c6c7a7c01677b6f7363a27c96723e4a80c392619b",
+    "images/1D_146.jpg": "249c1fa289d02d6e7641a7c0fd0a0afa0f47d8944ff54f2a9aed5b53e4034343",
+    "images/1D_262.jpg": "eb29545c6427dfcb1fd2b5af85c47f6af92810b69b7356a9a7dbae4269c012e3",
+    "images/1D_272.jpg": "1db19963c1d1f32f2a9213bd9ec3e3e5234e6e07fcf3bd22a6e09bd4cb7446e9",
+    "images/1D_276.jpg": "7746f4a5a19e7fa54b9ba9b165b126da83cce34055f05501ac08c5e1925a9352",
+    "images/1D_282.jpg": "dbc54015100959b9ee020ee73e1f5337b05a27f724fa512850f548a1780f6d20",
+    "images/1D_33.jpg": "e14d4e61bb5a01615ba4526ca611dd7a1d6173270d8b65427c04ef67cf1ce4bd",
+    "images/1D_359.jpg": "d4ad72f744ee27fd4aacbf223af173ed68c95858c08b115c6e0ad53c1dc26c58",
+    "images/1D_64.jpg": "9e96e1d2423cfb7e9f078b321fe2a2a8213401568ac7ec46679c3d70a8cb7153",
+    "images/1H_103.jpg": "1f3b66074c6d60c56ec9b3f5e752dc822815a9b193e17e006155b1cb9d902391",
+    "images/1H_137.jpg": "67aff5546dfb469439540d3bd16d41bb9f4cb6d99aa49f7009beda933691fe33",
+    "images/1H_138.jpg": "eac489af9f663c932796ec26093f1cd61f7be733d6f3e016dac57141be6c080b",
+    "images/1H_143.jpg": "ffedf481d5b0b897699864af58814cb862108b8ed8195b27c3fc3b53080a698b",
+    "images/1H_146.jpg": "0de6158cdf868d78fb1d0361fbe0e7f7a0a25e2487407d194aac3a57b7d42f7f",
+    "images/1H_272.jpg": "14f7ba0bac00231b313c0cfa65b085e9b921bdbfdb754bca9520211663a2e448",
+    "images/1H_276.jpg": "da8b866535a26ca84fae774472ffaf8eeb0e530ddb2437e257a89ab561a4ccc8",
+    "images/1H_282.jpg": "389770fa61488096ccf1e65b4ce2a2a3f37b1def66a950291329aa3fe02a75e8",
+    "images/1H_33.jpg": "8522d2c1a2128646d7139dc37b52972d8e92bf69f3b9e420c9b48ff3553442f6",
+    "images/1H_359.jpg": "d2fcebc6237b70514813e8c76d9f9bfb2edda97bb8daa242022efd406034d3fb",
+    "images/1H_64.jpg": "e6fe9511a3c13f95dbe1b82e5ee00058a084b882e3485d80995ab2801ee289dd",
+    "training/direction_accumulation_reviews_20261002/ledgers.json": "dddca0fa48d1d2e5937950fb1ca2d81283212eb398058428d2929f111f59cced",
+    "training/direction_accumulation_reviews_20261002/report.json": "968c8cf55933fe3df0f63bede8fd91cb8491e13a762b91f489aef4936f291684",
+    "training/entry_family_candidate/fitting_caption_labels.json": "82a8bbe043b7e8ed3df4cc90589aedb60d05f1925f00759f26c9fe4906209ed0",
+    "training/user_scope.json": "ec0f928bcfea07116055d2ae4aa2dbb83af3aab803754fce63b60813b1051cf0",
+    "visual_analysis/scenario_analysis.jsonl": "8ec8353bded6a41339b9092278cc21a4a2f3431a9faa567b4d5d97fa091a22d3"
+  }
+}

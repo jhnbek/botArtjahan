@@ -1,0 +1,181 @@
+{
+  "schema": "independent_level_strength_mechanism_review_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "independent_peer_controls": true,
+    "bounded_own_strength_controls": true,
+    "original_round_score_contract": true,
+    "overlap_observation_controls": true,
+    "all_bound_sources_current": true,
+    "source_is_generic_independent_comparison": true,
+    "foreign_masks_do_not_suppress_own_confirmation": true,
+    "no_new_score_coefficients": true,
+    "actual_native_archive_params_reproduced": true,
+    "no_PN_replay_in_bounded_controls": true
+  },
+  "technical_scope_only": true,
+  "working_selection_promotion_authorized": false,
+  "scope": "Own-level comparative strength and a separately testable ranking integration. Native admission, raw foundations and trade permissions remain distinct.",
+  "exact_source": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/author_independent_strength.json",
+    "verbatim": "касание 15 сентября не должно подавляться и-за распила, когда мы сравниваем силу уровня, мы должны сравнивать их так, будто бы другого уровня не существует"
+  },
+  "earlier_comparison": {
+    "verbatim": "продолжи работу, модель \nто что увидел робот, это тоже хороший уровень. Однако давай  посмотрим у кого больше касаний. У уровня 74 900:  16 марта, 13 апреля, 21 и 29 апреля. Из них 16 марта и 29 апреля развернули движение\nтеперь посмотрим на уровень робота: 17 марта, 14 апреля , 22 апреля, 18, 19 и 24 мая. На один из баров не развернул движение,\n\nПотом через несколько месяцев цена вновь приходит к уровню и мой уровень имеет касания:  15-16 сентября и оттуда происходит двжиене вверх (т.е. не дают упасть ниже этого уровня). \n\nУ уровня робота: разве что только 2 сентября не добив до уровня.\n\nПоэтому выбор в пользу моего уровня.",
+    "round_followup_verbatim": "и не забывай, 74 900 =- это круглая цифра (усиливает уровень)"
+  },
+  "primary_round_sources": [
+    {
+      "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+      "line": 95,
+      "text": "Это абсолютно любого уровня, то есть к любому уровню подходит\\. Дополнительное касание в цену уровня\\. Также из усиливающих факторов это круглая цифра\\. Сейчас про нее поговорим\\. Круглая цифра\\. И сейчас скажу почему\\. Все, что заканчивается на\\.\\.\\. Давайте вот так сделаем\\."
+    },
+    {
+      "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+      "line": 105,
+      "text": "Все, что заканчивается на 0,0, то есть после точки, например, там какая\\-то цифра и 0,0\\. Все, что заканчивается на 0,0, например, 1,00, то есть ровно 1 доллар, или 2,00, то есть ровно 2 доллара\\. И все, что заканчивается на четвертинке, то есть 0,25\\. И все, что заканчивается на половинке, 0,50\\."
+    },
+    {
+      "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+      "line": 113,
+      "text": "И все, что заканчивается на три четверти, это 0,75\\. Это усиливает уровень\\. И кроме того, что это психологические цифры, когда круглая цифра\\. То есть, к примеру, сейчас я еще расскажу, почему это, кроме того, что это психологическая цифра\\. Даже возьмем, тут может есть\\.\\.\\. В данном случае этот уровень пока распиленный\\."
+    },
+    {
+      "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+      "line": 189,
+      "text": "Но на часовике можно найти очень хороший уровень тоже\\. Но основное, что сейчас нам нужно, это проводить уровни на дневном таймфрейме\\. Я сейчас приближу график\\. И этот уровень, который мы провели, он зеркальный\\. То есть у него есть и сверху, и снизу удар в ту же цену\\. Но теперь, если посмотрим на цену этого уровня, то он проходит ровно 28,580\\."
+    },
+    {
+      "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md",
+      "line": 195,
+      "text": "и точка 00, то это круглая цифра\\. То есть если бы здесь было, например, 2580 и 21 цент, то это уже не круглая цифра\\. Это уже просто обычная цифра\\. А тут 28580\\.00\\. Это усилило уровень\\. То есть факт того, что уровень проходит именно по круглому числу, это усилило уровень\\. Поэтому вокруг этого уровня"
+    }
+  ],
+  "implementation": {
+    "entry_point": "candidate.engine.independent_strength.IndependentStrengthComparator.calculate(bars, level, params, *, as_of_ms, atrs=None)",
+    "own_geometry": "Fresh level_profile via own_geometry_params; automatic foreign exclusions/events and foreign reaction attribution absent only in the strength view.",
+    "own_constraints": "Own LP/chop detection, explicit manual contacts/level rejection, existing numerical thresholds and ATR unchanged.",
+    "own_identity": "Retain producer-validated own PN/inflection only with exact supplied identity and matching closed timestamp/index. No new PN or inflection is created by this view.",
+    "own_role_clock": "A late own_role_only_no_foreign_veto classification keeps its later evidence clock and does not retime the independently observed ordinary departure.",
+    "native_admission": "Native profile, reactions, origin_evidence, certificates, reasons and pre-feature admission score remain separate. They do not read the new strength profile.",
+    "comparative_consumers": "strength_score, sorted numeric spacing, profile_priority, same_price_zone and exact-contact comparison use own strength. Native holding preference keeps native proof guards and receives own scores.",
+    "relational_channel": "The existing hard eligibility classification remains. The old multiplication by 0.75 is recorded as non-applied relational context and no longer alters own strength.",
+    "weights": "Shared strength_score copies the former expression exactly. Existing intrinsic own interaction-chop penalty retained. No new coefficient, price branch, date branch or threshold.",
+    "round": "74900 already passes the native round producer and receives the existing +0.5 factor. No new round step or bonus is introduced."
+  },
+  "overlap_status": "Historical exploratory observation only, not a new selection rule or causal ownership test.",
+  "bounded_controls": {
+    "own_strength": 75,
+    "round_score": 17,
+    "overlap": 34,
+    "full_PN_run": false,
+    "full_selector_run": false
+  },
+  "actual_scores": {
+    "74900.0": 20.117593698945317,
+    "76053.9": 8.142390135151988,
+    "117896.7": 5.2468305784109734,
+    "116123.0": 10.26469957948655,
+    "111968.0": 17.280262768760334,
+    "111950.0": 15.452776378099212
+  },
+  "actual_confirmation": {
+    "price": 74900.0,
+    "native_origin_global": 510,
+    "restored_own_contacts_global": [
+      693,
+      694
+    ],
+    "ordinary_contact_known_global": [
+      693,
+      694
+    ],
+    "own_clean_hold_group_global": [
+      693,
+      694
+    ],
+    "own_clean_hold_known_global": 694,
+    "September_episode_contact_global": 693,
+    "September_reaction_known_global": 696,
+    "March_episode_global": [
+      510,
+      516
+    ],
+    "late_own_role_known_global": 700,
+    "other_price": 76053.9,
+    "other_Sep15_role": "own LP2",
+    "other_Sep16_role": "own chop",
+    "hindsight_permission": false
+  },
+  "initial_bug": {
+    "status": "fixed_before_final_trial",
+    "reason": "Late own channel-role classification was mistakenly applied before ordinary departure computation.",
+    "initial_code_archived": "trial_before_clock_order_fix/candidate",
+    "corrected_behavior": "Physical March16-March22 reaction remains available at its original close. Later own-role/body proof retains its own known clock."
+  },
+  "limitations": [
+    "Independent strength is a comparison feature, not a proof that every admitted raw line is a valid working choice.",
+    "The first selector trial selected111950 over the stronger111968 through same-area profile priority.117896 retained its native own strength and reaction, while neighboring118900 gained priority after independent comparison. These unresolved representative/neighbor-quality effects are not grounds to restore foreign strength suppression or tune weights; the full ranking is not approved.",
+    "The generic numerical score still uses inherited engineering heuristics. It is not a learned author-quality scale.",
+    "Observed turn overlap is descriptive and grants no exclusive causal ownership or automatic veto of another good level.",
+    "The own-strength feature does not resolve entry readiness, formation catalog admission or the full correction corpus."
+  ],
+  "source_binding_checks": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/selector_input.json": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/result/snapshot.json": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/result/preselection.json": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/independent_strength_verify.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/candidate/engine/independent_strength.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/candidate/engine/level_selection.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/author_independent_strength.json": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/level_structure.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/level_discovery.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/level_selection.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/score_contract.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/mechanism_review/consumer_evidence.json": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/mechanism_review/guarded_frames.json": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/verify_overlap.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/turn_overlap.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/mechanism_review/verify.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/candidate/engine/level_structure.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/candidate/engine/level_selection.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/candidate/engine/level_discovery.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/candidate/engine/reaction_termination.py": true,
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/candidate/engine/reaction_credit_context.py": true
+  },
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/independent_strength_controls.json": "79a3463969c67a4d0b2f497bad3be597bb7fcc1e8d39906708f878231c4bfeb9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/score_contract.json": "c1fcaf19033b807798c07d3ac82d972d943994447187a486942def4bd6cedfa8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/turn_overlap_controls.json": "707239567411be857f2ab50033e0a7eac36d28b0ecc6cfb9a12cc4a92fe8718f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/author_independent_strength.json": "3ccce1912db147bfe363356d7a825e05984246dfb7cbcf2ad3f62a83e60c557c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/author_instruction.json": "b73c8caf3c880dbc37ccd4afd65eeb518821c8fa8ee0f8c7c10321ac957e50f8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/source_preferences_v39.json": "7a000c188ee21f0b5140041a2e2ce0bd4d5b610c5ba626c328057e415cbe089c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/selector_input.json": "a19d26ddcfd8dadbdd858e7d6de2d86698c328afe2a5d5d877f3aa52253f205d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/source_review/implementation_review.json": "ce828dbd816eed2c856c7a9f778e4baed3d144b9927382812bbd113f4296df2b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/candidate/engine/independent_strength.py": "c255e9a10f40c949020e5c369b5b3eada858a08929f6a174615477d30bac7a20",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/candidate/engine/level_selection.py": "1a3a35f4b844adc124621e9eea7b60566d7e132765c5fd32e842157be3cfbd6b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/independent_strength.py": "94e83546979c1a3cedc547c2daef2ff6be4bd1f1b6f95fc8adcdb67f3e58a57d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/independent_strength_verify.py": "fe37a26b8fa58de63b351a45e875d0432b3c77ab39e8baca254e6c92828e3adb",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/score_contract.py": "76fc5295900ea09272e1542027247a367b427d2fa16ff059a54269cf186d3ef3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/turn_overlap.py": "eaa7d00b166ae6d33403805046132730aa8e1cc45ca5473ae6900e510b500fb2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/verify_overlap.py": "2394e78f37c23c13b688d12d301f8c780674d6080c1a1e91d344e33a7ef533e9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/late_role_clock_probe.json": "100ce552bc97f8b706cb41e56ed24c8fdebcdaa18a349fd71db04e7643057747",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/result/snapshot.json": "3da27866c16dd4d497649160f12720df4388d7133a9db205b7598b5a67c29d18",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/result/preselection.json": "f96805cbc34764ec04afff0aae111da458676891169a2d8056e91b089ad589d7",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/level_structure.py": "44b95c85645fca3a8a5b45583d07476537565c64c07cacd004367b9ca5520bf6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/level_discovery.py": "45d8b05e4893204835d207366f3bd386b456bff24f85d7047e463e49477a210b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/level_selection.py": "2d54d6109bd20e867500011595f4f33009b825fe7e10df378c115886f1b23e10",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/mechanism_review/consumer_evidence.json": "afb307c07ef78f80ebc70ee901a03a218e85f5c0b5fbc9bfd050cef173ae598f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/mechanism_review/guarded_frames.json": "d29cc44043c8312723025bcdbef79166bc4159f25d3e9f6bbd66ef9cfc02ac03",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/mechanism_review/verify.py": "9b03c4a4c501b5a3983ed1b630a8386ba38b16e214dacd2672aa1b3aba9048ae",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/candidate/engine/level_structure.py": "44b95c85645fca3a8a5b45583d07476537565c64c07cacd004367b9ca5520bf6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/candidate/engine/level_selection.py": "0338861b9db4b18c963692a16fa026d5ac118fa422878202eeb75dc00ecf6cb0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/candidate/engine/level_discovery.py": "45d8b05e4893204835d207366f3bd386b456bff24f85d7047e463e49477a210b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/candidate/engine/reaction_termination.py": "555f7455c12a219ce6dc388a346d31f39ba3dd3151b7386adf241b045403dee6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/qualified_boundary_20261120/candidate/engine/reaction_credit_context.py": "c534e5a1ac68f3943a442fb637b01368ff1b3533c2dc858311d513d21f306a09",
+    "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0001.md": "834cfd7a1bd97b6520e74b98b0a3373754747054b286d7be375ac2ccc737e4d9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/mechanism_review/build_report.py": "c42b0d6dc113f5040fcb39006119664bf7c048c7f59b955d963afa8eae877f33"
+  }
+}

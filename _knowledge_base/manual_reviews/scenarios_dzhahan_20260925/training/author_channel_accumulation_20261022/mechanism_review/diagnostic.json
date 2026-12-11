@@ -1,0 +1,160 @@
+{
+  "schema": "bounded_channel_accumulation_attribution_diagnosis_v1",
+  "scope": "Finalization from established findings and direct saved-audit extraction only. No new search, discovery, PN prefix, selector replay or detector.",
+  "all_checks_passed": true,
+  "checks": {
+    "target64137_present": true,
+    "target64137_currently_rejected": true,
+    "Aug19_positive_reaction_remains": true,
+    "Aug19_body_credit_remains": true
+  },
+  "observations": [
+    {
+      "price": 64137.1,
+      "origin_index": 653,
+      "origin_time": "2026-08-06T00:00:00+00:00",
+      "decision": "rejected",
+      "reasons": [
+        "mirror_alignment_without_salient_own_foundation"
+      ],
+      "origin_contexts": [
+        {
+          "index": 653,
+          "kind": "L",
+          "basis": null,
+          "tail_atr": 0.1313527685656266,
+          "arrival_atr": -0.9752053200909842,
+          "hold_indices": [],
+          "known_index": 653,
+          "formation_chop": []
+        }
+      ],
+      "later_Aug19_reaction_episodes": [
+        {
+          "index": 666,
+          "end_index": 666,
+          "best": {
+            "index": 666,
+            "known_index": 666,
+            "kind": "L",
+            "distance_atr": 5.121397708804067,
+            "efficiency": 1.0,
+            "quality": 4.0,
+            "stopping_context": {
+              "basis": "rejection_tail",
+              "tail_atr": 0.5521861497601753,
+              "arrival_atr": -1.803623102231738,
+              "hold_indices": [],
+              "known_index": 666,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        }
+      ],
+      "Aug19_body_strength_evidence": [
+        {
+          "index": 666,
+          "known_index": 666,
+          "body_atr": 4.570301660918865,
+          "weight": 1.882238279171062,
+          "sources": [
+            "ordinary_reaction"
+          ],
+          "contributes_to_score": true
+        }
+      ],
+      "original_foundation_valid": false,
+      "strength_score": 7.425634505586157
+    },
+    {
+      "price": 64136.0,
+      "origin_index": 666,
+      "origin_time": "2026-08-19T00:00:00+00:00",
+      "decision": "rejected",
+      "reasons": [
+        "same_area_qualified_origin"
+      ],
+      "origin_contexts": [
+        {
+          "index": 666,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 0.5521861497601753,
+          "arrival_atr": -1.803623102231738,
+          "hold_indices": [],
+          "known_index": 666,
+          "formation_chop": []
+        }
+      ],
+      "later_Aug19_reaction_episodes": [
+        {
+          "index": 666,
+          "end_index": 666,
+          "best": {
+            "index": 666,
+            "known_index": 666,
+            "kind": "L",
+            "distance_atr": 5.122487810679041,
+            "efficiency": 1.0,
+            "quality": 4.0,
+            "stopping_context": {
+              "basis": "rejection_tail",
+              "tail_atr": 0.5521861497601753,
+              "arrival_atr": -1.803623102231738,
+              "hold_indices": [],
+              "known_index": 666,
+              "formation_chop": []
+            },
+            "entry_gain_excluded_atr": 0.0
+          }
+        }
+      ],
+      "Aug19_body_strength_evidence": [
+        {
+          "index": 666,
+          "known_index": 666,
+          "body_atr": 4.570301660918865,
+          "weight": 1.882238279171062,
+          "sources": [
+            "ordinary_reaction",
+            "price_origin"
+          ],
+          "contributes_to_score": true
+        }
+      ],
+      "original_foundation_valid": true,
+      "strength_score": 7.925634505586157
+    }
+  ],
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/separated_holding_rule_20261022/result_typed/snapshot.json": "dd8af23b5497954036667861232e19e385764c3c9bca700e8c8b48cd4d217476",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/separated_holding_rule_20261022/candidate_typed/engine/level_selection.py": "722db78f3297ad1e3f664d23d27e55699fe667515bfe503f4b60865bf9082b1d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/separated_holding_rule_20261022/candidate_typed/engine/level_evidence_strength.py": "d3184b61cae45b2e3ad050c1ef619f6ccc45676ecfd299acb373d1803afa6201",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/separated_holding_rule_20261022/candidate_typed/engine/breakout_attribution.py": "b7e0b7571255ad90b4f6471b311b1501c16ecaf12e83367463cc773c953331c0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/separated_holding_rule_20261022/candidate_typed/engine/breakout_chain.py": "b78a13cf9be554a09ef10ac73eefa4fe36593a2754711d31f8cb0ef1cc634f38"
+  },
+  "conclusions": [
+    "Current rejection of the Aug6 origin and positive credit assigned to its Aug19 contact are separate decisions. The selected-set rejection does not remove the later reaction/body credit from its audit.",
+    "The existing ordinary_departures consumer measures displacement/path from the candidate quote after an ordinary stopping context. The saved Aug19 episode still has approximately 5.12 ATR distance; this numerical measurement alone does not establish that this line caused the whole movement.",
+    "The current BreakoutAttribution helper recognizes a bounded causal PN -> LP -> fresh-origin -> following body-cross chain. It is not a general detector of accumulation or of movement already underway inside a channel.",
+    "The author says movement can start between levels and describes accumulation around 62240-65770. This does not authorize a blanket inside-channel origin veto, a new exact negative price label, or automatic attribution of the whole move to 65770.",
+    "No runtime correction is proposed or applied in this diagnosis."
+  ],
+  "unknowns": {
+    "independent_boundary_or_channel_certificate_known_before_Aug19": "unknown; not freshly reconstructed or independently verified in this bounded review",
+    "historical_working_availability_of_62240_and_65770_before_Aug19": "unknown",
+    "amount_of_movement_attributable_to_each_boundary": "unknown; no partition formula established",
+    "whether_every_Aug19_body_credit_component_should_be_removed": "unknown; the user explanation is not a new universal scoring formula"
+  },
+  "next_inputs": [
+    "A generically enumerated channel/boundary certificate known before the contact, including exact origin, member roles and known clocks, without author-price/date conditions.",
+    "Closed OHLC chronology separating the earlier move, the Aug19 contact and any boundary crossing; preserve ordinary/LP/chop roles.",
+    "A source-supported comparison of level reaction and movement already underway, checked against accepted ordinary and mirror confirmations before any new strength consumer."
+  ],
+  "manual_bounds_used_as_detector": false,
+  "new_exact_author_label_inferred": false,
+  "research_candidate_changed": false,
+  "research_promotion_allowed": false,
+  "production_promotion_allowed": false
+}

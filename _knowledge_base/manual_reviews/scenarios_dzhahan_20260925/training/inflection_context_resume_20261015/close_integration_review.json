@@ -1,0 +1,704 @@
+{
+  "schema": "read_only_close_integration_review_v1",
+  "recorded_utc": "2026-10-15T10:34:38.879435+00:00",
+  "scope": "Bounded source, frozen-artifact and raw-OHLC audit. No candidate edits, no discovery/replay, no state/document changes.",
+  "primary_conclusion": "Current inflection cancellation/replacement is not triggered solely by a lower next-bar wick. Aug29 is rejected earlier by the old broader-range context gate. The canonical close-update observation must not replace actual price-crossing/LP geometry.",
+  "authoritative_semantics": {
+    "function": "knowledge_bot.author_bar_progression.updates_lows",
+    "definition": "Close[current] < Close[previous] on adjacent completed bars; equal closes are false",
+    "scope": "Global author-defined low update, independent of Low wick; this definition alone does not establish an inflection or entry",
+    "separate_meanings": [
+      "Low is the real exact lower wick price",
+      "High-Low remains the author ATR/PN size range",
+      "Piercing and held-side closes compare price to the actual level",
+      "No new higher-high counterpart or universal inflection veto inferred"
+    ]
+  },
+  "primary_KB": {
+    "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0002.md",
+    "sha256": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c",
+    "lines": [
+      609,
+      679
+    ],
+    "read_actual_source": true,
+    "supports": "A meaningful reversal rather than a brief pause; a later false-breakout wick must not replace the original BSU. Latest direct author definition resolves the close-to-close term.",
+    "does_not_supply": [
+      "60/20-bar horizons",
+      "2.5ATR threshold",
+      "0.55 efficiency",
+      "a rule that all future closes must be monotone"
+    ]
+  },
+  "integration_map": [
+    {
+      "file": "level_discovery.py",
+      "lines": [
+        219,
+        230
+      ],
+      "function": "swing_pivots",
+      "current_semantics": "Geometric local wick extrema over wing window",
+      "finding": "A later lower Low can remove Aug29 from this geometric pivot set, but inflection_anchors separately enumerates all bars and union at line940 restores any valid anchor. This is not the observed Aug29 rejection.",
+      "action": "Keep geometric pivots. Add a distinct causal close-progress observation/anchor path if needed; do not globally replace wick extrema with closes."
+    },
+    {
+      "file": "level_discovery.py",
+      "lines": [
+        327,
+        355
+      ],
+      "function": "inflection_anchors",
+      "current_semantics": "Own wick price, prior20 wick extreme, incoming close path, then inflection_context",
+      "finding": "Aug29 passes warmup, own raw-origin veto, prior20 boundary and incoming4.4264775ATR; fails60-bar context before subsequent bars are processed.",
+      "action": "Canonical next-bar low-update can be recorded after bar i+1 closes, with own index/known index. It is not a substitute for the separate context gate or sufficient reversal evidence."
+    },
+    {
+      "file": "level_discovery.py",
+      "lines": [
+        366,
+        395
+      ],
+      "function": "inflection_anchors forward scan",
+      "current_semantics": "Later Close crossing original wick price can cancel; qualified LP2 is handled separately; piercing wick bars are not direct confirming bars; reversal is later Close distance from original level.",
+      "finding": "No lower-next-Low cancellation here. A Close below preceding Close can still be above the original level (Aug31).",
+      "action": "Do not replace level-price crossing with updates_lows. Preserve LP2 and wick exclusion. Use updates_lows only to label explicit close-to-close progression, not to cancel on any later down-close."
+    },
+    {
+      "file": "level_discovery.py",
+      "lines": [
+        471,
+        492
+      ],
+      "function": "inflection_context",
+      "current_semantics": "Prior60 wick range extension or older confirmed historical boundary",
+      "finding": "Actual Aug29 rejection: range105058.6..124571.2, required lower extension below104842.87. Even replacing range lows with closes leaves Aug29 above prior minimumclose105634.8.",
+      "action": "Any contextual alternative is a separately testable engineering change. Do not present a blind wick-to-close substitution as integration of author semantics."
+    },
+    {
+      "file": "level_discovery.py",
+      "lines": [
+        495,
+        556
+      ],
+      "function": "annotate_inflection_lifecycle",
+      "current_semantics": "Replacement requires separately confirmed anchor plus an actual Close crossing old level; known time is max(crossing, replacement confirmation).",
+      "finding": "Wick-only extension already cannot supersede.",
+      "action": "Keep exact BSU, independent confirmation and known-at requirements. A lower close than preceding bar does not alone transfer BSU to another wick."
+    },
+    {
+      "file": "level_origin_context.py",
+      "lines": [
+        12,
+        117
+      ],
+      "function": "pending_reversal_origins",
+      "current_semantics": "Past-only context gate plus incoming geometry, then confirmed/retired origin availability",
+      "finding": "It shares the same context_at gate as inflection_anchors; correcting only one path can leave LP-origin protection inconsistent.",
+      "action": "If an alternative uses the next closed bar, pending evidence must become known no earlier than that close; retain distinct pending/confirmed status and later replacement effective time."
+    },
+    {
+      "file": "level_origin_context.py",
+      "lines": [
+        120,
+        190
+      ],
+      "function": "prior_origin_false_breakouts",
+      "current_semantics": "Actual wick penetration, separated prebar, close to level, LP2/chop differentiation; known=max(eventlastbar, origin known)",
+      "action": "Preserve raw origin veto and no-LP-strength policy. New pending context must not backdate Sep1 classification or allow its lower wick as an independent BSU."
+    },
+    {
+      "file": "level_discovery.py",
+      "lines": [
+        914,
+        940
+      ],
+      "function": "discovery integration order",
+      "current_semantics": "Initial anchors and pending origins, automatic LP constraints, PN lineage, then final raw-origin exclusion",
+      "action": "Verify any new anchor survives legitimate own origin but does not bypass automatic LP/PN lineage veto at935-937; do not use future context before its known close."
+    },
+    {
+      "file": "level_discovery.py",
+      "lines": [
+        339,
+        347,
+        380,
+        395,
+        540,
+        947
+      ],
+      "function": "price/range/piercing calculations",
+      "action": "Keep actual High/Low for exact BSU and wick penetration, ATR ranges, incoming/reversal distances, and replacement price distance. These are not the author term updating lows."
+    }
+  ],
+  "Aug29_actual_trace": {
+    "source": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/close_based_inflection_20261015/inflection_trace.json",
+    "actual_gate": {
+      "code_lines": [
+        345,
+        352
+      ],
+      "guard": "incoming distance at least2.5priorATR",
+      "passed": true,
+      "incoming_start_UTC": "2025-08-13T00:00:00+00:00",
+      "incoming_start_close": 123348.0,
+      "distance": 15915.399999999994,
+      "distance_ATR": 4.426477541371164,
+      "travel_close_units": 32760.90000000001,
+      "efficiency": 0.4576400526237067
+    },
+    "current_automatic_inflection": false,
+    "author_confirmed_inflection": true,
+    "current_selection": "rejected: same_area_qualified_origin against107134.3",
+    "counterfactual_context_only_anchor": {
+      "price": 107432.6,
+      "confirmation_bar": "2025-09-16",
+      "available_after_close": "2025-09-17T00:00:00+00:00",
+      "inherited_trace_not_new_execution": true
+    },
+    "caution": "Native raw2.5ATR confirmation is not the same as LP-gain-excluded own-held proof. No promotion based on this read-only audit."
+  },
+  "real_close_update_examples": [
+    {
+      "previous": {
+        "global_index": 311,
+        "open_time": "2025-08-29T00:00:00Z",
+        "open": 112511.4,
+        "high": 112616.4,
+        "low": 107432.6,
+        "close": 108355.3,
+        "available_after_close_UTC": "2025-08-30T00:00:00+00:00"
+      },
+      "current": {
+        "global_index": 312,
+        "open_time": "2025-08-30T00:00:00Z",
+        "open": 108355.3,
+        "high": 108902.3,
+        "low": 107300.0,
+        "close": 108780.7,
+        "available_after_close_UTC": "2025-08-31T00:00:00+00:00"
+      },
+      "updates_lows": false,
+      "lower_wick": true,
+      "close_below_original_107432_6": false
+    },
+    {
+      "previous": {
+        "global_index": 312,
+        "open_time": "2025-08-30T00:00:00Z",
+        "open": 108355.3,
+        "high": 108902.3,
+        "low": 107300.0,
+        "close": 108780.7,
+        "available_after_close_UTC": "2025-08-31T00:00:00+00:00"
+      },
+      "current": {
+        "global_index": 313,
+        "open_time": "2025-08-31T00:00:00Z",
+        "open": 108780.7,
+        "high": 109444.0,
+        "low": 108008.4,
+        "close": 108200.0,
+        "available_after_close_UTC": "2025-09-01T00:00:00+00:00"
+      },
+      "updates_lows": true,
+      "lower_wick": false,
+      "close_below_original_107432_6": false
+    },
+    {
+      "previous": {
+        "global_index": 313,
+        "open_time": "2025-08-31T00:00:00Z",
+        "open": 108780.7,
+        "high": 109444.0,
+        "low": 108008.4,
+        "close": 108200.0,
+        "available_after_close_UTC": "2025-09-01T00:00:00+00:00"
+      },
+      "current": {
+        "global_index": 314,
+        "open_time": "2025-09-01T00:00:00Z",
+        "open": 108200.0,
+        "high": 109872.8,
+        "low": 107202.0,
+        "close": 109191.8,
+        "available_after_close_UTC": "2025-09-02T00:00:00+00:00"
+      },
+      "updates_lows": false,
+      "lower_wick": true,
+      "close_below_original_107432_6": false
+    }
+  ],
+  "example_interpretation": {
+    "Aug30": "No updated lows by canonical rule, although Low107300 is below107432.6. Do not falsely call it a higher Low.",
+    "Aug31": "Updates lows by lower Close108200 vs108780.7, while still above original107432.6. This does not revoke author-confirmed Aug29 inflection.",
+    "Sep1": "Does not update lows by Close; author-confirmed LP of107432.6. Previous Aug31 Low108008.4 is separated from the level; keep exact original BSU, not107202."
+  },
+  "protected_levels": [
+    {
+      "price": 123742.2,
+      "origin": {
+        "global_index": 295,
+        "open_time": "2025-08-13T00:00:00Z",
+        "open": 120090.5,
+        "high": 123742.2,
+        "low": 118900.5,
+        "close": 123348.0,
+        "available_after_close_UTC": "2025-08-14T00:00:00+00:00"
+      },
+      "next_bar": {
+        "global_index": 296,
+        "open_time": "2025-08-14T00:00:00Z",
+        "open": 123348.0,
+        "high": 124571.2,
+        "low": 117117.0,
+        "close": 118250.1,
+        "available_after_close_UTC": "2025-08-15T00:00:00+00:00"
+      },
+      "current_score": 8.721130732121804,
+      "basis_tags": [
+        "inflection",
+        "limit_level",
+        "paranormal_bar"
+      ],
+      "confirmed_inflection": true,
+      "inflection_check_local_frame": {
+        "price": 123742.2,
+        "confirmation_index": 148,
+        "confirmation_time": "2025-08-18T00:00:00+00:00",
+        "incoming_atr": 4.298483455882347,
+        "efficiency": 0.6830480467222526,
+        "atr_at_bsu": 2611.200000000003,
+        "mirror_confirmation": {},
+        "efficiency_exception": false,
+        "efficiency_exception_reason": "",
+        "held_retests": [],
+        "two_bar_false_breakouts": [],
+        "context": {
+          "eligible": true,
+          "reason": "broader_range_extreme",
+          "range_low": 98125.0,
+          "range_high": 123250.0,
+          "lookback_bars": 60,
+          "start_time": "2025-06-14T00:00:00+00:00",
+          "end_time": "2025-08-12T00:00:00+00:00",
+          "boundary_confirmation": {}
+        },
+        "status": "confirmed",
+        "limit_confirmations": [],
+        "later_two_bar_false_breakouts": []
+      },
+      "index_offset_to_raw": 152,
+      "confirmed_PN_research_route": true,
+      "PN_route_known_global_index": 352,
+      "inflection_confirmation_bar": {
+        "global_index": 300,
+        "open_time": "2025-08-18T00:00:00Z",
+        "open": 117355.6,
+        "high": 117509.6,
+        "low": 114577.7,
+        "close": 116168.0,
+        "available_after_close_UTC": "2025-08-19T00:00:00+00:00"
+      },
+      "ordinary_stopped_movement_known_bars": [
+        {
+          "global_index": 301,
+          "open_time": "2025-08-19T00:00:00Z",
+          "open": 116168.0,
+          "high": 116681.9,
+          "low": 112673.0,
+          "close": 112825.7,
+          "available_after_close_UTC": "2025-08-20T00:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "price": 125849.7,
+      "origin": {
+        "global_index": 348,
+        "open_time": "2025-10-05T00:00:00Z",
+        "open": 122359.3,
+        "high": 125849.7,
+        "low": 122082.6,
+        "close": 123447.9,
+        "available_after_close_UTC": "2025-10-06T00:00:00+00:00"
+      },
+      "next_bar": {
+        "global_index": 349,
+        "open_time": "2025-10-06T00:00:00Z",
+        "open": 123447.9,
+        "high": 126150.0,
+        "low": 122989.1,
+        "close": 124606.1,
+        "available_after_close_UTC": "2025-10-07T00:00:00+00:00"
+      },
+      "current_score": 8.678758742268373,
+      "basis_tags": [
+        "inflection"
+      ],
+      "confirmed_inflection": true,
+      "inflection_check_local_frame": {
+        "price": 125849.7,
+        "confirmation_index": 201,
+        "confirmation_time": "2025-10-10T00:00:00+00:00",
+        "incoming_atr": 5.4953778591984745,
+        "efficiency": 0.9674637449349552,
+        "atr_at_bsu": 3078.6600000000035,
+        "mirror_confirmation": {},
+        "efficiency_exception": false,
+        "efficiency_exception_reason": "",
+        "held_retests": [],
+        "two_bar_false_breakouts": [],
+        "context": {
+          "eligible": true,
+          "reason": "broader_range_extreme",
+          "range_low": 107202.0,
+          "range_high": 124571.2,
+          "lookback_bars": 60,
+          "start_time": "2025-08-06T00:00:00+00:00",
+          "end_time": "2025-10-04T00:00:00+00:00",
+          "boundary_confirmation": {}
+        },
+        "status": "confirmed",
+        "limit_confirmations": [],
+        "later_two_bar_false_breakouts": []
+      },
+      "index_offset_to_raw": 152,
+      "confirmed_PN_research_route": false,
+      "PN_route_known_global_index": null,
+      "inflection_confirmation_bar": {
+        "global_index": 353,
+        "open_time": "2025-10-10T00:00:00Z",
+        "open": 121603.0,
+        "high": 122490.0,
+        "low": 101045.9,
+        "close": 112732.5,
+        "available_after_close_UTC": "2025-10-11T00:00:00+00:00"
+      },
+      "ordinary_stopped_movement_known_bars": [
+        {
+          "global_index": 354,
+          "open_time": "2025-10-11T00:00:00Z",
+          "open": 112732.5,
+          "high": 113279.8,
+          "low": 109453.4,
+          "close": 110599.9,
+          "available_after_close_UTC": "2025-10-12T00:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "price": 94000.0,
+      "origin": {
+        "global_index": 182,
+        "open_time": "2025-04-22T00:00:00Z",
+        "open": 87471.1,
+        "high": 94000.0,
+        "low": 87013.6,
+        "close": 93400.0,
+        "available_after_close_UTC": "2025-04-23T00:00:00+00:00"
+      },
+      "next_bar": {
+        "global_index": 183,
+        "open_time": "2025-04-23T00:00:00Z",
+        "open": 93400.0,
+        "high": 94722.9,
+        "low": 91911.8,
+        "close": 93635.2,
+        "available_after_close_UTC": "2025-04-24T00:00:00+00:00"
+      },
+      "current_score": 9.39800070191078,
+      "basis_tags": [
+        "limit_level",
+        "mirror_level",
+        "paranormal_bar",
+        "round_number"
+      ],
+      "confirmed_inflection": false,
+      "inflection_check_local_frame": {},
+      "index_offset_to_raw": 152,
+      "confirmed_PN_research_route": true,
+      "PN_route_known_global_index": 184,
+      "ordinary_stopped_movement_known_bars": [
+        {
+          "global_index": 198,
+          "open_time": "2025-05-08T00:00:00Z",
+          "open": 96988.1,
+          "high": 104253.8,
+          "low": 96832.1,
+          "close": 103240.0,
+          "available_after_close_UTC": "2025-05-09T00:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "price": 81787.0,
+      "origin": {
+        "global_index": 560,
+        "open_time": "2026-05-05T00:00:00Z",
+        "open": 79818.9,
+        "high": 81787.0,
+        "low": 79752.5,
+        "close": 80851.6,
+        "available_after_close_UTC": "2026-05-06T00:00:00+00:00"
+      },
+      "next_bar": {
+        "global_index": 561,
+        "open_time": "2026-05-06T00:00:00Z",
+        "open": 80851.6,
+        "high": 82811.0,
+        "low": 80638.0,
+        "close": 81394.2,
+        "available_after_close_UTC": "2026-05-07T00:00:00+00:00"
+      },
+      "current_score": 8.586126670918942,
+      "basis_tags": [
+        "inflection",
+        "limit_level"
+      ],
+      "confirmed_inflection": true,
+      "inflection_check_local_frame": {
+        "price": 81787.0,
+        "confirmation_index": 421,
+        "confirmation_time": "2026-05-18T00:00:00+00:00",
+        "incoming_atr": 4.2005488175286425,
+        "efficiency": 0.48205344508544523,
+        "atr_at_bsu": 1909.5600000000006,
+        "mirror_confirmation": {},
+        "efficiency_exception": true,
+        "efficiency_exception_reason": "repeated_held_retests",
+        "held_retests": [
+          {
+            "index": 410,
+            "time": "2026-05-07T00:00:00+00:00",
+            "price": 81671.0,
+            "gap_atr": 0.059046901564742904,
+            "known_index": 410,
+            "known_time": "2026-05-07T00:00:00+00:00"
+          },
+          {
+            "index": 415,
+            "time": "2026-05-12T00:00:00+00:00",
+            "price": 81768.1,
+            "gap_atr": 0.010558069381595541,
+            "known_index": 415,
+            "known_time": "2026-05-12T00:00:00+00:00"
+          }
+        ],
+        "two_bar_false_breakouts": [
+          {
+            "kind": "two_bar_false_breakout",
+            "breakout_index": 413,
+            "breakout_time": "2026-05-10T00:00:00+00:00",
+            "breakout_close": 82181.9,
+            "return_index": 414,
+            "return_time": "2026-05-11T00:00:00+00:00",
+            "return_close": 81699.8,
+            "level_price": 81787.0
+          }
+        ],
+        "context": {
+          "eligible": true,
+          "reason": "broader_range_extreme",
+          "range_low": 64935.7,
+          "range_high": 80742.2,
+          "lookback_bars": 60,
+          "start_time": "2026-03-06T00:00:00+00:00",
+          "end_time": "2026-05-04T00:00:00+00:00",
+          "boundary_confirmation": {}
+        },
+        "status": "confirmed",
+        "limit_confirmations": [
+          {
+            "index": 410,
+            "time": "2026-05-07T00:00:00+00:00",
+            "price": 81671.0,
+            "gap": 116.0,
+            "gap_atr": 0.059046901564742904,
+            "known_index": 410,
+            "known_time": "2026-05-07T00:00:00+00:00",
+            "contact_rule": "close_wick"
+          },
+          {
+            "index": 415,
+            "time": "2026-05-12T00:00:00+00:00",
+            "price": 81768.1,
+            "gap": 18.89999999999418,
+            "gap_atr": 0.010558069381595541,
+            "known_index": 415,
+            "known_time": "2026-05-12T00:00:00+00:00",
+            "contact_rule": "close_wick"
+          }
+        ],
+        "later_two_bar_false_breakouts": []
+      },
+      "index_offset_to_raw": 152,
+      "confirmed_PN_research_route": false,
+      "PN_route_known_global_index": null,
+      "inflection_confirmation_bar": {
+        "global_index": 573,
+        "open_time": "2026-05-18T00:00:00Z",
+        "open": 77416.4,
+        "high": 77766.4,
+        "low": 75999.9,
+        "close": 76963.9,
+        "available_after_close_UTC": "2026-05-19T00:00:00+00:00"
+      },
+      "ordinary_stopped_movement_known_bars": [
+        {
+          "global_index": 577,
+          "open_time": "2026-05-22T00:00:00Z",
+          "open": 77588.4,
+          "high": 77865.0,
+          "low": 75311.0,
+          "close": 75509.6,
+          "available_after_close_UTC": "2026-05-23T00:00:00+00:00"
+        }
+      ]
+    }
+  ],
+  "protected_case_implications": {
+    "123742.2": "Aug14 High124571.2 exceeds Aug13 level while Close118250.1 falls below previous123348.0. Preserve Aug13 BSU and Aug18 confirmation bar, available Aug19; later LP wick must not replace it.",
+    "125849.7": "Oct6 Close124606.1 rises above Oct5 Close123447.9 but remains below original125849.7; High126150 exceeds it. A broad opposite close-progression veto would destroy this confirmed Oct5 basis. Preserve Oct10 confirmation bar, available Oct11.",
+    "94000": "Apr23 higher close than Apr22 does not invalidate independent PN/mirror/round/limit foundation. It is not a confirmed inflection and must not be forced through a new universal reversal gate.",
+    "81787": "Preserve May5 BSU, qualifying May10-11 LP2 and May7/May12 held retests. Stored inflection knowledge is May18 bar (available May19); ordinary reaction known May22 bar (available May23). Do not move either knowledge to May12 or use May10 wick82450 as BSU."
+  },
+  "recommended_bounded_checks_before_candidate_promotion": [
+    "Unit semantics: lower wick/higher close false; lower close/higher wick true; equality false; invalid scalars rejected; only adjacent closed bars.",
+    "Prefix Aug29 has no next-bar observation; Aug30 observation available Aug31 only; a newly confirmed anchor cannot backdate reversal evidence to Aug29.",
+    "Aug31 lower close alone must not retire107432.6; Sep1 lower wick must not replace BSU or contribute LP strength.",
+    "A distinct contextual alternative must preserve true close-through invalidation and qualified LP2/chop/prebar constraints.",
+    "Keep protected exact origins, unchanged price geometry, availability times, PN/limit/mirror independence, all existing explicit author exclusions.",
+    "Compare all546 admission/selection/score diffs and exact author pairs only after an isolated candidate exists; this audit does not claim those tests were run."
+  ],
+  "checks_executed": [
+    {
+      "name": "frozen_full_corpus_546",
+      "passed": true
+    },
+    {
+      "name": "frozen_selected_25",
+      "passed": true
+    },
+    {
+      "name": "canonical_pair_311_312",
+      "passed": true
+    },
+    {
+      "name": "canonical_pair_312_313",
+      "passed": true
+    },
+    {
+      "name": "canonical_pair_313_314",
+      "passed": true
+    },
+    {
+      "name": "protected_123742.2_kept",
+      "passed": true
+    },
+    {
+      "name": "protected_123742.2_index_frame",
+      "passed": true
+    },
+    {
+      "name": "protected_125849.7_kept",
+      "passed": true
+    },
+    {
+      "name": "protected_125849.7_index_frame",
+      "passed": true
+    },
+    {
+      "name": "protected_94000.0_kept",
+      "passed": true
+    },
+    {
+      "name": "protected_94000.0_index_frame",
+      "passed": true
+    },
+    {
+      "name": "protected_81787.0_kept",
+      "passed": true
+    },
+    {
+      "name": "protected_81787.0_index_frame",
+      "passed": true
+    },
+    {
+      "name": "125849_next_close_rises_but_stays_below_origin_level",
+      "passed": true
+    },
+    {
+      "name": "94000_next_close_rises_but_stays_below_origin_level",
+      "passed": true
+    },
+    {
+      "name": "123742_next_wick_higher_but_close_lower",
+      "passed": true
+    },
+    {
+      "name": "81787_stored_inflection_confirmation_is_May18_bar",
+      "passed": true
+    },
+    {
+      "name": "81787_stored_reaction_known_is_May22_bar",
+      "passed": true
+    }
+  ],
+  "full_discovery_run": false,
+  "candidate_modified": false,
+  "state_modified": false,
+  "model_modified": false,
+  "runtime_modified": false,
+  "not_executed": [
+    "A new inflection-context implementation",
+    "New prefix detector tests",
+    "Full546 discovery/replay or outcome claims"
+  ],
+  "source_bindings": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+      "sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/snapshot.json",
+      "sha256": "83a9965988679f13b1b8fa677b0d875d48b722980efa82c4e9d7107d3e84ab0c"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/preselection.json",
+      "sha256": "03dd23a697cb28e7a0be3e35443f57133ed7f4b02adaa2abe4e2b305af13671e"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/candidate/engine/level_discovery.py",
+      "sha256": "a08e8153c7dbe6b554cb87718c0924a07836a64e5ca24a360c6f9d7661494be8"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/candidate/engine/level_origin_context.py",
+      "sha256": "d82be3fb58d3a5963b1e18b843413af27f60c18cb098278c5685a755fea70b2f"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/candidate/engine/level_structure.py",
+      "sha256": "dbe306af6ff3c11c9ce4519b7d39ec2d9146880b3d8a8f356ce1f78f56e3acf8"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/close_based_inflection_20261015/author_rule.json",
+      "sha256": "1d3ad45b48592c09e4dcb9ad914d32995e189dc2c1b4d267eae716f9e1d1d778"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/close_based_inflection_20261015/inflection_trace.json",
+      "sha256": "eb0c7412f34c78289d7be8be6cdd4f6a499ca733ff4d1f4b9002ef62706faf1f"
+    },
+    {
+      "path": "knowledge_bot/author_bar_progression.py",
+      "sha256": "01ed8e861a3a06b15a91e22e027c4b5f03c6e5278cc323b763b9e66aec24e159"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "da3a5ed36168e434c4febc9f231b35a12749063d6545dc14532e972d09ecfa91"
+    },
+    {
+      "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0002.md",
+      "sha256": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c"
+    }
+  ]
+}

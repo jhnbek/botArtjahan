@@ -1,0 +1,404 @@
+{
+  "schema": "inflection_context_primary_review_v1",
+  "recorded_UTC": "2026-10-15T10:36:52.510492+00:00",
+  "scope": "Read-only source-bound review of an additional current-leg context route. This file is the only output written by this review; no discovery, scoring, admission, runtime or model change.",
+  "conclusion": {
+    "primary_support": true,
+    "meaning": "A confirmed inflection of the main current leg differs from noise through membership in that leg and an observed change in its behavior: directional movement from a significant active origin has stopped and meaningful own movement in the opposite direction has appeared. A short countertrend impulse inside a continuing leg or inside chop does not establish this. The primary material does not require an absolute 60-day extreme.",
+    "implementation_status": "The latest active confirmed structural anchor plus an opposite new origin is a narrow engineering representation of that meaning, not a universal algorithm stated verbatim by the author.",
+    "author_priority": "The author confirmed 29 August 2025 as an inflection origin. This is a source-bound label, not a manual detector exemption. The global low-update definition is Close[current] < Close[previous] on adjacent closed bars. Wick level price, ATR range, and false-breakout geometry retain their separate definitions."
+  },
+  "minimal_candidate": {
+    "keep_existing_route": "Keep the existing broader-range/historical-boundary route. Add an alternative current-leg context; do not remove the 60-day guard universally.",
+    "parent": "Select the latest active structural turn whose confirmation was available before the new origin opened. Then require the new origin to have the opposite side. Do not skip a newer same-side turn to select a convenient older opposite anchor.",
+    "held_parent": "The parent boundary must remain active by closes until the new origin. A wick piercing with a return does not alone invalidate it. Lifecycle evidence may be used only when its known-at time is no later than the decision.",
+    "own_leg": "Check that the new origin terminates the directional leg from that parent and makes a new closing extreme within that leg. This is an experimental structural guard, not a redefinition of the author adjacent-close observation.",
+    "own_origin": "Require an ordinary origin event belonging to the exact candidate bar. A foreign contact, false breakout, or later reaction at a neighboring line cannot establish this origin.",
+    "next_bar": "Use the author close-to-close update definition for the next bar. Do not require every later close to be monotone: 31 August closes below 30 August without invalidating the author-confirmed 29 August inflection.",
+    "retained_engineering_guards": "In the first controlled comparison retain the existing prior-20 extreme, incoming distance, efficiency and its existing exceptions, ordinary exclusions, and causal reversal checks. Values 20/60/2.5/0.55 and the existing windows remain engineering assumptions, not author thresholds.",
+    "not_sufficient": "Neither a parent alone nor ordinary_held_departure alone proves a meaningful inflection. They must describe the same own leg and its stop."
+  },
+  "ablation_review": [
+    {
+      "variant": "current_leg_context_plus_existing_raw_2_5_ATR",
+      "purpose": "Isolate the effect of the context guard.",
+      "status": "diagnostic_only",
+      "caution": "Raw reversal distance still includes preceding positive false-breakout steps; a target match does not excuse this defect."
+    },
+    {
+      "variant": "current_leg_context_plus_LP_positive_excluded_2_5_ATR",
+      "purpose": "Isolate reverse movement measurement without positive false-breakout contribution.",
+      "status": "testable_engineering_hypothesis",
+      "caution": "29 August may remain pending; do not silently lower a threshold for one date."
+    },
+    {
+      "variant": "current_leg_context_plus_existing_ordinary_held_departure",
+      "purpose": "Test whether independently confirmed current-leg structure permits the existing held-own-departure feature (15 bars, 1.5 ATR) in a separate route.",
+      "status": "testable_engineering_hypothesis_not_author_threshold",
+      "caution": "There is no inherent semantic contradiction with the primary material, but do not select the variant merely because it admits 29 August or redefine all inflections as 1.5 ATR. Review new origins across the corpus and preserve the distinction from the rejected own-stop-first priority."
+    }
+  ],
+  "existing_trace_facts": {
+    "Aug29_actual_blocker": "inflection_context: neither60D broader-range extension nor historical_boundary_confirmation. Replacing only wick extrema with close extrema still fails.",
+    "native_guard_trace": [
+      {
+        "code_lines": [
+          327,
+          328
+        ],
+        "guard": "minimum warmup and pivot-wing suffix",
+        "passed": true
+      },
+      {
+        "code_lines": [
+          335,
+          338
+        ],
+        "guard": "earlier same-side inflection still being formed",
+        "passed": true,
+        "covering_anchors": []
+      },
+      {
+        "code_lines": [
+          339,
+          341
+        ],
+        "guard": "explicit/automatic origin exclusion at initial discovery stage",
+        "passed": true,
+        "note": "Initial inflection pass occurs before automatic origin constraints are constructed in the full pipeline."
+      },
+      {
+        "code_lines": [
+          342,
+          344
+        ],
+        "guard": "new same-side wick extreme versus prior20bars",
+        "passed": true,
+        "origin_low": 107432.6,
+        "prior20_min_low": 108669.0
+      },
+      {
+        "code_lines": [
+          345,
+          352
+        ],
+        "guard": "incoming distance at least2.5priorATR",
+        "passed": true,
+        "incoming_start_UTC": "2025-08-13T00:00:00+00:00",
+        "incoming_start_close": 123348.0,
+        "distance": 15915.399999999994,
+        "distance_ATR": 4.426477541371164,
+        "travel_close_units": 32760.90000000001,
+        "efficiency": 0.4576400526237067
+      },
+      {
+        "code_lines": [
+          353,
+          355,
+          479,
+          489
+        ],
+        "guard": "60bar broader-range extension OR older two-sided reversed boundary",
+        "passed": false,
+        "actual_exit": true,
+        "context": {
+          "eligible": false,
+          "reason": "local_move_in_broader_range",
+          "range_low": 105058.6,
+          "range_high": 124571.2,
+          "lookback_bars": 60,
+          "start_time": "2025-06-30T00:00:00+00:00",
+          "end_time": "2025-08-28T00:00:00+00:00",
+          "boundary_confirmation": {}
+        },
+        "required_low_strictly_below": 104842.87000000001,
+        "contact_margin": 215.72999999999965
+      },
+      {
+        "code_lines": [
+          350,
+          404,
+          406
+        ],
+        "guard": "incoming efficiency>=0.55 OR historical mirror OR repeatedhold",
+        "executed_after_broad_gate": false,
+        "would_pass": true,
+        "efficiency": 0.4576400526237067,
+        "historical_mirror": {
+          "index": 58,
+          "time": "2025-05-20T00:00:00+00:00",
+          "price": 107292.4,
+          "tolerance": 143.81999999999977
+        },
+        "note": "Efficiency below0.55 is not an additional blocker here: existing mirror exception already applies."
+      },
+      {
+        "code_lines": [
+          359,
+          397
+        ],
+        "guard": "held-side reversal at least2.5ATR within20bars and at least3bars afterorigin; LP bars cannot be the direct confirming bar",
+        "executed_after_broad_gate": false,
+        "single_gate_counterfactual_passes": true,
+        "first_confirmation_bar_UTC": "2025-09-16T00:00:00+00:00",
+        "first_confirmation_known_at_UTC": "2025-09-17T00:00:00+00:00",
+        "threshold_price": 116421.34999999999,
+        "confirmation_close": 116748.9
+      }
+    ],
+    "LP_contribution_caution": {
+      "old_native_reversal_test": "Skips a piercing bar as the immediate confirming bar but measures later raw Close minus origin level; it does not subtract accumulated earlier positive LP steps.",
+      "earlier_own_held_helper_excluded_gain": 1417.199999999997,
+      "counterfactual_confirmation_raw_ATR": 2.591099986093729,
+      "same_close_after_subtracting_known_LP_gains_ATR": 2.19694062021972,
+      "max_through_Sep18_after_same_subtraction_ATR": 2.2733138645529163,
+      "warning": "Do not claim the Sep16 raw2.5ATR result is equivalent to LP-positive-excluded own-held proof. The existing15bar/1.5ATR own-held proof has different engineering scope and became knownSep12."
+    }
+  },
+  "counterexample_analysis": [
+    {
+      "case": "Aug29 low107432.6",
+      "explanation": "The previously confirmed 13 August high at 123742.2 establishes the direction of the following main leg downward. The confirming 18 August D1 becomes available on 19 August UTC, before 29 August. The new 29 August origin is L and its Close 108355.3 is below earlier closes of that leg; 30 August does not update lows under the author definition. This supports the contextual route without replacing the reverse-movement check."
+    },
+    {
+      "case": "Aug22 high117374.5 and Aug23 high116998",
+      "explanation": "These are brief upward impulses inside the decline already under way from 13 August. The new H origins have the same side as the active H parent and do not terminate an opposite directional leg. The existing prior-20 high-extreme guard also fails. Do not restore the main-movement-stop role; PN/mirror/limit foundations are separate."
+    },
+    {
+      "case": "July28 high119844.9",
+      "explanation": "The author identifies this line as a local boundary inside the chop following 10 July. The existing prior-20 high guard fails. The saved preselection before 28 July shows a confirmed 22 May high rather than a suitable active opposite parent; its boundary has also already been crossed. The new contextual route must not bypass the existing local-chop filter or attribute the later departure from the 10 July line to this candidate."
+    },
+    {
+      "case": "July10 high117896.7",
+      "explanation": "Preserve its own PN foundation and its role as the origin of the later departure from chop separately. Absence of an immediate inflection does not invalidate the author-selected level."
+    }
+  ],
+  "captured_rows": [
+    {
+      "price": 123742.2,
+      "origin_open_UTC": "2025-08-13T00:00:00+00:00",
+      "kind": "H",
+      "basis_tags": [
+        "inflection",
+        "limit_level",
+        "paranormal_bar"
+      ],
+      "saved_inflection_check": {
+        "price": 123742.2,
+        "confirmation_index": 148,
+        "confirmation_time": "2025-08-18T00:00:00+00:00",
+        "incoming_atr": 4.298483455882347,
+        "efficiency": 0.6830480467222526,
+        "atr_at_bsu": 2611.200000000003,
+        "mirror_confirmation": {},
+        "efficiency_exception": false,
+        "efficiency_exception_reason": "",
+        "held_retests": [],
+        "two_bar_false_breakouts": [],
+        "context": {
+          "eligible": true,
+          "reason": "broader_range_extreme",
+          "range_low": 98125.0,
+          "range_high": 123250.0,
+          "lookback_bars": 60,
+          "start_time": "2025-06-14T00:00:00+00:00",
+          "end_time": "2025-08-12T00:00:00+00:00",
+          "boundary_confirmation": {}
+        },
+        "status": "confirmed",
+        "limit_confirmations": [],
+        "later_two_bar_false_breakouts": []
+      },
+      "prior20_extreme": 122421.0,
+      "OHLC": {
+        "open": 120090.5,
+        "high": 123742.2,
+        "low": 118900.5,
+        "close": 123348.0
+      },
+      "confirmation_known_after_D1_close_UTC": "2025-08-19T00:00:00+00:00"
+    },
+    {
+      "price": 107432.6,
+      "origin_open_UTC": "2025-08-29T00:00:00+00:00",
+      "kind": "L",
+      "basis_tags": [
+        "limit_level",
+        "mirror_level"
+      ],
+      "saved_inflection_check": {},
+      "prior20_extreme": 108669.0,
+      "OHLC": {
+        "open": 112511.4,
+        "high": 112616.4,
+        "low": 107432.6,
+        "close": 108355.3
+      }
+    },
+    {
+      "price": 117374.5,
+      "origin_open_UTC": "2025-08-22T00:00:00+00:00",
+      "kind": "H",
+      "basis_tags": [
+        "limit_level",
+        "mirror_level",
+        "paranormal_bar"
+      ],
+      "saved_inflection_check": {},
+      "prior20_extreme": 124571.2,
+      "OHLC": {
+        "open": 112462.7,
+        "high": 117374.5,
+        "low": 111618.8,
+        "close": 116899.8
+      }
+    },
+    {
+      "price": 116998.0,
+      "origin_open_UTC": "2025-08-23T00:00:00+00:00",
+      "kind": "H",
+      "basis_tags": [
+        "limit_level",
+        "mirror_level"
+      ],
+      "saved_inflection_check": {},
+      "prior20_extreme": 124571.2,
+      "OHLC": {
+        "open": 116899.8,
+        "high": 116998.0,
+        "low": 114504.7,
+        "close": 115404.8
+      }
+    },
+    {
+      "price": 119844.9,
+      "origin_open_UTC": "2025-07-28T00:00:00+00:00",
+      "kind": "H",
+      "basis_tags": [
+        "limit_level"
+      ],
+      "saved_inflection_check": {},
+      "prior20_extreme": 123250.0,
+      "OHLC": {
+        "open": 119429.9,
+        "high": 119844.9,
+        "low": 117401.5,
+        "close": 118068.9
+      }
+    }
+  ],
+  "capture_limit": "Saved546 preselection is a candidate capture, not an exhaustive causal origin graph. Assertions about the latest active parent require native anchor-only reconstruction on each closed prefix before any promotion. Saved confirmation_time records the confirming bar open, so D1 availability is its next UTC open; cache close_time_ms equal to open_time_ms is not used as actual close availability.",
+  "required_validation": [
+    "First run native anchors-only on the full available closed BTC history and the corresponding evaluation window; enumerate all new, removed, and reclassified origins.",
+    "Reconstruct closed prefixes at origin and confirmation times, append future poison, and apply mirror transformations; future data must not create a parent or backdate confirmation.",
+    "Check the latest same-side anchors and invalidated parent boundaries. Never jump to a convenient older opposite parent.",
+    "22 August, 23 August, and 28 July must remain excluded from the new main-inflection route. Preserve the 10 July PN, 94000, and existing confirmed source comparisons.",
+    "Run the full 546-candidate corpus before promotion. Compare exact author-source pairs and causal selection outcomes rather than only the total selected count.",
+    "No manual price/date lists, score override, universal own-stop preference over PN/mirror, or production promotion from this primary-source review."
+  ],
+  "primary_sources": [
+    {
+      "path": "knowledge/catalog/lectures/44e0b8805b580f9c7690c0397623355cddbcf4bab9a964e030f03bc4846592a8/source_unit-0002.md",
+      "sha256": "896702796674be8932c42041c754854f0fcc083229395634f80305343892cc5c",
+      "line_start": 609,
+      "line_end": 679,
+      "exact_context": "## 01:19:02.730 - 01:19:34.380\n\nЭто очень понятно даже логически\\. Это когда было сильное движение наверх, и в какой\\-то точке перестало это движение продолжаться\\. И начинается разворот\\. То тот, который пошел против всех, смог остановить этот рост и начать разворачивать движение, то это не просто так\\. То есть не просто так вот здесь развернули\\. Значит, кто\\-то развернул\\.\n\n<a id=\"e-494b2c025d70b6582070f6223f59377f053eb990815ccc0cb0beda1002c783a1\"></a>\n\n## 01:19:34.750 - 01:20:01.670\n\nто этот, который развернул, он является сильным\\. И возвращаясь в ту же точку, где он разворачивался, то тут начнется движение как раз, реакция, он будет выходить или будет кто\\-то другой заходить\\. Все видят, что в этой точке что\\-то происходило\\. Все видят на графике одно и то же\\. И внимание будет именно на эту цену\\. Это именно уровень излома тренда\\. Даже представьте такую ситуацию\\. Было сильное падение\\.\n\n[Открыть кадр](../../../blobs/da/da3786b04e5625b63b8a4cba899d993726a4dc1004edb192a829c67411a397be)\n\n<a id=\"e-49cc998cb44826c5519a4492ba7ff91d033c13842006f96f41132e9be526ed64\"></a>\n\n## 01:20:06.040 - 01:20:23.340\n\nМного кто на падении любит покупать\\. Выкупая падение, оно дальше идет\\. Но представьте, чтобы остановить это падение, это нужно купить у всех, кто продает, и не пустить ниже, и развернуть движение\\. То есть заставить, уже как бы проглотить все, что люди продают\\.\n\n<a id=\"e-d38bb7006e1d05c59e0af3a3857c00a00bfdab511176c88a9f1f47dc349b807f\"></a>\n\n## 01:20:23.790 - 01:20:51.010\n\nчтобы дальше цена не шла\\. То есть кто\\-то говорит, я продаю там по 10 долларов, кто\\-то говорит, я продаю по 9 долларов, он покупает по 9, выкупает, а потом начинает выкупать по 10, чтобы не пускать ниже\\. То есть этот крупняк начинает выкупать дороже рынка, чтобы не пустить ниже\\. И тем самым происходит такой излом\\. То представьте, пойти против всех, когда все продают, и в этой точке развернуть движение, это нужно быть очень сильным\\. И поэтому\\.\\.\\.\n\n<a id=\"e-70e7af86a2aa4ae508e9752e7b8c8f9f7c4aabe2db8bb1aec39c0c1410cc9e9f\"></a>\n\n## 01:20:51.310 - 01:21:13.250\n\nУровень излома – это та точка, в которой произошел разворот, именно излом тренда\\. Не просто там какая\\-то остановочка, это именно излом тренда\\. После этого разворота произошло неплохое движение в обратную сторону\\. Не просто там один бар развернулся, а как, например, даже как минимум здесь было движение наверх\\.\n\n[Открыть кадр](../../../blobs/3d/3d597fbde5c7083208cb50cc3716f05d2f27791e14bc550f15053a3ebc979597)\n\n<a id=\"e-9f330531b5d7bfb2d50468c5997a23dd9213c17749c7082bf35883a96d55b796\"></a>\n\n## 01:21:15.210 - 01:21:53.800\n\nПошло движение долго, то есть шли тут где\\-то две недели вниз шли\\. Это излом\\. В этой точке произошел излом тренда\\. Ну, потом сюда вернулись\\. И излом тренда, он может, как его проводить? Проводить по бару, который закрылся выше всех\\. То есть представим такую ситуацию\\. Было движение наверх и бар, например, который вроде как остановил падение, точнее рост\\. И следующий бар начинает идти дальше\\.\n\n[Открыть кадр](../../../blobs/06/06c82fefdedaeddf5a145512b8a34f858b5ff81ab6a632df0ff38bfa71232ab9)\n\n[Открыть кадр](../../../blobs/07/0789ba90f5249db5096d02b655ce54281003a5fef2f55dc7382bac8d750d8379)\n\n<a id=\"e-e2d48b7224ba77982a99adf5bd715d91c2079d582e1a1357e88a387e0873fa3f\"></a>\n\n## 01:21:54.890 - 01:22:12.260\n\nИ загибаться потом\\. И его продали\\. И идет обратное движение вниз\\. То где взять уровень? Где был излом тренда? Можно сказать, что это точка\\. Но это хвост ложного пробоя\\. То есть в данном случае\\.\\.\\.\n\n<a id=\"e-9d5f3b01f5f2cc9f116f4f0f57ea45e9383187c278ddeaf1300b7d4df50fd853\"></a>\n\n## 01:22:13.000 - 01:22:41.010\n\nименно та точка уровня будет тот бар, выше которого следующий закрыться не смог\\. Это может быть отсутствие хвоста, то есть отсутствие следующего бара, который попытался пробить следующий бар, прошлый бар точнее\\. А может быть и такое, что следующий день, пытались пойти дальше, но не получилось, и вернулись обратно, то мы говорим, что вот эта точка, сейчас я сделаю другой цвет, то мы говорим, вот эта цена,\n\n<a id=\"e-5fbbfa027b653213d5154390109adab0dd9f57b74470c54cf5988f03e2b1a7f7\"></a>\n\n## 01:22:42.600 - 01:22:58.420\n\nЭто точка излома тренда, потому что остановили движение здесь, в следующий день не смогли пойти дальше, вернулись обратно, сделав ложный пробой\\. То есть это хвост ложного пробоя\\. По хвосту ложного пробоя уровни проводить нельзя\\.\n\n<a id=\"e-9c1b8efc8ad45ce2e66009bfbebe4250ed52ae421acd695a754254d065f60265\"></a>\n\n## 01:22:59.210 - 01:23:26.630\n\nНо есть исключения, два исключения, о которых потом поговорим, когда дойдем до другой темы чуть\\-чуть, именно про уровни, когда дойдем до темы ложного пробоя поподробнее\\. То уровень мы не проводим по хвосту ложного пробоя, а проводим по бару, или уровень всегда остается там, где он был, или проводится по бару, который закрылся выше всех, а следующие бары, которые не смогли закрыться, как этот,\n\n<a id=\"e-4c32aa046deefd8726fa7e6b2799fcf5e944343c5745c8961bd21aa526c4b4ed\"></a>\n\n## 01:23:27.080 - 01:23:36.640\n\nОн не смог закрыться наверху здесь, а его затащили обратно, сделав ложный пробой\\. Поэтому это дает нам понимание, что эта точка была уровнем\\.",
+      "supported_meaning": "An inflection stops strong preceding movement and produces meaningful reverse movement; it is not one reversed bar or a brief pause. The next bar can pierce and return without replacing the original base.",
+      "scope_limit": "The two-week example is not a numeric minimum. The source does not prescribe 60D, 20D, 2.5 ATR, or 1.5 ATR. Earlier false-breakout exceptions cannot override later explicit author exclusions."
+    },
+    {
+      "path": "knowledge/catalog/lectures/00d0ea8bc60358b36eb8de36292e2cbfceac930309dd3fce34267774d0846d02/source_unit-0002.md",
+      "sha256": "91f0552707a7c14f523710a874134b676f27cf685c7363edd041d29c24ceab6f",
+      "line_start": 573,
+      "line_end": 607,
+      "exact_context": "## 01:36:34.280 - 01:37:02.010\n\nСейчас я объясню\\. Например, в этой монете мне что понравилось? Я потом провел уровень\\. Что мне понравилось здесь? Есть нюансы, которые мы дойдем до них\\. Мы видим вот это верхи, вот верхи, вот верхи\\. То есть это максимум, куда смогли дойти когда\\-то\\. То есть было падение\\. Давайте вот так\\.\n\n<a id=\"e-7fb4f0e9b3344441ace0deb25e3fb6020aecf1c88da641def48dc39c2cae23e9\"></a>\n\n## 01:37:02.320 - 01:37:29.890\n\nБыло падение\\. Вот точка, в которой развернули\\. Пошли наверх, максимум сюда дошли\\. Пошли вниз\\. Обновили вот эти лои\\. То есть сделали лои еще ниже\\. Потом пошли наверх\\. Вот этот максимум не смог обновить вот этот максимум\\. Идет, идет, идет, идет, идет\\. И опять обновили вот эти лои\\. Это был глобальный тренд short\\. То есть общее направление вниз\\.\n\n[Открыть кадр](../../../blobs/93/93304cf5d7222b090abea7493c6d1ccffabdfd68f942130fc12e5875d7dae176)\n\n<a id=\"e-a0b521199a9238823baa2b19364b524664e756369ba5d2bac7d9c668d3432ebc\"></a>\n\n## 01:37:30.530 - 01:37:57.290\n\nХорошо, а теперь очень интересно, что интересно, тут уже характер поменялся, это почему мне эта монета стала интересной, можно за ней понаблюдать на днях\\. И потом уже после того, как общее направление уже стало интересной, общая как бы ситуация на графике, она стала интересной, после этого можно посмотреть, где уровень, откуда лучше зайти и так далее\\. То что тут интересного стало? После того, как\\.\\.\\.\n\n<a id=\"e-2ac815f3f7aeca92b2c380ebfe69f8c0fca8389e18b710babeb3f1b897109e51\"></a>\n\n## 01:37:56.970 - 01:38:26.080\n\nКаждый раз лои обновлялись, обновлялись, обновлялись\\. Тут образовалось накопление\\. Вот оно\\. Это четко видно, что это накопление\\. И уже нету обновления вот этих лоев\\. То есть уже начали равняться\\. То есть этого не было раньше\\. И образовалось такое накопление\\. Я понимаю, что что тут интересного на графике, это то, что те, кто шортили,\n\n<a id=\"e-7952b2ba0a4b89147f0690f3e91cabfa3a346567a9efb49ce94fb985a3f86cd4\"></a>\n\n## 01:38:27.280 - 01:38:56.850\n\nВот здесь стоят стопы, у кого\\-то здесь стоят стопы\\. Тут есть много стопов\\. Если их зацепят, эти стопы, то тут движение может пойти еще выше\\. И поэтому мне этот график интересный\\. А после того, как я уже увидел смену характера, пролистав монеты, я вижу, что здесь характер поменялся\\. Уже другая ситуация\\. Я понимаю, что здесь где\\-то есть уровень, где его притормозили\\. А где этот уровень? Вот он\\. Это точка\\.\n\n<a id=\"e-26d88ea4466ac893e6b8d25f575aa0f1d2fb22db90e74d4194e55b6ef3960eed\"></a>\n\n## 01:38:57.520 - 01:39:31.240\n\nизлома тренда\\. То есть в этой точке произошел излом\\. И этот уровень встречался раньше\\. Вот он\\. То есть этот уровень стал сильным\\. То есть усилило его что? Это фактор, что уровень встречался раньше\\. То есть мы раньше видим, что здесь тоже цена стояла\\. И мы видим, что этот уровень, который мы провели, он встречался раньше\\. Раньше тоже по этой цене притормаживали",
+      "supported_meaning": "Movement is considered through consecutive waves, their stops, and held boundaries. A new point becomes significant when this character changes. Historical matches separately strengthen an already identified point.",
+      "scope_limit": "This supports current-movement context semantically, not a ready-made last-anchor algorithm. The latest author rule defines low updates through adjacent closes; do not restore the earlier interpretation through Low."
+    },
+    {
+      "path": "knowledge/catalog/lectures/21d38b9e3b54815ad42193fe4b7ef0437173784546ab0fb9c778d19d15958290/source_unit-0002.md",
+      "sha256": "365304227af6f33a3c722b336120d260ee7271e634353f29aca955285f519e74",
+      "line_start": 339,
+      "line_end": 381,
+      "exact_context": "## 01:12:55.440 - 01:13:33.220\n\nименно по прошлому дню\\. Это локальный уровень\\. Но есть еще другие моменты по локальному уровню\\. Давайте сейчас сначала нарисуем\\. Локальный уровень — это тот уровень, который зажат между двумя сильными уровнями\\. Например, вот здесь есть сильный уровень, с которого сделали сильное движение\\. Потом здесь была остановка этого сильного движения\\. Образовался еще один уровень\\.\n\n[Открыть кадр](../../../blobs/ce/ceb5caf495eafa7579168118a314c59f2268755bcd2cc2a39dc831d5c0dd6a67)\n\n<a id=\"e-8c7a29ef19dcfd4187a65c9f7998f95ae988b1c11d90f583c35b403415e5fed0\"></a>\n\n## 01:13:38.310 - 01:14:05.730\n\nА вот с этой точки, с этой точки, что произошло? Ну, произошел такой незначительный излом\\. Но смогли обновить вот эти цены? Нет\\. То есть вот здесь опять развернулись\\. И поэтому вот этот уровень, он зажат между вот этим уровнем, с которого было сделано хорошее движение, и между вот этим уровнем\\.\n\n[Открыть кадр](../../../blobs/94/94792d7dd859ed4a7aa493f9973f0c034b93a28035ebf52445c5ee0d4741e051)\n\n<a id=\"e-1db41f6d5eb90b541cb18945e8fd4e55c2df4f9c62c284075730ef0294c1e708\"></a>\n\n## 01:14:06.130 - 01:14:22.070\n\nкоторый остановил падение\\. То есть у нас есть два сильных уровня, которые оставили неплохой след на графике\\. То есть это один уровень, с которого сделали сильное движение вниз, второй уровень – это тот уровень, который остановил это падение и началась, например, проторговка\\.\n\n<a id=\"e-0fc80544fcd78970349bb6f9c9127c231ed9d5dfd6c3038befa8e947bb6e55bf\"></a>\n\n## 01:14:22.350 - 01:14:37.070\n\nто в данном случае это локальный уровень\\. То есть он особо этот уровень ничего не сделал, и поэтому, например, пробой вот этого уровня, он может как бы вот особо сильное движение с него не пойти и может вот так опять согнуться\\.\n\n<a id=\"e-f127f32b213f8d43919f91ab516b4ee234e51802bff5dde9c3595e36b273d76f\"></a>\n\n## 01:14:38.050 - 01:15:01.610\n\nЭто локальный уровень\\. Сильный уровень – это тот уровень, после которого мы говорим, что расположение сил поменялись\\. Это сильный уровень\\. Для чего нам нужен сильный уровень? Ложный пробой, например, торговать ложный пробой\\. Только у сильного уровня\\. Почему? Потому что локальные уровни\\.\\.\\.\n\n<a id=\"e-7fcfd618483c1591393ead798ed4e07f57b6e967d6067107a00cc4e43d3a7fd1\"></a>\n\n## 01:15:02.380 - 01:15:29.060\n\nТам часто будут выбивать по стопу\\. То есть вы будете заходить, ставить стоп\\-лосс, будут выбивать по стопу\\. Потому что локальные уровни, там часто может копиться позиция\\. Будут, получается, кто\\-то будет покупать за счет того, что вы выходите\\. А сильный уровень, там уже совсем другая игра\\. И здесь, если импульса нет, у сильного уровня начинается возврат\\.\n\n<a id=\"e-c12e494d326ad30e719968ed275acbdacac5e50472ecc0d901f1bfe476317e83\"></a>\n\n## 01:15:29.420 - 01:15:57.140\n\nТут больше участников рынка сосредоточены на этой точке, то есть может произойти более сильное движение от такого уровня\\. И тут бывает тяжело и крупняку удержать это движение, если он хочет все\\-таки опять идти пробивать, он может тоже не удержать это движение\\. Поэтому от сильных уровней можно ожидать более сильное движение\\. А локальный уровень – это уровень, который зажат между двумя сильными уровнями\\.",
+      "supported_meaning": "Strong origins launch and stop meaningful movement; a small internal reversal bounded by these origins is not equivalent. A change in the balance of forces matters, not the mere existence of a local turn.",
+      "scope_limit": "There is no universal ban of all local levels and no requirement to exceed the extreme of exactly a 60-day window."
+    },
+    {
+      "path": "knowledge/catalog/lectures/13e08c14172fffa52f4a71dbbf49c1aee059a4b7a69a754834ded7958ee646ec/source_unit-0001.md",
+      "sha256": "ad25f657e7e57df7521bc5fcce5a5b8ebb53f22e522b6bf064ece31fc1dea314",
+      "line_start": 451,
+      "line_end": 459,
+      "exact_context": "## 00:29:55.290 - 00:30:24.280\n\nИ поэтому фиксировано лучше всего забирать\\. Вы четко знаете, что 4 к 1 забрал, все вышло, дальше неинтересно, что происходит\\. И на дистанции у вас будет успех\\. И поэтому трейдинг – это про дистанцию\\. И второй момент – это даже если вы видите предпосылки к развороту, никто не знает, насколько он будет глубокий\\. И никто не знает, это коррекция или это полнейший разворот\\. Это никто не знает\\.\n\n<a id=\"e-cfbf0c7977a86c2d78c09b06a1cc4b24f004c62544efe52c417010c1c7950a6d\"></a>\n\n## 00:30:24.580 - 00:30:55.820\n\nИ никогда не узнает\\. Только в какой момент можно узнать? Когда пошло движение в обратную сторону и начинается возврат\\. То есть рисуются определенные моменты\\. То есть предпосылки уже здесь к продолжению именно локально\\. Мы можем предположить, что скорее всего он вернется сюда\\. То тогда мы уже можем предположить, что это скорее всего была коррекция и будет long опять\\. И теперь\\.\\.\\.",
+      "supported_meaning": "Initial reversal observations alone do not establish whether the result is a correction or a significant movement change; classification develops with subsequent observable movement.",
+      "scope_limit": "Only causal classification is used here. Neighboring trade-target commentary is not imported into the level definition."
+    },
+    {
+      "path": "knowledge/catalog/lectures/447cf6363ddcb5e6642240e3c2ff9f204df51021764b617b2ed9b1698d8f6ed9/source_unit-0001.md",
+      "sha256": "531cd26d440d9e77df8301f6039566227ba1746b578ca40e056e4de6946b564f",
+      "line_start": 15,
+      "line_end": 45,
+      "exact_context": "## 00:00:30.020 - 00:00:58.740\n\nТеперь рассмотрим примеры\\. Сегодня поговорим про некоторые нюансы при торговле Америки тоже, на что обращать внимание\\. Но начнем с уровня отката\\. Я покажу примеры на графиках\\. И начнем с самого простого\\. Уровень отката – это та точка, с которой пошли\\.\n\n<a id=\"e-4980debcf83cda15fe65a34a503b6ed1aaae8676c33528c5c6eed66293d27a03\"></a>\n\n## 00:00:59.410 - 00:01:29.360\n\nИ сделали еще движение ниже\\. То есть откатились после движения вниз, например\\. Вот, смотрите, пошло движение\\. И затем произошел откат\\. Поэтому он называется уровень отката\\. Откат\\. И затем пошли еще\\. То есть это та точка, с которой произошло движение еще ниже\\. То есть перебили вот эти лои\\. То вот эта точка, с которой\\.\\.\\.\n\n[Открыть кадр](../../../blobs/fa/fa2ed3238ebfd9edb7fda495c7a387e6280af038d91bd8f360072597539c91b2)\n\n<a id=\"e-750d92d9141f01a62c115a508cc8eda43bb426647f35f947d3cbeca18b9348fb\"></a>\n\n## 00:01:30.290 - 00:02:01.720\n\nПошло движение еще ниже\\. Это и есть уровень отката\\. Уровень отката может быть одним баром\\. Уровень отката может быть в виде коррекции и движения\\. Сейчас мы рассмотрим эти примеры\\. Возьмем сначала то, что будет простое в понимании\\. Это не одним баром, а когда идет движение\\. Движение\\. Шли вниз\\. И вот уперлись в какую\\-то точку\\. Произошла остановка\\.\n\n[Открыть кадр](../../../blobs/a2/a207af12533264e93ac0473333bd6db5290c225d0d0cf2a5f90e465fe9602c73)\n\n<a id=\"e-f2b170d576cc97e9856ad03859b95faa3739e9a0634e6fa98dfd8fbe6eb7007b\"></a>\n\n## 00:02:02.090 - 00:02:33.320\n\nТут тоже будет уровень после того, как произойдет отскок\\. И затем начинается какой\\-то отскок\\. То это уровень\\. То есть здесь произошла остановка\\. При возврате вот сюда, это будет ближний ретест, который ведет к пробою\\. И произойдет перелол\\. Хорошо\\. Но вот здесь откатывается он наверх\\.\n\n<a id=\"e-37e6b3337cff2a95ddfdd6369bdc5eba415c957c96e5d087f30fe208b65c6602\"></a>\n\n## 00:02:34.920 - 00:03:11.770\n\nИ предположим, вот этот бар вот так закрылся\\. И следующее, что делает, открывается\\. Делает ложный пробой\\. И происходит вот такое движение\\. И идет еще ниже\\. То этот уровень, это и есть уровень отката\\. В данном случае просто это в виде отката несколькими барами, а затем движение пошло ниже\\.",
+      "supported_meaning": "A countertrend pullback can have its own level type even when it is not the main inflection.",
+      "scope_limit": "Failure of the additional inflection route must not automatically remove an independent PN, mirror, limit, or pullback-level foundation."
+    }
+  ],
+  "source_bindings": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "da3a5ed36168e434c4febc9f231b35a12749063d6545dc14532e972d09ecfa91"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/close_based_inflection_20261015/author_rule.json",
+      "sha256": "1d3ad45b48592c09e4dcb9ad914d32995e189dc2c1b4d267eae716f9e1d1d778"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/close_based_inflection_20261015/author_confirmed_inflection.json",
+      "sha256": "1ce757e8ead59d5782d1303c51ce044c2e3d65f3c07034b1d1c33218e8851e82"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/close_based_inflection_20261015/inflection_trace.json",
+      "sha256": "eb0c7412f34c78289d7be8be6cdd4f6a499ca733ff4d1f4b9002ef62706faf1f"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/countertrend_origin_20261014/author_instruction.json",
+      "sha256": "439cd6487b02d3471c6c34935baf2dab68aeb3ab462ced9bffd73ce0fb25fa4b"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/prior_wick_stop_20261014/author_instruction.json",
+      "sha256": "7e0b2e77c9a07ba264ac18e2782eaf502bbd1a45d57b14a933581dd4269405f4"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/origin_channel_role_20261015/author_instruction.json",
+      "sha256": "3b314f85a40011e2627cd9238471c68b5974e62f3723846ac5e0e6428cb35eca"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/author_followup.json",
+      "sha256": "6d520950010ef0c9dfca874301645cd1f77ef1945fb16d104c58d0e18e14e0ad"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/preselection.json",
+      "sha256": "03dd23a697cb28e7a0be3e35443f57133ed7f4b02adaa2abe4e2b305af13671e"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/snapshot.json",
+      "sha256": "83a9965988679f13b1b8fa677b0d875d48b722980efa82c4e9d7107d3e84ab0c"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/candidate/engine/level_discovery.py",
+      "sha256": "a08e8153c7dbe6b554cb87718c0924a07836a64e5ca24a360c6f9d7661494be8"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/candidate/engine/level_structure.py",
+      "sha256": "dbe306af6ff3c11c9ce4519b7d39ec2d9146880b3d8a8f356ce1f78f56e3acf8"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+      "sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45"
+    }
+  ],
+  "no_new_author_numeric_threshold": true,
+  "new_algorithm_tested_here": false,
+  "runtime_changed": false,
+  "model_changed": false
+}

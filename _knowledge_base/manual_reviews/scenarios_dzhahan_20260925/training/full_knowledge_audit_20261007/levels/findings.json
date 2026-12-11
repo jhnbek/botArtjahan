@@ -1,0 +1,323 @@
+{
+  "findings": [
+    {
+      "id": "LF01",
+      "classification": "conflict",
+      "severity": "confirmed_remaining_author_mismatch",
+      "finding": "Текущий пересчёт на тех же OHLC/журнале подтвердил:112577.7 остаётся; новая нужнаяБСУ107432.6 не выбирается;85211.1 отсутствует врабочейвыдаче. Также67679 и84288 проходятобщиеправила и убираются толькоавторскимиудалениями.",
+      "evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/confirmed_methodology_20260925/README.md",
+          "sha256": "946c67c02383507efcbe460002193b107f6b0c4cb91abee59e6f2e94837fddcb",
+          "bytes": 7784,
+          "needle": "Не все расхождения",
+          "hits": [
+            {
+              "line": 60,
+              "text": "Не все расхождения решены общими правилами: остаются вопрос выбора опоры"
+            }
+          ]
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/anchor_size_review_20260925/README.md",
+          "sha256": "caf14d8e0d72f9dd770b78ee7a17991af198e48c1796eccb948d122ad6019d0d",
+          "bytes": 11334,
+          "needle": "85 211",
+          "hits": [
+            {
+              "line": 81,
+              "text": "У 85 211,1 найденная плотная группа всё ещё не проходит отдельное численное"
+            },
+            {
+              "line": 93,
+              "text": "  около **71 800**, не 85 211. Их новая привязка ожидает уточнения пользователя."
+            }
+          ]
+        }
+      ],
+      "next_action": "Разобрать причины по всем9anchorcases и19manualreferences; настройки не менять по одному примеру.",
+      "recalculation": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/comparison_current_vs_checkpoint.json",
+        "sha256": "d9e87b248bb601d3ce86643bc39ac2910e50a9ba44bfdb4e6bcd79e3eb310aa9",
+        "bytes": 973440
+      }
+    },
+    {
+      "id": "LF02",
+      "classification": "conflict",
+      "severity": "confirmed_channel_mismatch",
+      "finding": "Пересчёт текущего кода: 21 автоматический канал до окончательногоотбора; 0/10 авторскихпарграниц совпали по обеимграницам0.1% и пересечениюдат.",
+      "evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/strong_levels_algorithm_20260923/README.md",
+          "sha256": "11aa6cc8d740682763e8cd35a8ce82070668f0b921d0d261db3b9e4bccce8906",
+          "bytes": 18070,
+          "needle": "0 из 10",
+          "hits": [
+            {
+              "line": 112,
+              "text": "10 описанных пользователем каналов при допуске 0,1% и пересечении дат (0 из 10)."
+            }
+          ]
+        }
+      ],
+      "next_action": "Разобрать10ожидаемыхканалов, как выборграниц/цен, так и периоды; не объявлять историческиесовпаденияотдельныхцен валидациейканалов.",
+      "recalculation": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/comparison_current_vs_checkpoint.json",
+        "sha256": "d9e87b248bb601d3ce86643bc39ac2910e50a9ba44bfdb4e6bcd79e3eb310aa9",
+        "bytes": 973440
+      }
+    },
+    {
+      "id": "LF03",
+      "classification": "inferred_convention",
+      "severity": "numeric_provenance",
+      "finding": "Численные окна/люфт/реакция/веса вL04,L09-L11,L14-L15,L17-L19 имеют проверяемую качественную основу, но не авторскую илиKBуниверсальную константу.",
+      "next_action": "Оставить явный статус настроек, проверять независимые примеры при изменении; не объявлять их дословными правилами базы."
+    },
+    {
+      "id": "LF04",
+      "classification": "not_established",
+      "severity": "partial_KB_implementation",
+      "finding": "KB учитывает временную частоту лимитных касаний; основной densityscore учитывает цену и число, но не интервалмежду ними. Есть отдельные признаки соседнейпары/cleanhold.",
+      "primary_topic": "limit_precision_frequency",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/level_evidence_strength.py",
+          "sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+          "bytes": 8634,
+          "needle": "density =",
+          "hits": [
+            {
+              "line": 82,
+              "text": "            density = min(len(indices), 4) / (1 + span / tolerance)"
+            }
+          ]
+        },
+        {
+          "path": "knowledge_bot/level_selection.py",
+          "sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+          "bytes": 18945,
+          "needle": "working_hold_max_gap",
+          "hits": [
+            {
+              "line": 93,
+              "text": "            if other['kind'] != kind or not 0 < abs(j-i) <= p.working_hold_max_gap:"
+            }
+          ]
+        }
+      ],
+      "diagnostic": [
+        {
+          "indices": [
+            20,
+            21
+          ],
+          "density": 2.0,
+          "known_index": 21
+        },
+        {
+          "indices": [
+            20,
+            200
+          ],
+          "density": 2.0,
+          "known_index": 200
+        }
+      ],
+      "next_action": "Проверить, нужно ли отдельное влияние временногоинтервала на общую силу, сохраняя явный откат возрастныхвесов. Не менять пороги в рамках аудита."
+    },
+    {
+      "id": "LF05",
+      "classification": "not_established",
+      "severity": "provenance_gap",
+      "finding": "Два SOURCE_SPECS отсутствуют на диске и во всех11 доступныхGitдеревьях; ссылки в документации не являются доступными первоисточниками.",
+      "paths": [
+        "_knowledge_base/rulebook/level_selection_strength.md",
+        "_knowledge_base/detector_specs/level_selection_strength_spec.md"
+      ],
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/level_discovery.py",
+          "sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+          "bytes": 73686,
+          "needle": "SOURCE_SPECS",
+          "hits": [
+            {
+              "line": 58,
+              "text": "SOURCE_SPECS = ["
+            },
+            {
+              "line": 1393,
+              "text": "        \"source_specs\": SOURCE_SPECS,"
+            }
+          ]
+        }
+      ],
+      "next_action": "Использовать новые ссылки на реальные lecture/source_unit + авторскиеисключения; не фабриковать отсутствующие specs. Расчётотсутствиемфайлов не блокирован."
+    },
+    {
+      "id": "LF06",
+      "classification": "not_established",
+      "severity": "provenance_gap",
+      "finding": "bsu_deletions_reset_20260923 пуст; обещанный reset.json отсутствует. Историю активных исключений брать из журнала с restore-событиями.",
+      "evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/strong_levels_algorithm_20260923/README.md",
+          "sha256": "11aa6cc8d740682763e8cd35a8ce82070668f0b921d0d261db3b9e4bccce8906",
+          "bytes": 18070,
+          "needle": "reset.json",
+          "hits": [
+            {
+              "line": 158,
+              "text": "аудит находится в `../bsu_deletions_reset_20260923/reset.json`."
+            }
+          ]
+        }
+      ],
+      "next_action": "Проверить цепочку reject/restore в сохранившихсяjournal snapshots, не восстанавливать отменённые удаления из старых списков."
+    },
+    {
+      "id": "LF07",
+      "classification": "confirmed_author_override",
+      "severity": "intentional_KB_difference",
+      "finding": "ЛП не усиливаетуровень, PNтело1.6ATR,18месяцев,1.5%расстояния и запретGAP/проторговкикакоснования — намеренные авторские уточнения; возврат старойKB отменит их.",
+      "rules": [
+        "L02",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L20"
+      ],
+      "next_action": "Сохранять и явно показывать приоритет пользователя над старой лекцией."
+    },
+    {
+      "id": "LF08",
+      "classification": "not_established",
+      "severity": "evaluation_scope",
+      "finding": "Прежние18/18ближайшихцен и новое качествоentryмодели не оценивают весь автоматический leveldetector; screenshotlinegeometry и priceproximity не доказывают правильныйБСУ.",
+      "rules": [
+        "L22"
+      ],
+      "next_action": "Раздельно оценивать точнуюцену,БСУ,типы,контакты,пропуски/лишниеуровни и торгуемость."
+    },
+    {
+      "id": "LF09",
+      "classification": "conflict",
+      "severity": "current_output_differs_from_saved_checkpoint",
+      "finding": "На тех же701закрытомD1/549вокне18месяцев и том жеjournal рабочаявыдача16вместо20. Совпадения с19ручнымиценами:9/19вmirror/limitвместо13/19; все типы11/19. Исчезли пятьстарыхцен, добавлена117900 вместо117896.7.",
+      "input_parity": {
+        "same_reference_prices": true,
+        "same_journal_sha256": true,
+        "same_source_snapshot": true,
+        "same_closed_bar_count": true,
+        "same_retained_bar_count": true
+      },
+      "recalculation": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/comparison_current_vs_checkpoint.json",
+        "sha256": "d9e87b248bb601d3ce86643bc39ac2910e50a9ba44bfdb4e6bcd79e3eb310aa9",
+        "bytes": 973440
+      },
+      "removed": [
+        62235.4,
+        67287.8,
+        79388.5,
+        90025.0,
+        117896.7
+      ],
+      "added": [
+        117900.0
+      ],
+      "next_action": "Отдельная регрессияобоснованности62235.4,67287.8,79388.5,90025; проверитьсмену117896.7→117900. Не сбрасывать код к архиву автоматически."
+    }
+  ],
+  "latest_level_checkpoint_hash_comparison": [
+    {
+      "path": "knowledge_bot/level_discovery.py",
+      "archived_sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+      "current_sha256": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+      "matches": true
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "archived_sha256": "646f301bdf15b25bdac159a68546ed473ffd3dcd901c43b35e19fea8dd2d629a",
+      "current_sha256": "422af8b19c7367b49a9bc0ce83a43f1b21dcc226aa84bcb7d29deb2321e9bf30",
+      "matches": false
+    },
+    {
+      "path": "knowledge_bot/level_selection.py",
+      "archived_sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+      "current_sha256": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+      "matches": true
+    },
+    {
+      "path": "knowledge_bot/level_evidence_strength.py",
+      "archived_sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+      "current_sha256": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+      "matches": true
+    },
+    {
+      "path": "knowledge_bot/level_origin_context.py",
+      "archived_sha256": "168c5c6a2461626bf298e5da966982642ed3b06d4593d9d43fa30b1a00aa46dc",
+      "current_sha256": "445c7f141a312a48c28ebc522bb2b2dd84156c2832f142d304359e5743085cd7",
+      "matches": false
+    },
+    {
+      "path": "knowledge_bot/chart_level_modes.py",
+      "archived_sha256": "038377b1b35312a2777914278925d9238040d3197ab19ba2ea21475aab6e1bd6",
+      "current_sha256": "49517071c69917043da05119a69d0c407a327e68a2e460bfd422c238da083e8a",
+      "matches": false
+    },
+    {
+      "path": "knowledge_bot/review_working_levels.py",
+      "archived_sha256": "31f2131d9fd518a8fd4779912b2294c269cbb377e8cb15f0db3f436334370a0e",
+      "current_sha256": "31f2131d9fd518a8fd4779912b2294c269cbb377e8cb15f0db3f436334370a0e",
+      "matches": true
+    },
+    {
+      "path": "tests/test_cross_level_origin.py",
+      "archived_sha256": "77c2067bc2fe1d8cfd81cd7b1f714b10069c1f58e76e1f011a250903c2d99da0",
+      "current_sha256": "77c2067bc2fe1d8cfd81cd7b1f714b10069c1f58e76e1f011a250903c2d99da0",
+      "matches": true
+    },
+    {
+      "path": "tests/test_origin_evidence.py",
+      "archived_sha256": "62c6260b46e8ebd6c38fd19ed2d2fced66dd5ef575ccfbf96a2b7b788f4db47c",
+      "current_sha256": "62c6260b46e8ebd6c38fd19ed2d2fced66dd5ef575ccfbf96a2b7b788f4db47c",
+      "matches": true
+    },
+    {
+      "path": "tests/test_working_level_quality.py",
+      "archived_sha256": "1be912a865fdb117ddadc67d985cfba9b9ab813fca0021e21e1d2a929fe9b248",
+      "current_sha256": "1be912a865fdb117ddadc67d985cfba9b9ab813fca0021e21e1d2a929fe9b248",
+      "matches": true
+    },
+    {
+      "path": "tests/test_manual_candidates.py",
+      "archived_sha256": "a65d00fb9a289cc152ec4c0d2f94b0bf8c0e22f81f926b892ae462e57739906e",
+      "current_sha256": "98dbc729aefed9e552c77f52cb2dd059133c1d4b732e5885fa20710ccd9cc1c8",
+      "matches": false
+    },
+    {
+      "path": "tests/test_chart_level_modes.py",
+      "archived_sha256": "975f42f9f26a7d99921989dc80299bb0d564f5874633a50b963e3ed6ff3b13a8",
+      "current_sha256": "6c3efd86496ee00534b17b8927b13140bce3addf795f93d94482413cd3154a62",
+      "matches": false
+    },
+    {
+      "path": "tests/test_body_strength_scale.py",
+      "archived_sha256": "70c61824306fa667c2b12dda6f3a73220351535d36fa3a5bfce51e99eff9942a",
+      "current_sha256": "70c61824306fa667c2b12dda6f3a73220351535d36fa3a5bfce51e99eff9942a",
+      "matches": true
+    },
+    {
+      "path": "tests/test_level_selection.py",
+      "archived_sha256": "f927e2688416819b58365755060d6d6e689de0f54c8da495eaf57f78fdb2114d",
+      "current_sha256": "f927e2688416819b58365755060d6d6e689de0f54c8da495eaf57f78fdb2114d",
+      "matches": true
+    }
+  ],
+  "runtime_modified": false,
+  "historical_data_recalculated": true
+}

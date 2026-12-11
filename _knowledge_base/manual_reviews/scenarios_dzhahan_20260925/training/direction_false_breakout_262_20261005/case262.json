@@ -1,0 +1,1121 @@
+{
+  "ledger": {
+    "scenario_id": 262,
+    "split": "train",
+    "ledger": {
+      "registry": "partial_five_D1_prerequisites_false_breakout_near_close_excluded_v5",
+      "facts": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "short",
+          "confirmed": true,
+          "known_at_ms": 1780012800000,
+          "timeframe": "D1",
+          "evidence": {
+            "status": "confirmed",
+            "confirmed": true,
+            "supports_direction": true,
+            "reason": "author_compression_sequence",
+            "sequence_status": "confirmed",
+            "all_closes_on_approach_side": true,
+            "approach_context_confirmed": true,
+            "terminal_body_breakout": false,
+            "approach_side_by_bar": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "bar_indices": [
+              76,
+              77,
+              78,
+              79
+            ],
+            "known_index": 79,
+            "pairs": [
+              {
+                "bar_indices": [
+                  76,
+                  77
+                ],
+                "known_index": 77,
+                "extreme": "high",
+                "previous_extreme": 673.1,
+                "current_extreme": 667.9,
+                "previous_close": 662.8,
+                "current_close": 655.8,
+                "directional_extreme_progress": 5.2000000000000455,
+                "directional_close_progress": 7.0,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  77,
+                  78
+                ],
+                "known_index": 78,
+                "extreme": "high",
+                "previous_extreme": 667.9,
+                "current_extreme": 659.6,
+                "previous_close": 655.8,
+                "current_close": 648.3,
+                "directional_extreme_progress": 8.299999999999955,
+                "directional_close_progress": 7.5,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  78,
+                  79
+                ],
+                "known_index": 79,
+                "extreme": "high",
+                "previous_extreme": 659.6,
+                "current_extreme": 648.9,
+                "previous_close": 648.3,
+                "current_close": 638.1,
+                "directional_extreme_progress": 10.700000000000045,
+                "directional_close_progress": 10.199999999999932,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              }
+            ],
+            "allowed_adverse_extreme_pairs": 0
+          }
+        },
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1780012800000,
+          "timeframe": "D1",
+          "evidence": [
+            {
+              "code": "false_breakout",
+              "text": "Ложный пробой снизу одним закрытым баром: возврат и закрытие выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false
+            }
+          ]
+        },
+        {
+          "prerequisite_id": "D1.long_uninterrupted_approach",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1780012800000,
+          "timeframe": "D1",
+          "explicit_author_supervision": true,
+          "evidence": {
+            "review": {
+              "schema": "author_uninterrupted_approach_review_v1",
+              "market_symbol": "BNBUSDT",
+              "market_category": "linear",
+              "signal_daily_bar": {
+                "open_time_ms": 1779926400000,
+                "close_time_ms": 1780012800000,
+                "open": 648.3,
+                "high": 648.9,
+                "low": 627.7,
+                "close": 638.1
+              },
+              "level": 633.5731554090391,
+              "approach_direction": "short",
+              "supports_direction": "long",
+              "confirmed": true,
+              "explicit_author_supervision": true,
+              "source_ref": "training/direction_false_breakout_262_20261005/author_instruction.json",
+              "source_sha256": "4489611872741feb87e6a30dabe85d4752ce528579eb48b8e43da9d70cf41cef",
+              "known_at_ms": 1780012800000
+            },
+            "observed_false_breakout_events": [
+              {
+                "code": "false_breakout",
+                "text": "Ложный пробой снизу одним закрытым баром: возврат и закрытие выше уровня.",
+                "bar_indices": [
+                  79
+                ],
+                "known_index": 79,
+                "supports_direction": true,
+                "confirms_level": false,
+                "direction": "long"
+              }
+            ],
+            "scope": "exact_reviewed_market_D1_and_level",
+            "approach_direction": "short",
+            "supports_direction": "long",
+            "automatic_approach_detector_implemented": false,
+            "distinct_from_false_breakout_prerequisite": true,
+            "source_bytes_verification_required_by_caller": true,
+            "generalization_validated": false
+          }
+        }
+      ],
+      "cutoff_ms": 1780012800000,
+      "context_known_at_ms": 1780012800000,
+      "signal_daily_open_time_ms": 1779926400000,
+      "context_bar_open_times": [
+        1779667200000,
+        1779753600000,
+        1779840000000,
+        1779926400000
+      ],
+      "compression": {
+        "schema": "author_compression_terminal_breakout_v2",
+        "decision_index": 79,
+        "level": 633.5731554090391,
+        "observation_window": 4,
+        "observed_bars": 4,
+        "window_is_universal_minimum": false,
+        "decision_convention": "after_caller_confirmed_bar_close",
+        "approach_context_convention": "incoming_closes_with_optional_final_body_breakout",
+        "sides": {
+          "long": {
+            "status": "not_confirmed",
+            "confirmed": false,
+            "supports_direction": false,
+            "reason": "closes_not_all_on_approach_side",
+            "sequence_status": "not_confirmed",
+            "all_closes_on_approach_side": false,
+            "approach_context_confirmed": false,
+            "terminal_body_breakout": false,
+            "approach_side_by_bar": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "bar_indices": [
+              76,
+              77,
+              78,
+              79
+            ],
+            "known_index": 79,
+            "pairs": [
+              {
+                "bar_indices": [
+                  76,
+                  77
+                ],
+                "known_index": 77,
+                "extreme": "low",
+                "previous_extreme": 655.1,
+                "current_extreme": 652.9,
+                "previous_close": 662.8,
+                "current_close": 655.8,
+                "directional_extreme_progress": -2.2000000000000455,
+                "directional_close_progress": -7.0,
+                "status": "not_confirmed",
+                "reason": "adverse_extreme_without_close_progress"
+              },
+              {
+                "bar_indices": [
+                  77,
+                  78
+                ],
+                "known_index": 78,
+                "extreme": "low",
+                "previous_extreme": 652.9,
+                "current_extreme": 646.0,
+                "previous_close": 655.8,
+                "current_close": 648.3,
+                "directional_extreme_progress": -6.899999999999977,
+                "directional_close_progress": -7.5,
+                "status": "not_confirmed",
+                "reason": "adverse_extreme_without_close_progress"
+              },
+              {
+                "bar_indices": [
+                  78,
+                  79
+                ],
+                "known_index": 79,
+                "extreme": "low",
+                "previous_extreme": 646.0,
+                "current_extreme": 627.7,
+                "previous_close": 648.3,
+                "current_close": 638.1,
+                "directional_extreme_progress": -18.299999999999955,
+                "directional_close_progress": -10.199999999999932,
+                "status": "not_confirmed",
+                "reason": "adverse_extreme_without_close_progress"
+              }
+            ],
+            "allowed_adverse_extreme_pairs": 0
+          },
+          "short": {
+            "status": "confirmed",
+            "confirmed": true,
+            "supports_direction": true,
+            "reason": "author_compression_sequence",
+            "sequence_status": "confirmed",
+            "all_closes_on_approach_side": true,
+            "approach_context_confirmed": true,
+            "terminal_body_breakout": false,
+            "approach_side_by_bar": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "bar_indices": [
+              76,
+              77,
+              78,
+              79
+            ],
+            "known_index": 79,
+            "pairs": [
+              {
+                "bar_indices": [
+                  76,
+                  77
+                ],
+                "known_index": 77,
+                "extreme": "high",
+                "previous_extreme": 673.1,
+                "current_extreme": 667.9,
+                "previous_close": 662.8,
+                "current_close": 655.8,
+                "directional_extreme_progress": 5.2000000000000455,
+                "directional_close_progress": 7.0,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  77,
+                  78
+                ],
+                "known_index": 78,
+                "extreme": "high",
+                "previous_extreme": 667.9,
+                "current_extreme": 659.6,
+                "previous_close": 655.8,
+                "current_close": 648.3,
+                "directional_extreme_progress": 8.299999999999955,
+                "directional_close_progress": 7.5,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  78,
+                  79
+                ],
+                "known_index": 79,
+                "extreme": "high",
+                "previous_extreme": 659.6,
+                "current_extreme": 648.9,
+                "previous_close": 648.3,
+                "current_close": 638.1,
+                "directional_extreme_progress": 10.700000000000045,
+                "directional_close_progress": 10.199999999999932,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              }
+            ],
+            "allowed_adverse_extreme_pairs": 0
+          }
+        },
+        "caveats": [
+          "caller_must_verify_bar_closure_and_prior_level_availability",
+          "equal_consecutive_extremes_are_unspecified_and_do_not_confirm",
+          "pair_evidence_describes_one_prerequisite_not_multiple_votes",
+          "confirmation_does_not_grant_entry_or_choose_direction"
+        ]
+      },
+      "scale_prior_TR": 17.707142857142873,
+      "close_at_extreme": {
+        "rule": "directional_wick_ten_percent_real_body_v1",
+        "direction": "short",
+        "confirmed": false,
+        "reason": "directional_wick_exceeds_ten_percent_body",
+        "OHLC": {
+          "open": 648.3,
+          "high": 648.9,
+          "low": 627.7,
+          "close": 638.1
+        },
+        "body": 10.199999999999932,
+        "directional_wick": 10.399999999999977,
+        "wick_body_fraction": 1.0196078431372595,
+        "maximum_wick_body_fraction": 0.1,
+        "boundary_inclusive": true,
+        "body_wick_qualifies": false,
+        "paranormal": false,
+        "body_prior_ATR": 0.5760387252924523,
+        "prior_ATR": 17.707142857142873,
+        "paranormal_minimum_body_ATR": 1.6,
+        "intraday_accumulation_required": false,
+        "intraday_accumulation_confirmed": null,
+        "intraday_accumulation_detector_implemented": false,
+        "intraday_accumulation_review": null,
+        "author_accumulation_review_applied": false,
+        "explicit_author_supervision": false
+      },
+      "author_daily_direction_review": null,
+      "daily_body_breakout": {
+        "direction": null,
+        "confirmed": false,
+        "level": 633.5731554090391,
+        "open": 648.3,
+        "close": 638.1,
+        "body_crosses_level": false,
+        "returned_false_breakout": true,
+        "reason": "returned_LP_is_already_one_distinct_premise",
+        "counts_mere_close_side": false,
+        "is_entry_permission": false
+      },
+      "near_level_close": {
+        "geometry_qualifies": true,
+        "incoming_direction": "short",
+        "distance_prior_TR": 0.25565076350726995,
+        "excluded_by_false_breakout": true,
+        "rule": "no_independent_near_close_vote_on_D1_false_breakout"
+      },
+      "author_uninterrupted_approach_review_applied": true,
+      "complete_author_checklist": false,
+      "unknown_prerequisites_are_not_false": true,
+      "excluded_derived_votes": [
+        "mere_close_above_or_below",
+        "three_closes_same_side",
+        "directional_body_without_separate_author_pattern",
+        "H1_entry_confirmation"
+      ],
+      "limitations": [
+        "Only five source-defined concepts are implemented.",
+        "PN accumulation may use explicit per-D1 author supervision; the general H1 detector remains undefined and unknown adds no vote.",
+        "Long uninterrupted approach can use a source-bound author review; automatic D1 direction-vote detection is not established.",
+        "Counts from this subset are not the total author prerequisite count.",
+        "Prior daily TR scale and near-close approach-side assignment are research conventions.",
+        "Market-relative strength, room to other levels and other contextual prerequisites are not supplied."
+      ],
+      "research_only": true,
+      "automatic_order_execution_allowed": false
+    },
+    "majority": {
+      "schema": "distinct_confirmed_prerequisite_majority_v1",
+      "cutoff_ms": 1780012800000,
+      "counts": {
+        "long": 2,
+        "short": 1
+      },
+      "chosen_direction": "long",
+      "action": "long",
+      "status": "strict_prerequisite_majority",
+      "votes": [
+        {
+          "prerequisite_id": "D1.compression",
+          "direction": "short",
+          "confirmed": true,
+          "known_at_ms": 1780012800000,
+          "timeframe": "D1",
+          "evidence": {
+            "status": "confirmed",
+            "confirmed": true,
+            "supports_direction": true,
+            "reason": "author_compression_sequence",
+            "sequence_status": "confirmed",
+            "all_closes_on_approach_side": true,
+            "approach_context_confirmed": true,
+            "terminal_body_breakout": false,
+            "approach_side_by_bar": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "bar_indices": [
+              76,
+              77,
+              78,
+              79
+            ],
+            "known_index": 79,
+            "pairs": [
+              {
+                "bar_indices": [
+                  76,
+                  77
+                ],
+                "known_index": 77,
+                "extreme": "high",
+                "previous_extreme": 673.1,
+                "current_extreme": 667.9,
+                "previous_close": 662.8,
+                "current_close": 655.8,
+                "directional_extreme_progress": 5.2000000000000455,
+                "directional_close_progress": 7.0,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  77,
+                  78
+                ],
+                "known_index": 78,
+                "extreme": "high",
+                "previous_extreme": 667.9,
+                "current_extreme": 659.6,
+                "previous_close": 655.8,
+                "current_close": 648.3,
+                "directional_extreme_progress": 8.299999999999955,
+                "directional_close_progress": 7.5,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              },
+              {
+                "bar_indices": [
+                  78,
+                  79
+                ],
+                "known_index": 79,
+                "extreme": "high",
+                "previous_extreme": 659.6,
+                "current_extreme": 648.9,
+                "previous_close": 648.3,
+                "current_close": 638.1,
+                "directional_extreme_progress": 10.700000000000045,
+                "directional_close_progress": 10.199999999999932,
+                "status": "confirmed",
+                "reason": "extreme_progresses_toward_level"
+              }
+            ],
+            "allowed_adverse_extreme_pairs": 0
+          }
+        },
+        {
+          "prerequisite_id": "D1.false_breakout",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1780012800000,
+          "timeframe": "D1",
+          "evidence": [
+            {
+              "code": "false_breakout",
+              "text": "Ложный пробой снизу одним закрытым баром: возврат и закрытие выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false
+            }
+          ]
+        },
+        {
+          "prerequisite_id": "D1.long_uninterrupted_approach",
+          "direction": "long",
+          "confirmed": true,
+          "known_at_ms": 1780012800000,
+          "timeframe": "D1",
+          "explicit_author_supervision": true,
+          "evidence": {
+            "review": {
+              "schema": "author_uninterrupted_approach_review_v1",
+              "market_symbol": "BNBUSDT",
+              "market_category": "linear",
+              "signal_daily_bar": {
+                "open_time_ms": 1779926400000,
+                "close_time_ms": 1780012800000,
+                "open": 648.3,
+                "high": 648.9,
+                "low": 627.7,
+                "close": 638.1
+              },
+              "level": 633.5731554090391,
+              "approach_direction": "short",
+              "supports_direction": "long",
+              "confirmed": true,
+              "explicit_author_supervision": true,
+              "source_ref": "training/direction_false_breakout_262_20261005/author_instruction.json",
+              "source_sha256": "4489611872741feb87e6a30dabe85d4752ce528579eb48b8e43da9d70cf41cef",
+              "known_at_ms": 1780012800000
+            },
+            "observed_false_breakout_events": [
+              {
+                "code": "false_breakout",
+                "text": "Ложный пробой снизу одним закрытым баром: возврат и закрытие выше уровня.",
+                "bar_indices": [
+                  79
+                ],
+                "known_index": 79,
+                "supports_direction": true,
+                "confirms_level": false,
+                "direction": "long"
+              }
+            ],
+            "scope": "exact_reviewed_market_D1_and_level",
+            "approach_direction": "short",
+            "supports_direction": "long",
+            "automatic_approach_detector_implemented": false,
+            "distinct_from_false_breakout_prerequisite": true,
+            "source_bytes_verification_required_by_caller": true,
+            "generalization_validated": false
+          }
+        }
+      ],
+      "counted_distinct_prerequisites": 3,
+      "ignored_future_facts": 0,
+      "ignored_unconfirmed_facts": 0,
+      "duplicate_facts_not_counted": 0,
+      "all_prerequisites_equal_weight": true,
+      "tie_policy_is_conservative_implementation": true,
+      "registry_completeness_established": false,
+      "entry_permission_granted": false
+    }
+  },
+  "boundary_decisions": [
+    {
+      "scenario_id": 262,
+      "split": "train",
+      "cutoff_ms": 1780012800000,
+      "label": "unlabelled",
+      "previous_action": "wait",
+      "candidate_action": "wait",
+      "previous_direction": "long",
+      "chosen_direction": "long",
+      "prerequisite_counts": {
+        "long": 2,
+        "short": 1
+      },
+      "guard": {
+        "schema": "prerequisite_majority_direction_guard_v1",
+        "blocked_existing_signal": false,
+        "original_action": "wait",
+        "original_reason": "daily_LP_waiting_for_level_proximity",
+        "original_predicted_direction": "long",
+        "original_execution_signal": false,
+        "original_execution_condition": {
+          "applies": true,
+          "direction": "long",
+          "daily_close_time_ms": 1780012800000,
+          "decision_time_ms": 1780012800000,
+          "predicts_entry_window_readiness": true,
+          "execution_signal": false,
+          "exact_fill_assumed": false,
+          "experimental_pn_widen": false,
+          "pn_timeframe": "D1",
+          "near_close_fraction": 0.003,
+          "research_only": true,
+          "automatic_order_execution_allowed": false,
+          "daily_signal_bar": {
+            "open_time_ms": 1779926400000,
+            "close_time_ms": 1780012800000,
+            "open_time": "2026-05-28T00:00:00Z",
+            "close_time": "2026-05-29T00:00:00Z",
+            "open": 648.3,
+            "high": 648.9,
+            "low": 627.7,
+            "close": 638.1,
+            "volume": 70387.46,
+            "turnover": 44779301.995
+          },
+          "daily_lp_evidence": [
+            {
+              "code": "false_breakout",
+              "text": "Ложный пробой снизу одним закрытым баром: возврат и закрытие выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false
+            },
+            {
+              "code": "close_on_direction_side",
+              "text": "Последний закрытый бар закрылся выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "distance_tr": 0.25565076350726995
+            },
+            {
+              "code": "three_closes_hold_side",
+              "text": "Три последних закрытия удерживаются выше уровня.",
+              "bar_indices": [
+                77,
+                78,
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true
+            }
+          ],
+          "initial_close_distance_fraction": 0.007144943803748083,
+          "daily_body_prior_ATR": 0.5760387252924523,
+          "pn_daily": false,
+          "pn_hourly": false,
+          "widened": false,
+          "widening_wait_one_closed_H1_is_experimental_convention": true,
+          "prior_H1_range_may_have_visited_base_zone": false,
+          "entry_zone": {
+            "lower": 634.8403017198573,
+            "upper": 635.4738748752662
+          },
+          "current_h1_atr": 2.92000000000005,
+          "one_atr_price": 636.4931554090392,
+          "observed_price": 638.1,
+          "observed_at_ms": 1780012800000,
+          "cancellation_is_research_convention": true,
+          "status": "daily_LP_waiting_for_level_proximity",
+          "trigger": null
+        },
+        "correct_side_family_routing_needed": false,
+        "opposite_trigger_reused_for_entry": false,
+        "setup_cycle_changed": false,
+        "expiry_clock_reset": false
+      },
+      "candidate_reason": "daily_LP_waiting_for_level_proximity",
+      "cycle_preserved": true,
+      "expiry_preserved": true,
+      "daily_tie_H1_review": null,
+      "daily_tie_H1_confirmation": null
+    },
+    {
+      "scenario_id": 262,
+      "split": "train",
+      "cutoff_ms": 1780016400000,
+      "label": "unlabelled",
+      "previous_action": "wait",
+      "candidate_action": "wait",
+      "previous_direction": "long",
+      "chosen_direction": "long",
+      "prerequisite_counts": {
+        "long": 2,
+        "short": 1
+      },
+      "guard": {
+        "schema": "prerequisite_majority_direction_guard_v1",
+        "blocked_existing_signal": false,
+        "original_action": "wait",
+        "original_reason": "daily_LP_waiting_for_level_proximity",
+        "original_predicted_direction": "long",
+        "original_execution_signal": false,
+        "original_execution_condition": {
+          "applies": true,
+          "direction": "long",
+          "daily_close_time_ms": 1780012800000,
+          "decision_time_ms": 1780016400000,
+          "predicts_entry_window_readiness": true,
+          "execution_signal": false,
+          "exact_fill_assumed": false,
+          "experimental_pn_widen": false,
+          "pn_timeframe": "D1",
+          "near_close_fraction": 0.003,
+          "research_only": true,
+          "automatic_order_execution_allowed": false,
+          "daily_signal_bar": {
+            "open_time_ms": 1779926400000,
+            "close_time_ms": 1780012800000,
+            "open_time": "2026-05-28T00:00:00Z",
+            "close_time": "2026-05-29T00:00:00Z",
+            "open": 648.3,
+            "high": 648.9,
+            "low": 627.7,
+            "close": 638.1,
+            "volume": 70387.46,
+            "turnover": 44779301.995
+          },
+          "daily_lp_evidence": [
+            {
+              "code": "false_breakout",
+              "text": "Ложный пробой снизу одним закрытым баром: возврат и закрытие выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false
+            },
+            {
+              "code": "close_on_direction_side",
+              "text": "Последний закрытый бар закрылся выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "distance_tr": 0.25565076350726995
+            },
+            {
+              "code": "three_closes_hold_side",
+              "text": "Три последних закрытия удерживаются выше уровня.",
+              "bar_indices": [
+                77,
+                78,
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true
+            }
+          ],
+          "initial_close_distance_fraction": 0.007144943803748083,
+          "daily_body_prior_ATR": 0.5760387252924523,
+          "pn_daily": false,
+          "pn_hourly": false,
+          "widened": false,
+          "widening_wait_one_closed_H1_is_experimental_convention": true,
+          "prior_H1_range_may_have_visited_base_zone": false,
+          "entry_zone": {
+            "lower": 634.8403017198573,
+            "upper": 635.4738748752662
+          },
+          "current_h1_atr": 2.9000000000000457,
+          "one_atr_price": 636.4731554090392,
+          "observed_price": 638.4,
+          "observed_at_ms": 1780016400000,
+          "cancellation_is_research_convention": true,
+          "status": "daily_LP_waiting_for_level_proximity",
+          "trigger": null
+        },
+        "correct_side_family_routing_needed": false,
+        "opposite_trigger_reused_for_entry": false,
+        "setup_cycle_changed": false,
+        "expiry_clock_reset": false
+      },
+      "candidate_reason": "daily_LP_waiting_for_level_proximity",
+      "cycle_preserved": true,
+      "expiry_preserved": true,
+      "daily_tie_H1_review": null,
+      "daily_tie_H1_confirmation": null
+    },
+    {
+      "scenario_id": 262,
+      "split": "train",
+      "cutoff_ms": 1780020000000,
+      "label": "unlabelled",
+      "previous_action": "wait",
+      "candidate_action": "wait",
+      "previous_direction": "long",
+      "chosen_direction": "long",
+      "prerequisite_counts": {
+        "long": 2,
+        "short": 1
+      },
+      "guard": {
+        "schema": "prerequisite_majority_direction_guard_v1",
+        "blocked_existing_signal": false,
+        "original_action": "wait",
+        "original_reason": "daily_LP_waiting_for_level_proximity",
+        "original_predicted_direction": "long",
+        "original_execution_signal": false,
+        "original_execution_condition": {
+          "applies": true,
+          "direction": "long",
+          "daily_close_time_ms": 1780012800000,
+          "decision_time_ms": 1780020000000,
+          "predicts_entry_window_readiness": true,
+          "execution_signal": false,
+          "exact_fill_assumed": false,
+          "experimental_pn_widen": false,
+          "pn_timeframe": "D1",
+          "near_close_fraction": 0.003,
+          "research_only": true,
+          "automatic_order_execution_allowed": false,
+          "daily_signal_bar": {
+            "open_time_ms": 1779926400000,
+            "close_time_ms": 1780012800000,
+            "open_time": "2026-05-28T00:00:00Z",
+            "close_time": "2026-05-29T00:00:00Z",
+            "open": 648.3,
+            "high": 648.9,
+            "low": 627.7,
+            "close": 638.1,
+            "volume": 70387.46,
+            "turnover": 44779301.995
+          },
+          "daily_lp_evidence": [
+            {
+              "code": "false_breakout",
+              "text": "Ложный пробой снизу одним закрытым баром: возврат и закрытие выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false
+            },
+            {
+              "code": "close_on_direction_side",
+              "text": "Последний закрытый бар закрылся выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "distance_tr": 0.25565076350726995
+            },
+            {
+              "code": "three_closes_hold_side",
+              "text": "Три последних закрытия удерживаются выше уровня.",
+              "bar_indices": [
+                77,
+                78,
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true
+            }
+          ],
+          "initial_close_distance_fraction": 0.007144943803748083,
+          "daily_body_prior_ATR": 0.5760387252924523,
+          "pn_daily": false,
+          "pn_hourly": false,
+          "widened": false,
+          "widening_wait_one_closed_H1_is_experimental_convention": true,
+          "prior_H1_range_may_have_visited_base_zone": true,
+          "entry_zone": {
+            "lower": 634.8403017198573,
+            "upper": 635.4738748752662
+          },
+          "current_h1_atr": 2.7200000000000273,
+          "one_atr_price": 636.2931554090392,
+          "observed_price": 636.8,
+          "observed_at_ms": 1780020000000,
+          "cancellation_is_research_convention": true,
+          "status": "daily_LP_waiting_for_level_proximity",
+          "trigger": null
+        },
+        "correct_side_family_routing_needed": false,
+        "opposite_trigger_reused_for_entry": false,
+        "setup_cycle_changed": false,
+        "expiry_clock_reset": false
+      },
+      "candidate_reason": "daily_LP_waiting_for_level_proximity",
+      "cycle_preserved": true,
+      "expiry_preserved": true,
+      "daily_tie_H1_review": null,
+      "daily_tie_H1_confirmation": null
+    },
+    {
+      "scenario_id": 262,
+      "split": "train",
+      "cutoff_ms": 1780023600000,
+      "label": "unlabelled",
+      "previous_action": "wait",
+      "candidate_action": "wait",
+      "previous_direction": "long",
+      "chosen_direction": "long",
+      "prerequisite_counts": {
+        "long": 2,
+        "short": 1
+      },
+      "guard": {
+        "schema": "prerequisite_majority_direction_guard_v1",
+        "blocked_existing_signal": false,
+        "original_action": "wait",
+        "original_reason": "daily_LP_waiting_for_level_proximity",
+        "original_predicted_direction": "long",
+        "original_execution_signal": false,
+        "original_execution_condition": {
+          "applies": true,
+          "direction": "long",
+          "daily_close_time_ms": 1780012800000,
+          "decision_time_ms": 1780023600000,
+          "predicts_entry_window_readiness": true,
+          "execution_signal": false,
+          "exact_fill_assumed": false,
+          "experimental_pn_widen": false,
+          "pn_timeframe": "D1",
+          "near_close_fraction": 0.003,
+          "research_only": true,
+          "automatic_order_execution_allowed": false,
+          "daily_signal_bar": {
+            "open_time_ms": 1779926400000,
+            "close_time_ms": 1780012800000,
+            "open_time": "2026-05-28T00:00:00Z",
+            "close_time": "2026-05-29T00:00:00Z",
+            "open": 648.3,
+            "high": 648.9,
+            "low": 627.7,
+            "close": 638.1,
+            "volume": 70387.46,
+            "turnover": 44779301.995
+          },
+          "daily_lp_evidence": [
+            {
+              "code": "false_breakout",
+              "text": "Ложный пробой снизу одним закрытым баром: возврат и закрытие выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false
+            },
+            {
+              "code": "close_on_direction_side",
+              "text": "Последний закрытый бар закрылся выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "distance_tr": 0.25565076350726995
+            },
+            {
+              "code": "three_closes_hold_side",
+              "text": "Три последних закрытия удерживаются выше уровня.",
+              "bar_indices": [
+                77,
+                78,
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true
+            }
+          ],
+          "initial_close_distance_fraction": 0.007144943803748083,
+          "daily_body_prior_ATR": 0.5760387252924523,
+          "pn_daily": false,
+          "pn_hourly": false,
+          "widened": false,
+          "widening_wait_one_closed_H1_is_experimental_convention": true,
+          "prior_H1_range_may_have_visited_base_zone": true,
+          "entry_zone": {
+            "lower": 634.8403017198573,
+            "upper": 635.4738748752662
+          },
+          "current_h1_atr": 2.780000000000041,
+          "one_atr_price": 636.3531554090392,
+          "observed_price": 633.8,
+          "observed_at_ms": 1780023600000,
+          "cancellation_is_research_convention": true,
+          "status": "daily_LP_waiting_for_level_proximity",
+          "trigger": null
+        },
+        "correct_side_family_routing_needed": false,
+        "opposite_trigger_reused_for_entry": false,
+        "setup_cycle_changed": false,
+        "expiry_clock_reset": false
+      },
+      "candidate_reason": "daily_LP_waiting_for_level_proximity",
+      "cycle_preserved": true,
+      "expiry_preserved": true,
+      "daily_tie_H1_review": null,
+      "daily_tie_H1_confirmation": null
+    },
+    {
+      "scenario_id": 262,
+      "split": "train",
+      "cutoff_ms": 1780027200000,
+      "label": "long",
+      "previous_action": "long",
+      "candidate_action": "long",
+      "previous_direction": "long",
+      "chosen_direction": "long",
+      "prerequisite_counts": {
+        "long": 2,
+        "short": 1
+      },
+      "guard": {
+        "schema": "prerequisite_majority_direction_guard_v1",
+        "blocked_existing_signal": false,
+        "original_action": "long",
+        "original_reason": "daily_LP_near_level_entry",
+        "original_predicted_direction": "long",
+        "original_execution_signal": true,
+        "original_execution_condition": {
+          "applies": true,
+          "direction": "long",
+          "daily_close_time_ms": 1780012800000,
+          "decision_time_ms": 1780027200000,
+          "predicts_entry_window_readiness": true,
+          "execution_signal": true,
+          "exact_fill_assumed": false,
+          "experimental_pn_widen": false,
+          "pn_timeframe": "D1",
+          "near_close_fraction": 0.003,
+          "research_only": true,
+          "automatic_order_execution_allowed": false,
+          "daily_signal_bar": {
+            "open_time_ms": 1779926400000,
+            "close_time_ms": 1780012800000,
+            "open_time": "2026-05-28T00:00:00Z",
+            "close_time": "2026-05-29T00:00:00Z",
+            "open": 648.3,
+            "high": 648.9,
+            "low": 627.7,
+            "close": 638.1,
+            "volume": 70387.46,
+            "turnover": 44779301.995
+          },
+          "daily_lp_evidence": [
+            {
+              "code": "false_breakout",
+              "text": "Ложный пробой снизу одним закрытым баром: возврат и закрытие выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "confirms_level": false
+            },
+            {
+              "code": "close_on_direction_side",
+              "text": "Последний закрытый бар закрылся выше уровня.",
+              "bar_indices": [
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true,
+              "distance_tr": 0.25565076350726995
+            },
+            {
+              "code": "three_closes_hold_side",
+              "text": "Три последних закрытия удерживаются выше уровня.",
+              "bar_indices": [
+                77,
+                78,
+                79
+              ],
+              "known_index": 79,
+              "supports_direction": true
+            }
+          ],
+          "initial_close_distance_fraction": 0.007144943803748083,
+          "daily_body_prior_ATR": 0.5760387252924523,
+          "pn_daily": false,
+          "pn_hourly": false,
+          "widened": false,
+          "widening_wait_one_closed_H1_is_experimental_convention": true,
+          "prior_H1_range_may_have_visited_base_zone": true,
+          "entry_zone": {
+            "lower": 634.8403017198573,
+            "upper": 635.4738748752662
+          },
+          "current_h1_atr": 3.120000000000027,
+          "one_atr_price": 636.6931554090392,
+          "observed_price": 635.3,
+          "observed_at_ms": 1780027200000,
+          "cancellation_is_research_convention": true,
+          "status": "daily_LP_near_level_entry",
+          "trigger": "observed_level_proximity"
+        },
+        "correct_side_family_routing_needed": false,
+        "opposite_trigger_reused_for_entry": false,
+        "setup_cycle_changed": false,
+        "expiry_clock_reset": false
+      },
+      "candidate_reason": "daily_LP_near_level_entry",
+      "cycle_preserved": true,
+      "expiry_preserved": true,
+      "daily_tie_H1_review": null,
+      "daily_tie_H1_confirmation": null
+    }
+  ],
+  "direction_prerequisites_confirmed_by_author": true,
+  "automatic_D1_uninterrupted_approach_detector_implemented": false
+}

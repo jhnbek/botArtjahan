@@ -208,15 +208,16 @@ class WholeLevelCorrectionTests(unittest.TestCase):
 class LevelTypeConfluenceTests(unittest.TestCase):
     def fixture(self):
         from level_discovery import Bar, Level
-        bars = [Bar(0, 98, 100, 97, 99.7, 1),
-                Bar(1, 99, 100, 98, 99.5, 1),
-                Bar(2, 101, 102, 100, 101.5, 1)]
-        candidate = Level(100, 0, '0', 'mirror',
+        bars = [Bar(i*86400000,99,99.5,98.5,99,1) for i in range(10)]
+        bars += [Bar(10*86400000, 98, 100, 97, 99.7, 1),
+                 Bar(11*86400000, 99.5, 100, 99, 99.7, 1),
+                 Bar(12*86400000, 100.5, 101, 100, 100.7, 1)]
+        candidate = Level(100, 10, '10', 'mirror',
             basis_tags=['limit_level', 'mirror_level', 'paranormal_bar', 'inflection'],
             inflection_check={'status': 'confirmed'})
-        events = [{'index': i, 'kind': kind, 'atr': 1, 'confirms_level': True}
+        events = [{'index': i+10, 'kind': kind, 'atr': 1, 'confirms_level': True}
                   for i, kind in enumerate(('H', 'H', 'L'))]
-        return bars, candidate, {'events': events, 'mirror_pair': [0, 2]}
+        return bars, candidate, {'events': events, 'mirror_pair': [10, 12]}
 
     def test_more_confirmed_types_strengthen_same_price(self):
         bars, candidate, profile = self.fixture()
@@ -236,7 +237,7 @@ class LevelTypeConfluenceTests(unittest.TestCase):
 
     def test_false_breakout_cannot_supply_paranormal_or_inflection_evidence(self):
         bars, candidate, profile = self.fixture()
-        profile['events'].append({'index': 0, 'indices': [0], 'entry_context_only': True})
+        profile['events'].append({'index': 10, 'indices': [10], 'entry_context_only': True})
         result = level_type_confluence(bars, candidate, profile)
         self.assertEqual(result['types'], [])
         self.assertEqual(result['strength_bonus'], 0)
@@ -246,10 +247,10 @@ class LevelTypeConfluenceTests(unittest.TestCase):
         profile['events'] = []
         self.assertEqual(level_type_confluence(bars, candidate, profile)['strength_bonus'], 0)
 
-    def test_small_body_and_pending_inflection_are_not_confirmed_types(self):
+    def test_small_range_and_pending_inflection_are_not_confirmed_types(self):
         from dataclasses import replace
         bars, candidate, profile = self.fixture()
-        bars[0] = replace(bars[0], open=98.5)  # body 1.2 ATR, not paranormal
+        bars[10] = replace(bars[10], open=99.4,low=99.)  # range1 authorATR, not PN
         candidate.inflection_check = {'status': 'pending'}
         self.assertEqual(level_type_confluence(bars, candidate, profile)['types'],
                          ['limit_level', 'mirror_level'])

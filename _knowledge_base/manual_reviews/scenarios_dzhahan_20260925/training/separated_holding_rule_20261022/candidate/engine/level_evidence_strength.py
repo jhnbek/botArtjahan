@@ -1,0 +1,226 @@
+"""Quality of the actual price origin and the movements stopped by a level.
+
+All inputs are ordinary contacts of closed bars. No manual target price enters
+the calculation. The limits below are explicit ranking heuristics, not a claim
+that a small candle can never form a useful limit group.
+"""
+from math import isclose, isfinite
+
+
+def progressive_body_strength(body_atr):
+    """Continuous size weight: 1 ATR = 1 point, tending to 2.5 points.
+
+    This explicit ranking heuristic has no jump at the paranormal threshold.
+    It keeps growing above the former hard cap while limiting outlier influence.
+    """
+    if not isfinite(body_atr) or body_atr < 0:
+        raise ValueError('body / ATR must be finite and non-negative')
+    return 2.5 * (body_atr / (body_atr + 1.5))
+
+
+def body_strength_evidence(bars, contacts, events, contexts, sources):
+    """Weight admissible ordinary bars, once per bar and never an LP bar.
+
+    Sources are (index, justification, known_index). A clean group may support
+    a bar even when it is not the best departure candle in its reaction episode.
+    """
+    forbidden = {i for e in events if e.get('entry_context_only')
+                 for i in e.get('indices', [e['index']])}
+    evidence = {}
+    for index, source, known in sources:
+        if index in forbidden:
+            continue
+        for event in contacts:
+            if event['index'] != index or event.get('atr', 0) <= 0:
+                continue
+            context = contexts.get((index, event['kind']), {})
+            if not context.get('basis'):
+                continue
+            ratio = abs(bars[index].close-bars[index].open)/event['atr']
+            ready = max(index, known, context['known_index'], event.get('known_index', index))
+            if ready >= len(bars):
+                continue
+            record = evidence.setdefault(index, {
+                'index': index, 'known_index': ready, 'body_atr': ratio,
+                'weight': progressive_body_strength(ratio), 'sources': [],
+            })
+            record['known_index'] = min(record['known_index'], ready)
+            if source not in record['sources']:
+                record['sources'].append(source)
+    ranked = sorted(evidence.values(), key=lambda e: (-e['weight'], e['index']))
+    for number, record in enumerate(ranked):
+        record['contributes_to_score'] = number < 2
+    return sorted(ranked, key=lambda e: e['index'])
+
+
+def dense_stopping_group(contacts, contexts, price, precision_atr=0.02, chop_runs=(),
+                         *, bars, events=()):
+    """Repeated ordinary stops may be separated by gaps and rebounds.
+
+    Do not require adjacency or uninterrupted same-side opens/closes between
+    confirmations. Each participant still needs its own ordinary stopping
+    context. Intervening LP/chop stays in the price history but neither supplies
+    a confirmation nor erases unrelated ordinary contacts on other days.
+    The historical function/key name is retained for existing audit consumers;
+    this record does NOT claim one clean_hold episode or a joint departure.
+    """
+    forbidden = {i for e in events if e.get('entry_context_only') or e.get('role') == 'chop'
+                 for i in e.get('indices', [e['index']])}
+    forbidden.update(i for run in chop_runs for i in run['indices'])
+    by_kind = {'H': [], 'L': []}
+    for event in contacts:
+        index,kind,known=event.get('index'),event.get('kind'),event.get('known_index')
+        context=contexts.get((index,kind),{})
+        context_known=context.get('known_index')
+        if (event.get('confirms_level') and not event.get('entry_context_only')
+                and kind in by_kind and type(index) is int and 0<=index<len(bars)
+                and type(known) is int and index<=known<len(bars)
+                and type(context_known) is int and known<=context_known<len(bars)
+                and index not in forbidden and context.get('basis')
+                and not context.get('continuation_context')):
+            by_kind[kind].append(event)
+    groups = []
+    for kind, ordinary in by_kind.items():
+        # LP/chop participants were removed above. A historical run BETWEEN
+        # independent ordinary contacts is not an unconditional group veto.
+        group = _dense_price_group(ordinary, contexts, price, precision_atr)
+        if group:
+            group.update(kind=kind,holding_mode='separated_ordinary_confirmations',
+                continuous_holding_required=False,held_side_verified=False,
+                independent_stopping_contexts_verified=True,
+                one_continuous_departure_claimed=False)
+            groups.append(group)
+    return min(groups, key=lambda g: (-g['density'], g['indices'][0])) if groups else None
+
+
+def _dense_price_group(contacts, contexts, price, precision_atr=0.02, chop_runs=()):
+    """A compact group containing the quoted price, without chained outliers."""
+    valid = sorted((e for e in contacts
+                    if e.get('price') is not None and e.get('atr', 0) > 0
+                    and contexts.get((e['index'], e['kind']), {}).get('basis')),
+                   key=lambda e: (e['price'], e['index']))
+    groups = []
+    for start, first in enumerate(valid):
+        group = []
+        tolerance = float('inf')
+        for event in valid[start:]:
+            lo, hi = min(price, first['price']), max(price, event['price'])
+            if hi - lo > tolerance:
+                break
+            proposed_tolerance = min(tolerance, precision_atr * event['atr'])
+            if hi - lo > proposed_tolerance:
+                continue
+            tolerance = proposed_tolerance
+            group.append(event)
+            indices = sorted({e['index'] for e in group})
+            if len(indices) < 2:
+                continue
+            if any(indices[0] < r['indices'][-1] and r['indices'][0] < indices[-1]
+                   for r in chop_runs):
+                continue
+            span = max(e['price'] for e in group) - first['price']
+            density = min(len(indices), 4) / (1 + span / tolerance)
+            groups.append({'indices': indices, 'price_span': span,
+                           'tolerance': tolerance, 'density': density,
+                           'known_index': max(contexts[e['index'], e['kind']]['known_index']
+                                              for e in group)})
+    return min(groups, key=lambda g: (-g['density'], g['indices'][0])) if groups else None
+
+
+def origin_evidence(bars, level, profile, contexts, episodes, p, chop_runs=(), *,
+                    attribution=None):
+    """Do not nominate a weak isolated exact wick using another bar's reaction.
+
+    A small BSU is valid when repeated ordinary stopping contacts support it. Otherwise the
+    origin itself needs an ordinary departure, or an independently established
+    inflection / reinforced round origin. False-breakout contacts never count.
+    """
+    from .level_selection import ordinary_departures
+
+    contacts = [e for e in profile['events'] if e.get('confirms_level')]
+    own = [e for e in contacts if e['index'] == level.bsu_index
+           and e.get('price') is not None
+           and isclose(e['price'], level.price, rel_tol=1e-12, abs_tol=1e-9)]
+    group = dense_stopping_group(contacts, contexts, level.price, chop_runs=chop_runs,
+                                 bars=bars, events=profile['events'])
+    inflection = bool(level.inflection_check and level.inflection_check.get('status') == 'confirmed')
+    round_origin = profile.get('reinforced_round_origin')
+    clean_group = profile.get('clean_limit_group')
+    if clean_group and any(min(clean_group['indices']) < r['indices'][-1]
+                           and r['indices'][0] < max(clean_group['indices']) for r in chop_runs):
+        clean_group = None
+    structural = ((inflection and bool(own))
+                  or bool(round_origin and level.bsu_index in round_origin['indices'])
+                  or bool(clean_group and level.bsu_index in clean_group['indices'])
+                  or bool(group and level.bsu_index in group['indices']))
+    own_events = own + [e for e in profile['events'] if e.get('entry_context_only')]
+    own_reactions = ordinary_departures(bars, level.price, own_events, p,
+                                       contexts=contexts, attribution=attribution)
+    original_valid = bool(own and (structural or own_reactions))
+    witness = next((r for r in p.research_PN_lineage_origins
+                    if r['index'] == level.bsu_index and r['kind'] == profile['kind']
+                    and r['price'] == level.price and r['known_index'] < len(bars)), None)
+    forbidden = {(j,e['kind']) for e in profile['events'] if e.get('entry_context_only') or e.get('role') == 'chop'
+                 for j in e.get('indices', [e['index']])}
+    confirmed_PN_route = bool(own and witness and (level.bsu_index,profile['kind']) not in forbidden)
+    own_mirror = None
+    if own and not original_valid and not confirmed_PN_route:
+        from own_mirror_foundation import find_own_mirror
+        from .level_discovery import structure_params
+        from .level_structure import atr_series
+        own_mirror = find_own_mirror(bars, level, profile, structure_params(p), atr_series(bars, p.atr_period))
+    # Additive admission only: no new body credit, score, precision or BSU move.
+    valid = original_valid or confirmed_PN_route or own_mirror is not None
+    first = own[0] if own else None
+    body = (abs(bars[first['index']].close - bars[first['index']].open) / first['atr']
+            if first and first['atr'] > 0 else None)
+
+    # Arrival counts once per independent reaction. Body size is a separate
+    # continuous factor, including legitimate dense-group confirmation bars.
+    movements = []
+    body_sources = []
+    for episode in episodes:
+        best = episode['best']
+        i = best['index']
+        event = next((e for e in contacts if e['index'] == i
+                      and e['kind'] == best.get('kind')), None)
+        context = best.get('stopping_context', {})
+        if event is None or not context.get('basis'):
+            continue
+        body_atr = abs(bars[i].close - bars[i].open) / event['atr']
+        arrival = max(0.0, context.get('arrival_atr', 0.0))
+        magnitude = min(2.5, arrival)
+        movements.append({'index': i, 'known_index': best['known_index'],
+                          'body_atr': body_atr, 'arrival_atr': arrival,
+                          'magnitude': magnitude})
+        body_sources.append((i, 'ordinary_reaction', best['known_index']))
+    if group:
+        body_sources.extend((i, 'dense_group', group['known_index']) for i in group['indices'])
+    if original_valid and first:
+        origin_ready = []
+        if own_reactions:
+            origin_ready.append(min(e['best']['known_index'] for e in own_reactions))
+        if inflection:
+            origin_ready.append(level.inflection_check.get('confirmation_index', level.bsu_index))
+        for foundation in (round_origin, clean_group, group):
+            if foundation and level.bsu_index in foundation['indices']:
+                origin_ready.append(foundation['known_index'])
+        if origin_ready:
+            body_sources.append((level.bsu_index, 'price_origin', min(origin_ready)))
+    body_evidence = body_strength_evidence(bars, contacts, profile['events'], contexts, body_sources)
+    body_score = sum(e['weight'] for e in body_evidence if e['contributes_to_score'])
+    stopped_score = sum(sorted((m['magnitude'] for m in movements), reverse=True)[:2])
+    density_score = group['density'] if group else 0.0
+    return {'valid': valid, 'bsu_body_atr': body, 'dense_group': group,
+            'original_foundation_valid': original_valid,
+            'own_mirror_research_route': own_mirror is not None,
+            'own_mirror_witness': own_mirror,
+            'confirmed_PN_research_route': confirmed_PN_route,
+            'PN_route_known_index': witness['known_index'] if confirmed_PN_route else None,
+            'PN_route_is_subset_not_universal_rule': True,
+            'own_reactions': own_reactions, 'stopped_movements': movements,
+            'stopped_movement_score': stopped_score, 'density_score': density_score,
+            'arrival_strength_score': stopped_score,
+            'body_strength_evidence': body_evidence, 'body_strength_score': body_score,
+            'body_strength_rule': '2.5 * body_atr / (body_atr + 1.5); top 2 distinct ordinary bars',
+            'strength_bonus': stopped_score + density_score + body_score}

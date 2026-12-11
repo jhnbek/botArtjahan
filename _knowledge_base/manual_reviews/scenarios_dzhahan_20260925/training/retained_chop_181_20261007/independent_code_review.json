@@ -1,0 +1,187 @@
+{
+  "schema": "retained_chop_independent_code_review_v1",
+  "created_utc": "2026-10-07T06:31:34.995130+00:00",
+  "reviewer": "/root/boundary_independent_review",
+  "blocking_findings": [],
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/retained_chop_181_20261007/independent_case181_audit.json": "5e965771d1b46c298a586fdb78e286c844264a00334636a2d2120293514617b3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/unified_setup_candidate/model.json": "519fe364caf607d4803540511b3f7afced20e41d925aeeb10cc3e16dc32013bd",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/confirmation_distance_20261002/training_states.jsonl": "e2ea44f84370b5e0d61de99bcef6ade8b79c9e9370afbc27547067a5d5e7b3d8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ZECUSDT_1d_1704067200000_1790467200000.json": "4188e08d90d4729c97738d579962511672d64290d454f12bf78dfc3f40d55dab",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ZECUSDT_1h_1780531200000_1782432000000.json": "d608a492b96a6440e5272d475568e96ece03b2b5f593efacf90ed0d08a2bb1b2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_DOGEUSDT_1d_1704067200000_1790467200000.json": "a356b8f58b44efb8fd7dbf9f4e7ce1a126fb5516cbb36ed63d4662f41bffc6fa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_DOGEUSDT_1h_1778889600000_1782691200000.json": "60bcc6a0155f588b355438c5224673c21a510899d481e85b3cce6943d361cc4a"
+  },
+  "code_sha256": {
+    "knowledge_bot/scenario_retained_chop_breakout.py": "48ff53a080dbfe309c6c28ae0c741ce95f06ad36024d6499bf761c0c01edf422",
+    "tests/test_retained_chop_breakout.py": "670c3926a2f7b217f6b4236139bb386dc2a7fbc0e90733a91bb3602885f25f94",
+    "knowledge_bot/scenario_entry_execution.py": "9fab996aeeaa13a1f20d34b307fec9ba767183c029c2d84e19b7c8bd9ebadaf8",
+    "knowledge_bot/scenario_prior_atr_chop.py": "41977ddec3edd2d38e03c416c16452cb1d35540b3e0359a3f848b124f4efedc0",
+    "knowledge_bot/scenario_setup_expiry.py": "8d18b9233b777161828ac7fd84279255b492cf37d13a91d4e740fc6803947e4f",
+    "knowledge_bot/scenario_confirmation_zone_policy.py": "2677dbc72e12de95839b7af8943e33672f181707acf53eb2aebf584a3ae0b032",
+    "knowledge_bot/scenario_daily_prerequisite_ledger.py": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c"
+  },
+  "resolved_findings": [
+    {
+      "id": "original_false_breakout_lineage",
+      "previous_behavior": "Real #128 ZEC 2026-06-17 13UTC WAIT became SHORT through the cancelled body-cross branch despite the original D1 false-breakout family.",
+      "fix_verified": "False-breakout lineage with applies=False/status daily_false_breakout_return_side_lost/former_direction short remains WAIT; no retained-body route.",
+      "evaluation_scope": "The13UTC observation is later than #128 prepared cutoff00UTC but within its30h lifetime. This is a route-precedence regression check, not a negative trade label or outcome."
+    },
+    {
+      "id": "future_base_reuse",
+      "previous_behavior": "A real #18114UTC existing SHORT base passed at01UTC was preserved as a future signal.",
+      "fix_verified": "Helper rejects mismatched base cutoff/observation before preserving existing signals; public wrapper also rebuilds the base causally."
+    }
+  ],
+  "checks": {
+    "actual_case181_closed_observations": 15,
+    "actual_case181_actions_before14UTC_all_wait": true,
+    "first14UTC_short_preserves_existing_full_H1_family": true,
+    "hypothetical10UTC_threshold_quote_allows_retained_short": true,
+    "threshold_probe_is_not_historical_quote_or_fill": true,
+    "after_full_H1_zone_policy_preserved": true,
+    "expired30h_rejected": true,
+    "original_formation_and_deadline_retained": true,
+    "canonical_original_side_cycle_verified": true,
+    "consume_once_suppresses_later_full_H1_same_cycle": true,
+    "future_OHLC_poison_does_not_change_10UTC_probe": true,
+    "strict_majority_block_checks": [
+      "opposite",
+      "tie",
+      "future_only"
+    ],
+    "explicit_prior_ATR_and_retest_obligations_preserved": true,
+    "base_validation_rejections": [
+      "decision_time_ms",
+      "observed_at_ms",
+      "formation_time",
+      "D1_context"
+    ],
+    "case128_original_LP_at_permission_verified": true,
+    "case128_cancelled_LP_priority_verified": true,
+    "case181_future_base_reuse_rejected": true,
+    "long_short_mirror_probe_verified": true,
+    "legacy_core_hashes_from_case181_audit_unchanged": true
+  },
+  "actual_case181_closed_observations": [
+    {
+      "hour_after_D1": 0,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": null,
+      "family": "daily_breakout_continuation"
+    },
+    {
+      "hour_after_D1": 1,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": 0.0791,
+      "family": "learned_rejection_or_continuation_readiness"
+    },
+    {
+      "hour_after_D1": 2,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": 0.07952,
+      "family": "learned_rejection_or_continuation_readiness"
+    },
+    {
+      "hour_after_D1": 3,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": 0.07904,
+      "family": "post_chop_full_bar_confirmation"
+    },
+    {
+      "hour_after_D1": 4,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": 0.07905,
+      "family": "learned_rejection_or_continuation_readiness"
+    },
+    {
+      "hour_after_D1": 5,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": 0.07913,
+      "family": "learned_rejection_or_continuation_readiness"
+    },
+    {
+      "hour_after_D1": 6,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": 0.07916,
+      "family": "learned_rejection_or_continuation_readiness"
+    },
+    {
+      "hour_after_D1": 7,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": 0.07897,
+      "family": "learned_rejection_or_continuation_readiness"
+    },
+    {
+      "hour_after_D1": 8,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": 0.07882,
+      "family": "learned_rejection_or_continuation_readiness"
+    },
+    {
+      "hour_after_D1": 9,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": 0.07912,
+      "family": "learned_rejection_or_continuation_readiness"
+    },
+    {
+      "hour_after_D1": 10,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": 0.07891,
+      "family": "wait"
+    },
+    {
+      "hour_after_D1": 11,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": 0.07854,
+      "family": "learned_rejection_or_continuation_readiness"
+    },
+    {
+      "hour_after_D1": 12,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": 0.07898,
+      "family": "learned_rejection_or_continuation_readiness"
+    },
+    {
+      "hour_after_D1": 13,
+      "baseline_action": "wait",
+      "candidate_action": "wait",
+      "observed_price": 0.07856,
+      "family": "wait"
+    },
+    {
+      "hour_after_D1": 14,
+      "baseline_action": "short",
+      "candidate_action": "short",
+      "observed_price": null,
+      "family": "post_chop_full_bar_confirmation"
+    }
+  ],
+  "metadata_notes": [
+    "Inherited prerequisite_majority_guard describes the earlier input-guard stage; its original-action/routing-needed/cycle-unchanged flags are historical, not a summary of the new entry.",
+    "The retained_chop_breakout block separately records previous model direction, previous cycle, restored D1 direction and cycle_changed_from_model_side. No opposite trigger is repurposed: a fresh observed ATR condition is required."
+  ],
+  "scope": {
+    "no_live_orders": true,
+    "automatic_order_execution_allowed": false,
+    "no_M1_data_available_or_downloaded": true,
+    "exact10_to11UTC_case181_crossing_time_unverified": true,
+    "full2433_boundary_replay_not_independently_repeated_by_this_reviewer": true,
+    "implementation_agent_tests_read_not_rerun_here": true,
+    "no_adhesion_work_performed": true
+  }
+}

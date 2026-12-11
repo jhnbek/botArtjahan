@@ -1,0 +1,1369 @@
+{
+  "rules": [
+    {
+      "id": "DIR01",
+      "rule": "Направление по большинству различных подтверждённых предпосылок; пример 7:3 не задаёт обязательные 10 условий.",
+      "status": "confirmed_author_rule",
+      "primary_evidence_ids": [
+        "majority_context",
+        "context_with_many_prerequisites"
+      ],
+      "limitation": "Реестр остаётся частичным: большинство распознанного поднабора не доказывает большинство полного авторского списка. Unknown не превращается в голос против.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_prerequisite_majority.py",
+          "line": 27,
+          "sha256": "bb3dc6331220fdeae3c0874deac396f30a986ecd7dfa3a9570580b2d31b95d61",
+          "kind": "current_code",
+          "matched_text": "def count_prerequisites(facts, cutoff_ms):"
+        },
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "line": 124,
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "kind": "current_code",
+          "matched_text": "        complete_author_checklist=False,unknown_prerequisites_are_not_false=True,"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "line": 10,
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "    \"example_7_vs_3_is_not_a_fixed_threshold\": true,"
+        }
+      ]
+    },
+    {
+      "id": "DIR02",
+      "rule": "Модельная вероятность, обычное направление тела, несколько закрытий и одно и то же поджатие по парам не отдельные голоса.",
+      "status": "confirmed_author_rule",
+      "primary_evidence_ids": [
+        "majority_context"
+      ],
+      "limitation": "В старом analyze_prerequisites evidence ещё помечает часть геометрических наблюдений supports_direction=True; это интерфейс описательных признаков, а не текущий счётчик предпосылок.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "line": 125,
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "kind": "current_code",
+          "matched_text": "        excluded_derived_votes=['mere_close_above_or_below','three_closes_same_side',"
+        },
+        {
+          "path": "knowledge_bot/scenario_prerequisites.py",
+          "line": 183,
+          "sha256": "86cce76b3a6cf93ec1fb8de497d1d2b22e2b9b90039ba340ea0f7a8d4e4f9ae5",
+          "kind": "current_code",
+          "matched_text": "                    \"observations_are_not_votes_or_probabilities\","
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "line": 12,
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "    \"one_prerequisite_not_duplicated_by_multiple_derived_features\": true,"
+        }
+      ]
+    },
+    {
+      "id": "DIR03",
+      "rule": "Поджатие LONG: повышающийся минимум либо более низкий минимум при более высоком закрытии; SHORT зеркально.",
+      "status": "confirmed_author_rule",
+      "primary_evidence_ids": [
+        "compression_historical"
+      ],
+      "limitation": "Последняя авторская поправка приоритетнее старого строгого варианта лекции. Равные экстремумы и универсальное число допустимых исключений не определены.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_author_compression.py",
+          "line": 37,
+          "sha256": "18e1f3ddc77c9bb511ee331b18ab9fc61187e1d71a16a7f026ffe9ba3e120109",
+          "kind": "current_code",
+          "matched_text": "def analyze_author_compression("
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "line": 17,
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "    \"long_lower_wick_exception\": \"current.low < previous.low and current.close > previous.close\","
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "line": 19,
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "    \"short_higher_wick_exception\": \"current.high > previous.high and current.close < previous.close\","
+        }
+      ]
+    },
+    {
+      "id": "DIR04",
+      "rule": "Четыре D1 до входа в №260 включают бар ЛП и исключают день входа; число четыре не универсальный минимум.",
+      "status": "confirmed_author_rule",
+      "primary_evidence_ids": [
+        "compression_historical"
+      ],
+      "limitation": "Использование окна 4 во всех случаях — явно сохранённая исследовательская конвенция.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_author_compression.py",
+          "line": 42,
+          "sha256": "18e1f3ddc77c9bb511ee331b18ab9fc61187e1d71a16a7f026ffe9ba3e120109",
+          "kind": "current_code",
+          "matched_text": "    observation_window: int = 4,"
+        },
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "line": 33,
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "kind": "current_code",
+          "matched_text": "    known = signal_daily_open + DAY"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "line": 29,
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "    \"four_is_not_declared_a_universal_minimum_for_every_compression\": true,"
+        }
+      ]
+    },
+    {
+      "id": "DIR05",
+      "rule": "Старое описание поджатия в замороженных 24 признаках требует и роста экстремумов, и роста закрытий.",
+      "status": "historical_superseded_rule",
+      "primary_evidence_ids": [
+        "compression_historical"
+      ],
+      "limitation": "Для текущих голосов действует новый модуль. Старые признаки и веса сохранены для воспроизводимости; при новом обучении нельзя выдавать их за полную реализацию поправки.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_prerequisites.py",
+          "line": 147,
+          "sha256": "86cce76b3a6cf93ec1fb8de497d1d2b22e2b9b90039ba340ea0f7a8d4e4f9ae5",
+          "kind": "current_code",
+          "matched_text": "        if all(approach) and all(value > 0 for value in progress) and all(value > 0 for value in close_progress):"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/knowledge_rules.md",
+          "line": 32,
+          "sha256": "26f308720d9b2bf56226efca96dbe61535aea52f6c8c56365705767d110155ea",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "| Поджатие: последовательное приближение минимумов/закрытий к уровню, а не название фигуры | `2b/2b225cbe667369dd5bef31540b38c9e967f8c91844ea5e93466ab2a1a3eecf18.md` |"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_prerequisite_majority_compression_20261002.json",
+          "line": 16,
+          "sha256": "e898c9832240fa79a1be7c3b30a94256e18eb308c094279fcaf9867997152b77",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "    \"long_normal_pair\": \"current.low > previous.low\","
+        }
+      ]
+    },
+    {
+      "id": "DIR06",
+      "rule": "Закрытие на хаях/лоях: направленный хвост не более 10% тела, включая отсутствие хвоста; для ПН требуется накопление внутри D1.",
+      "status": "confirmed_author_rule",
+      "primary_evidence_ids": [
+        "extreme_full_range_historical"
+      ],
+      "limitation": "Лекция исторически использует 10% всего High-Low; пользователь заменил знаменатель на тело. Старую формулу восстанавливать нельзя.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_close_at_extreme.py",
+          "line": 78,
+          "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+          "kind": "current_code",
+          "matched_text": "    threshold = .1 * body"
+        },
+        {
+          "path": "knowledge_bot/scenario_close_at_extreme.py",
+          "line": 86,
+          "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+          "kind": "current_code",
+          "matched_text": "    confirmed = None if qualifies and pn else bool(qualifies)"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_wick_body_20261002/author_instruction.json",
+          "line": 3,
+          "sha256": "623f796861d2511f2cbcd6c6f15f1a5f098f17ec740a0a92146ccbfb2121f138",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"author_quote\": \"Предпосылка в лонг, это когда бар закрылся на хаях, но длина хвоста сверху не более 10% от тела или же хвост отсутсвтует вовсе. Тоже самое и для шорта, только зеркально. Но, это правило не работает для паранормального бара. Для паранормального бара это работает лишь в том случае, если внутри этого бара было накопление. НАпример, на дневке был параноральный бар ,а на часовике это не был резкий безоткатный рост, а это было постепенное движение с накоплением\","
+        }
+      ]
+    },
+    {
+      "id": "DIR07",
+      "rule": "Удаление и восстановление предпосылки закрытия у экстремума — два архивных эксперимента, затем отменённых правилом 10% тела.",
+      "status": "historical_superseded_rule",
+      "primary_evidence_ids": [
+        "extreme_full_range_historical"
+      ],
+      "limitation": "Сокращение числа блокировок с 16 до 12 не проверка доходности и не основание отменять последующую авторскую формулу.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_close_at_extreme.py",
+          "line": 99,
+          "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+          "kind": "current_code",
+          "matched_text": "        maximum_wick_body_fraction=.1, boundary_inclusive=True,"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_extreme_restored_20261002/author_instruction.json",
+          "line": 5,
+          "sha256": "5c2352c4a6ac0e62e0c3c0dfd5ef8769716d57c5bf194f9281c7010026e33df1",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"reason\": \"author_reverses_removal_after_12_to_16_blocked_signal_comparison\","
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_wick_body_20261002/author_instruction.json",
+          "line": 3,
+          "sha256": "623f796861d2511f2cbcd6c6f15f1a5f098f17ec740a0a92146ccbfb2121f138",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"author_quote\": \"Предпосылка в лонг, это когда бар закрылся на хаях, но длина хвоста сверху не более 10% от тела или же хвост отсутсвтует вовсе. Тоже самое и для шорта, только зеркально. Но, это правило не работает для паранормального бара. Для паранормального бара это работает лишь в том случае, если внутри этого бара было накопление. НАпример, на дневке был параноральный бар ,а на часовике это не был резкий безоткатный рост, а это было постепенное движение с накоплением\","
+        }
+      ]
+    },
+    {
+      "id": "DIR08",
+      "rule": "№273 накопление подтверждено; №145 накопления нет. Эти оценки строго привязаны к рынку, D1 и OHLC.",
+      "status": "source_bound_supervision",
+      "primary_evidence_ids": [
+        "adhesion_original"
+      ],
+      "limitation": "Два размеченных примера не дают автоматического универсального детектора накопления внутри ПН.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_close_at_extreme.py",
+          "line": 16,
+          "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+          "kind": "current_code",
+          "matched_text": "def _validate_accumulation_review(review, bar, values, direction,"
+        },
+        {
+          "path": "knowledge_bot/scenario_close_at_extreme.py",
+          "line": 105,
+          "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+          "kind": "current_code",
+          "matched_text": "        intraday_accumulation_detector_implemented=False,"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_273_accumulation_20261002.json",
+          "line": 4,
+          "sha256": "f10fb301bbb51ffd348211bdc5890a3482d85d0a877993831d548b0db4d3e81e",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"scenario_id\": 273,"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_145_accumulation_20261002.json",
+          "line": 4,
+          "sha256": "ee70bb9544b2173061a8ee8c730a8707f9db03ea5892d825a357edf68993c1bb",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"scenario_id\": 145,"
+        }
+      ]
+    },
+    {
+      "id": "DIR09",
+      "rule": "Близкое дневное закрытие как предпосылка — менее 0.5 prior D1 ATR; это не зона исполнения 0.2–0.3%.",
+      "status": "research_proxy",
+      "primary_evidence_ids": [
+        "near_level_prior_day"
+      ],
+      "limitation": "Само понятие и граница из лекции; определение входящей стороны по четырём закрытиям и конкретная prior-TR шкала — исследовательская реализация.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "line": 68,
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "kind": "current_code",
+          "matched_text": "    near_close = dict(geometry_qualifies=incoming is not None and distance < .5,"
+        },
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "line": 80,
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "kind": "current_code",
+          "matched_text": "                 approach_side_assignment_is_research_convention=True))"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_majority_20261002/source_inventory.json",
+          "line": 56,
+          "sha256": "e4ca7dee84592b3b97cce12b4b1ed8f6dfb79e99795c1b5026c2e6328dc347e9",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "      \"purpose\": \"Near retest, near-level close, close at candle extreme, accumulation and false breakout of a local level are listed as distinct factors.\","
+        }
+      ]
+    },
+    {
+      "id": "DIR10",
+      "rule": "Близкое закрытие текущего ложного пробоя не добавляет независимый голос; в №262 LONG ЛП+длинный подход, SHORT поджатие.",
+      "status": "confirmed_author_rule",
+      "primary_evidence_ids": [
+        "no_reaction_and_near_retest",
+        "close_beyond_not_unconditional"
+      ],
+      "limitation": "Общий детектор дневного безоткатного подхода как отдельного голоса не реализован; №262 использует source-bound review.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "line": 70,
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "kind": "current_code",
+          "matched_text": "        excluded_by_false_breakout=has_false_breakout,"
+        },
+        {
+          "path": "knowledge_bot/scenario_reviewed_approach.py",
+          "line": 22,
+          "sha256": "24064c46478e0fce0569b3f36f56f41c183fb3532aff8067eb0ad76d84b42f68",
+          "kind": "current_code",
+          "matched_text": "def reviewed_approach_fact(review, bar, level, false_breakout_events, *,"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_false_breakout_262_20261005/author_instruction.json",
+          "line": 3,
+          "sha256": "4489611872741feb87e6a30dabe85d4752ce528579eb48b8e43da9d70cf41cef",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"scenario_id\": 262,"
+        }
+      ]
+    },
+    {
+      "id": "DIR11",
+      "rule": "Закрытие за уровнем не тождественно любому закрытию по сторону линии; текущий факт требует смены стороны телом и исключает возвратный ЛП.",
+      "status": "research_proxy",
+      "primary_evidence_ids": [
+        "close_beyond_not_unconditional",
+        "majority_context"
+      ],
+      "limitation": "Семантика автора подтверждена для №145; общая геометрия body-cross — консервативная реализация, не полный контекст продолжения.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_daily_body_breakout.py",
+          "line": 10,
+          "sha256": "ff7de4250e6f7ade95a8e9e8de615e7c12bb180ec86681f6fca22085235ebb6f",
+          "kind": "current_code",
+          "matched_text": "def assess_daily_body_breakout(bar, level, *, false_breakout_events=()):"
+        },
+        {
+          "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+          "line": 91,
+          "sha256": "2b55b17555106b39b2d707f7555c338710db884824b6f112ad3dcbf0d29bbb0c",
+          "kind": "current_code",
+          "matched_text": "    if body_breakout['confirmed'] and not any(f['prerequisite_id'] == 'D1.close_beyond_level' for f in facts):"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_145_direction_tie_20261002.json",
+          "line": 2,
+          "sha256": "09e0510944bcc718d94870d080c9873ff99b0a81167d3b0e67e1e18da37eb0d3",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"scenario_id\": 145,"
+        }
+      ]
+    },
+    {
+      "id": "DIR12",
+      "rule": "№145: LONG закрытие за уровнем против SHORT подхода ПН; при равенстве смотреть H1.",
+      "status": "source_bound_supervision",
+      "primary_evidence_ids": [
+        "majority_context",
+        "no_reaction_and_near_retest"
+      ],
+      "limitation": "H1 подтверждение не добавляется к дневным голосам; оно разрешает отдельную причинную ветвь входа.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_author_direction_review.py",
+          "line": 15,
+          "sha256": "b1f9db12f65b64ecc2e054f093198d4a49a393e94c55fe04043ed239ad091555",
+          "kind": "current_code",
+          "matched_text": "def reviewed_daily_direction_facts(bar, level, extreme):"
+        },
+        {
+          "path": "knowledge_bot/scenario_author_direction_review.py",
+          "line": 48,
+          "sha256": "b1f9db12f65b64ecc2e054f093198d4a49a393e94c55fe04043ed239ad091555",
+          "kind": "current_code",
+          "matched_text": "def apply_reviewed_daily_tie(base, ledger, assessment, hourly, level, cutoff,"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_145_direction_tie_20261002.json",
+          "line": 2,
+          "sha256": "09e0510944bcc718d94870d080c9873ff99b0a81167d3b0e67e1e18da37eb0d3",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"scenario_id\": 145,"
+        }
+      ]
+    },
+    {
+      "id": "DIR13",
+      "rule": "Дневное равенство может разрешаться свежим H1 ЛП либо полным H1, сохраняя исходные ограничения входа.",
+      "status": "research_proxy",
+      "primary_evidence_ids": [
+        "majority_context",
+        "yesterday_LP_nextday_retest"
+      ],
+      "limitation": "№307 показал, что геометрический H1 ЛП без контекста способен дать ошибочное разрешение. Новый source-bound veto решает этот пример, но не делает общий резолвер универсально верным.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_daily_tie_confirmation.py",
+          "line": 13,
+          "sha256": "016a19ee46d8a6e8f3d12d981885a186caefcd42f73f6b2159daa456e5e36e68",
+          "kind": "current_code",
+          "matched_text": "def apply_daily_tie_confirmation(base, ledger, assessment, hourly, level, cutoff,"
+        },
+        {
+          "path": "knowledge_bot/scenario_daily_tie_confirmation.py",
+          "line": 42,
+          "sha256": "016a19ee46d8a6e8f3d12d981885a186caefcd42f73f6b2159daa456e5e36e68",
+          "kind": "current_code",
+          "matched_text": "    fresh_lp = lp['applies'] and any(e['known_at_ms'] == cutoff for e in lp['events'])"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/intraday_accumulation_20261005/report.json",
+          "line": 2839,
+          "sha256": "fa7f1558f0ec042ad8e1b5017020fd572f30b86e4672ee2ad180842e5f36d1eb",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"why_not_promoted\": \"Incomplete prerequisite detection and missing correct-side family routing; subset vote count must not stand in for full author checklist.\","
+        }
+      ]
+    },
+    {
+      "id": "DIR14",
+      "rule": "№264 дневное равенство 2:2 и отсутствие реакции после двух первых H1; LONG по наблюдаемому пробою.",
+      "status": "source_bound_supervision",
+      "primary_evidence_ids": [
+        "no_reaction_and_near_retest",
+        "adhesion_original"
+      ],
+      "limitation": "Последняя авторская интерпретация заменяет старый вход по 1ATR. Два подтверждённых бара не универсальное требование к любому прилипанию.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_no_reaction_review.py",
+          "line": 41,
+          "sha256": "6e90995702697aaa2f356c2dd55986f523dcd5e93f8b112df4c2f494a32d9632",
+          "kind": "current_code",
+          "matched_text": "def validate_no_reaction_review(review, daily, level, signal_daily_open, *,"
+        },
+        {
+          "path": "knowledge_bot/scenario_no_reaction_breakout.py",
+          "line": 14,
+          "sha256": "412cc96481e1b47bbc01e2cebf203ec0fd59161ad6c49b29bb61f3e0b334dd87",
+          "kind": "current_code",
+          "matched_text": "def apply_reviewed_no_reaction_breakout(base, ledger, assessment, hourly, level,"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/no_reaction_264_20261006/README.md",
+          "line": 4,
+          "sha256": "1fc15a382f756191975b1b0442f46e3c86d73a4cb945294734712f37d74f3a6c",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "Дневной счёт — **2:2**:"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/no_reaction_264_20261006/README.md",
+          "line": 27,
+          "sha256": "1fc15a382f756191975b1b0442f46e3c86d73a4cb945294734712f37d74f3a6c",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "Первый прокол как уровня, так и верхней границы линии — в минуте 02:10–02:11."
+        }
+      ]
+    },
+    {
+      "id": "DIR15",
+      "rule": "Классификация D1 №264 как ПН расходится с текущей численной моделью тела ≥1.6 prior ATR.",
+      "status": "generalization_not_validated",
+      "primary_evidence_ids": [
+        "no_reaction_and_near_retest"
+      ],
+      "limitation": "Это реальное неразрешённое расхождение source label и прокси: тело 13.3 / priorATR18.9142857=0.70317. Ни замена тела на High-Low, ни гэп не объясняют его. Сохранять отдельно, не подгонять общий порог.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_close_at_extreme.py",
+          "line": 13,
+          "sha256": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+          "kind": "current_code",
+          "matched_text": "from .detector_prototype import PARANORMAL_BODY_ATR, is_paranormal_body"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_candidate_20261007/README.md",
+          "line": 87,
+          "sha256": "dd06084cb0aeefe1d0359f994f99b8e1ae75df378e8358b520ab5f41f57e188c",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "20 апреля 2026 тело 13,3, ATR 18,9142857, отношение 0,7031722; полный диапазон также"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/knowledge_rules.md",
+          "line": 56,
+          "sha256": "26f308720d9b2bf56226efca96dbe61535aea52f6c8c56365705767d110155ea",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "- Паранормальный бар: **тело от 1,6 ATR включительно**. ATR берётся по предыдущим"
+        }
+      ]
+    },
+    {
+      "id": "DIR16",
+      "rule": "Прилипание: близкие к уровню полные малые бары в сравнении с историей слева; касание необязательно.",
+      "status": "confirmed_author_rule",
+      "primary_evidence_ids": [
+        "adhesion_original",
+        "adhesion_day_direction"
+      ],
+      "limitation": "Числа для «очень близко» и «намного меньше», начало группы и универсальное окно предыстории автором не заданы.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_adhesion_full_range.py",
+          "line": 18,
+          "sha256": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+          "kind": "current_code",
+          "matched_text": "def describe_adhesion_full_range(hourly, level, start_ms, end_ms, *, cutoff=None):"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_full_range_20261007/author_rule.json",
+          "line": 2,
+          "sha256": "0912b03bbbcb96ff9788d19eb4b42e10dc86cf5e09ea409981cf93e6cff3f392",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"schema\": \"author_adhesion_full_range_clarification_v1\","
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_full_range_20261007/README.md",
+          "line": 4,
+          "sha256": "d797331626c2c1b3631fd7a9cbdfcc425408858eb3026a362884c166b49820d4",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "баров по полному размеру — тело вместе с хвостами**. Касание уровня необязательно."
+        }
+      ]
+    },
+    {
+      "id": "DIR17",
+      "rule": "Первичная очередь прилипания по телам, закрытиям и медиане24h заменена признаками High-Low и относительным контекстом.",
+      "status": "historical_superseded_rule",
+      "primary_evidence_ids": [
+        "adhesion_original"
+      ],
+      "limitation": "Сходство с эталоном и место в очереди не определяют принадлежность к классу и не разрешают сделку; 28294 окна не размеченные сделки.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_adhesion_features.py",
+          "line": 18,
+          "sha256": "88a4e4baf9b0cab9fa520bbb2d0eb1684369409adecbe78ef7ae6325323f1250",
+          "kind": "current_code",
+          "matched_text": "def _positive_number(value):"
+        },
+        {
+          "path": "knowledge_bot/scenario_adhesion_retrieval.py",
+          "line": 40,
+          "sha256": "959ea957bc2beb0c3897dbe3cc7979fd9fd28060792977fd10080f76ac80adfb",
+          "kind": "current_code",
+          "matched_text": "def _mapping(value):"
+        },
+        {
+          "path": "knowledge_bot/scenario_adhesion_full_range.py",
+          "line": 18,
+          "sha256": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+          "kind": "current_code",
+          "matched_text": "def describe_adhesion_full_range(hourly, level, start_ms, end_ms, *, cutoff=None):"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_full_range_20261007/README.md",
+          "line": 35,
+          "sha256": "d797331626c2c1b3631fd7a9cbdfcc425408858eb3026a362884c166b49820d4",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "Прежняя очередь из 28 294 окон сохранена как исторический эксперимент. Её равные"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_full_range_20261007/README.md",
+          "line": 30,
+          "sha256": "d797331626c2c1b3631fd7a9cbdfcc425408858eb3026a362884c166b49820d4",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "контекста; одна медиана 24 часов не объявляется авторским определением. Для ZEC"
+        }
+      ]
+    },
+    {
+      "id": "DIR18",
+      "rule": "Внешние BTC/ETH/ZEC/XRP примеры заданы в UTC; ETH третий бар исключён по длинному хвосту.",
+      "status": "source_bound_supervision",
+      "primary_evidence_ids": [
+        "adhesion_original"
+      ],
+      "limitation": "Подтверждённые временные окна являются обучающей разметкой, не независимым тестом. Календарные идентификаторы не входят в runtime признаки.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_adhesion_full_range.py",
+          "line": 18,
+          "sha256": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+          "kind": "current_code",
+          "matched_text": "def describe_adhesion_full_range(hourly, level, start_ms, end_ms, *, cutoff=None):"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_examples_20261006/author_examples.json",
+          "line": 8,
+          "sha256": "4d326924f3b049f3f5c6b2f932eebc292c5ddd992da8b4025fda290a739573fb",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"timezone\": \"UTC\","
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_examples_20261006/author_correction_ETH.json",
+          "line": 2,
+          "sha256": "a02b21640b843f06bf40084eb34f45d742c6ad0df4eb4633a6172f9615d43360",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"source\": \"direct_author_followup_2026-10-06\","
+        }
+      ]
+    },
+    {
+      "id": "DIR19",
+      "rule": "Модель границ прилипания после №150/197 обучается отдельно на увеличении полного бара и уходе закрытия за уровень.",
+      "status": "generalization_not_validated",
+      "primary_evidence_ids": [
+        "adhesion_original"
+      ],
+      "limitation": "8 групп/25H1; 17 продолжений и лишь 2 исключения. 19/19 на обучении; group-holdout14верных/5unknown,0wrong. Для каждой причины остановки только один пример; признаки выбирались на этих же данных.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_adhesion_boundary_context.py",
+          "line": 82,
+          "sha256": "a56db57d10d131c83bb47a47d98d1afd282b5f0504b912370fdb5e0498f156b2",
+          "kind": "current_code",
+          "matched_text": "        prior3_is_research_convention_not_author_rule=True,"
+        },
+        {
+          "path": "knowledge_bot/scenario_adhesion_boundary_context.py",
+          "line": 81,
+          "sha256": "a56db57d10d131c83bb47a47d98d1afd282b5f0504b912370fdb5e0498f156b2",
+          "kind": "current_code",
+          "matched_text": "        adhesion_confirmed=None, entry=None, automatic_order_execution_allowed=False,"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_author_150_197_20261007/README.md",
+          "line": 63,
+          "sha256": "d508ac4fc5e1b3f1d189e88ff909dfa51d74d8ab93cd72dcaa6d7b1c34e8a85d",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "- На обучающей разметке воспроизводятся 19 из 19 переходов; обе ошибки №150 исправлены."
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_author_150_197_20261007/README.md",
+          "line": 64,
+          "sha256": "d508ac4fc5e1b3f1d189e88ff909dfa51d74d8ab93cd72dcaa6d7b1c34e8a85d",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "- При исключении целой группы из обучения: 14 правильных решений, 5 неопределённых,"
+        }
+      ]
+    },
+    {
+      "id": "DIR20",
+      "rule": "Поиск аналогов прилипания выполнялся только по train; validation/test не становились псевдоразметкой.",
+      "status": "generalization_not_validated",
+      "primary_evidence_ids": [
+        "adhesion_original"
+      ],
+      "limitation": "Порядок 28294 неразмеченных окон, 12109 сменившихся статусов и неизвестные A/B/C не показатели качества сделок. Автоматический классификатор начала прилипания не валидирован.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_adhesion_boundary.py",
+          "line": 30,
+          "sha256": "4e06ef52bc36a1fd4cf23c8f5629b4161755c98fbc928c3b5d4c09095b51516b",
+          "kind": "current_code",
+          "matched_text": "def _number(value, *, positive=False):"
+        },
+        {
+          "path": "knowledge_bot/scenario_adhesion_boundary_context.py",
+          "line": 124,
+          "sha256": "a56db57d10d131c83bb47a47d98d1afd282b5f0504b912370fdb5e0498f156b2",
+          "kind": "current_code",
+          "matched_text": "        research_only=True, training_only=True, validated=False)"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_full_range_scan_20261007/README.md",
+          "line": 6,
+          "sha256": "f0a06de3cf78d13c21ed259e8e297b12b18bfba955b767b0d7a7a04227a320af",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "Validation/test не ранжировались, прежние пять эталонов оставлены неизменными."
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/adhesion_author_150_197_20261007/README.md",
+          "line": 77,
+          "sha256": "d508ac4fc5e1b3f1d189e88ff909dfa51d74d8ab93cd72dcaa6d7b1c34e8a85d",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "Осталось восемь исходных train-графиков с неизвестными точными границами; старые"
+        }
+      ]
+    },
+    {
+      "id": "DIR21",
+      "rule": "№185/307 после отсутствия реакции на противоположный дневной ЛП разрешён наблюдаемый 1 H1 ATR по авторскому review.",
+      "status": "source_bound_supervision",
+      "primary_evidence_ids": [
+        "no_reaction_and_near_retest",
+        "yesterday_LP_nextday_retest"
+      ],
+      "limitation": "Правило выведено из отдельного train185, затем проверено на уже известном test307; supervision не превращает307 в слепой тест и не создаёт общего no-reaction detector.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+          "line": 161,
+          "sha256": "faf780f2af56ca499932a9aa5edbecb0749a48e417d70711658c0cb51d1e0689",
+          "kind": "current_code",
+          "matched_text": "        general_reverse_LP_selector_implemented=False, exact_fill_assumed=False,"
+        },
+        {
+          "path": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+          "line": 74,
+          "sha256": "faf780f2af56ca499932a9aa5edbecb0749a48e417d70711658c0cb51d1e0689",
+          "kind": "current_code",
+          "matched_text": "    known = review.get(\"known_at_ms\")"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_h1_atr_corrections_20260928.json",
+          "line": 50,
+          "sha256": "2817a3315287995e7fa70f2ececf7e0a08680728546405e579e5fc3ae5040513",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "      \"scenario_id\": 307,"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_entry_260_307_20261007/README.md",
+          "line": 4,
+          "sha256": "f4a8fd52b4297d90f206e35b449c8ab9e59b58ff3c425f27edf5822237fa4d54",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "На реальной минутной истории №185 сигнал появляется 16.03.2026 в03:22UTC"
+        }
+      ]
+    },
+    {
+      "id": "DIR22",
+      "rule": "№260 ранний вход после полного H1 и возврата в 0.2–0.3% разрешён автором.",
+      "status": "confirmed_author_rule",
+      "primary_evidence_ids": [
+        "majority_context",
+        "adhesion_day_direction"
+      ],
+      "limitation": "Исправлен адаптер уже готового входа, заблокированного дневным равенством. Старый frozen label14UTC не переписан; реальные минуты дают06:01 в проверенном окне05–15.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_full_h1_zone_tie.py",
+          "line": 68,
+          "sha256": "a7663bc26fbfb0d92d135cfb6a614619f35f12982ebeff2b2ac3685c0b781f51",
+          "kind": "current_code",
+          "matched_text": "            or raw.get(\"policy\") != \"wait_for_level_proximity\""
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_instruction.json",
+          "line": 3,
+          "sha256": "e9d3c1835a33430d02af800b705d8bc12b11230afb100b318fa33500ce55e15e",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"author_text\": \"насчёт 260 - ранний вход разрешен\\nв 307 я не понял где ты там увидел шорт, покажи картинку\","
+        }
+      ]
+    },
+    {
+      "id": "DIR23",
+      "rule": "№307 ранний SHORT отвергнут: ближний ретест через ЛП и опасный хвост; запрет касается данного H1 подтверждения.",
+      "status": "source_bound_supervision",
+      "primary_evidence_ids": [
+        "near_retest_geometry",
+        "yesterday_LP_nextday_retest",
+        "no_reaction_and_near_retest"
+      ],
+      "limitation": "Не вводится универсальный коэффициент опасного хвоста; известное в03:00 closedH1 достаточно для veto03:30, будущий review06:00 не используется. LONG06:01 остаётся отдельной ветвью.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_reviewed_h1_lp_veto.py",
+          "line": 183,
+          "sha256": "c8387de35c4935132109dfd63023d3bdbdffcdd4f000d8b8cea5ecd717943bcd",
+          "kind": "current_code",
+          "matched_text": "        forbidden_scope=\"exact_reviewed_closed_H1_confirmation_only\","
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/early_entry260_and_chart307_20261007/author_307_rejection.json",
+          "line": 3,
+          "sha256": "0a89e4337b6936c812f7997be363d51c5a4844ff032f38c984501332f268878c",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"author_text\": \"нет, его за шорт не берем т.к. там на картинке написано, что работают другие правила - там ближний ретест через лп (читай информацию в базе данных и у нас очень большой хвост для лп, такой ложный пробой опасно торговать в шорт\","
+        }
+      ]
+    },
+    {
+      "id": "DIR24",
+      "rule": "Ближний ретест и отсутствие реакции требуют структуры и контекста, а не переименования любого ЛП в противоположную сделку.",
+      "status": "generalization_not_validated",
+      "primary_evidence_ids": [
+        "near_retest_geometry",
+        "no_reaction_and_near_retest"
+      ],
+      "limitation": "В лекции до10баров и откатдо30% первоначального движения; это не30%ATR и не допустимый хвост. Опорный импульс автоматически не определён.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_reviewed_h1_lp_veto.py",
+          "line": 84,
+          "sha256": "c8387de35c4935132109dfd63023d3bdbdffcdd4f000d8b8cea5ecd717943bcd",
+          "kind": "current_code",
+          "matched_text": "        explicit_author_supervision=True, general_dangerous_wick_detector=False,"
+        },
+        {
+          "path": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+          "line": 90,
+          "sha256": "faf780f2af56ca499932a9aa5edbecb0749a48e417d70711658c0cb51d1e0689",
+          "kind": "current_code",
+          "matched_text": "        explicit_author_supervision=True, automatic_no_reaction_detector=False,"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/false_breakout_retest307_20261007/knowledge_evidence.json",
+          "line": 33,
+          "sha256": "f8c29006c05510475439c00051ada0cdf4ded17aa496d00fdbe53761d32f2fdc",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "          \"quote_exact_file_text\": \"не глубже, чем 30% от первоначального движения, то есть вот возьмем, что откатились вот до этой отметки\\\\. То есть было такое движение вниз, и начали отскакивать обратно наверх, и возвращается в течение менее чем 10 баров, вернулись обратно туда же, где были\\\\. То что мы берем? Мы берем вот это движение, которое было сверху вниз за значение 100%\\\\.\""
+        }
+      ]
+    },
+    {
+      "id": "MOD01",
+      "rule": "Первая pixel-модель ТВХ воспроизводит отмеченные состояния, а не вероятность прибыли.",
+      "status": "research_proxy",
+      "primary_evidence_ids": [
+        "majority_context"
+      ],
+      "limitation": "409 исходников,81eligible,67train+val final fit в сохранённом отчёте; pixelOHLC не цена биржи. Поздние404готовыхcase не делаютстарыйpixelтест404-сценарным.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_model.py",
+          "line": 25,
+          "sha256": "9b3c553e8ee0c88d718fc4921227b1af6a883d15974a795fb0254536c2840877",
+          "kind": "current_code",
+          "matched_text": "def _feature_module():"
+        },
+        {
+          "path": "knowledge_bot/scenario_image_features.py",
+          "line": 33,
+          "sha256": "0de84d215f09d9a518d7ffe4a6a6e0f4a702f576b520a7b9e78af088beb43120",
+          "kind": "current_code",
+          "matched_text": "def features_from_ohlc("
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/training_report.json",
+          "line": 5,
+          "sha256": "b8c401df3d36bf7825623a118ff8a748912cd393089ae9bdbf8c08df9cd44e3f",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"eligible_scenarios\": 81,"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/knowledge_rules.md",
+          "line": 17,
+          "sha256": "26f308720d9b2bf56226efca96dbe61535aea52f6c8c56365705767d110155ea",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "убыточной сделкой. Оценка сходства с выбранной ТВХ не является вероятностью"
+        }
+      ]
+    },
+    {
+      "id": "MOD02",
+      "rule": "Отдельная pixel-модель направления использует 24 причинных OHLC-признака и разбиение по инструментам.",
+      "status": "research_proxy",
+      "primary_evidence_ids": [
+        "majority_context",
+        "compression_historical"
+      ],
+      "limitation": "Логистический score не число предпосылок и не win rate. Validation после отбора и refitне независимая оценка.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/scenario_direction_model.py",
+          "line": 220,
+          "sha256": "65f1d38bcca4e05c853f017a268c4088330737650242cf1f7cf00e9b7b0ba666",
+          "kind": "current_code",
+          "matched_text": "def fit_direction_classifier(cases: list[dict], regularization: float) -> dict:"
+        },
+        {
+          "path": "knowledge_bot/scenario_direction_model.py",
+          "line": 93,
+          "sha256": "65f1d38bcca4e05c853f017a268c4088330737650242cf1f7cf00e9b7b0ba666",
+          "kind": "current_code",
+          "matched_text": "    \"\"\"Freeze groups using ALL author scenarios, before eligibility filtering."
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/direction_training_report.json",
+          "line": 4,
+          "sha256": "6bf9a0c886b6c42df6c05bfbe292a2737f108a9899fade88166eecd56dc4ca57",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"eligible_scenarios\": 165,"
+        }
+      ]
+    },
+    {
+      "id": "MOD03",
+      "rule": "Market_v2 сохраняет pixelмодели, использует проверенные BybitOHLC и прежние группы; нынешняя подготовка404/404.",
+      "status": "research_proxy",
+      "primary_evidence_ids": [
+        "majority_context"
+      ],
+      "limitation": "Testуже наблюдался в прошлых экспериментах; разбиение по инструментам не равно хронологическому walk-forward. Не сравнивать архивные размеры eligibilityс нынешними без версии источника.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/train_market_scenario_models.py",
+          "line": 5,
+          "sha256": "148d9a55e79f52a1ce58d30322e4b590e499a888685716e8f7931febc48a9e7c",
+          "kind": "current_code",
+          "matched_text": "weights, normalization, regularization, or a threshold; historical test results"
+        },
+        {
+          "path": "knowledge_bot/train_market_scenario_models.py",
+          "line": 205,
+          "sha256": "148d9a55e79f52a1ce58d30322e4b590e499a888685716e8f7931febc48a9e7c",
+          "kind": "current_code",
+          "matched_text": "    d_fit_cases = direction_parts[\"train\"] + direction_parts[\"validation\"]"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/market_v2/training_report.json",
+          "line": 13,
+          "sha256": "997a4c929e138f374ae21ae4ee0b67265a278868cb46be14d83daa9b4ee398bd",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"all_target_pairs_prepared\": true,"
+        }
+      ]
+    },
+    {
+      "id": "MOD04",
+      "rule": "Расширенный D1 классификатор отделяет неразрешённую ТВХ от дневного направления:392eligible,12H1-dependent.",
+      "status": "research_proxy",
+      "primary_evidence_ids": [
+        "majority_context"
+      ],
+      "limitation": "Дневная метка в supplementalcase не является меткой входа. Исходнонеоднозначные№276/307нельзя оценивать как заранее известный D1прогноз.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/train_market_direction.py",
+          "line": 138,
+          "sha256": "d986e6d8df5de374ecbfdcfddbaf56eb6da8d2db920be5396687c4fcb32a903c",
+          "kind": "current_code",
+          "matched_text": "                  new_entry_labels_created=0, provenance=provenance)"
+        },
+        {
+          "path": "knowledge_bot/train_market_direction.py",
+          "line": 32,
+          "sha256": "d986e6d8df5de374ecbfdcfddbaf56eb6da8d2db920be5396687c4fcb32a903c",
+          "kind": "current_code",
+          "matched_text": "        raise ValueError('direction_requires_H1_or_further_review')"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/market_direction_expanded/training_report.json",
+          "line": 10,
+          "sha256": "df16586f8f54ffdc5a2d87ed86017907807249aa84717d00a475eea7b9df4448",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"eligible_direction_scenarios\": 392,"
+        }
+      ]
+    },
+    {
+      "id": "MOD05",
+      "rule": "Контекстная модель направления использует доступный H1 для неоднозначных примеров.",
+      "status": "research_proxy",
+      "primary_evidence_ids": [
+        "majority_context",
+        "yesterday_LP_nextday_retest"
+      ],
+      "limitation": "Отчёт на выбранной точке демонстрации H1 не означает автоматическое обнаружение этой точки в непрерывном потоке. Исторически наблюдавшиесяtestгруппы не новый независимый тест.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/train_market_context_direction.py",
+          "line": 43,
+          "sha256": "15e5acfbaa36ea9a29c4fd20e33fea2a101f5692d5142c00b97f72329282b6e3",
+          "kind": "current_code",
+          "matched_text": "def context_features(daily, hourly, level, cutoff, signal):"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/market_context_direction/training_report.json",
+          "line": 3,
+          "sha256": "356368c39d831bfb5758c51239bdc9e85c22719ec327681bdb3ab396ca1e5114",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"eligible_direction_scenarios\": 404,"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/knowledge_rules.md",
+          "line": 90,
+          "sha256": "26f308720d9b2bf56226efca96dbe61535aea52f6c8c56365705767d110155ea",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "Для №276 и №307 направление становится ясным только на H1; оно не является"
+        }
+      ]
+    },
+    {
+      "id": "MOD06",
+      "rule": "Совместная модель и исполнитель разные: замороженные веса дают готовность/направление, текущие авторские gates определяют разрешение входа.",
+      "status": "research_proxy",
+      "primary_evidence_ids": [
+        "majority_context"
+      ],
+      "limitation": "34верных H1boundaryответа из2433состояний не полный recallсделок; внутричасовые входы и устаревшиеwindowlabels оцениваются отдельно.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/train_unified_setup_candidate.py",
+          "line": 104,
+          "sha256": "ac182edfba72ab0fd194e4c810ea0a69caa5d0e48c0fd2ceafd2fe5346194677",
+          "kind": "current_code",
+          "matched_text": "def train(states):"
+        },
+        {
+          "path": "knowledge_bot/unified_setup_pipeline.py",
+          "line": 56,
+          "sha256": "7b126306a47df0d4de183aa5be992fdaa5ae307261af729f3277c3858fcb7313",
+          "kind": "current_code",
+          "matched_text": "def build_inputs(daily, hourly, level, cutoff, signal_daily_open, *, level_bounds=None):"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/main_action_refit_20261007/report.json",
+          "line": 9,
+          "sha256": "595e79c02a385b66302fa99d2b1b4dad9c2d139871332dcacb51d10accc3ef59",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "    \"unified_setup_candidate/model.json\": \"519fe364caf607d4803540511b3f7afced20e41d925aeeb10cc3e16dc32013bd\","
+        }
+      ]
+    },
+    {
+      "id": "MOD07",
+      "rule": "Последний refitна17исправлениях не принят: восстановлений нет, появляется неверныйSHORT260.",
+      "status": "model_not_promoted",
+      "primary_evidence_ids": [
+        "majority_context"
+      ],
+      "limitation": "Артефакт77d3... остаётся отвергнутым экспериментом; рабочие исследовательские веса519fe... сохранены. Последующиеadapterfixнеpromoteэтотrefit.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/train_corrected_action_candidate.py",
+          "line": 80,
+          "sha256": "444f5901747c33d918161a233f8195e3d5b121415ec0cd24a290ff8fcab15cc2",
+          "kind": "current_code",
+          "matched_text": "    # their union. Test examples cannot affect normalization, search or weights."
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/main_action_refit_20261007/report.json",
+          "line": 774,
+          "sha256": "595e79c02a385b66302fa99d2b1b4dad9c2d139871332dcacb51d10accc3ef59",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"regression_acceptance_passed\": false,"
+        },
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/main_action_refit_20261007/report.json",
+          "line": 878,
+          "sha256": "595e79c02a385b66302fa99d2b1b4dad9c2d139871332dcacb51d10accc3ef59",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "  \"candidate_promoted\": false,"
+        }
+      ]
+    },
+    {
+      "id": "LEG01",
+      "rule": "Старый trend_direction использует swing/global/localконтекст и прокси базы/резкого подхода.",
+      "status": "research_proxy",
+      "primary_evidence_ids": [
+        "majority_context",
+        "adhesion_day_direction"
+      ],
+      "limitation": "wing3 / swing6 / lookback180 / base8 / compression0.70 / approach0.50ATR — параметры автоматизации, не числовые авторские законы. Ссылки source_specs на rulebook сохранились в коде старых коммитов; сами файлы не следует считать прочитанными без наличия их байтов. Pivot confirm_ms помечен open правого опорного бара; при применении внутри дня надо проверять закрытие этого бара отдельно.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/trend_direction.py",
+          "line": 88,
+          "sha256": "18853d3d70339934456059fc247a8b0dd1d67e4915e559ff22fe8c6034cb5dd0",
+          "kind": "current_code",
+          "matched_text": "class TrendParams:"
+        },
+        {
+          "path": "knowledge_bot/trend_direction.py",
+          "line": 112,
+          "sha256": "18853d3d70339934456059fc247a8b0dd1d67e4915e559ff22fe8c6034cb5dd0",
+          "kind": "current_code",
+          "matched_text": "        confirm_ms = bars[i + wing].open_time"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/knowledge_rules.md",
+          "line": 24,
+          "sha256": "26f308720d9b2bf56226efca96dbe61535aea52f6c8c56365705767d110155ea",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "Папки `_knowledge_base/cards` и `_knowledge_base/rulebook`, упоминаемые частью"
+        }
+      ]
+    },
+    {
+      "id": "LEG02",
+      "rule": "Исторический situation_analyzer ранжирует текстовые примеры БД и требует направление во входных данных, а не угадывает его.",
+      "status": "research_proxy",
+      "primary_evidence_ids": [
+        "majority_context"
+      ],
+      "limitation": "Баллы совпадений темы, токенов, инструмента и таймфрейма — оценка поиска, не количественные торговые предпосылки или вероятность дохода. Этот ранний модуль нельзя объявлять текущей обученной моделью направления.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/situation_analyzer.py",
+          "line": 78,
+          "sha256": "0ca094a929b0c959e2051e2e9ab10dfebffb8f054d55799b9672c45c8a0a065e",
+          "kind": "current_code",
+          "matched_text": "    \"direction\": \"Analyzer не должен угадывать long/short по картинке или словам.\","
+        },
+        {
+          "path": "knowledge_bot/situation_analyzer.py",
+          "line": 268,
+          "sha256": "0ca094a929b0c959e2051e2e9ab10dfebffb8f054d55799b9672c45c8a0a065e",
+          "kind": "current_code",
+          "matched_text": "def score_row("
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/knowledge_rules.md",
+          "line": 12,
+          "sha256": "26f308720d9b2bf56226efca96dbe61535aea52f6c8c56365705767d110155ea",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "не обучается угадывать лонг/шорт вместо точки входа. ATR и размер тела — лишь"
+        }
+      ]
+    },
+    {
+      "id": "LEG03",
+      "rule": "Исторический analyze_breakout_by_trend — отдельная гипотеза о тренде и частоте пробоя со своими условными правилами входа/стопа.",
+      "status": "research_proxy",
+      "primary_evidence_ids": [
+        "majority_context"
+      ],
+      "limitation": "0.25 ATR для закрытия, 0.5 ATR для стопа, 10 дней ожидания и 20 баров исхода являются конвенциями этого отдельного исследования. Они не заменяют последние правила 0.2–0.3%, 30 часов и структурные стопы.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/analyze_breakout_by_trend.py",
+          "line": 13,
+          "sha256": "1d5fb3dde7d055d647d148eb72afe802f42f4cc580da8c0f84e60ceade58cc59",
+          "kind": "current_code",
+          "matched_text": "(тренд x направление). Read-only исследование, не торговый сигнал."
+        },
+        {
+          "path": "knowledge_bot/analyze_breakout_by_trend.py",
+          "line": 32,
+          "sha256": "1d5fb3dde7d055d647d148eb72afe802f42f4cc580da8c0f84e60ceade58cc59",
+          "kind": "current_code",
+          "matched_text": "ACCEPT_ATR = 0.25       # закрытие за уровнем для входа"
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/knowledge_rules.md",
+          "line": 116,
+          "sha256": "26f308720d9b2bf56226efca96dbe61535aea52f6c8c56365705767d110155ea",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "Модель выбора ТВХ и проверка риска — разные этапы. Сравнение отмеченного входа"
+        }
+      ]
+    },
+    {
+      "id": "LEG04",
+      "rule": "Историческое извлечение картинок по стрелкам и последним касаниям отделено от причинной обучающей схемы.",
+      "status": "historical_superseded_rule",
+      "primary_evidence_ids": [
+        "majority_context"
+      ],
+      "limitation": "Стрелка и правая часть картинки используются для проверки разметки, не предиктора онлайн-сигнала. Причинность текущих features не подтверждается одним наличием старого extractor.",
+      "code_evidence": [
+        {
+          "path": "knowledge_bot/analyze_chart_native.py",
+          "line": 167,
+          "sha256": "4904932cfa9b9123aadb34c68ef8ab758a607f7724c1e9f830e680626826adc3",
+          "kind": "current_code",
+          "matched_text": "        bar_source = \"arrow\""
+        },
+        {
+          "path": "knowledge_bot/analyze_chart_native.py",
+          "line": 173,
+          "sha256": "4904932cfa9b9123aadb34c68ef8ab758a607f7724c1e9f830e680626826adc3",
+          "kind": "current_code",
+          "matched_text": "                bar_source = \"last_level_touch\""
+        }
+      ],
+      "author_or_report_evidence": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/knowledge_rules.md",
+          "line": 106,
+          "sha256": "26f308720d9b2bf56226efca96dbe61535aea52f6c8c56365705767d110155ea",
+          "kind": "author_or_preserved_research_record",
+          "matched_text": "Стрелка задаёт обучающую метку, а не входной признак; правая часть картинки"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-DIR-01",
+      "severity": "material_scope_limit",
+      "status": "open",
+      "rules": [
+        "DIR01",
+        "DIR02"
+      ],
+      "finding": "Реестр предпосылок частичный; не распознаются все смысловые условия базы (сила относительно рынка, запас до иных уровней, часть баз, ретестов и контекста). Большинство поднабора нельзя выдавать за завершённую авторскую систему.",
+      "recommended_next_step": "Дополнять реестр отдельными проверяемыми фактами с причинными источниками; новые численные пороги вводить после проверки, unknown сохранять unknown."
+    },
+    {
+      "id": "F-DIR-02",
+      "severity": "historical_contract_divergence",
+      "status": "bounded_current_workaround",
+      "rules": [
+        "DIR03",
+        "DIR05"
+      ],
+      "finding": "Замороженные 24 признака содержат старый AND-вариант поджатия, текущий голос — новый OR-вариант. Это не ошибка подсчёта №260, но источник рассогласования признаков модели и авторского правила.",
+      "recommended_next_step": "При будущем refit версионировать признаки и проверить весь корпус; не перезаписывать старые model/schema."
+    },
+    {
+      "id": "F-DIR-03",
+      "severity": "resolved_author_supersession",
+      "status": "resolved_current_rule",
+      "rules": [
+        "DIR06",
+        "DIR07"
+      ],
+      "finding": "Лекция определяла 10% High–Low, последний ответ пользователя — 10% тела с исключением для ПН. Текущий код корректно использует тело; старые артефакты удаления и восстановления предпосылки исторические.",
+      "recommended_next_step": "Не восстанавливать старую нормировку при чтении БД; в отчётах явно указывать тело."
+    },
+    {
+      "id": "F-DIR-04",
+      "severity": "material_source_proxy_conflict",
+      "status": "open_source_bound_exception",
+      "rules": [
+        "DIR14",
+        "DIR15"
+      ],
+      "finding": "Авторская ПН-метка №264 не повторяется текущим детектором 1.6 prior D1 ATR: тело равно 0.70317 ATR. Сохранена явная разметка, но общего объяснения нет.",
+      "recommended_next_step": "Отдельно согласовать опорную шкалу и геометрию на нескольких примерах, без подбора порога по №264."
+    },
+    {
+      "id": "F-DIR-05",
+      "severity": "generalization_limit",
+      "status": "open",
+      "rules": [
+        "DIR08",
+        "DIR16",
+        "DIR19",
+        "DIR20",
+        "DIR21"
+      ],
+      "finding": "Накопление внутри ПН, начало и границы прилипания, отсутствие реакции и исполнение после противоположного ЛП не имеют подтверждённой автоматической универсальной цепочки. 19/19 обучающих границ не являются проверкой обобщения.",
+      "recommended_next_step": "Сохранить source-bound review как supervision; использовать независимые примеры до утверждения детектора."
+    },
+    {
+      "id": "F-DIR-06",
+      "severity": "bounded_runtime_context_error",
+      "status": "fixed_for_reviewed_307_only",
+      "rules": [
+        "DIR13",
+        "DIR23",
+        "DIR24"
+      ],
+      "finding": "Общий H1 LP tie-resolver первоначально давал SHORT №307 в 03:30 без учёта ближнего ретеста и опасного хвоста. Новый точечный veto устраняет данную ошибку; контекстный классификатор для остальных случаев не валидирован.",
+      "recommended_next_step": "Использовать первичные определения ретеста и отсутствия реакции для будущего детектора; не выводить универсальный процент опасного нижнего хвоста из одного примера."
+    },
+    {
+      "id": "F-DIR-07",
+      "severity": "model_validation_limit",
+      "status": "documented",
+      "rules": [
+        "MOD01",
+        "MOD02",
+        "MOD03",
+        "MOD04",
+        "MOD05",
+        "MOD06"
+      ],
+      "finding": "Точность pixel-модели, модельная готовность, совпадение на границах H1, размеченные автором test-примеры и торговый win rate — разные величины. Старый test наблюдался многократно; после refit на train+validation последняя не является слепой проверкой.",
+      "recommended_next_step": "В каждом отчёте сохранять размеры, версии, группы и роль разметки; прибыль считать отдельным причинным портфельным прогоном."
+    },
+    {
+      "id": "F-DIR-08",
+      "severity": "rejected_experiment",
+      "status": "properly_not_promoted",
+      "rules": [
+        "MOD07"
+      ],
+      "finding": "Refit 77d3 не прошёл регрессию и остался отклонённым; его нельзя считать моделью текущего алгоритма.",
+      "recommended_next_step": "Продолжать от 519fe с явными адаптерами, пока новый refit не пройдёт актуальные проверки."
+    },
+    {
+      "id": "F-DIR-09",
+      "severity": "legacy_api_semantics",
+      "status": "audit_followup_only",
+      "rules": [
+        "LEG01"
+      ],
+      "finding": "Старый trend_direction учитывает правые pivot-бары, но confirm_ms содержит время их открытия; при переносе на поток между open и close это потенциально неверная метка доступности. Модуль не является текущим scenario-wrapper.",
+      "recommended_next_step": "Проверить интерфейсы, которые могут использовать старую метку; не утверждать ошибку нынешних сигналов без такого использования."
+    }
+  ],
+  "classifications": [
+    "confirmed_author_rule",
+    "historical_superseded_rule",
+    "research_proxy",
+    "source_bound_supervision",
+    "generalization_not_validated",
+    "model_not_promoted"
+  ],
+  "model_profit_probability_claimed": false,
+  "rule_count": 35,
+  "all_history_context": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/direction/git_history.json"
+}

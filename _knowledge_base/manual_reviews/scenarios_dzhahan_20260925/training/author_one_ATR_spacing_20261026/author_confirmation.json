@@ -1,0 +1,42 @@
+{
+  "id": "A20261026_CONFIRM_ONE_D1_ATR_REMOVE59081",
+  "date": "2026-10-26",
+  "recorded_utc": "2026-10-26T04:43:42.662347+00:00",
+  "verbatim": "да, всё верно, если два уровня находится ближе чем 1 АТР, то убираем более слабый, надо убрать 59 081",
+  "source": "direct_user_message_in_current_conversation",
+  "clarification_context": "Assistant explained existing daily ATR filter and 59081/58042; user explicitly confirmed both general rule and removal.",
+  "status": "explicit_author_confirmation",
+  "rule": {
+    "scope": "daily_working_level_selection",
+    "distance_measure": "absolute_price_gap_divided_by_existing_author_daily_ATR",
+    "threshold_ATR": 1.0,
+    "comparison": "strictly_less_than",
+    "action": "exclude_strictly_weaker_neighbor",
+    "strength_formula_changed": false,
+    "ATR_calculation_changed": false,
+    "exactly_one_ATR_not_removed_by_this_rule": true,
+    "equal_strength_not_weaker": true,
+    "currently_verified_instrument": "BTCUSDT",
+    "currently_verified_interval": "1d"
+  },
+  "selection_decision": {
+    "symbol": "BTCUSDT",
+    "interval": "1d",
+    "user_rounded_price": 59081,
+    "exact_native_price": 59081.4,
+    "working_selection": false,
+    "stronger_neighbor": 58042.6,
+    "raw_foundation_existence_rejected": false,
+    "origin_BSU_relabelled": false
+  },
+  "supersedes": {
+    "pending_question": "scope_of_prior_minimum_ATR_revocation",
+    "old59081_keep_visible_for_current_working_set": true,
+    "previous_one_ATR_unconfirmed_authority": true,
+    "historical_foundation_and_confirmations": false,
+    "canceled_3_5_percent_rule_revived": false
+  },
+  "existing_candidate": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/limit_group_quality_20261023/candidate",
+  "existing_snapshot": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/limit_group_quality_20261023/result/snapshot.json",
+  "existing_snapshot_sha256": "2259acad1b21df255650a631926f922d71170fd69a8b9481d76cd942d7c604b0"
+}

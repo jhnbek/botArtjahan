@@ -1,0 +1,91 @@
+{
+  "summary": {
+    "train": {
+      "states": 1515,
+      "positive_boundary_labels": 264,
+      "old_correct_boundary_actions": 26,
+      "new_correct_boundary_actions": 27,
+      "verified_waits": 90,
+      "old_signals_on_verified_waits": 2,
+      "new_signals_on_verified_waits": 0
+    },
+    "validation": {
+      "states": 480,
+      "positive_boundary_labels": 60,
+      "old_correct_boundary_actions": 3,
+      "new_correct_boundary_actions": 3,
+      "verified_waits": 14,
+      "old_signals_on_verified_waits": 0,
+      "new_signals_on_verified_waits": 0
+    },
+    "test": {
+      "states": 438,
+      "positive_boundary_labels": 72,
+      "old_correct_boundary_actions": 4,
+      "new_correct_boundary_actions": 4,
+      "verified_waits": 14,
+      "old_signals_on_verified_waits": 0,
+      "new_signals_on_verified_waits": 0
+    }
+  },
+  "changes": [
+    129,
+    143,
+    195
+  ],
+  "minute_changes": [
+    {
+      "scenario_id": 129,
+      "previous": [
+        {
+          "observed_at_ms": 1778032800000,
+          "utc": "2026-05-06T02:00:00+00:00",
+          "price": 517.46,
+          "action": "long",
+          "setup": "daily_breakout_continuation",
+          "trigger": "full_closed_H1",
+          "duplicate_suppressed": false
+        }
+      ],
+      "current": []
+    },
+    {
+      "scenario_id": 195,
+      "previous": [
+        {
+          "observed_at_ms": 1773622800000,
+          "utc": "2026-03-16T01:00:00+00:00",
+          "price": 0.2705,
+          "action": "long",
+          "setup": "daily_breakout_continuation",
+          "trigger": "full_closed_H1",
+          "duplicate_suppressed": false
+        }
+      ],
+      "current": [
+        {
+          "observed_at_ms": 1773623640000,
+          "utc": "2026-03-16T01:14:00+00:00",
+          "price": 0.2688,
+          "action": "long",
+          "setup": "confirmed_H1_zone_entry",
+          "trigger": "observed_zone_after_closed_full_H1",
+          "duplicate_suppressed": false
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "all404_cases_and2433_states": true,
+    "latest_author_only_two_boundary_labels_changed": true,
+    "boundary_action_changes_only129143195": true,
+    "no_signals_on_verified_waits": true,
+    "first195_observed_zone_is0114": true,
+    "case129_no_observed_signal": true,
+    "case129_no_zone_after_full_H1_before30h": true,
+    "case195_first_quote_is_causal": true,
+    "other_minute_policies_and_model_unchanged": true,
+    "lifetime30h_every_boundary": true,
+    "features_and_splits_unchanged": true
+  }
+}

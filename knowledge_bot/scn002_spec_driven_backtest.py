@@ -19,7 +19,8 @@ from pathlib import Path
 from typing import Any
 
 from scn002_strict_kb_backtest import Bar, atr_at, load_history
-from detector_prototype import PARANORMAL_BODY_ATR, is_paranormal_body
+from detector_prototype import PARANORMAL_RANGE_ATR, is_paranormal_range
+from paranormal_scale import prior_author_atr_observation
 
 SOURCE_CARDS = [
     "_knowledge_base/detector_specs/level_selection_strength_spec.md",
@@ -54,7 +55,7 @@ class SpecParams:
     no_consolidation_min_near_closes: int = 3
     compression_lookback: int = 5
     range_compression_ratio: float = 0.70
-    paranormal_atr_mult: float = PARANORMAL_BODY_ATR  # real body, excluding wicks
+    paranormal_atr_mult: float = PARANORMAL_RANGE_ATR  # fixed author classification; overrides unsupported
     atr_consumed_strong: float = 1.0
     atr_consumed_warning: float = 0.5
     luft_atr: float = 0.02
@@ -261,7 +262,10 @@ def validate_level(level: PivotLevel, bars: list[Bar], i: int) -> dict[str, Any]
 
 
 def approach_features(bars: list[Bar], i: int, level: float, atr: float, side: str, p: SpecParams) -> dict[str, Any]:
-    paranormal = is_paranormal_body(bars[i].open, bars[i].close, atr, p.paranormal_atr_mult)
+    if type(p.paranormal_atr_mult) not in (int, float) or p.paranormal_atr_mult != PARANORMAL_RANGE_ATR:
+        raise ValueError('paranormal_range_multiplier_fixed_at_1_8_by_author')
+    pn_scale = prior_author_atr_observation(bars,i)
+    paranormal = is_paranormal_range(bars[i].high,bars[i].low,pn_scale['value'])
     start_i = i
     for j in range(i - 1, max(-1, i - 12), -1):
         moving_toward = bars[j].close <= bars[j + 1].close if side == "short" else bars[j].close >= bars[j + 1].close
@@ -279,6 +283,7 @@ def approach_features(bars: list[Bar], i: int, level: float, atr: float, side: s
         "approach_range_atr": atr_consumed,
         "atr_consumed_before_level": atr_consumed,
         "paranormal_approach_candle": paranormal,
+        "paranormal_ATR_observation": pn_scale,
         "sharp_approach": approach_bars <= 3 or paranormal,
         "near_level_close_count_last_10": near_closes,
         "no_consolidation_at_level": near_closes < p.no_consolidation_min_near_closes,

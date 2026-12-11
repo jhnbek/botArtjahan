@@ -1,0 +1,288 @@
+{
+  "schema": "65580_existing_channel_quality_predicate_diagnostic_v1",
+  "scope": "Saved full/current trial only, coordinate frame701 full bars; no discovery, reaction or selection rerun.",
+  "subject": {
+    "price": 65580.0,
+    "bsu_index": 502,
+    "bsu_date": "2026-03-08",
+    "decision": "kept",
+    "native_score": 5.810162548020841,
+    "own_score": 12.644747073317307,
+    "native_reaction": {
+      "index": 502,
+      "end_index": 510,
+      "best": {
+        "index": 502,
+        "known_index": 510,
+        "kind": "L",
+        "distance_atr": 2.181153285358167,
+        "efficiency": 1.0,
+        "quality": 2.181153285358167,
+        "stopping_context": {
+          "basis": "incoming_stop",
+          "tail_atr": 0.08555571233714382,
+          "arrival_atr": 0.8514416066977094,
+          "hold_indices": [],
+          "known_index": 502,
+          "formation_chop": []
+        },
+        "entry_gain_excluded_atr": 0.0
+      }
+    },
+    "native_held_basis": null,
+    "confirmed_inflection": false
+  },
+  "neighbor": {
+    "price": 65769.3,
+    "bsu_index": 636,
+    "decision": "rejected",
+    "reasons": [
+      "same_area_qualified_origin"
+    ],
+    "representative_price": 65580.0,
+    "own_score": 12.072287150025911,
+    "native_score": 12.072287150025911,
+    "channel_comparison_score": 9.56879358678
+  },
+  "early_channel_policy": {
+    "source": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/level_selection.py",
+    "line_start": 598,
+    "line_end": 637,
+    "internal_channels": [
+      {
+        "lower": 64847.1,
+        "upper": 76200.9,
+        "start_index": 455,
+        "end_index": 544,
+        "subject_score": 5.810162548020841,
+        "lower_score": 6.874528697866012,
+        "upper_score": 6.6438046214475985
+      },
+      {
+        "lower": 64888.0,
+        "upper": 76100.0,
+        "start_index": 450,
+        "end_index": 539,
+        "subject_score": 5.810162548020841,
+        "lower_score": 8.697918528884239,
+        "upper_score": 7.106795612272953
+      }
+    ],
+    "predicates": {
+      "internal_channels_present": true,
+      "one_native_episode": true,
+      "confined": true,
+      "own_hold": false,
+      "own_boundary": true,
+      "group_support_recorded": false
+    },
+    "decisive_block": "not own_boundary is false; the candidate is already weaker than both recorded enclosing boundaries, so the min(lower,upper) comparison is not the missing predicate here.",
+    "own_boundary_hits": [
+      {
+        "channel": {
+          "lower": 65580.0,
+          "upper": 70052.6,
+          "start_index": 473,
+          "end_index": 502,
+          "start_time": "2026-02-07T00:00:00+00:00",
+          "end_time": "2026-03-08T00:00:00+00:00",
+          "known_time": "2026-08-19T00:00:00+00:00",
+          "visits": [
+            {
+              "index": 473,
+              "side": "H"
+            },
+            {
+              "index": 478,
+              "side": "L"
+            },
+            {
+              "index": 480,
+              "side": "H"
+            },
+            {
+              "index": 484,
+              "side": "L"
+            },
+            {
+              "index": 500,
+              "side": "H"
+            },
+            {
+              "index": 502,
+              "side": "L"
+            }
+          ],
+          "close_inside_ratio": 0.8,
+          "score": 8.3
+        },
+        "reaction_contact": 502,
+        "reaction_end": 510,
+        "matching_side": true,
+        "recorded_visit": true
+      }
+    ]
+  },
+  "late_boundary_exception": {
+    "source": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/channel_reaction_evidence.py",
+    "executed_helper_result": null,
+    "own_boundary_reaction_result": true,
+    "decisive_block": "own_boundary_reaction returnsTrue because price65580 is the lower edge of its473..502 channel and(502,L) is a recorded compressed visit. This waives the outer weak-channel comparison without comparing significance/strength of the nested channel or of65769.3."
+  },
+  "side_channel_quality": {
+    "source": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/side_channel_quality.py",
+    "line_start": 99,
+    "line_end": 110,
+    "predicates": {
+      "one_episode": true,
+      "basis_rejection_tail": false,
+      "episode_starts_at_contact": true,
+      "episode_ends_at_contact": false,
+      "reaction_known_at_contact": false,
+      "context_known_at_contact": true
+    },
+    "executed_helper_result": null,
+    "execution_scope": "Called with empty channel/maps after genuine identity/profile/episode inputs; saved episode fails before those downstream arguments can be read.",
+    "decisive_block": "The helper intentionally handles only same-bar rejection_tail. Saved incoming_stop502->510 fails basis, episode-end and reaction-known gates; it cannot review this multi-bar case."
+  },
+  "score_composition": {
+    "subject": {
+      "score": 12.644747073317307,
+      "top2_quality": 5.518228472236109,
+      "episode_count_bonus": 1.6,
+      "precise_contact_bonus": 1.4,
+      "mirror_bonus": 1.0,
+      "origin_strength_bonus": 3.5676950716694336,
+      "type_bonus": 0.5,
+      "chop_penalty": -0.9411764705882353,
+      "episodes": [
+        {
+          "index": 502,
+          "end_index": 510,
+          "date": 1772928000000,
+          "quality": 2.181153285358167,
+          "basis": "incoming_stop",
+          "arrival_atr": 0.8514416066977094
+        },
+        {
+          "index": 527,
+          "end_index": 532,
+          "date": 1775088000000,
+          "quality": 2.411394474352692,
+          "basis": "rejection_tail",
+          "arrival_atr": -0.5346659098280884
+        },
+        {
+          "index": 608,
+          "end_index": 611,
+          "date": 1782086400000,
+          "quality": 3.1068339978834163,
+          "basis": "rejection_tail",
+          "arrival_atr": -0.12052764920307443
+        },
+        {
+          "index": 656,
+          "end_index": 663,
+          "date": 1786233600000,
+          "quality": 2.081452307454554,
+          "basis": "rejection_tail",
+          "arrival_atr": 0.5117764471057878
+        }
+      ]
+    },
+    "neighbor": {
+      "score": 12.072287150025911,
+      "top2_quality": 4.128026757883541,
+      "episode_count_bonus": 1.2000000000000002,
+      "precise_contact_bonus": 1.4,
+      "mirror_bonus": 1.0,
+      "origin_strength_bonus": 4.813957361839338,
+      "type_bonus": 0.5,
+      "chop_penalty": -0.9696969696969697,
+      "episodes": [
+        {
+          "index": 503,
+          "end_index": 510,
+          "date": 1773014400000,
+          "quality": 2.5951019428845608,
+          "basis": "incoming_stop",
+          "arrival_atr": 0.6088866545938554
+        },
+        {
+          "index": 522,
+          "end_index": 532,
+          "date": 1774656000000,
+          "quality": 1.53292481499898,
+          "basis": "clean_hold",
+          "arrival_atr": 2.0084254785166613
+        },
+        {
+          "index": 643,
+          "end_index": 648,
+          "date": 1785110400000,
+          "quality": 1.2664859744436268,
+          "basis": "clean_hold",
+          "arrival_atr": 0.9070278499921017
+        }
+      ]
+    },
+    "delta": {
+      "score": 0.5724599232913956,
+      "top2_quality": 1.3902017143525676,
+      "episode_count_bonus": 0.3999999999999999,
+      "precise_contact_bonus": 0.0,
+      "mirror_bonus": 0.0,
+      "origin_strength_bonus": -1.2462622901699048,
+      "type_bonus": 0.0,
+      "chop_penalty": 0.028520499108734443
+    },
+    "interpretation": "Own-score advantage is0.572459923291396, mainly top-two departure quality(+1.3902017143525676) and fourth episode(+0.4), partly offset by smaller origin-strength bonus(-1.2462622901699042). Mere4vs3 count is incomplete. April2/June22 episodes have nonpositive incoming movement in stopping_context, but remain valid rejection-tail departure observations. This audit does not establish they should be deleted or transferred to foreign boundaries."
+  },
+  "diagnosis": [
+    "The current relational-quality exemption is too broad for the already author-rejected local-group case: a recorded boundary wave in any own nested channel is sufficient protection. This is a working-selection quality gap; native admission and independent score calculation are different scopes.",
+    "The own numeric comparison can therefore rank an already weak/local group first once mirror chronology stops overriding it. Correcting chronology exposes this pre-existing quality exception; it does not by itself prove the independent-score formula wrong.",
+    "Do not restore foreign-masked strength or remove own April/June/August episodes. A bounded next investigation is the semantic sufficiency of own_boundary_reaction for nested/local channels and multi-bar reactions, using saved author comparison and current quality context.",
+    "A rejection added only after representative merging will not restore65769.3: it is already rejected as same_area_qualified_origin. The policy must consider timing of quality qualification and preserve prior failed broad eligibility-reordering controls; no untested global reorder is recommended.",
+    "The own channel473..502 is recorded known after19August2026; it is available at the currentSeptember cutoff, so this observation alone is not a future-leak finding. Do not backdate that boundary proof to8March."
+  ],
+  "author_core_identity_scope": "J0218/core correspondence supplied by parallel source audit; not rederived or promoted to a price-only veto here.",
+  "checks": {
+    "saved_subject_has_channel_context": true,
+    "early_protection_reproduced": true,
+    "late_exception_returns_none": true,
+    "side_scope_returns_none": true,
+    "own_score_composition_exact": true
+  },
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/replays/current/selection_audit.json": "eb3625c293bdf32b7a9f3b8fd58b6f0dac0f4eb44e4a2180a494a09adbf442e0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/replays/current/selected_levels.json": "27c3dda9f84347c65e5ad05f266c8ddaf5fde3a1664987d9e3726ddd26175c2c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_88560_group_20261124/prefixes/current/preselection.json": "892640b602a8738b546f703aaa1642eb055a3640b46ff997140a3ee2ccb22ad2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_88560_group_20261124/prefixes/current/selection_params.json": "f27c9a0d86633ef4d692db38f50213a66e305f381a1cab75cf342f98f5627f46",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/level_selection.py": "1582cfa5f2f840490c6b4dabce4c19cd024705aa53ddb662d04ee068d2894c26",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/channel_reaction_evidence.py": "073a02cde0d49dbd6d48457e8ad64f07cb941626230f049e9058934c336a1cd3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/side_channel_quality.py": "ddd2fe9d6ce21dd7589bccaa999e59a35d7ad5c079641953d0178c1301943421",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/channel_stop_quality.py": "19bee336b784c604eea54b5129a6ba932c0b026ef23c2fb2468811d760fd36f3",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/representative_priority_20261124/candidate/engine/independent_strength.py": "5f004000a651f565a5772a4037c012f74da1eb7a2a94ed300cbafe7b870c8fd8"
+  },
+  "mutations": "Only this code_review/channel_diagnostic.json written. Candidate and all saved producers/results unchanged.",
+  "proposed_remove_early_own_boundary_exemption_review": {
+    "assessment": "No directly applicable author prohibition or exact prior trial found. Suitable only as a separate bounded hypothesis with existing guards; not yet justified as an accepted general working rule.",
+    "closest_prior_counterexample": {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_mar2_noise_20261023/README.md",
+      "sha256": "e6d2a35b9be12e3f3a54ccfa4d45de66f2ea3d698c67f1584f718ca0a9a9d80f",
+      "line_start": 9,
+      "line_end": 15,
+      "excerpt": "Алгоритм уже обнаруживал внутреннее положение линии в более широких каналах и понижал её оценку. Однако исключение «собственная граница малого канала» действовало, когда реакция просто попадала во временной интервал такого канала. Единственная засчитанная реакция 25–27 февраля не совпадала с записанными барами, подтверждающими его границу. Наличие группы 2 марта + 19 августа само по себе не устраняет слабость рабочего уровня.\n\nВ `candidate_monotonic/engine/channel_reaction_evidence.py` исключение требует конкретного записанного свидетельства: совпадения реакции с визитом к нужной стороне той же границы. Это узкое инженерное требование к существующему исключению, а не универсальное авторское определение шума. Список `visits` содержит сжатые чередующиеся волны, не все касания. Отсутствие бара в этом списке не удаляет его касание, группу или геометрический уровень.\n\nПроверка применяется к уже выбранным слабым внутренним линиям после прежнего сравнения соседей. Она не возвращает ранее отвергнутых соседей, не отменяет независимые основания, не меняет баллы и не содержит ручных цен/дат. Первое применение раньше сравнения соседей (`candidate/result`) было отклонено: оно вернуло 119 844,9 и потеряло 117 896,7.\n\n## Проверки и текущий результат",
+      "change": "Tightened time-window-only own-boundary exemption to require matching recorded side/visit, initially before neighbor competition.",
+      "rejected_result": "Restored119844.9 and lost117896.7; later monotonic application was accepted.",
+      "scope_difference": "Current proposal removes own-boundary protection entirely within otherwise already-weak/confined/single-episode branch and uses a later candidate with stronger PN/group guards. It is not the identical old experiment, but shares the early-stage replacement risk."
+    },
+    "required_controls": [
+      "Exact117896.7 accepted group and exclusion119844.9/120321, not nearest-price approximation.",
+      "Exact81787 group; prior early quality restrictions can cause replacement by82276.6.",
+      "Full current retained groups and prior rejection groups, plusJanuary88560 and affected neighbor chains.",
+      "Preserve independent own score and observations; do not substitute foreign-masked native channel score into global comparison."
+    ],
+    "limitation": "Primary/local-level semantics do not say every single-episode nested boundary is universally invalid. Both stronger enclosing boundaries and pre-existing exceptions must be genuinely established; current snapshot pass alone cannot prove historical availability."
+  }
+}

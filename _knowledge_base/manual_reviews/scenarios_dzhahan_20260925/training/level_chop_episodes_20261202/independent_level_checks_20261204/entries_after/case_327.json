@@ -1,0 +1,121 @@
+{
+  "job": {
+    "key": "case_327",
+    "market": "LITUSDT",
+    "level": 1.16362604285022,
+    "permission": 1779235200000,
+    "start": 1779253200000,
+    "end": 1779343200000,
+    "side": "long",
+    "daily": "training/bybit_history/bybit_linear_LITUSDT_1d_1704067200000_1790467200000.json",
+    "hourly": "training/bybit_history/bybit_linear_LITUSDT_1h_1775606400000_1781913600000.json",
+    "local": false,
+    "daily_digest": "e8c66b4afc262a0285c4240994e7747826ae51596f5e03b528e125999b7deaef",
+    "hourly_digest": "6cfe433630761cf08b97cefb4eb3c6979091008e19201195fb6c5ef687d56a70"
+  },
+  "sources": {
+    "minutes": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/level_chop_episodes_20261202/independent_level_checks_20261204/market/bybit_linear_LITUSDT_1m_1779253140000_1779343200000.json",
+      "sha256": "d8b088f0460d8df049af82a755c9dddb0e67309eb74d053a59d3fa5f669e9786"
+    },
+    "hourly": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_LITUSDT_1h_1775606400000_1781913600000.json",
+      "sha256": "6cfe433630761cf08b97cefb4eb3c6979091008e19201195fb6c5ef687d56a70"
+    },
+    "daily": {
+      "file": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_LITUSDT_1d_1704067200000_1790467200000.json",
+      "sha256": "e8c66b4afc262a0285c4240994e7747826ae51596f5e03b528e125999b7deaef"
+    }
+  },
+  "checked_minute_opens": 195,
+  "public_checks": 8,
+  "prerequisite_counts": {
+    "long": 2,
+    "short": 0
+  },
+  "original_cycle_deadline_utc": "2026-05-21T06:00:00+00:00",
+  "first_signal": {
+    "market": "LITUSDT",
+    "direction": "long",
+    "entry": 1.167,
+    "observed_at_ms": 1779264840000,
+    "utc": "2026-05-20T08:14:00+00:00",
+    "distance_pct": 0.2899520142670302,
+    "level": 1.16362604285022,
+    "permission_ms": 1779235200000,
+    "setup": "full_bar_confirmation",
+    "reason": "causal_full_bar_beyond_level",
+    "condition": {
+      "trigger_met": true,
+      "setup_confirmed": true,
+      "status": "observed_price_in_entry_zone",
+      "confirmation_known_at_ms": 1779253200000,
+      "observed_price": 1.167,
+      "observed_at_ms": 1779264840000,
+      "observation_source": "observed_price_event",
+      "entry_zone": {
+        "lower": 1.1659532949359206,
+        "upper": 1.1671169209787706,
+        "min_distance_fraction": 0.002,
+        "max_distance_fraction": 0.003
+      },
+      "policy": "wait_for_level_proximity",
+      "timeout_rule_specified": false,
+      "exact_fill_assumed": false,
+      "automatic_order_execution_allowed": false
+    }
+  },
+  "first_same_side": {
+    "market": "LITUSDT",
+    "direction": "long",
+    "entry": 1.167,
+    "observed_at_ms": 1779264840000,
+    "utc": "2026-05-20T08:14:00+00:00",
+    "distance_pct": 0.2899520142670302,
+    "level": 1.16362604285022,
+    "permission_ms": 1779235200000,
+    "setup": "full_bar_confirmation",
+    "reason": "causal_full_bar_beyond_level",
+    "condition": {
+      "trigger_met": true,
+      "setup_confirmed": true,
+      "status": "observed_price_in_entry_zone",
+      "confirmation_known_at_ms": 1779253200000,
+      "observed_price": 1.167,
+      "observed_at_ms": 1779264840000,
+      "observation_source": "observed_price_event",
+      "entry_zone": {
+        "lower": 1.1659532949359206,
+        "upper": 1.1671169209787706,
+        "min_distance_fraction": 0.002,
+        "max_distance_fraction": 0.003
+      },
+      "policy": "wait_for_level_proximity",
+      "timeout_rule_specified": false,
+      "exact_fill_assumed": false,
+      "automatic_order_execution_allowed": false
+    }
+  },
+  "first_observed_prices_in_cap": [
+    {
+      "utc": "2026-05-20T08:13:00+00:00",
+      "price": 1.1639,
+      "action": "wait",
+      "setup": "full_bar_confirmation",
+      "reason": "causal_full_bar_beyond_level"
+    },
+    {
+      "utc": "2026-05-20T08:14:00+00:00",
+      "price": 1.167,
+      "action": "long",
+      "setup": "full_bar_confirmation",
+      "reason": "causal_full_bar_beyond_level"
+    }
+  ],
+  "in_cap_prices_on_original_side": 2,
+  "wait_reasons": {
+    "breakout_entry_too_far_from_level": 60,
+    "causal_full_bar_beyond_level": 134
+  },
+  "stops": {}
+}

@@ -32,10 +32,12 @@ class StructuralEventTests(unittest.TestCase):
             self.assertFalse(any(e['role'].startswith('false_breakout') for e in events))
             self.assertTrue(any(r['indices'] == [0, 1] for r in chopping_runs(bars,100,p,[2,2])))
             single = level_events(bars[:1],100,p,[2])
-            self.assertTrue(any(e['role'] == 'false_breakout' for e in single))
-            pair = [b(0,98,104,97,103), b(1,103,105,97,98)]
-            events = level_events(pair,100,p,[2,2])
-            self.assertEqual([e['indices'] for e in events if e['role'] == 'false_breakout_two_bar'], [[0,1]])
+            self.assertFalse(any(e['role'] == 'false_breakout' for e in single))
+            clean_single=[b(0,98,99,97,98),b(1,98,103,97,99)]
+            self.assertTrue(any(e['role']=='false_breakout' for e in level_events(clean_single,100,p,[2,2])))
+            pair = [b(0,98,99,97,98), b(1,98,104,97,103), b(2,103,105,97,98)]
+            events = level_events(pair,100,p,[2,2,2])
+            self.assertEqual([e['indices'] for e in events if e['role'] == 'false_breakout_two_bar'], [[1,2]])
 
     def test_round_origin_needs_paranormal_and_ordered_reacting_confirmations(self):
         bars=[candle(i,opening=980,high=990,low=970,close=980) for i in range(30)]
@@ -84,23 +86,24 @@ class StructuralEventTests(unittest.TestCase):
         self.assertTrue(second['currently_chopped'])
 
     def test_user_two_bar_example_and_inverse_require_next_closed_return(self):
-        example=[Bar(0,1050,1060,940,950,1),Bar(86400000,950,1070,940,1060,1)]
+        example=[Bar(0,1050,1060,1040,1050,1),Bar(86400000,1050,1060,940,950,1),
+                 Bar(172800000,950,1070,940,1060,1)]
         inverse=[Bar(b.open_time,2000-b.open,2000-b.low,2000-b.high,2000-b.close,1) for b in example]
         for bars,kind,upper in [(example,'L',False),(inverse,'H',True)]:
             with self.subTest(kind=kind):
-                self.assertEqual(level_events(bars[:1],1000,atrs=[100.0]),[])
-                self.assertEqual(_two_bar_rejection(bars[:1],0,1000,upper,1),{})
-                events=level_events(bars,1000,atrs=[100.0,100.0])
+                self.assertEqual(level_events(bars[:2],1000,atrs=[100.0]*2),[])
+                self.assertEqual(_two_bar_rejection(bars[:2],1,1000,upper,2),{})
+                events=level_events(bars,1000,atrs=[100.0]*3)
                 self.assertEqual(len(events),1)
                 event=events[0]
                 self.assertEqual((event['role'],event['kind'],event['indices']),
-                                 ('false_breakout_two_bar',kind,[0,1]))
-                self.assertEqual(event['known_index'],1)
+                                 ('false_breakout_two_bar',kind,[1,2]))
+                self.assertEqual(event['known_index'],2)
                 self.assertTrue(event['entry_context_only'])
                 self.assertFalse(event['confirms_level'])
                 self.assertIsNone(event['reaction_confirmed_index'])
-                self.assertEqual(_two_bar_rejection(bars,0,1000,upper,2)['return_index'],1)
-                profile=level_profile(bars,1000,0,kind,atrs=[100.0,100.0])
+                self.assertEqual(_two_bar_rejection(bars,1,1000,upper,3)['return_index'],2)
+                profile=level_profile(bars,1000,1,kind,atrs=[100.0]*3)
                 self.assertEqual(profile['contact_count'],0)
                 self.assertEqual(profile['strong_reaction_count'],0)
                 self.assertFalse(profile['strong'])
@@ -119,8 +122,9 @@ class StructuralEventTests(unittest.TestCase):
     def test_small_wick_luft_and_close_beyond_level_have_different_roles(self):
         held=[Bar(0,1005,1006,999.5,1002,1)]
         self.assertEqual(level_events(held,1000,atrs=[100.0])[0]['role'],'touch')
-        broken=[replace(held[0],close=999.7),Bar(86400000,999.7,1006,999.5,1002,1)]
-        events=level_events(broken,1000,atrs=[100.0,100.0])
+        broken=[Bar(0,1005,1006,1001,1002,1),replace(held[0],open_time=86400000,close=999.7),
+                Bar(172800000,999.7,1006,999.5,1002,1)]
+        events=[e for e in level_events(broken,1000,atrs=[100.0]*3) if e['index']==1]
         self.assertEqual(events[0]['role'],'false_breakout_two_bar')
         self.assertFalse(events[0]['confirms_level'])
 
@@ -128,7 +132,9 @@ class StructuralEventTests(unittest.TestCase):
         support=Bar(0,1050,1060,950,1020,1)
         resistance=Bar(0,950,1050,940,980,1)
         for bar,kind in [(support,'L'),(resistance,'H')]:
-            events=level_events([bar],1000,atrs=[100.0])
+            preceding=(Bar(0,1050,1060,1040,1050,1) if kind=='L'
+                       else Bar(0,950,960,940,950,1))
+            events=level_events([preceding,replace(bar,open_time=86400000)],1000,atrs=[100.0]*2)
             self.assertEqual(len(events),1)
             self.assertEqual(events[0]['role'],'false_breakout')
             self.assertEqual(events[0]['kind'],kind)
@@ -410,17 +416,16 @@ class ReviewedEventTests(unittest.TestCase):
         data=json.loads((Path(__file__).parent/'fixtures'/'inflection_review_btc_1d.json').read_text(encoding='utf-8'))
         cls.bars=[Bar(*row) for row in data['bars']]
 
-    def test_l12_round_origin_qualifies_under_revised_1_6_body_threshold(self):
+    def test_l12_round_origin_qualifies_under_author_range_1_8_threshold(self):
         rows=json.loads((Path(__file__).resolve().parents[1]/'_knowledge_base/manual_reviews/strong_levels_review_20260923/candles.json').read_text(encoding='utf-8'))['bars'][:-1]
         bars=[Bar(r['open_time_ms'],*[r[k] for k in ('open','high','low','close','volume')]) for r in rows]
         from level_history import daily_level_history
         bars,_=daily_level_history(bars,interval='1d')
         index=next(i for i,b in enumerate(bars) if time_of(b).startswith('2025-04-22'))
         profile=level_profile(bars,94000,index,'H')
-        # Its real body is 1.813 prior ATR: the user's revised 1.6 threshold
-        # qualifies it by body size, without reverting to the old range rule.
-        body_atr=abs(bars[index].close-bars[index].open)/atr_series(bars,14)[index]
-        self.assertAlmostEqual(body_atr,1.8127668496076539)
+        from paranormal_scale import prior_author_atr_for_bar
+        full_range_atr=(bars[index].high-bars[index].low)/prior_author_atr_for_bar(bars,index)
+        self.assertGreaterEqual(full_range_atr,1.8)
         origin=profile['reinforced_round_origin']
         self.assertEqual([time_of(bars[i])[:10] for i in origin['indices']],
                          ['2025-04-22','2025-04-24','2025-05-01','2025-05-04'])

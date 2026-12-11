@@ -1,0 +1,48 @@
+{
+  "schema": "author_global_close_based_low_update_v1",
+  "source_kind": "two_direct_user_messages",
+  "recorded_utc": "2026-10-15T10:16:14.556244+00:00",
+  "clarification_quote": "по поводу вопроса насчёт 30 августа:обновить лои - это когда бар закрылся ниже предыдущего. В данном случае излом тренда произошел 29 августа, а бар 30 августа не смог обновить лои. В базе данных есть объяснение про \"излом тренда\".  29 авгусста - это уровень излоа тренда , мы же до этго уже разбирали уровни.\n\nНасчёт 1 сентября - это ложный пробой уровня",
+  "global_scope_quote": "не только в этом вопросе, а это железное правило \"обновить лои\" это закрытие бара ниже предыдущего. Зафиксируй это правило",
+  "status": "author_confirmed_required",
+  "scope": "Global: all instruments, timeframes, scenarios and future project work using the term обновить лои.",
+  "rule_id": "low_update_is_lower_close_than_previous_close",
+  "definition": "Close[current] < Close[previous]",
+  "comparison": "strict",
+  "equal_closes_update_lows": false,
+  "only_closed_bars": true,
+  "wick_low_is_not_the_criterion": true,
+  "current_implementation": "knowledge_bot/author_bar_progression.py::updates_lows",
+  "preserves": [
+    "Actual OHLC Low remains the wick low; level prices and ATR still use their own definitions.",
+    "Wick piercing and LP detection remain separate from this close-based update.",
+    "No new distance, ATR threshold or trend horizon follows from this definition."
+  ],
+  "case_resolution": {
+    "year": 2025,
+    "symbol": "BTCUSDT",
+    "August29": {
+      "price": 107432.6,
+      "author_level_type": "trend_inflection",
+      "author_confirmed": true
+    },
+    "August30": {
+      "previous_close": 108355.3,
+      "current_close": 108780.7,
+      "updates_lows": false
+    },
+    "September1": {
+      "price": 107432.6,
+      "author_pattern": "false_breakout",
+      "new_origin_from_LP_wick": false
+    }
+  },
+  "source_binding": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/close_based_inflection_20261015/author_rule.json",
+    "sha256": "1d3ad45b48592c09e4dcb9ad914d32995e189dc2c1b4d267eae716f9e1d1d778"
+  },
+  "implementation_sha256": "01ed8e861a3a06b15a91e22e027c4b5f03c6e5278cc323b763b9e66aec24e159",
+  "test_report": "close_based_inflection_20261015/rule_tests.json",
+  "closed_history_audit": "close_based_inflection_20261015/closed_history_semantics.json",
+  "automatic_inflection_integration_complete": false
+}

@@ -1,0 +1,282 @@
+{
+  "schema": "Jan14_availability_diagnosis_summary_v1",
+  "all_checks_passed": true,
+  "checks_passed": 16,
+  "checks_total": 16,
+  "conclusion": "Configured 18-calendar-month parent projection removes three still-retained foreign chop sources; native Jan14 witness is unchanged. Full-history PN preservation does not preserve out-of-window parents as local vetoes by design.",
+  "causality": "Jan19 native confirmation is witness time, not actual as-of candidate availability. No future OHLC was consumed by closed-prefix recomputations. Projected policy permits later retrospective admission; old native provenance must remain unchanged, and an observation must carry its actual prefix cutoff separately.",
+  "native_mirror_caveat": "The unmasked native mirror exception from June22 is computed before automatic context. At Jan20 and Jul14 that June22 ordinary contact is still masked. The July raw candidate therefore has inflection and limit tags, and remains rejected by same_area_qualified_origin in favor of Feb12 98089.1. September native mirror, ordinary profile mirror and working selection are separate observed facts.",
+  "observations": [
+    {
+      "label": "prefix_mirror_foundation",
+      "as_of_UTC": "2026-01-20T00:00:00+00:00",
+      "full_closed_count": 455,
+      "window_start_index": 0,
+      "window_cutoff_date": "2024-07-20",
+      "native_witness_close": "2026-01-20T00:00:00+00:00",
+      "masked": true,
+      "foreign_parent_prices": [
+        96113.4,
+        95954.8,
+        95640.5
+      ],
+      "candidate_present": false,
+      "candidate_basis_tags": [],
+      "selection": []
+    },
+    {
+      "label": "prefix_before",
+      "as_of_UTC": "2026-06-24T00:00:00+00:00",
+      "full_closed_count": 610,
+      "window_start_index": 63,
+      "window_cutoff_date": "2024-12-24",
+      "native_witness_close": "2026-01-20T00:00:00+00:00",
+      "masked": true,
+      "foreign_parent_prices": [
+        96113.4,
+        95954.8
+      ],
+      "candidate_present": false,
+      "candidate_basis_tags": [],
+      "selection": []
+    },
+    {
+      "label": "prefix_after",
+      "as_of_UTC": "2026-06-25T00:00:00+00:00",
+      "full_closed_count": 611,
+      "window_start_index": 64,
+      "window_cutoff_date": "2024-12-25",
+      "native_witness_close": "2026-01-20T00:00:00+00:00",
+      "masked": true,
+      "foreign_parent_prices": [
+        96113.4,
+        95954.8
+      ],
+      "candidate_present": false,
+      "candidate_basis_tags": [],
+      "selection": []
+    },
+    {
+      "label": "result",
+      "as_of_UTC": "2026-09-23T06:00:00+00:00",
+      "full_closed_count": 701,
+      "window_start_index": 152,
+      "window_cutoff_date": "2025-03-23",
+      "native_witness_close": "2026-01-20T00:00:00+00:00",
+      "masked": false,
+      "foreign_parent_prices": [],
+      "candidate_present": true,
+      "candidate_basis_tags": [
+        "inflection",
+        "mirror_level",
+        "paranormal_bar"
+      ],
+      "selection": [
+        {
+          "decision": "kept",
+          "reasons": [],
+          "representative_price": null,
+          "representative_bsu_time": null
+        }
+      ]
+    },
+    {
+      "label": "prefix_before_window",
+      "as_of_UTC": "2026-07-13T00:00:00+00:00",
+      "full_closed_count": 629,
+      "window_start_index": 83,
+      "window_cutoff_date": "2025-01-13",
+      "native_witness_close": "2026-01-20T00:00:00+00:00",
+      "masked": true,
+      "foreign_parent_prices": [
+        95954.8
+      ],
+      "candidate_present": false,
+      "candidate_basis_tags": [],
+      "selection": []
+    },
+    {
+      "label": "prefix_after_window",
+      "as_of_UTC": "2026-07-14T00:00:00+00:00",
+      "full_closed_count": 630,
+      "window_start_index": 84,
+      "window_cutoff_date": "2025-01-14",
+      "native_witness_close": "2026-01-20T00:00:00+00:00",
+      "masked": false,
+      "foreign_parent_prices": [],
+      "candidate_present": true,
+      "candidate_basis_tags": [
+        "inflection",
+        "limit_level",
+        "paranormal_bar"
+      ],
+      "selection": [
+        {
+          "decision": "rejected",
+          "reasons": [
+            "same_area_qualified_origin"
+          ],
+          "representative_price": 98089.1,
+          "representative_bsu_time": "2025-02-12T00:00:00+00:00"
+        }
+      ]
+    }
+  ],
+  "adjacent_boundary": {
+    "before_asof": "2026-07-13T00:00:00+00:00",
+    "after_asof": "2026-07-14T00:00:00+00:00",
+    "before_last_close": "2026-07-12",
+    "after_last_close": "2026-07-13",
+    "first_in_tested_adjacent_pair_only": true,
+    "earliest_ever_established": false,
+    "daily_complete_availability_scan_performed": false,
+    "monotonic_availability_assumed": false,
+    "candidate_counts": [
+      581,
+      599
+    ],
+    "selected_counts": [
+      22,
+      23
+    ],
+    "raw_added_prices": [
+      78049.0,
+      88800.0,
+      89373.0,
+      91128.9,
+      91258.7,
+      95008.6,
+      95071.8,
+      95724.2,
+      95814.8,
+      96046.2,
+      96100.1,
+      96200.0,
+      96594.9,
+      96730.9,
+      96777.0,
+      96865.0,
+      96880.6,
+      96897.1,
+      97963.2
+    ],
+    "raw_removed_prices": [
+      101205.1
+    ],
+    "selected_added_prices": [
+      90068.0,
+      95700.1,
+      98089.1
+    ],
+    "selected_removed_prices": [
+      90589.8,
+      97175.8
+    ],
+    "controls": [
+      {
+        "price": 107432.6,
+        "before": {
+          "decision": "kept",
+          "bsu_time": "2025-08-29T00:00:00+00:00"
+        },
+        "after": {
+          "decision": "kept",
+          "bsu_time": "2025-08-29T00:00:00+00:00"
+        }
+      },
+      {
+        "price": 123742.2,
+        "before": {
+          "decision": "kept",
+          "bsu_time": "2025-08-13T00:00:00+00:00"
+        },
+        "after": {
+          "decision": "kept",
+          "bsu_time": "2025-08-13T00:00:00+00:00"
+        }
+      },
+      {
+        "price": 125849.7,
+        "before": {
+          "decision": "kept",
+          "bsu_time": "2025-10-05T00:00:00+00:00"
+        },
+        "after": {
+          "decision": "kept",
+          "bsu_time": "2025-10-05T00:00:00+00:00"
+        }
+      },
+      {
+        "price": 94000.0,
+        "before": {
+          "decision": "kept",
+          "bsu_time": "2025-04-22T00:00:00+00:00"
+        },
+        "after": {
+          "decision": "kept",
+          "bsu_time": "2025-04-22T00:00:00+00:00"
+        }
+      },
+      {
+        "price": 81787.0,
+        "before": {
+          "decision": "kept",
+          "bsu_time": "2026-05-05T00:00:00+00:00"
+        },
+        "after": {
+          "decision": "kept",
+          "bsu_time": "2026-05-05T00:00:00+00:00"
+        }
+      },
+      {
+        "price": 117896.7,
+        "before": {
+          "decision": "kept",
+          "bsu_time": "2025-07-10T00:00:00+00:00"
+        },
+        "after": {
+          "decision": "kept",
+          "bsu_time": "2025-07-10T00:00:00+00:00"
+        }
+      },
+      {
+        "price": 58042.6,
+        "before": {
+          "decision": "kept",
+          "bsu_time": "2026-06-25T00:00:00+00:00"
+        },
+        "after": {
+          "decision": "kept",
+          "bsu_time": "2026-06-25T00:00:00+00:00"
+        }
+      },
+      {
+        "price": 74900.0,
+        "before": {
+          "decision": "kept",
+          "bsu_time": "2026-03-16T00:00:00+00:00"
+        },
+        "after": {
+          "decision": "kept",
+          "bsu_time": "2026-03-16T00:00:00+00:00"
+        }
+      },
+      {
+        "price": 59081.4,
+        "before": {
+          "decision": "rejected",
+          "bsu_time": "2026-06-05T00:00:00+00:00"
+        },
+        "after": {
+          "decision": "rejected",
+          "bsu_time": "2026-06-05T00:00:00+00:00"
+        }
+      }
+    ],
+    "comparison_scope": "Different closed cutoffs under the same baseline code; not a candidate mutation comparison. Other changes are retained and reported, not claimed absent."
+  },
+  "report_binding": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/mirror_availability_20261016/availability/availability_trace.json",
+    "sha256": "79cf34e5d16b2b27d68d62b3df971bc28128d0f0de0b2c951dae1547bb45e3d4"
+  }
+}

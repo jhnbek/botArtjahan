@@ -1,0 +1,161 @@
+{
+  "schema": "conditional_local_reader_validation_v1",
+  "checks": {
+    "current_two_exact_local_origins": true,
+    "current_native_working_unmodified": true,
+    "current_both_discovered_qualified": true,
+    "current_no_automatic_entry_or_forced_major": true,
+    "current_existing_native_rejection_visible": true,
+    "2025-12-17_two_exact_local_origins": true,
+    "2025-12-17_native_working_unmodified": true,
+    "2025-12-17_both_discovered_qualified": true,
+    "2025-12-17_no_automatic_entry_or_forced_major": true,
+    "2025-12-17_existing_native_rejection_visible": true,
+    "2025-12-25_two_exact_local_origins": true,
+    "2025-12-25_native_working_unmodified": true,
+    "2025-12-25_both_discovered_qualified": true,
+    "2025-12-25_no_automatic_entry_or_forced_major": true,
+    "2025-12-25_existing_native_rejection_visible": true,
+    "still_open_origin_unavailable": true,
+    "closed_but_not_discovered_not_injected": true,
+    "neighbor_cannot_replace_missing_exact_origin": true,
+    "author_own_reaction_to_Nov4_preserved": true
+  },
+  "negative_controls": [
+    {
+      "id": "changed_origin_date",
+      "passed": true,
+      "observed": "origin_time_mismatch",
+      "expected_error": "origin_time_mismatch"
+    },
+    {
+      "id": "changed_wick",
+      "passed": true,
+      "observed": "origin_wick_price_mismatch",
+      "expected_error": "origin_wick_price_mismatch"
+    },
+    {
+      "id": "review_wrong_symbol",
+      "passed": true,
+      "observed": "review_market_mismatch",
+      "expected_error": "review_market_mismatch"
+    },
+    {
+      "id": "input_wrong_symbol",
+      "passed": true,
+      "observed": "market_identity_mismatch",
+      "expected_error": "market_identity_mismatch"
+    },
+    {
+      "id": "foreign_market_identity",
+      "passed": true,
+      "observed": "market_identity_mismatch",
+      "expected_error": "market_identity_mismatch"
+    },
+    {
+      "id": "false_actual_close",
+      "passed": true,
+      "observed": "origin_close_time_mismatch",
+      "expected_error": "origin_close_time_mismatch"
+    },
+    {
+      "id": "wrong_OHLC",
+      "passed": true,
+      "observed": "origin_OHLC_mismatch",
+      "expected_error": "origin_OHLC_mismatch"
+    },
+    {
+      "id": "neighbor_substitution",
+      "passed": true,
+      "observed": "origin_wick_price_mismatch",
+      "expected_error": "origin_wick_price_mismatch"
+    },
+    {
+      "id": "automatic_entry_enabled",
+      "passed": true,
+      "observed": "automatic_entry_not_permitted",
+      "expected_error": "automatic_entry_not_permitted"
+    },
+    {
+      "id": "invented_entry_rule",
+      "passed": true,
+      "observed": "undefined_entry_quality_rule_replaced",
+      "expected_error": "undefined_entry_quality_rule_replaced"
+    },
+    {
+      "id": "forced_major_role",
+      "passed": true,
+      "observed": "conditional_local_promoted_to_major",
+      "expected_error": "conditional_local_promoted_to_major"
+    },
+    {
+      "id": "changed_author_quote",
+      "passed": true,
+      "observed": "author_quote_mismatch",
+      "expected_error": "author_quote_mismatch"
+    },
+    {
+      "id": "changed_author_hash",
+      "passed": true,
+      "observed": "source_hash_mismatch:_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_oct26_reaction_20261123/author_local_usage.json",
+      "expected_error": "source_hash_mismatch"
+    },
+    {
+      "id": "changed_market_hash",
+      "passed": true,
+      "observed": "source_hash_mismatch:_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+      "expected_error": "source_hash_mismatch"
+    },
+    {
+      "id": "duplicate_author_origin",
+      "passed": true,
+      "observed": "duplicate_author_origin",
+      "expected_error": "duplicate_author_origin"
+    },
+    {
+      "id": "future_qualification",
+      "passed": true,
+      "observed": "future_or_invalid_qualification",
+      "expected_error": "future_or_invalid_qualification"
+    },
+    {
+      "id": "changed_raw_frame",
+      "passed": true,
+      "observed": "raw_audit_origin_frame_mismatch",
+      "expected_error": "raw_audit_origin_frame_mismatch"
+    },
+    {
+      "id": "changed_working_asof",
+      "passed": true,
+      "observed": "working_asof_mismatch",
+      "expected_error": "working_asof_mismatch"
+    }
+  ],
+  "all_checks_passed": true,
+  "positive_checks": 19,
+  "negative_controls_executed": 18,
+  "contexts": {
+    "current": {
+      "native_count": 18,
+      "conditional_count": 2
+    },
+    "2025-12-17": {
+      "native_count": 8,
+      "conditional_count": 2
+    },
+    "2025-12-25": {
+      "native_count": 8,
+      "conditional_count": 2
+    }
+  },
+  "scope": "Author review projection only. No model score, discovery, selector, entry or historical J0242 fix.",
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_oct26_reaction_20261123/source_preferences_v45.json": "76178e9d607c25fb5fa60336a6fcdce66feb6c91c852cfa69f945551e8edd414",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/conditional_local_coverage_20261123/conditional_review/check.py": "3c2e9ab4e2cdbd7d841ee617f384505f41b6f54fc7ef35849eb7e99ffd340fbf",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/conditional_local_coverage_20261123/conditional_review/evaluate.py": "3d503d224402e9b241d359351f2d2cf9cdc381e1185de0b5c3f64f14d6969659",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/conditional_local_coverage_20261123/conditional_review/current.json": "c7a21579ac09b33b9585021c3e3018126fa910a4fa1fe9b6f6c4a2b67aa9d01e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/conditional_local_coverage_20261123/conditional_review/2025-12-17.json": "722a04e54fbf6960fc151e0a6f6ddad82fea90df6bc7383f0620d8de0071cb40",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/conditional_local_coverage_20261123/conditional_review/2025-12-25.json": "51d4bc92a1df694e935332028e76f964be0317b602142b15e9cb568749b4237f"
+  }
+}

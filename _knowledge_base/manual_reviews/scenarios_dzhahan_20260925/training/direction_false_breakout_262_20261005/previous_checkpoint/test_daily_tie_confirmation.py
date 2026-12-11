@@ -1,0 +1,195 @@
+from copy import deepcopy
+import json
+import unittest
+
+from knowledge_bot.align_scenario_market import COLLECTION
+from knowledge_bot.prepare_market_training import DAY, HOUR
+from knowledge_bot.scenario_daily_prerequisite_ledger import build_daily_prerequisite_ledger
+from knowledge_bot.scenario_daily_tie_confirmation import apply_daily_tie_confirmation
+from knowledge_bot.scenario_prerequisite_majority import count_prerequisites
+
+
+class DailyTieConfirmationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from knowledge_bot.train_market_scenario_models import load_prepared_cases
+        from knowledge_bot.evaluate_market_scenario_pipeline import load_case_history
+        from knowledge_bot.train_corrected_action_candidate import execute
+        from knowledge_bot.scenario_pre_daily_reclaim import apply_pre_daily_reclaim
+        training = COLLECTION / 'training'
+        cases, _, _ = load_prepared_cases(COLLECTION)
+        model = json.loads((training / 'unified_setup_candidate/model.json').read_text(encoding='utf-8'))
+        states = [json.loads(line) for line in
+            (training / 'confirmation_distance_20261002/training_states.jsonl').read_text(
+                encoding='utf-8').splitlines()]
+        cls.examples = {}
+        for sid in (146, 272):
+            case = next(c for c in cases if c['scenario_id'] == sid)
+            histories = {tf: load_case_history(COLLECTION, case, tf) for tf in ('daily', 'hourly')}
+            opening = case['signal_d1_open_time_ms']
+            known = opening + DAY
+            ledger = build_daily_prerequisite_ledger(histories['daily'], case['level'], known, opening)
+            assessment = count_prerequisites(ledger['facts'], known)
+            bases, bounds = {}, {}
+            for at in (known, known+HOUR):
+                state = next(s for s in states if s['scenario_id'] == sid and s['cutoff_ms'] == at)
+                bounds[at] = state['snapshot']['sides']['long']['confirmation']['level_bounds']
+                base = execute(case, histories, state, model, 'at_confirmation')
+                bases[at] = apply_pre_daily_reclaim(base, histories['hourly'], case['level'], at,
+                    opening, level_bounds=bounds[at],
+                    price_event=dict(price=state['snapshot']['last_closed_price'], observed_at_ms=at))
+            cls.examples[sid] = dict(case=case, histories=histories, ledger=ledger,
+                assessment=assessment, opening=opening, known=known, bases=bases, bounds=bounds)
+        case = next(c for c in cases if c['scenario_id'] == 264)
+        histories = {tf: load_case_history(COLLECTION, case, tf) for tf in ('daily', 'hourly')}
+        opening = case['signal_d1_open_time_ms']
+        known, at = opening+DAY, opening+DAY+2*HOUR
+        state = next(s for s in states if s['scenario_id'] == 264 and s['cutoff_ms'] == at)
+        bounds = state['snapshot']['sides']['long']['confirmation']['level_bounds']
+        ledger = build_daily_prerequisite_ledger(histories['daily'], case['level'], known, opening)
+        base = execute(case, histories, state, model, 'at_confirmation')
+        base = apply_pre_daily_reclaim(base, histories['hourly'], case['level'], at, opening,
+            level_bounds=bounds, price_event=dict(price=state['snapshot']['last_closed_price'], observed_at_ms=at))
+        cls.regression_264 = dict(case=case, histories=histories, opening=opening,
+            known=known, at=at, bounds=bounds, ledger=ledger, base=base,
+            assessment=count_prerequisites(ledger['facts'], known), label=state['label'])
+
+    def apply(self, sid, *, at=None, base=None, assessment=None, hourly=None):
+        x = self.examples[sid]
+        at = x['known']+HOUR if at is None else at
+        return apply_daily_tie_confirmation(
+            x['bases'][x['known']+HOUR] if base is None else base,
+            x['ledger'], x['assessment'] if assessment is None else assessment,
+            x['histories']['hourly'] if hourly is None else hourly,
+            x['case']['level'], at, x['opening'], level_bounds=x['bounds'][x['known']+HOUR])
+
+    def test_real_146_and_272_positive_ties_resolve_at_first_H1_close(self):
+        for sid, kind in ((146, 'closed_full_H1_beyond_level'), (272, 'closed_H1_false_breakout')):
+            with self.subTest(sid=sid):
+                x = self.examples[sid]
+                original = x['bases'][x['known']+HOUR]
+                self.assertEqual(original['action'], 'long')
+                self.assertEqual(x['assessment']['counts'], {'long': 1, 'short': 1})
+                result = self.apply(sid)
+                self.assertEqual(result['action'], 'long')
+                self.assertEqual(result['chosen_direction'], 'long')
+                evidence = result['daily_tie_H1_confirmation']
+                self.assertTrue(evidence['applied'])
+                self.assertEqual(evidence['kind'], kind)
+                self.assertEqual(evidence['known_at_ms'], x['known']+HOUR)
+                self.assertFalse(evidence['explicit_author_supervision'])
+                self.assertFalse(evidence['entry_created_from_WAIT'])
+                self.assertEqual(result['prerequisite_majority']['counts'], {'long': 1, 'short': 1})
+                for field in ('setup_cycle', 'setup_expiry', 'execution_condition'):
+                    self.assertEqual(result[field], original[field])
+
+    def test_daily_midnight_waits_and_cannot_use_a_future_H1_confirmation(self):
+        for sid, x in self.examples.items():
+            with self.subTest(sid=sid):
+                result = self.apply(sid, at=x['known'], base=x['bases'][x['known']])
+                self.assertEqual(result['action'], 'wait')
+                # Even an erroneous premature baseline emission cannot borrow
+                # the following, not-yet-closed H1 evidence.
+                premature = deepcopy(x['bases'][x['known']+HOUR])
+                premature.update(observed_at_ms=x['known'], decision_time_ms=x['known'])
+                result = self.apply(sid, at=x['known'], base=premature)
+                self.assertEqual(result['action'], 'wait')
+                self.assertNotIn('daily_tie_H1_confirmation', result)
+
+    def test_no_evidence_or_strict_opposing_majority_cannot_use_H1_override(self):
+        for sid, x in self.examples.items():
+            zero = count_prerequisites([], x['known'])
+            opposing = count_prerequisites(x['ledger']['facts'] + [dict(
+                prerequisite_id='additional_independent_short', direction='short',
+                confirmed=True, known_at_ms=x['known'])], x['known'])
+            for assessment in (zero, opposing):
+                with self.subTest(sid=sid, counts=assessment['counts']):
+                    result = self.apply(sid, assessment=assessment)
+                    self.assertEqual(result['action'], 'wait')
+                    self.assertNotIn('daily_tie_H1_confirmation', result)
+
+    def test_expiry_WAIT_and_other_existing_WAIT_gates_are_preserved(self):
+        for sid, x in self.examples.items():
+            for reason, elapsed in (('scenario_expired', 30*HOUR), ('outside_entry_zone', HOUR)):
+                with self.subTest(sid=sid, reason=reason):
+                    at = x['known'] + elapsed
+                    base = deepcopy(x['bases'][x['known']+HOUR])
+                    base.update(action='wait', execution_signal=False, predicts_entry=False,
+                        reason=reason, observed_at_ms=at, decision_time_ms=at)
+                    base['execution_condition'] = dict(execution_signal=False, trigger=None)
+                    base['setup_expiry'] = dict(expired=reason=='scenario_expired',
+                        deadline_ms=x['known']+30*HOUR)
+                    result = self.apply(sid, base=base, hourly=[], at=at)
+                    self.assertEqual(result['action'], 'wait')
+                    self.assertEqual(result['reason'], reason)
+                    self.assertEqual(result['setup_expiry'], base['setup_expiry'])
+                    self.assertNotIn('daily_tie_H1_confirmation', result)
+
+    def test_future_invalid_H1_prices_cannot_change_either_confirmation(self):
+        for sid, x in self.examples.items():
+            with self.subTest(sid=sid):
+                history = deepcopy(x['histories']['hourly'])
+                for bar in history:
+                    if bar['close_time_ms'] > x['known']+HOUR:
+                        bar.update(open=float('nan'), high=-1., low=100., close=float('nan'))
+                self.assertEqual(self.apply(sid), self.apply(sid, hourly=history))
+
+    def test_full_bar_without_selected_fresh_fixation_cannot_resolve_tie(self):
+        x = self.examples[146]
+        at = x['known']+HOUR
+        self.assertEqual(self.apply(146)['action'], 'long')
+        for condition in (
+                dict(trigger='observed_quote_near_level', full_H1_known_at_ms=at),
+                dict(trigger='full_closed_H1', full_H1_known_at_ms=at-HOUR),
+                dict(trigger='closed_h1_confirmation', confirmation_known_at_ms=at-HOUR),
+                dict(trigger='full_closed_H1')):
+            with self.subTest(condition=condition):
+                base = deepcopy(x['bases'][at])
+                base['execution_condition'] = {**condition, 'execution_signal': True}
+                result = self.apply(146, base=base)
+                self.assertEqual(result['action'], 'wait')
+                self.assertNotIn('daily_tie_H1_confirmation', result)
+
+    def test_real_264_proximity_SHORT_remains_blocked_despite_full_bar_below(self):
+        x = self.regression_264
+        self.assertEqual(x['label'], 'long')
+        self.assertEqual(x['base']['action'], 'short')
+        self.assertEqual(x['assessment']['counts'], {'long': 1, 'short': 1})
+        last = next(b for b in x['histories']['hourly'] if b['close_time_ms'] == x['at'])
+        self.assertLess(last['high'], x['bounds'][0])
+        self.assertNotIn(x['base']['execution_condition']['trigger'],
+                         ('full_closed_H1', 'closed_h1_confirmation'))
+        result = apply_daily_tie_confirmation(x['base'], x['ledger'], x['assessment'],
+            x['histories']['hourly'], x['case']['level'], x['at'], x['opening'], level_bounds=x['bounds'])
+        self.assertEqual(result['action'], 'wait')
+        self.assertFalse(result['execution_signal'])
+        self.assertNotIn('daily_tie_H1_confirmation', result)
+        self.assertEqual(result['setup_cycle'], x['base']['setup_cycle'])
+        self.assertEqual(result['setup_expiry'], x['base']['setup_expiry'])
+
+    def test_short_mirror_of_full_H1_and_LP_confirmation(self):
+        for sid, x in self.examples.items():
+            with self.subTest(sid=sid):
+                hourly = [b for b in x['histories']['hourly']
+                          if b['close_time_ms'] <= x['known']+HOUR][-80:]
+                centre = max(b['high'] for b in hourly)+100.
+                mirrored = [{**b, 'open': centre-b['open'], 'high': centre-b['low'],
+                             'low': centre-b['high'], 'close': centre-b['close']} for b in hourly]
+                facts = [{**f, 'direction': 'short' if f['direction']=='long' else 'long'}
+                         for f in x['ledger']['facts']]
+                assessment = count_prerequisites(facts, x['known'])
+                base = deepcopy(x['bases'][x['known']+HOUR])
+                base.update(action='short', predicted_direction='short')
+                low, high = x['bounds'][x['known']+HOUR]
+                result = apply_daily_tie_confirmation(base, x['ledger'], assessment, mirrored,
+                    centre-x['case']['level'], x['known']+HOUR, x['opening'],
+                    level_bounds=(centre-high, centre-low))
+                self.assertEqual(result['action'], 'short')
+                self.assertEqual(result['chosen_direction'], 'short')
+                self.assertEqual(result['daily_tie_H1_confirmation']['direction'], 'short')
+                self.assertEqual(result['daily_tie_H1_confirmation']['kind'],
+                                 self.apply(sid)['daily_tie_H1_confirmation']['kind'])
+
+
+if __name__ == '__main__':
+    unittest.main()

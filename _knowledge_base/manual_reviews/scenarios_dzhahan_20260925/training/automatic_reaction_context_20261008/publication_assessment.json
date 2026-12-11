@@ -1,0 +1,122 @@
+{
+  "all_checks_passed": true,
+  "all_checks_mean_structural_source_and_replay_validation_not_zero_label_conflicts": true,
+  "historical_label_disagreements_acknowledged": true,
+  "expected_new_scope_needs_further_minute_audit": true,
+  "replay_summary": {
+    "states": 2433,
+    "diagnostic_cases": 404,
+    "supervised_cases": 403,
+    "continuous_H1_observations": 1426,
+    "continuous_H1_cases": 46,
+    "minute_observations": 1560,
+    "active_public_calls": 5453,
+    "additional_frozen_H1_baseline_calls": 186,
+    "boundary_changed_ids": [
+      37,
+      38
+    ],
+    "boundary_action_or_emission_changes": 6,
+    "boundary_diagnostic_only_changes": 11,
+    "continuous_changed_signal_ids": [
+      37,
+      38,
+      250,
+      260,
+      376,
+      387,
+      201
+    ],
+    "minute_changed_signal_ids": [],
+    "scores_before": {
+      "correct": 33,
+      "opposite": 0,
+      "signals_on_wait": 0,
+      "positive_states": 393,
+      "wait_targets": 120
+    },
+    "scores_after": {
+      "correct": 33,
+      "opposite": 0,
+      "signals_on_wait": 2,
+      "positive_states": 393,
+      "wait_targets": 120
+    },
+    "historical_WAIT_disagreement_ids": [
+      38
+    ],
+    "disagreement_report": "automatic_reaction_context_20261008/boundary38_source_review.json",
+    "disagreement_is_not_proof_of_improved_or_worse_profitability": true,
+    "labels_unchanged": true,
+    "quality_improvement_established": false,
+    "earlier_H1_sample_not_claimed_first_intrabar_entry": true
+  },
+  "retry_research": {
+    "report": "automatic_reaction_context_20261008/retry_summary.json",
+    "table": "automatic_reaction_context_20261008/retry_comparison.csv",
+    "verification": "automatic_reaction_context_20261008/retry_study_verification.json",
+    "independent_review": "automatic_reaction_context_20261008/independent_attempt_review.json",
+    "episodes": 13,
+    "scenarios": [
+      37,
+      38,
+      185,
+      190,
+      201,
+      202,
+      219,
+      239,
+      307,
+      311,
+      329,
+      376,
+      387
+    ],
+    "selected_LP_subset_not_full_general_rule": true,
+    "paired_configurations": 40,
+    "episode_variant_records": 520,
+    "minute_bars": 60840,
+    "fixed_price_risk_per_trade_usd": 100,
+    "independent_episode_equity_usd": 10000,
+    "gross_leverage_cap": 3,
+    "targets_R": [
+      2,
+      3
+    ],
+    "stop_variants": [
+      "last_level_interaction",
+      "confirmation_or_last_H1"
+    ],
+    "new_entry_lifetime_hours": 30,
+    "outcome_horizon_hours": 78,
+    "outcome_window_is_not_forced_exit": true,
+    "findings": [
+      "Устойчивого улучшения от обязательного пропуска первой или первых двух попыток на этих13примерах нет.",
+      "Мягкое перевзведение: вторая/третья волна снижает охват с13 до9/8эпизодов. Сумма результатов ниже первой волны во всех четырёх сочетаниях стопа и цели.",
+      "Строгая вторая волна: только5эпизодов из13. На2R закрылись5прибыльных без стопа; на3R4прибыльных и1стоп. В8эпизодах второй волны не было. Это условная выборка5сделок, а не доказанная100%вероятность успеха.",
+      "Строгая третья волна появилась только в1эпизоде и закончилась стопом;12эпизодов остались без входа.",
+      "Перезаход после стопа — отдельный эксперимент с дополнительным риском100долларов на каждый реальный вход. Здесь максимум2 и3дали одинаковые результаты: третьего допустимого входа после стопа не добавилось.",
+      "Перезаходы улучшили сумму результата в этой выборке, но не снизили число стопов: на2R оно осталось4, на3R выросло с5до6. Гипотеза сохранения структуры после стопа отдельно не подтверждена.",
+      "Никакой вариант повторных попыток автоматически не включён; требуется больше независимых контекстов и проверка, когда структурный стоп завершает старую ситуацию."
+    ],
+    "profit_is_sum_independent_episodes_not_shared_account": true,
+    "repeat_entry_policy_activated": false,
+    "first_entry_policy_retained": true,
+    "requested_research_completed": true,
+    "blind_validation_still_required": true
+  },
+  "next_focus": "Проверить новые общие ATR-входы на минутной истории и согласовать покрытие разметкой альтернативного ATR-входа в №38: исходная подпись описывает full-H1, новое общее правило разрешает более ранний ATR. Исторические метки не исправлять по предсказанию. Расширить исследование второй попытки на независимые эпизоды и причинно определить сохранение структуры после стопа; затем продолжить автономные уровни. №260 и прилипание не возобновлять; общее правило распил+1ATR уже подтверждено.",
+  "handoff_intro": "# Точка продолжения: общее правило распила подключено, попытки сравнены\n\nПри положительном равенстве предпосылок D1 направление выбирает наблюдаемая цена:\nпосле распила H1 фактическое прохождение 1 H1 ATR разрешает вход. Наличие D1 ЛП\nи отдельное подтверждение отсутствия реакции/ближнего ретеста не обязательны.\nПравило №195, выбранное направление D1, зона/ретест и исходные 30 ч сохраняются.\nАктивная модель с ATR автора прежняя; веса и метки в этом этапе не менялись.\nДля этого пути больше не нужны ручные family reviews185/307; текущий\n`reverse_lp_atr_review` — `automatic_reaction_context_20261008/review_inputs.json` (пустой словарь).\nОтдельный дневной LONG 307 остаётся в `daily_direction_review`.\n\nПрошли 491 тест и полный прогон 404 сценариев/2433 состояний,\n1426H1 и 1560M1 наблюдений. Старые минутные входы 185/215/264/307 сохранены.\nНашлись 2 расхождения с историческими WAIT-метками №38; они явно сохранены,\nразметка не переписана для улучшения метрик. Улучшение качества пока не доказано.\n\nПроверены первая/вторая/третья попытки на 13 эпизодах, 520 сочетаний.\nПосле возврата за уровень вторая попытка появилась в 5 из 13:2R—5 прибыльных,\n3R—4 прибыльных/1 стоп; третья —1 сделка, стоп. Мягкое повторное пересечение\nATR дало худший суммарный результат при пропуске ранних входов.\nПерезаход после стопа повысил результат выборки, но количество стопов не уменьшил.\nПравило обязательного пропуска первых попыток и повторные входы не включены.\nРезультат 13 независимыхэпизодов не равен доходности одного счёта или результату за сентябрь.\n\nОтчёт: `_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/README.md`.\nВопрос об общем правиле закрыт. Общая задача остаётся незавершённой.\nСледующее: Проверить новые общие ATR-входы на минутной истории и согласовать покрытие разметкой альтернативного ATR-входа в №38: исходная подпись описывает full-H1, новое общее правило разрешает более ранний ATR. Исторические метки не исправлять по предсказанию. Расширить исследование второй попытки на независимые эпизоды и причинно определить сохранение структуры после стопа; затем продолжить автономные уровни. №260 и прилипание не возобновлять; общее правило распил+1ATR уже подтверждено.\n",
+  "source_sha256": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/integration_tests_verification.json": "f3cbe29f72d9a699fdd87e1f294b89a1628302cf37b0453f0e5e80183d6c5d4e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/automatic_chop_verification.json": "32a48f00f63e771bc44e38ff34684f99dfb158420a4087d775f4b56445ad0d60",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/automatic_chop_boundary_report.json": "7bb335e512abd26d7260ce3c07c212f3854f55a286964f9fb9ad6364820a5743",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/retry_summary.json": "2d6272522dd85437b232007859d098cc6bdb198b9d3c989590002ecc8a6618f8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/retry_comparison.csv": "d2a8adcb2b55dfd1a01e5304fcd5b6649828ad42fdfb6d4211877f4d1050215f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/retry_study_verification.json": "b4cd63d13638161508413a37213c1bc1cf1eca31102afa8322b6fac85a9ab089",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/independent_attempt_review.json": "c4c774ae18d4121038ccd6ddc933105322bbee6f2cb1da4fc2bcb2b7dec23401",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/boundary38_source_review.json": "c9546fc49078cbeea322c02402ad5d55236f2513d06651fda04c2320f8b963bc",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/general_scope_application.json": "7e795cecffc8c9b6eaae389597756ba0337212ffd34829f372cb02bb125d81ad",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/automatic_reaction_context_20261008/README.md": "df5b9a526ad9dea1b2f04cfced262f5ab857f88d63d4d4e28ca8b543f226db68"
+  }
+}

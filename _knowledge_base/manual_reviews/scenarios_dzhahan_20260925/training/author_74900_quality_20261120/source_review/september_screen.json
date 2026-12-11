@@ -1,0 +1,876 @@
+{
+  "schema": "74900_September_own_geometry_screen_v1",
+  "all_checks_passed": true,
+  "checks": {
+    "exactly_four_screens_on_two_closed_prefixes_and_two_historical_seeds": true,
+    "clocks_close_Sep15_and_Sep16_only": true,
+    "seed_prices_come_from_OHLC_and_related_quote_is_not_relabelled_74900": true,
+    "all_group_clocks_within_closed_prefix": true,
+    "all_basis_clocks_within_closed_prefix": true,
+    "no_PN_replay_or_certificate_or_saved_profile_mutation": true,
+    "own_74900_Sep15_and_Sep16_are_ordinary_without_foreign_mask": true,
+    "own_74900_pair_is_clean_hold_known_at_Sep16_close": true,
+    "other_line_retains_own_LP2_not_ordinary_vote": true,
+    "other_line_retains_own_return_bar_chop": true,
+    "own_comparison_does_not_gate_on_catalog_certificate": true
+  },
+  "source_hashes": {
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/source_review/september_screen.py": "1bd9cc7af868422754d22c8661591efbf6fe980f6344d4d7a44a5176bcb4f1f1",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/source_review/reproduce.py": "8dacce8e6fa48067c4c5e084c2e2714aa6f16c50d18dfb26eac711b679a550c2",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_74900_quality_20261120/author_instruction.json": "b73c8caf3c880dbc37ccd4afd65eeb518821c8fa8ee0f8c7c10321ac957e50f8",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/level_discovery.py": "45d8b05e4893204835d207366f3bd386b456bff24f85d7047e463e49477a210b",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/level_structure.py": "44b95c85645fca3a8a5b45583d07476537565c64c07cacd004367b9ca5520bf6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/held_PN_limit_group.py": "b72ee80030ba4b4d2f661eaa8ff16dcce2f5a03d8c0d0815b14eb8e3098cfd61",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/level_selection.py": "2d54d6109bd20e867500011595f4f33009b825fe7e10df378c115886f1b23e10",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/held_PN_catalog_20261030/candidate/engine/independent_mirror_certificate.py": "f43218df49ed976efde3500f6dd04ebcc4f286a2483669637eeff8cf18590a26"
+  },
+  "scope": "Existing native clean_limit_group and independent_held_limit_basis evaluated on full closed own geometry. This is a prerequisite screen, not actual source-scoped contact recovery.",
+  "index_coordinates": "full supplied history",
+  "native_numeric_parameters_changed": false,
+  "results": [
+    {
+      "closed_count": 694,
+      "last_closed_date": "2026-09-15",
+      "as_of_ms": 1789516800000,
+      "as_of_UTC": "2026-09-16T00:00:00+00:00",
+      "seed_global_index": 554,
+      "seed_date": "2026-04-29",
+      "seed_kind": "L",
+      "observed_seed_price": 74900.0,
+      "same_exact_quote_as_74900": true,
+      "clean_limit_group": null,
+      "independent_held_limit_basis": null,
+      "prerequisite_result": "native_clean_limit_group_missing_or_seed_not_member",
+      "own_ordinary_L_contacts": [
+        {
+          "index": 554,
+          "time": "2026-04-29T00:00:00+00:00",
+          "kind": "L",
+          "price": 74900.0,
+          "role": "touch",
+          "indices": [
+            554
+          ],
+          "known_index": 554,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-04-29T00:00:00+00:00",
+          "gap_atr": 0.0,
+          "atr": 1724.1800000000017,
+          "reaction_atr": 4.223398949065635,
+          "reaction_confirmed_index": 556,
+          "reaction_confirmed_time": "2026-05-01T00:00:00+00:00"
+        },
+        {
+          "index": 693,
+          "time": "2026-09-15T00:00:00+00:00",
+          "kind": "L",
+          "price": 74919.6,
+          "role": "near_touch",
+          "indices": [
+            693
+          ],
+          "known_index": 693,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-09-15T00:00:00+00:00",
+          "gap_atr": 0.01356645486385497,
+          "atr": 1444.7399999999993,
+          "reaction_atr": 0.49005357365339114,
+          "reaction_confirmed_index": null,
+          "reaction_confirmed_time": null
+        }
+      ],
+      "native_clean_group_requirements_diagnostic": {
+        "source_function": "level_structure.clean_limit_group:520-547",
+        "ordinary_member_count": 2,
+        "required_native_count": 3,
+        "full_member_price_span": 19.60000000000582,
+        "existing_joint_tolerance": 28.894799999999986,
+        "clean_limit_precision_atr": 0.02,
+        "clean_limit_price_fraction": 0.001,
+        "full_span_within_existing_tolerance": true,
+        "earliest_member_price_equals_seed_quote": true,
+        "separate_reaction_already_confirmed": true,
+        "interpretation": "Diagnostic of the existing native conjunction, not new author requirements or proposed tolerance changes."
+      },
+      "September_contexts": [
+        {
+          "index": 693,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 0.4764871187895362,
+          "arrival_atr": -0.6322244832980392,
+          "hold_indices": [],
+          "known_index": 693,
+          "formation_chop": []
+        }
+      ],
+      "own_chop_runs": [
+        {
+          "indices": [
+            539,
+            540
+          ],
+          "kind": "H",
+          "role": "repeated_wick_sweeps"
+        },
+        {
+          "indices": [
+            544,
+            545
+          ]
+        }
+      ],
+      "foreign_owners_replayed": false,
+      "certificate_created": false,
+      "existing_profile_modified": false
+    },
+    {
+      "closed_count": 694,
+      "last_closed_date": "2026-09-15",
+      "as_of_ms": 1789516800000,
+      "as_of_UTC": "2026-09-16T00:00:00+00:00",
+      "seed_global_index": 693,
+      "seed_date": "2026-09-15",
+      "seed_kind": "L",
+      "observed_seed_price": 74919.6,
+      "same_exact_quote_as_74900": false,
+      "clean_limit_group": null,
+      "independent_held_limit_basis": null,
+      "prerequisite_result": "native_clean_limit_group_missing_or_seed_not_member",
+      "own_ordinary_L_contacts": [
+        {
+          "index": 554,
+          "time": "2026-04-29T00:00:00+00:00",
+          "kind": "L",
+          "price": 74900.0,
+          "role": "near_touch",
+          "indices": [
+            554
+          ],
+          "known_index": 554,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-04-29T00:00:00+00:00",
+          "gap_atr": 0.011367722627571252,
+          "atr": 1724.1800000000017,
+          "reaction_atr": 4.212031226438064,
+          "reaction_confirmed_index": 556,
+          "reaction_confirmed_time": "2026-05-01T00:00:00+00:00"
+        },
+        {
+          "index": 693,
+          "time": "2026-09-15T00:00:00+00:00",
+          "kind": "L",
+          "price": 74919.6,
+          "role": "touch",
+          "indices": [
+            693
+          ],
+          "known_index": 693,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-09-15T00:00:00+00:00",
+          "gap_atr": 0.0,
+          "atr": 1444.7399999999993,
+          "reaction_atr": 0.4764871187895362,
+          "reaction_confirmed_index": null,
+          "reaction_confirmed_time": null
+        }
+      ],
+      "native_clean_group_requirements_diagnostic": {
+        "source_function": "level_structure.clean_limit_group:520-547",
+        "ordinary_member_count": 2,
+        "required_native_count": 3,
+        "full_member_price_span": 19.60000000000582,
+        "existing_joint_tolerance": 28.894799999999986,
+        "clean_limit_precision_atr": 0.02,
+        "clean_limit_price_fraction": 0.001,
+        "full_span_within_existing_tolerance": true,
+        "earliest_member_price_equals_seed_quote": false,
+        "separate_reaction_already_confirmed": true,
+        "interpretation": "Diagnostic of the existing native conjunction, not new author requirements or proposed tolerance changes."
+      },
+      "September_contexts": [
+        {
+          "index": 693,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 0.4764871187895362,
+          "arrival_atr": -0.6322244832980392,
+          "hold_indices": [],
+          "known_index": 693,
+          "formation_chop": []
+        }
+      ],
+      "own_chop_runs": [
+        {
+          "indices": [
+            539,
+            540
+          ],
+          "kind": "H",
+          "role": "repeated_wick_sweeps"
+        },
+        {
+          "indices": [
+            544,
+            545
+          ]
+        }
+      ],
+      "foreign_owners_replayed": false,
+      "certificate_created": false,
+      "existing_profile_modified": false
+    },
+    {
+      "closed_count": 695,
+      "last_closed_date": "2026-09-16",
+      "as_of_ms": 1789603200000,
+      "as_of_UTC": "2026-09-17T00:00:00+00:00",
+      "seed_global_index": 554,
+      "seed_date": "2026-04-29",
+      "seed_kind": "L",
+      "observed_seed_price": 74900.0,
+      "same_exact_quote_as_74900": true,
+      "clean_limit_group": null,
+      "independent_held_limit_basis": null,
+      "prerequisite_result": "native_clean_limit_group_missing_or_seed_not_member",
+      "own_ordinary_L_contacts": [
+        {
+          "index": 554,
+          "time": "2026-04-29T00:00:00+00:00",
+          "kind": "L",
+          "price": 74900.0,
+          "role": "touch",
+          "indices": [
+            554
+          ],
+          "known_index": 554,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-04-29T00:00:00+00:00",
+          "gap_atr": 0.0,
+          "atr": 1724.1800000000017,
+          "reaction_atr": 4.223398949065635,
+          "reaction_confirmed_index": 556,
+          "reaction_confirmed_time": "2026-05-01T00:00:00+00:00"
+        },
+        {
+          "index": 693,
+          "time": "2026-09-15T00:00:00+00:00",
+          "kind": "L",
+          "price": 74919.6,
+          "role": "near_touch",
+          "indices": [
+            693
+          ],
+          "known_index": 693,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-09-15T00:00:00+00:00",
+          "gap_atr": 0.01356645486385497,
+          "atr": 1444.7399999999993,
+          "reaction_atr": 0.8789816852859302,
+          "reaction_confirmed_index": null,
+          "reaction_confirmed_time": null
+        },
+        {
+          "index": 694,
+          "time": "2026-09-16T00:00:00+00:00",
+          "kind": "L",
+          "price": 75000.5,
+          "role": "near_touch",
+          "indices": [
+            694
+          ],
+          "known_index": 694,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-09-16T00:00:00+00:00",
+          "gap_atr": 0.04165630440189008,
+          "atr": 2412.6,
+          "reaction_atr": 0.5263616015916415,
+          "reaction_confirmed_index": null,
+          "reaction_confirmed_time": null
+        }
+      ],
+      "native_clean_group_requirements_diagnostic": {
+        "source_function": "level_structure.clean_limit_group:520-547",
+        "ordinary_member_count": 3,
+        "required_native_count": 3,
+        "full_member_price_span": 100.5,
+        "existing_joint_tolerance": 28.894799999999986,
+        "clean_limit_precision_atr": 0.02,
+        "clean_limit_price_fraction": 0.001,
+        "full_span_within_existing_tolerance": false,
+        "earliest_member_price_equals_seed_quote": true,
+        "separate_reaction_already_confirmed": true,
+        "interpretation": "Diagnostic of the existing native conjunction, not new author requirements or proposed tolerance changes."
+      },
+      "September_contexts": [
+        {
+          "index": 693,
+          "kind": "L",
+          "basis": "clean_hold",
+          "tail_atr": 0.4764871187895362,
+          "arrival_atr": -0.6322244832980392,
+          "hold_indices": [
+            693,
+            694
+          ],
+          "known_index": 694,
+          "formation_chop": []
+        },
+        {
+          "index": 694,
+          "kind": "L",
+          "basis": "clean_hold",
+          "tail_atr": 0.2518030340711266,
+          "arrival_atr": 0.48951338804609135,
+          "hold_indices": [
+            693,
+            694
+          ],
+          "known_index": 694,
+          "formation_chop": []
+        }
+      ],
+      "own_chop_runs": [
+        {
+          "indices": [
+            539,
+            540
+          ],
+          "kind": "H",
+          "role": "repeated_wick_sweeps"
+        },
+        {
+          "indices": [
+            544,
+            545
+          ]
+        }
+      ],
+      "foreign_owners_replayed": false,
+      "certificate_created": false,
+      "existing_profile_modified": false
+    },
+    {
+      "closed_count": 695,
+      "last_closed_date": "2026-09-16",
+      "as_of_ms": 1789603200000,
+      "as_of_UTC": "2026-09-17T00:00:00+00:00",
+      "seed_global_index": 693,
+      "seed_date": "2026-09-15",
+      "seed_kind": "L",
+      "observed_seed_price": 74919.6,
+      "same_exact_quote_as_74900": false,
+      "clean_limit_group": null,
+      "independent_held_limit_basis": null,
+      "prerequisite_result": "native_clean_limit_group_missing_or_seed_not_member",
+      "own_ordinary_L_contacts": [
+        {
+          "index": 554,
+          "time": "2026-04-29T00:00:00+00:00",
+          "kind": "L",
+          "price": 74900.0,
+          "role": "near_touch",
+          "indices": [
+            554
+          ],
+          "known_index": 554,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-04-29T00:00:00+00:00",
+          "gap_atr": 0.011367722627571252,
+          "atr": 1724.1800000000017,
+          "reaction_atr": 4.212031226438064,
+          "reaction_confirmed_index": 556,
+          "reaction_confirmed_time": "2026-05-01T00:00:00+00:00"
+        },
+        {
+          "index": 693,
+          "time": "2026-09-15T00:00:00+00:00",
+          "kind": "L",
+          "price": 74919.6,
+          "role": "touch",
+          "indices": [
+            693
+          ],
+          "known_index": 693,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-09-15T00:00:00+00:00",
+          "gap_atr": 0.0,
+          "atr": 1444.7399999999993,
+          "reaction_atr": 0.8654152304220752,
+          "reaction_confirmed_index": null,
+          "reaction_confirmed_time": null
+        },
+        {
+          "index": 694,
+          "time": "2026-09-16T00:00:00+00:00",
+          "kind": "L",
+          "price": 75000.5,
+          "role": "near_touch",
+          "indices": [
+            694
+          ],
+          "known_index": 694,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-09-16T00:00:00+00:00",
+          "gap_atr": 0.03353228881704144,
+          "atr": 2412.6,
+          "reaction_atr": 0.5182375860067928,
+          "reaction_confirmed_index": null,
+          "reaction_confirmed_time": null
+        }
+      ],
+      "native_clean_group_requirements_diagnostic": {
+        "source_function": "level_structure.clean_limit_group:520-547",
+        "ordinary_member_count": 3,
+        "required_native_count": 3,
+        "full_member_price_span": 100.5,
+        "existing_joint_tolerance": 28.894799999999986,
+        "clean_limit_precision_atr": 0.02,
+        "clean_limit_price_fraction": 0.001,
+        "full_span_within_existing_tolerance": false,
+        "earliest_member_price_equals_seed_quote": false,
+        "separate_reaction_already_confirmed": true,
+        "interpretation": "Diagnostic of the existing native conjunction, not new author requirements or proposed tolerance changes."
+      },
+      "September_contexts": [
+        {
+          "index": 693,
+          "kind": "L",
+          "basis": "clean_hold",
+          "tail_atr": 0.4764871187895362,
+          "arrival_atr": -0.6322244832980392,
+          "hold_indices": [
+            693,
+            694
+          ],
+          "known_index": 694,
+          "formation_chop": []
+        },
+        {
+          "index": 694,
+          "kind": "L",
+          "basis": "clean_hold",
+          "tail_atr": 0.2518030340711266,
+          "arrival_atr": 0.48951338804609135,
+          "hold_indices": [
+            693,
+            694
+          ],
+          "known_index": 694,
+          "formation_chop": []
+        }
+      ],
+      "own_chop_runs": [
+        {
+          "indices": [
+            539,
+            540
+          ],
+          "kind": "H",
+          "role": "repeated_wick_sweeps"
+        },
+        {
+          "indices": [
+            544,
+            545
+          ]
+        }
+      ],
+      "foreign_owners_replayed": false,
+      "certificate_created": false,
+      "existing_profile_modified": false
+    }
+  ],
+  "independent_own_line_comparison": [
+    {
+      "closed_count": 694,
+      "price": 74900.0,
+      "technical_seed_global_index": 510,
+      "as_of_ms": 1789516800000,
+      "September_events": [
+        {
+          "index": 693,
+          "time": "2026-09-15T00:00:00+00:00",
+          "kind": "L",
+          "price": 74919.6,
+          "role": "near_touch",
+          "indices": [
+            693
+          ],
+          "known_index": 693,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-09-15T00:00:00+00:00",
+          "gap_atr": 0.01356645486385497,
+          "atr": 1444.7399999999993,
+          "reaction_atr": 0.49005357365339114,
+          "reaction_confirmed_index": null,
+          "reaction_confirmed_time": null
+        }
+      ],
+      "September_contexts": [
+        {
+          "index": 693,
+          "kind": "L",
+          "basis": "rejection_tail",
+          "tail_atr": 0.4764871187895362,
+          "arrival_atr": -0.6322244832980392,
+          "hold_indices": [],
+          "known_index": 693,
+          "formation_chop": []
+        }
+      ],
+      "certificate_required_for_this_geometry_view": false,
+      "foreign_contexts_removed_only_in_ephemeral_comparison": true,
+      "own_LP_and_chop_recomputed_natively": true,
+      "actual_saved_profile_changed": false
+    },
+    {
+      "closed_count": 694,
+      "price": 76053.9,
+      "technical_seed_global_index": 511,
+      "as_of_ms": 1789516800000,
+      "September_events": [],
+      "September_contexts": [],
+      "certificate_required_for_this_geometry_view": false,
+      "foreign_contexts_removed_only_in_ephemeral_comparison": true,
+      "own_LP_and_chop_recomputed_natively": true,
+      "actual_saved_profile_changed": false
+    },
+    {
+      "closed_count": 695,
+      "price": 74900.0,
+      "technical_seed_global_index": 510,
+      "as_of_ms": 1789603200000,
+      "September_events": [
+        {
+          "index": 693,
+          "time": "2026-09-15T00:00:00+00:00",
+          "kind": "L",
+          "price": 74919.6,
+          "role": "near_touch",
+          "indices": [
+            693
+          ],
+          "known_index": 693,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-09-15T00:00:00+00:00",
+          "gap_atr": 0.01356645486385497,
+          "atr": 1444.7399999999993,
+          "reaction_atr": 0.8789816852859302,
+          "reaction_confirmed_index": null,
+          "reaction_confirmed_time": null
+        },
+        {
+          "index": 694,
+          "time": "2026-09-16T00:00:00+00:00",
+          "kind": "L",
+          "price": 75000.5,
+          "role": "near_touch",
+          "indices": [
+            694
+          ],
+          "known_index": 694,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-09-16T00:00:00+00:00",
+          "gap_atr": 0.04165630440189008,
+          "atr": 2412.6,
+          "reaction_atr": 0.5263616015916415,
+          "reaction_confirmed_index": null,
+          "reaction_confirmed_time": null
+        }
+      ],
+      "September_contexts": [
+        {
+          "index": 693,
+          "kind": "L",
+          "basis": "clean_hold",
+          "tail_atr": 0.4764871187895362,
+          "arrival_atr": -0.6322244832980392,
+          "hold_indices": [
+            693,
+            694
+          ],
+          "known_index": 694,
+          "formation_chop": []
+        },
+        {
+          "index": 694,
+          "kind": "L",
+          "basis": "clean_hold",
+          "tail_atr": 0.2518030340711266,
+          "arrival_atr": 0.48951338804609135,
+          "hold_indices": [
+            693,
+            694
+          ],
+          "known_index": 694,
+          "formation_chop": []
+        }
+      ],
+      "certificate_required_for_this_geometry_view": false,
+      "foreign_contexts_removed_only_in_ephemeral_comparison": true,
+      "own_LP_and_chop_recomputed_natively": true,
+      "actual_saved_profile_changed": false
+    },
+    {
+      "closed_count": 695,
+      "price": 76053.9,
+      "technical_seed_global_index": 511,
+      "as_of_ms": 1789603200000,
+      "September_events": [
+        {
+          "index": 693,
+          "time": "2026-09-15T00:00:00+00:00",
+          "kind": "L",
+          "price": 74919.6,
+          "role": "false_breakout_two_bar",
+          "indices": [
+            693,
+            694
+          ],
+          "known_index": 694,
+          "contact_rule": null,
+          "distance_limit_atr": null,
+          "distance_limit_price_fraction": null,
+          "confirms_level": false,
+          "entry_context_only": true,
+          "known_time": "2026-09-16T00:00:00+00:00",
+          "gap_atr": 0.785123966942141,
+          "atr": 1444.7399999999993,
+          "reaction_atr": 0.0,
+          "reaction_confirmed_index": null,
+          "reaction_confirmed_time": null
+        },
+        {
+          "index": 694,
+          "time": "2026-09-16T00:00:00+00:00",
+          "kind": "H",
+          "price": 76529.1,
+          "role": "chop",
+          "indices": [
+            694
+          ],
+          "known_index": 694,
+          "contact_rule": null,
+          "distance_limit_atr": null,
+          "distance_limit_price_fraction": null,
+          "confirms_level": false,
+          "entry_context_only": false,
+          "known_time": "2026-09-16T00:00:00+00:00",
+          "gap_atr": 0.1969659288734194,
+          "atr": 2412.6,
+          "reaction_atr": 0.0,
+          "reaction_confirmed_index": null,
+          "reaction_confirmed_time": null
+        }
+      ],
+      "September_contexts": [],
+      "certificate_required_for_this_geometry_view": false,
+      "foreign_contexts_removed_only_in_ephemeral_comparison": true,
+      "own_LP_and_chop_recomputed_natively": true,
+      "actual_saved_profile_changed": false
+    },
+    {
+      "closed_count": 701,
+      "price": 74900.0,
+      "technical_seed_global_index": 510,
+      "as_of_ms": 1790121600000,
+      "September_events": [
+        {
+          "index": 693,
+          "time": "2026-09-15T00:00:00+00:00",
+          "kind": "L",
+          "price": 74919.6,
+          "role": "near_touch",
+          "indices": [
+            693
+          ],
+          "known_index": 693,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-09-15T00:00:00+00:00",
+          "gap_atr": 0.01356645486385497,
+          "atr": 1444.7399999999993,
+          "reaction_atr": 8.084361199939096,
+          "reaction_confirmed_index": 696,
+          "reaction_confirmed_time": "2026-09-18T00:00:00+00:00"
+        },
+        {
+          "index": 694,
+          "time": "2026-09-16T00:00:00+00:00",
+          "kind": "L",
+          "price": 75000.5,
+          "role": "near_touch",
+          "indices": [
+            694
+          ],
+          "known_index": 694,
+          "contact_rule": "close_wick",
+          "distance_limit_atr": 0.08,
+          "distance_limit_price_fraction": 0.0015,
+          "confirms_level": true,
+          "entry_context_only": false,
+          "known_time": "2026-09-16T00:00:00+00:00",
+          "gap_atr": 0.04165630440189008,
+          "atr": 2412.6,
+          "reaction_atr": 4.841167205504436,
+          "reaction_confirmed_index": 696,
+          "reaction_confirmed_time": "2026-09-18T00:00:00+00:00"
+        }
+      ],
+      "September_contexts": [
+        {
+          "index": 693,
+          "kind": "L",
+          "basis": "clean_hold",
+          "tail_atr": 0.4764871187895362,
+          "arrival_atr": -0.6322244832980392,
+          "hold_indices": [
+            693,
+            694
+          ],
+          "known_index": 694,
+          "formation_chop": []
+        },
+        {
+          "index": 694,
+          "kind": "L",
+          "basis": "clean_hold",
+          "tail_atr": 0.2518030340711266,
+          "arrival_atr": 0.48951338804609135,
+          "hold_indices": [
+            693,
+            694
+          ],
+          "known_index": 694,
+          "formation_chop": []
+        }
+      ],
+      "certificate_required_for_this_geometry_view": false,
+      "foreign_contexts_removed_only_in_ephemeral_comparison": true,
+      "own_LP_and_chop_recomputed_natively": true,
+      "actual_saved_profile_changed": false
+    },
+    {
+      "closed_count": 701,
+      "price": 76053.9,
+      "technical_seed_global_index": 511,
+      "as_of_ms": 1790121600000,
+      "September_events": [
+        {
+          "index": 693,
+          "time": "2026-09-15T00:00:00+00:00",
+          "kind": "L",
+          "price": 74919.6,
+          "role": "false_breakout_two_bar",
+          "indices": [
+            693,
+            694
+          ],
+          "known_index": 694,
+          "contact_rule": null,
+          "distance_limit_atr": null,
+          "distance_limit_price_fraction": null,
+          "confirms_level": false,
+          "entry_context_only": true,
+          "known_time": "2026-09-16T00:00:00+00:00",
+          "gap_atr": 0.785123966942141,
+          "atr": 1444.7399999999993,
+          "reaction_atr": 0.0,
+          "reaction_confirmed_index": null,
+          "reaction_confirmed_time": null
+        },
+        {
+          "index": 694,
+          "time": "2026-09-16T00:00:00+00:00",
+          "kind": "H",
+          "price": 76529.1,
+          "role": "chop",
+          "indices": [
+            694
+          ],
+          "known_index": 694,
+          "contact_rule": null,
+          "distance_limit_atr": null,
+          "distance_limit_price_fraction": null,
+          "confirms_level": false,
+          "entry_context_only": false,
+          "known_time": "2026-09-16T00:00:00+00:00",
+          "gap_atr": 0.1969659288734194,
+          "atr": 2412.6,
+          "reaction_atr": 0.0,
+          "reaction_confirmed_index": null,
+          "reaction_confirmed_time": null
+        }
+      ],
+      "September_contexts": [],
+      "certificate_required_for_this_geometry_view": false,
+      "foreign_contexts_removed_only_in_ephemeral_comparison": true,
+      "own_LP_and_chop_recomputed_natively": true,
+      "actual_saved_profile_changed": false
+    }
+  ],
+  "separate_layer_scope": "The failed clean-limit catalog prerequisite does not forbid comparison of an existing line's own strength. The new user instruction explicitly separates that comparison from other levels' roles. Own LP/chop remain native exclusions; these geometry screens do not themselves authorize a scalar score or production integration.",
+  "limitations": [
+    "Default native parameters without foreign restrictions are used only to screen own geometry. Saved native foreign roles remain untouched.",
+    "Related seed 693 is Low 74 919.6, not an author reassignment of 74 900.",
+    "Passing geometry would still require every endpoint owner at its own closed prefix and all current/manual/orphan guards.",
+    "No full PN, selector, working admission, scalar strength or entry permission was run or changed."
+  ]
+}

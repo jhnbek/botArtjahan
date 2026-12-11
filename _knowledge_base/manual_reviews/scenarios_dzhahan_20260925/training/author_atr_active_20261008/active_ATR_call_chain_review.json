@@ -1,0 +1,2196 @@
+{
+  "schema": "active_author_ATR_call_chain_audit_v1",
+  "created_utc": "2026-10-08T06:49:54.446001+00:00",
+  "author_instruction": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_atr_active_20261008/author_instruction.json",
+    "sha256": "56ea5e76001dc868b369da9fe1e0e3ad3317a434cdbe84722e8ebf61870725f9"
+  },
+  "formula_source": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+    "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512"
+  },
+  "active_model": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/d1_tie260_quarantine_20261008/model.json",
+    "sha256": "f25776cc4013b8bda642b6c601bf712f889c175c7a4725654c1fea1ee4662bd5",
+    "feature_schema": "joint_closed_context_author_ATR_003percent_v2"
+  },
+  "production_changes": [
+    "knowledge_bot/scenario_reviewed_reverse_lp_atr.py"
+  ],
+  "new_tests": [
+    "tests/test_author_reverse_lp_atr_forwarding.py"
+  ],
+  "owned_frozen_sha256": {
+    "knowledge_bot/scenario_reviewed_reverse_lp_atr.py": "9fac06f2bfe874c4b2070f308abc0e12536d20d2126bb278faa01c496b93ba29",
+    "tests/test_author_reverse_lp_atr_forwarding.py": "9324df229762163fc3e83427e814bc2f74f5a7258b4921969542866e2167f4af"
+  },
+  "correction": {
+    "location": "scenario_reviewed_reverse_lp_atr.apply_reviewed_reverse_lp_atr",
+    "prior_issue": "Repeated daily LP assessment omitted daily_scale_method, defaulting to prior_TR14.",
+    "now": "Validate exact causal ledger; derive mode from its marker for fast callers; explicit public predictor forwards mode; reject invalid/cross-context mode; pass mode into repeated assessment.",
+    "signature": "apply_reviewed_reverse_lp_atr(..., daily_scale_method=None)",
+    "compatibility": "Unmarked historical ledgers retain legacy only for historical direct callers. The active author ledger is always marked; explicit legacy cannot override it.",
+    "strategy_thresholds_changed": false,
+    "pre_fix_proof": {
+      "path": "direction_readiness_resume_20261008/next185_307_source_scope.json",
+      "sha256": "049988ccdf794a563370a791345abe61baf1f0344d120a24ef6db9e27fccccb7",
+      "observations": 64,
+      "repeated_calls": 50,
+      "full_result_changes_after_isolated_forwarding": 0
+    },
+    "active_review_case_ids": [
+      185,
+      307
+    ]
+  },
+  "no_other_active_TR14_fallback_found": true,
+  "static_sensitive_calls": [
+    {
+      "path": "knowledge_bot/chart_level_modes.py",
+      "function": "evidence_markers",
+      "line": 335,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, params.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/chart_level_modes.py",
+      "function": "evidence_markers",
+      "line": 359,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, params.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "function": "assess_daily_false_breakout",
+      "line": 54,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h, cutoff)"
+    },
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "function": "assess_daily_false_breakout",
+      "line": 55,
+      "callee": "analyze_prerequisites",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites(d, level)"
+    },
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "function": "assess_daily_false_breakout",
+      "line": 56,
+      "callee": "analyze_prerequisites_with_author_atr",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites_with_author_atr(d, level)"
+    },
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "function": "assess_daily_false_breakout",
+      "line": 98,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h, b['open_time_ms'])"
+    },
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "function": "predict_d1_guided",
+      "line": 163,
+      "callee": "assess_daily_false_breakout",
+      "daily_scale_method": null,
+      "call": "assess_daily_false_breakout(daily, hourly, level, cutoff, signal_daily_open, near_close_fraction=policy['near_close_fraction'], level_bounds=level_bounds, experimental_pn_widen=policy['experimental_pn_widen'], pn_timeframe=policy['pn_timeframe'], price_event=price_event)"
+    },
+    {
+      "path": "knowledge_bot/evaluate_daily_false_breakout_candidate.py",
+      "function": "minute_audit",
+      "line": 63,
+      "callee": "assess_daily_false_breakout",
+      "daily_scale_method": null,
+      "call": "assess_daily_false_breakout(data['daily'], data['hourly'], case['level'], cutoff, case['signal_d1_open_time_ms'], near_close_fraction=0.003, pn_timeframe='D1', level_bounds=bounds)"
+    },
+    {
+      "path": "knowledge_bot/evaluate_daily_false_breakout_candidate.py",
+      "function": "minute_audit",
+      "line": 96,
+      "callee": "assess_daily_false_breakout",
+      "daily_scale_method": null,
+      "call": "assess_daily_false_breakout(data['daily'], data['hourly'], case['level'], cutoff, case['signal_d1_open_time_ms'], near_close_fraction=0.003, pn_timeframe='D1', level_bounds=bounds, price_event=event)"
+    },
+    {
+      "path": "knowledge_bot/evaluate_daily_false_breakout_candidate.py",
+      "function": "minute_audit",
+      "line": 82,
+      "callee": "assess_daily_false_breakout",
+      "daily_scale_method": null,
+      "call": "assess_daily_false_breakout(data['daily'], data['hourly'], case['level'], cutoff, case['signal_d1_open_time_ms'], near_close_fraction=0.003, pn_timeframe='D1', level_bounds=bounds, price_event=dict(price=b[field], observed_at_ms=at))"
+    },
+    {
+      "path": "knowledge_bot/evaluate_daily_false_breakout_candidate.py",
+      "function": "run",
+      "line": 167,
+      "callee": "assess_daily_false_breakout",
+      "daily_scale_method": null,
+      "call": "assess_daily_false_breakout(data['daily'], data['hourly'], case['level'], cutoff, case['signal_d1_open_time_ms'], near_close_fraction=0.003, pn_timeframe='D1', experimental_pn_widen=widen, level_bounds=bounds, price_event=dict(price=prior['close'], observed_at_ms=cutoff))"
+    },
+    {
+      "path": "knowledge_bot/level_discovery.py",
+      "function": "historical_mirror_confirmation",
+      "line": 278,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(prefix, p.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/level_discovery.py",
+      "function": "inflection_anchors",
+      "line": 322,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, p.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/level_discovery.py",
+      "function": "historical_boundary_confirmation",
+      "line": 427,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(prefix, p.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/level_discovery.py",
+      "function": "annotate_inflection_lifecycle",
+      "line": 500,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, p.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/level_discovery.py",
+      "function": "_discover_levels_in_window",
+      "line": 883,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, p.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/level_origin_context.py",
+      "function": "pending_reversal_origins",
+      "line": 18,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, params.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/level_origin_context.py",
+      "function": "prior_origin_false_breakouts",
+      "line": 126,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, p.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/level_selection.py",
+      "function": "select_working_levels",
+      "line": 239,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, p.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "function": "reaction_after",
+      "line": 102,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, p.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "function": "confirming_contact",
+      "line": 197,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, p.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "function": "level_events",
+      "line": 258,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, p.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "function": "chopping_runs",
+      "line": 326,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, p.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "function": "level_profile",
+      "line": 412,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, p.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/level_structure.py",
+      "function": "discover_strong_levels",
+      "line": 496,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, p.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/prepare_market_training.py",
+      "function": "user_daily_close_case",
+      "line": 160,
+      "callee": "prerequisite_features_from_ohlc",
+      "daily_scale_method": null,
+      "call": "prerequisite_features_from_ohlc(d_prefix, level)"
+    },
+    {
+      "path": "knowledge_bot/prepare_market_training.py",
+      "function": "build_dataset",
+      "line": 337,
+      "callee": "prerequisite_features_from_ohlc",
+      "daily_scale_method": null,
+      "call": "prerequisite_features_from_ohlc(d_prefix, level)"
+    },
+    {
+      "path": "knowledge_bot/review_bsu_distance.py",
+      "function": "main",
+      "line": 39,
+      "callee": "atr_series",
+      "daily_scale_method": null,
+      "call": "atr_series(bars, params.atr_period)"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_daily_geometry.py",
+      "function": "analyze_prerequisites_with_author_atr",
+      "line": 34,
+      "callee": "closed_author_atr",
+      "daily_scale_method": null,
+      "call": "closed_author_atr(prefix[i - 10:i], prefix[i]['open_time_ms'], interval_ms=day)"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_direction_review.py",
+      "function": "apply_reviewed_daily_tie",
+      "line": 62,
+      "callee": "assess_closed_hourly_false_breakout",
+      "daily_scale_method": "ledger.get('daily_scale_method', 'legacy_prior_TR14')",
+      "call": "assess_closed_hourly_false_breakout(hourly, level, cutoff, side, signal_daily_open + DAY, level_bounds=level_bounds, daily_scale_method=ledger.get('daily_scale_method', 'legacy_prior_TR14'))"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_model_features.py",
+      "function": "_context_frame",
+      "line": 89,
+      "callee": "closed_author_atr",
+      "daily_scale_method": null,
+      "call": "closed_author_atr(bars[i - 10:i], bars[i]['open_time_ms'], interval_ms=interval)"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_model_features.py",
+      "function": "_entry_base",
+      "line": 144,
+      "callee": "closed_author_atr",
+      "daily_scale_method": null,
+      "call": "closed_author_atr(bars[:-1], bars[-1]['open_time_ms'], interval_ms=HOUR)"
+    },
+    {
+      "path": "knowledge_bot/scenario_breakout_state.py",
+      "function": "replay_breakout_state",
+      "line": 26,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h, cutoff)"
+    },
+    {
+      "path": "knowledge_bot/scenario_breakout_state.py",
+      "function": "replay_breakout_state",
+      "line": 41,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h[max(0, i - 10):i], b['open_time_ms'])"
+    },
+    {
+      "path": "knowledge_bot/scenario_breakout_state.py",
+      "function": "replay_breakout_state",
+      "line": 115,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h[max(0, i - 9):i + 1], b['close_time_ms'])"
+    },
+    {
+      "path": "knowledge_bot/scenario_breakout_state.py",
+      "function": "replay_breakout_state",
+      "line": 124,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h[max(0, i - 9):i + 1], b['close_time_ms'])"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "function": "build_daily_prerequisite_ledger",
+      "line": 155,
+      "callee": "validate_no_reaction_review",
+      "daily_scale_method": "daily_scale_method",
+      "call": "validate_no_reaction_review(no_reaction_review, d, level, signal_daily_open, market_symbol=market_symbol, market_category=market_category, daily_scale_method=daily_scale_method)"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "function": "build_daily_prerequisite_ledger",
+      "line": 45,
+      "callee": "analyze_prerequisites",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites(d, level)"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "function": "build_daily_prerequisite_ledger",
+      "line": 46,
+      "callee": "analyze_prerequisites_with_author_atr",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites_with_author_atr(d, level)"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "function": "predict_daily_majority_candidate",
+      "line": 232,
+      "callee": "build_daily_prerequisite_ledger",
+      "daily_scale_method": "daily_scale_method",
+      "call": "build_daily_prerequisite_ledger(daily, level, cutoff, signal_daily_open, intraday_accumulation_review=intraday_accumulation_review, direction_prerequisite_review=direction_prerequisite_review, no_reaction_review=no_reaction_review, market_symbol=market_symbol, market_category=market_category, daily_scale_method=daily_scale_method)"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_tie_confirmation.py",
+      "function": "apply_daily_tie_confirmation",
+      "line": 26,
+      "callee": "assess_closed_hourly_false_breakout",
+      "daily_scale_method": "ledger.get('daily_scale_method', 'legacy_prior_TR14')",
+      "call": "assess_closed_hourly_false_breakout(hourly, level, cutoff, side, signal_daily_open + DAY, level_bounds=level_bounds, daily_scale_method=ledger.get('daily_scale_method', 'legacy_prior_TR14'))"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_uninterrupted_approach.py",
+      "function": "analyze_daily_uninterrupted_approach",
+      "line": 109,
+      "callee": "closed_author_atr",
+      "daily_scale_method": null,
+      "call": "closed_author_atr(history[start - 10:start], origin['open_time_ms'], interval_ms=DAY)"
+    },
+    {
+      "path": "knowledge_bot/scenario_direction_model.py",
+      "function": "build_direction_cases",
+      "line": 196,
+      "callee": "prerequisite_features_from_ohlc",
+      "daily_scale_method": null,
+      "call": "prerequisite_features_from_ohlc(bars, level)"
+    },
+    {
+      "path": "knowledge_bot/scenario_direction_model.py",
+      "function": "direction_advice_from_ohlc",
+      "line": 377,
+      "callee": "analyze_prerequisites",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites(bars, level, decision_index=decision_index)"
+    },
+    {
+      "path": "knowledge_bot/scenario_entry_execution.py",
+      "function": "assess_daily_breakout_continuation",
+      "line": 61,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h, cutoff)"
+    },
+    {
+      "path": "knowledge_bot/scenario_entry_execution.py",
+      "function": "execution_from_inputs",
+      "line": 104,
+      "callee": "assess_daily_false_breakout",
+      "daily_scale_method": "daily_scale_method",
+      "call": "assess_daily_false_breakout(daily, hourly, level, cutoff, signal_daily_open, near_close_fraction=0.003, pn_timeframe='D1', experimental_pn_widen=False, level_bounds=level_bounds, price_event=event, daily_scale_method=daily_scale_method)"
+    },
+    {
+      "path": "knowledge_bot/scenario_extended_confirmation_retest.py",
+      "function": "assess_extended_confirmation_retest",
+      "line": 71,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h, b['open_time_ms'])"
+    },
+    {
+      "path": "knowledge_bot/scenario_extended_confirmation_retest.py",
+      "function": "apply_extended_confirmation_retest",
+      "line": 100,
+      "callee": "assess_closed_hourly_false_breakout",
+      "daily_scale_method": "(base.get('daily_false_breakout') or {}).get('daily_scale_method', 'legacy_prior_TR14')",
+      "call": "assess_closed_hourly_false_breakout(hourly, level, cutoff, base['predicted_direction'], signal_daily_open + DAY, level_bounds=level_bounds, daily_scale_method=(base.get('daily_false_breakout') or {}).get('daily_scale_method', 'legacy_prior_TR14'))"
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_atr.py",
+      "function": "first_hourly_atr_entry",
+      "line": 71,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(bars, cutoff)"
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_false_breakout.py",
+      "function": "assess_closed_hourly_false_breakout",
+      "line": 45,
+      "callee": "analyze_prerequisites",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites(h, level)"
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_false_breakout.py",
+      "function": "assess_closed_hourly_false_breakout",
+      "line": 46,
+      "callee": "analyze_prerequisites_with_author_atr",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites_with_author_atr(h, level, interval_ms=HOUR)"
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_false_breakout.py",
+      "function": "apply_hourly_false_breakout",
+      "line": 87,
+      "callee": "assess_closed_hourly_false_breakout",
+      "daily_scale_method": null,
+      "call": "assess_closed_hourly_false_breakout(hourly, level, cutoff, base['predicted_direction'], signal_daily_open + DAY, level_bounds=level_bounds)"
+    },
+    {
+      "path": "knowledge_bot/scenario_no_reaction_review.py",
+      "function": "validate_no_reaction_review",
+      "line": 122,
+      "callee": "analyze_prerequisites",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites(prefix, level)"
+    },
+    {
+      "path": "knowledge_bot/scenario_no_reaction_review.py",
+      "function": "validate_no_reaction_review",
+      "line": 124,
+      "callee": "analyze_prerequisites_with_author_atr",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites_with_author_atr(prefix, level)"
+    },
+    {
+      "path": "knowledge_bot/scenario_no_reaction_review.py",
+      "function": "validate_no_reaction_review",
+      "line": 158,
+      "callee": "closed_author_atr",
+      "daily_scale_method": null,
+      "call": "closed_author_atr(prior_history[:-1], prior['open_time_ms'], interval_ms=DAY)"
+    },
+    {
+      "path": "knowledge_bot/scenario_pre_daily_reclaim.py",
+      "function": "assess_pre_daily_reclaim",
+      "line": 52,
+      "callee": "assess_closed_hourly_false_breakout",
+      "daily_scale_method": "daily_scale_method",
+      "call": "assess_closed_hourly_false_breakout(h, level, permission, direction, permission - 2 * HOUR, level_bounds=bounds, daily_scale_method=daily_scale_method)"
+    },
+    {
+      "path": "knowledge_bot/scenario_pre_daily_reclaim.py",
+      "function": "assess_pre_daily_reclaim",
+      "line": 80,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h, b['open_time_ms'])"
+    },
+    {
+      "path": "knowledge_bot/scenario_prerequisites.py",
+      "function": "prerequisite_features_from_ohlc",
+      "line": 192,
+      "callee": "analyze_prerequisites",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites(bars, level, decision_index=decision_index)"
+    },
+    {
+      "path": "knowledge_bot/scenario_prior_atr_chop.py",
+      "function": "assess_prior_atr_chop",
+      "line": 98,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(permission, b['open_time_ms'])"
+    },
+    {
+      "path": "knowledge_bot/scenario_retained_chop_breakout.py",
+      "function": "apply_retained_chop_breakout",
+      "line": 127,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(hourly, cutoff)"
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_h1_lp_veto.py",
+      "function": "apply_reviewed_h1_lp_veto",
+      "line": 174,
+      "callee": "assess_closed_hourly_false_breakout",
+      "daily_scale_method": "ledger.get('daily_scale_method', 'legacy_prior_TR14')",
+      "call": "assess_closed_hourly_false_breakout(hourly, level, cutoff, side, permission, level_bounds=bounds, daily_scale_method=ledger.get('daily_scale_method', 'legacy_prior_TR14'))"
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+      "function": "apply_reviewed_reverse_lp_atr",
+      "line": 210,
+      "callee": "assess_daily_false_breakout",
+      "daily_scale_method": "daily_scale_method",
+      "call": "assess_daily_false_breakout(daily, hourly, level, cutoff, signal_daily_open, near_close_fraction=0.003, pn_timeframe='D1', level_bounds=bounds, price_event=event, daily_scale_method=daily_scale_method)"
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+      "function": "apply_reviewed_reverse_lp_atr",
+      "line": 236,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(hourly, cutoff)"
+    },
+    {
+      "path": "knowledge_bot/train_market_context_direction.py",
+      "function": "context_features",
+      "line": 51,
+      "callee": "prerequisite_features_from_ohlc",
+      "daily_scale_method": null,
+      "call": "prerequisite_features_from_ohlc(bars, level)"
+    },
+    {
+      "path": "knowledge_bot/train_market_direction.py",
+      "function": "supplemental_case",
+      "line": 57,
+      "callee": "prerequisite_features_from_ohlc",
+      "daily_scale_method": null,
+      "call": "prerequisite_features_from_ohlc(prefix, level)"
+    },
+    {
+      "path": "knowledge_bot/whole_approach_pipeline.py",
+      "function": "trajectory",
+      "line": 44,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h, cutoff)"
+    },
+    {
+      "path": "knowledge_bot/whole_approach_pipeline.py",
+      "function": "trajectory",
+      "line": 68,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h[:index + 1], start['close_time_ms'])"
+    },
+    {
+      "path": "knowledge_bot/whole_approach_pipeline.py",
+      "function": "confirmed_approach_gate",
+      "line": 134,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h, origin)"
+    },
+    {
+      "path": "knowledge_bot/whole_approach_pipeline.py",
+      "function": "measurement",
+      "line": 68,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h[:index + 1], start['close_time_ms'])"
+    }
+  ],
+  "observed_active_sensitive_calls": [
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "function": "assess_daily_false_breakout",
+      "line": 54,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h, cutoff)"
+    },
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "function": "assess_daily_false_breakout",
+      "line": 55,
+      "callee": "analyze_prerequisites",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites(d, level)"
+    },
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "function": "assess_daily_false_breakout",
+      "line": 56,
+      "callee": "analyze_prerequisites_with_author_atr",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites_with_author_atr(d, level)"
+    },
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "function": "assess_daily_false_breakout",
+      "line": 98,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h, b['open_time_ms'])"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_daily_geometry.py",
+      "function": "analyze_prerequisites_with_author_atr",
+      "line": 34,
+      "callee": "closed_author_atr",
+      "daily_scale_method": null,
+      "call": "closed_author_atr(prefix[i - 10:i], prefix[i]['open_time_ms'], interval_ms=day)"
+    },
+    {
+      "path": "knowledge_bot/scenario_author_direction_review.py",
+      "function": "apply_reviewed_daily_tie",
+      "line": 62,
+      "callee": "assess_closed_hourly_false_breakout",
+      "daily_scale_method": "ledger.get('daily_scale_method', 'legacy_prior_TR14')",
+      "call": "assess_closed_hourly_false_breakout(hourly, level, cutoff, side, signal_daily_open + DAY, level_bounds=level_bounds, daily_scale_method=ledger.get('daily_scale_method', 'legacy_prior_TR14'))"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "function": "build_daily_prerequisite_ledger",
+      "line": 155,
+      "callee": "validate_no_reaction_review",
+      "daily_scale_method": "daily_scale_method",
+      "call": "validate_no_reaction_review(no_reaction_review, d, level, signal_daily_open, market_symbol=market_symbol, market_category=market_category, daily_scale_method=daily_scale_method)"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "function": "build_daily_prerequisite_ledger",
+      "line": 45,
+      "callee": "analyze_prerequisites",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites(d, level)"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "function": "build_daily_prerequisite_ledger",
+      "line": 46,
+      "callee": "analyze_prerequisites_with_author_atr",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites_with_author_atr(d, level)"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "function": "predict_daily_majority_candidate",
+      "line": 232,
+      "callee": "build_daily_prerequisite_ledger",
+      "daily_scale_method": "daily_scale_method",
+      "call": "build_daily_prerequisite_ledger(daily, level, cutoff, signal_daily_open, intraday_accumulation_review=intraday_accumulation_review, direction_prerequisite_review=direction_prerequisite_review, no_reaction_review=no_reaction_review, market_symbol=market_symbol, market_category=market_category, daily_scale_method=daily_scale_method)"
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_tie_confirmation.py",
+      "function": "apply_daily_tie_confirmation",
+      "line": 26,
+      "callee": "assess_closed_hourly_false_breakout",
+      "daily_scale_method": "ledger.get('daily_scale_method', 'legacy_prior_TR14')",
+      "call": "assess_closed_hourly_false_breakout(hourly, level, cutoff, side, signal_daily_open + DAY, level_bounds=level_bounds, daily_scale_method=ledger.get('daily_scale_method', 'legacy_prior_TR14'))"
+    },
+    {
+      "path": "knowledge_bot/scenario_entry_execution.py",
+      "function": "assess_daily_breakout_continuation",
+      "line": 61,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h, cutoff)"
+    },
+    {
+      "path": "knowledge_bot/scenario_extended_confirmation_retest.py",
+      "function": "assess_extended_confirmation_retest",
+      "line": 71,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h, b['open_time_ms'])"
+    },
+    {
+      "path": "knowledge_bot/scenario_extended_confirmation_retest.py",
+      "function": "apply_extended_confirmation_retest",
+      "line": 100,
+      "callee": "assess_closed_hourly_false_breakout",
+      "daily_scale_method": "(base.get('daily_false_breakout') or {}).get('daily_scale_method', 'legacy_prior_TR14')",
+      "call": "assess_closed_hourly_false_breakout(hourly, level, cutoff, base['predicted_direction'], signal_daily_open + DAY, level_bounds=level_bounds, daily_scale_method=(base.get('daily_false_breakout') or {}).get('daily_scale_method', 'legacy_prior_TR14'))"
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_false_breakout.py",
+      "function": "assess_closed_hourly_false_breakout",
+      "line": 45,
+      "callee": "analyze_prerequisites",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites(h, level)"
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_false_breakout.py",
+      "function": "assess_closed_hourly_false_breakout",
+      "line": 46,
+      "callee": "analyze_prerequisites_with_author_atr",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites_with_author_atr(h, level, interval_ms=HOUR)"
+    },
+    {
+      "path": "knowledge_bot/scenario_no_reaction_review.py",
+      "function": "validate_no_reaction_review",
+      "line": 122,
+      "callee": "analyze_prerequisites",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites(prefix, level)"
+    },
+    {
+      "path": "knowledge_bot/scenario_no_reaction_review.py",
+      "function": "validate_no_reaction_review",
+      "line": 124,
+      "callee": "analyze_prerequisites_with_author_atr",
+      "daily_scale_method": null,
+      "call": "analyze_prerequisites_with_author_atr(prefix, level)"
+    },
+    {
+      "path": "knowledge_bot/scenario_no_reaction_review.py",
+      "function": "validate_no_reaction_review",
+      "line": 158,
+      "callee": "closed_author_atr",
+      "daily_scale_method": null,
+      "call": "closed_author_atr(prior_history[:-1], prior['open_time_ms'], interval_ms=DAY)"
+    },
+    {
+      "path": "knowledge_bot/scenario_pre_daily_reclaim.py",
+      "function": "assess_pre_daily_reclaim",
+      "line": 52,
+      "callee": "assess_closed_hourly_false_breakout",
+      "daily_scale_method": "daily_scale_method",
+      "call": "assess_closed_hourly_false_breakout(h, level, permission, direction, permission - 2 * HOUR, level_bounds=bounds, daily_scale_method=daily_scale_method)"
+    },
+    {
+      "path": "knowledge_bot/scenario_pre_daily_reclaim.py",
+      "function": "assess_pre_daily_reclaim",
+      "line": 80,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(h, b['open_time_ms'])"
+    },
+    {
+      "path": "knowledge_bot/scenario_prior_atr_chop.py",
+      "function": "assess_prior_atr_chop",
+      "line": 98,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(permission, b['open_time_ms'])"
+    },
+    {
+      "path": "knowledge_bot/scenario_retained_chop_breakout.py",
+      "function": "apply_retained_chop_breakout",
+      "line": 127,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(hourly, cutoff)"
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_h1_lp_veto.py",
+      "function": "apply_reviewed_h1_lp_veto",
+      "line": 174,
+      "callee": "assess_closed_hourly_false_breakout",
+      "daily_scale_method": "ledger.get('daily_scale_method', 'legacy_prior_TR14')",
+      "call": "assess_closed_hourly_false_breakout(hourly, level, cutoff, side, permission, level_bounds=bounds, daily_scale_method=ledger.get('daily_scale_method', 'legacy_prior_TR14'))"
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+      "function": "apply_reviewed_reverse_lp_atr",
+      "line": 210,
+      "callee": "assess_daily_false_breakout",
+      "daily_scale_method": "daily_scale_method",
+      "call": "assess_daily_false_breakout(daily, hourly, level, cutoff, signal_daily_open, near_close_fraction=0.003, pn_timeframe='D1', level_bounds=bounds, price_event=event, daily_scale_method=daily_scale_method)"
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+      "function": "apply_reviewed_reverse_lp_atr",
+      "line": 236,
+      "callee": "closed_hourly_atr",
+      "daily_scale_method": null,
+      "call": "closed_hourly_atr(hourly, cutoff)"
+    }
+  ],
+  "dynamic_dispatch": [
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "function": "assess_daily_false_breakout",
+      "caller": "apply_reviewed_reverse_lp_atr",
+      "daily_scale_method": "author_prior_closed_D1_ATR5",
+      "interval_ms": null,
+      "count": 5
+    },
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "function": "assess_daily_false_breakout",
+      "caller": "execution_from_inputs",
+      "daily_scale_method": "author_prior_closed_D1_ATR5",
+      "interval_ms": null,
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_author_atr.py",
+      "function": "closed_author_atr",
+      "caller": "_context_frame",
+      "daily_scale_method": null,
+      "interval_ms": 3600000,
+      "count": 4760
+    },
+    {
+      "path": "knowledge_bot/scenario_author_atr.py",
+      "function": "closed_author_atr",
+      "caller": "_context_frame",
+      "daily_scale_method": null,
+      "interval_ms": 86400000,
+      "count": 4760
+    },
+    {
+      "path": "knowledge_bot/scenario_author_atr.py",
+      "function": "closed_author_atr",
+      "caller": "_entry_base",
+      "daily_scale_method": null,
+      "interval_ms": 3600000,
+      "count": 136
+    },
+    {
+      "path": "knowledge_bot/scenario_author_atr.py",
+      "function": "closed_author_atr",
+      "caller": "analyze_daily_uninterrupted_approach",
+      "daily_scale_method": null,
+      "interval_ms": 86400000,
+      "count": 30
+    },
+    {
+      "path": "knowledge_bot/scenario_author_atr.py",
+      "function": "closed_author_atr",
+      "caller": "analyze_prerequisites_with_author_atr",
+      "daily_scale_method": null,
+      "interval_ms": 3600000,
+      "count": 490
+    },
+    {
+      "path": "knowledge_bot/scenario_author_atr.py",
+      "function": "closed_author_atr",
+      "caller": "analyze_prerequisites_with_author_atr",
+      "daily_scale_method": null,
+      "interval_ms": 86400000,
+      "count": 8820
+    },
+    {
+      "path": "knowledge_bot/scenario_author_atr.py",
+      "function": "closed_author_atr",
+      "caller": "validate_no_reaction_review",
+      "daily_scale_method": null,
+      "interval_ms": 86400000,
+      "count": 5
+    },
+    {
+      "path": "knowledge_bot/scenario_author_daily_geometry.py",
+      "function": "analyze_prerequisites_with_author_atr",
+      "caller": "assess_closed_hourly_false_breakout",
+      "daily_scale_method": null,
+      "interval_ms": 3600000,
+      "count": 7
+    },
+    {
+      "path": "knowledge_bot/scenario_author_daily_geometry.py",
+      "function": "analyze_prerequisites_with_author_atr",
+      "caller": "assess_daily_false_breakout",
+      "daily_scale_method": null,
+      "interval_ms": 86400000,
+      "count": 63
+    },
+    {
+      "path": "knowledge_bot/scenario_author_daily_geometry.py",
+      "function": "analyze_prerequisites_with_author_atr",
+      "caller": "build_daily_prerequisite_ledger",
+      "daily_scale_method": null,
+      "interval_ms": 86400000,
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_author_daily_geometry.py",
+      "function": "analyze_prerequisites_with_author_atr",
+      "caller": "validate_no_reaction_review",
+      "daily_scale_method": null,
+      "interval_ms": 86400000,
+      "count": 5
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "function": "build_daily_prerequisite_ledger",
+      "caller": "predict_daily_majority_candidate",
+      "daily_scale_method": "author_prior_closed_D1_ATR5",
+      "interval_ms": null,
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_atr.py",
+      "function": "closed_hourly_atr",
+      "caller": "apply_reviewed_reverse_lp_atr",
+      "daily_scale_method": null,
+      "interval_ms": null,
+      "count": 5
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_atr.py",
+      "function": "closed_hourly_atr",
+      "caller": "assess_daily_breakout_continuation",
+      "daily_scale_method": null,
+      "interval_ms": null,
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_atr.py",
+      "function": "closed_hourly_atr",
+      "caller": "assess_daily_false_breakout",
+      "daily_scale_method": null,
+      "interval_ms": null,
+      "count": 63
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_atr.py",
+      "function": "closed_hourly_atr",
+      "caller": "assess_extended_confirmation_retest",
+      "daily_scale_method": null,
+      "interval_ms": null,
+      "count": 10
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_atr.py",
+      "function": "closed_hourly_atr",
+      "caller": "assess_prior_atr_chop",
+      "daily_scale_method": null,
+      "interval_ms": null,
+      "count": 56
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_atr.py",
+      "function": "closed_hourly_atr",
+      "caller": "measurement",
+      "daily_scale_method": null,
+      "interval_ms": null,
+      "count": 111
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_atr.py",
+      "function": "closed_hourly_atr",
+      "caller": "replay_breakout_state",
+      "daily_scale_method": null,
+      "interval_ms": null,
+      "count": 107083
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_atr.py",
+      "function": "closed_hourly_atr",
+      "caller": "trajectory",
+      "daily_scale_method": null,
+      "interval_ms": null,
+      "count": 136
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_false_breakout.py",
+      "function": "assess_closed_hourly_false_breakout",
+      "caller": "apply_extended_confirmation_retest",
+      "daily_scale_method": "author_prior_closed_D1_ATR5",
+      "interval_ms": null,
+      "count": 5
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_false_breakout.py",
+      "function": "assess_closed_hourly_false_breakout",
+      "caller": "assess_pre_daily_reclaim",
+      "daily_scale_method": "author_prior_closed_D1_ATR5",
+      "interval_ms": null,
+      "count": 2
+    },
+    {
+      "path": "knowledge_bot/scenario_no_reaction_review.py",
+      "function": "validate_no_reaction_review",
+      "caller": "build_daily_prerequisite_ledger",
+      "daily_scale_method": "author_prior_closed_D1_ATR5",
+      "interval_ms": null,
+      "count": 58
+    }
+  ],
+  "observed_execution_and_ATR_functions": [
+    {
+      "path": "knowledge_bot/daily_false_breakout_pipeline.py",
+      "function": "assess_daily_false_breakout",
+      "count": 63
+    },
+    {
+      "path": "knowledge_bot/scenario_author_atr.py",
+      "function": "closed_author_atr",
+      "count": 19001
+    },
+    {
+      "path": "knowledge_bot/scenario_author_daily_atr.py",
+      "function": "predict_with_author_daily_atr",
+      "count": 55
+    },
+    {
+      "path": "knowledge_bot/scenario_author_daily_geometry.py",
+      "function": "analyze_prerequisites_with_author_atr",
+      "count": 133
+    },
+    {
+      "path": "knowledge_bot/scenario_author_direction_review.py",
+      "function": "apply_reviewed_daily_tie",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_author_model_features.py",
+      "function": "context_features",
+      "count": 68
+    },
+    {
+      "path": "knowledge_bot/scenario_author_model_features.py",
+      "function": "entry_features",
+      "count": 136
+    },
+    {
+      "path": "knowledge_bot/scenario_automatic_confirmation_zone.py",
+      "function": "apply_automatic_confirmation_selection",
+      "count": 55
+    },
+    {
+      "path": "knowledge_bot/scenario_automatic_confirmation_zone.py",
+      "function": "predict_with_automatic_confirmation_zone",
+      "count": 55
+    },
+    {
+      "path": "knowledge_bot/scenario_breakout_approach.py",
+      "function": "assess_long_approach_path",
+      "count": 34
+    },
+    {
+      "path": "knowledge_bot/scenario_breakout_approach.py",
+      "function": "assess_long_first_breakout",
+      "count": 34
+    },
+    {
+      "path": "knowledge_bot/scenario_confirmation_zone_policy.py",
+      "function": "apply_confirmation_zone_policy",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_confirmation_zone_policy.py",
+      "function": "predict_with_confirmation_zone_policy",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_body_breakout.py",
+      "function": "assess_daily_body_breakout",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_direction_guard.py",
+      "function": "apply_daily_direction_guard",
+      "count": 55
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "function": "build_daily_prerequisite_ledger",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_prerequisite_ledger.py",
+      "function": "predict_daily_majority_candidate",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_daily_tie_confirmation.py",
+      "function": "apply_daily_tie_confirmation",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_entry_execution.py",
+      "function": "assess_daily_breakout_continuation",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_entry_execution.py",
+      "function": "predict_observed_entry",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_entry_revision.py",
+      "function": "apply_entry_revision",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_entry_revision.py",
+      "function": "predict_entry_revision",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_extended_confirmation_retest.py",
+      "function": "apply_extended_confirmation_retest",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_extended_confirmation_retest.py",
+      "function": "assess_extended_confirmation_retest",
+      "count": 23
+    },
+    {
+      "path": "knowledge_bot/scenario_full_h1_zone_tie.py",
+      "function": "apply_full_h1_zone_tie",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_full_h1_zone_tie.py",
+      "function": "predict_with_full_h1_zone_tie",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_atr.py",
+      "function": "closed_hourly_atr",
+      "count": 107522
+    },
+    {
+      "path": "knowledge_bot/scenario_hourly_false_breakout.py",
+      "function": "assess_closed_hourly_false_breakout",
+      "count": 7
+    },
+    {
+      "path": "knowledge_bot/scenario_no_reaction_breakout.py",
+      "function": "apply_reviewed_no_reaction_breakout",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_no_reaction_review.py",
+      "function": "validate_no_reaction_review",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_pre_daily_chop_confirmation.py",
+      "function": "apply_pre_daily_chop_confirmation",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_pre_daily_reclaim.py",
+      "function": "apply_pre_daily_reclaim",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_pre_daily_reclaim.py",
+      "function": "assess_pre_daily_reclaim",
+      "count": 2
+    },
+    {
+      "path": "knowledge_bot/scenario_pre_daily_reclaim.py",
+      "function": "predict_with_pre_daily_reclaim",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_prerequisite_majority.py",
+      "function": "apply_prerequisite_majority",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_prior_atr_chop.py",
+      "function": "apply_prior_atr_chop",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_prior_atr_chop.py",
+      "function": "assess_prior_atr_chop",
+      "count": 40
+    },
+    {
+      "path": "knowledge_bot/scenario_prior_atr_chop.py",
+      "function": "predict_with_prior_atr_chop",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_retained_chop_breakout.py",
+      "function": "apply_retained_chop_breakout",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_retained_chop_breakout.py",
+      "function": "predict_with_retained_chop_breakout",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_confirmation_zone.py",
+      "function": "apply_reviewed_confirmation_zone",
+      "count": 55
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_h1_lp_veto.py",
+      "function": "apply_reviewed_h1_lp_veto",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_h1_lp_veto.py",
+      "function": "predict_with_reviewed_h1_lp_veto",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+      "function": "apply_reviewed_reverse_lp_atr",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_reviewed_reverse_lp_atr.py",
+      "function": "predict_with_reviewed_reverse_lp_atr",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/scenario_setup_expiry.py",
+      "function": "apply_setup_expiry",
+      "count": 202
+    },
+    {
+      "path": "knowledge_bot/unified_setup_pipeline.py",
+      "function": "build_inputs",
+      "count": 58
+    },
+    {
+      "path": "knowledge_bot/unified_setup_pipeline.py",
+      "function": "predict_from_inputs",
+      "count": 58
+    }
+  ],
+  "forbidden_legacy_functions": {
+    "scenario_prerequisites": [
+      "analyze_prerequisites",
+      "prerequisite_features_from_ohlc"
+    ],
+    "daily_false_breakout_pipeline": [
+      "analyze_prerequisites"
+    ],
+    "scenario_daily_prerequisite_ledger": [
+      "analyze_prerequisites"
+    ],
+    "scenario_no_reaction_review": [
+      "analyze_prerequisites"
+    ],
+    "scenario_hourly_false_breakout": [
+      "analyze_prerequisites"
+    ],
+    "unified_setup_pipeline": [
+      "context_features",
+      "entry_features"
+    ],
+    "level_structure": [
+      "atr_series"
+    ]
+  },
+  "forbidden_legacy_calls": 0,
+  "scope": {
+    "public_entrypoint": "predict_with_author_daily_atr",
+    "cases": [
+      145,
+      173,
+      185,
+      195,
+      215,
+      260,
+      262,
+      264,
+      271,
+      273,
+      307
+    ],
+    "observations": 55,
+    "hours": [
+      0,
+      3,
+      6,
+      12,
+      30
+    ],
+    "all_404_corpus_replay": "Separate root R/evaluate_activation.py; not claimed by this bounded dispatch audit."
+  },
+  "observations": [
+    {
+      "scenario_id": 145,
+      "hour": 0,
+      "cutoff_ms": 1757203200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 145,
+      "hour": 3,
+      "cutoff_ms": 1757214000000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 145,
+      "hour": 6,
+      "cutoff_ms": 1757224800000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 145,
+      "hour": 12,
+      "cutoff_ms": 1757246400000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 145,
+      "hour": 30,
+      "cutoff_ms": 1757311200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 173,
+      "hour": 0,
+      "cutoff_ms": 1757203200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 173,
+      "hour": 3,
+      "cutoff_ms": 1757214000000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 173,
+      "hour": 6,
+      "cutoff_ms": 1757224800000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 173,
+      "hour": 12,
+      "cutoff_ms": 1757246400000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 173,
+      "hour": 30,
+      "cutoff_ms": 1757311200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 185,
+      "hour": 0,
+      "cutoff_ms": 1773619200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 185,
+      "hour": 3,
+      "cutoff_ms": 1773630000000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 185,
+      "hour": 6,
+      "cutoff_ms": 1773640800000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 185,
+      "hour": 12,
+      "cutoff_ms": 1773662400000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 185,
+      "hour": 30,
+      "cutoff_ms": 1773727200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 195,
+      "hour": 0,
+      "cutoff_ms": 1773619200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 195,
+      "hour": 3,
+      "cutoff_ms": 1773630000000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 195,
+      "hour": 6,
+      "cutoff_ms": 1773640800000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 195,
+      "hour": 12,
+      "cutoff_ms": 1773662400000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 195,
+      "hour": 30,
+      "cutoff_ms": 1773727200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 215,
+      "hour": 0,
+      "cutoff_ms": 1745280000000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 215,
+      "hour": 3,
+      "cutoff_ms": 1745290800000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 215,
+      "hour": 6,
+      "cutoff_ms": 1745301600000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 215,
+      "hour": 12,
+      "cutoff_ms": 1745323200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 215,
+      "hour": 30,
+      "cutoff_ms": 1745388000000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 260,
+      "hour": 0,
+      "cutoff_ms": 1745107200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 260,
+      "hour": 3,
+      "cutoff_ms": 1745118000000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 260,
+      "hour": 6,
+      "cutoff_ms": 1745128800000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 260,
+      "hour": 12,
+      "cutoff_ms": 1745150400000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 260,
+      "hour": 30,
+      "cutoff_ms": 1745215200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 262,
+      "hour": 0,
+      "cutoff_ms": 1780012800000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 262,
+      "hour": 3,
+      "cutoff_ms": 1780023600000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 262,
+      "hour": 6,
+      "cutoff_ms": 1780034400000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 262,
+      "hour": 12,
+      "cutoff_ms": 1780056000000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 262,
+      "hour": 30,
+      "cutoff_ms": 1780120800000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 264,
+      "hour": 0,
+      "cutoff_ms": 1776816000000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 264,
+      "hour": 3,
+      "cutoff_ms": 1776826800000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 264,
+      "hour": 6,
+      "cutoff_ms": 1776837600000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 264,
+      "hour": 12,
+      "cutoff_ms": 1776859200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 264,
+      "hour": 30,
+      "cutoff_ms": 1776924000000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 271,
+      "hour": 0,
+      "cutoff_ms": 1747526400000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 271,
+      "hour": 3,
+      "cutoff_ms": 1747537200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 271,
+      "hour": 6,
+      "cutoff_ms": 1747548000000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 271,
+      "hour": 12,
+      "cutoff_ms": 1747569600000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 271,
+      "hour": 30,
+      "cutoff_ms": 1747634400000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 273,
+      "hour": 0,
+      "cutoff_ms": 1768953600000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 273,
+      "hour": 3,
+      "cutoff_ms": 1768964400000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 273,
+      "hour": 6,
+      "cutoff_ms": 1768975200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 273,
+      "hour": 12,
+      "cutoff_ms": 1768996800000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 273,
+      "hour": 30,
+      "cutoff_ms": 1769061600000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 307,
+      "hour": 0,
+      "cutoff_ms": 1745107200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 307,
+      "hour": 3,
+      "cutoff_ms": 1745118000000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 307,
+      "hour": 6,
+      "cutoff_ms": 1745128800000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 307,
+      "hour": 12,
+      "cutoff_ms": 1745150400000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    },
+    {
+      "scenario_id": 307,
+      "hour": 30,
+      "cutoff_ms": 1745215200000,
+      "action": "wait",
+      "daily_scale_method": "author_prior_closed_D1_ATR5"
+    }
+  ],
+  "H1_equivalence": {
+    "checks": 55,
+    "all_values_branches_source_slots_equal": true,
+    "scope": "closed_hourly_atr already implements the supplied 5 High-Low 50-150% formula; it is not prior_TR14.",
+    "remaining_metadata_debt": "Its old docstring says full Pine unavailable and evidence flags are historical; no numerical change is made here.",
+    "checks_detail": [
+      {
+        "scenario_id": 145,
+        "hour": 0,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 145,
+        "hour": 3,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 145,
+        "hour": 6,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 145,
+        "hour": 12,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 145,
+        "hour": 30,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 173,
+        "hour": 0,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 173,
+        "hour": 3,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 173,
+        "hour": 6,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 173,
+        "hour": 12,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 173,
+        "hour": 30,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 185,
+        "hour": 0,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 185,
+        "hour": 3,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 185,
+        "hour": 6,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 185,
+        "hour": 12,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 185,
+        "hour": 30,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 195,
+        "hour": 0,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 195,
+        "hour": 3,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 195,
+        "hour": 6,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 195,
+        "hour": 12,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 195,
+        "hour": 30,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 215,
+        "hour": 0,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 215,
+        "hour": 3,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 215,
+        "hour": 6,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 215,
+        "hour": 12,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 215,
+        "hour": 30,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 260,
+        "hour": 0,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 260,
+        "hour": 3,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 260,
+        "hour": 6,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 260,
+        "hour": 12,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 260,
+        "hour": 30,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 262,
+        "hour": 0,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 262,
+        "hour": 3,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 262,
+        "hour": 6,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 262,
+        "hour": 12,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 262,
+        "hour": 30,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 264,
+        "hour": 0,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 264,
+        "hour": 3,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 264,
+        "hour": 6,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 264,
+        "hour": 12,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 264,
+        "hour": 30,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 271,
+        "hour": 0,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 271,
+        "hour": 3,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 271,
+        "hour": 6,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 271,
+        "hour": 12,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 271,
+        "hour": 30,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 273,
+        "hour": 0,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 273,
+        "hour": 3,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 273,
+        "hour": 6,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 273,
+        "hour": 12,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 273,
+        "hour": 30,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 307,
+        "hour": 0,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 307,
+        "hour": 3,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 307,
+        "hour": 6,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 307,
+        "hour": 12,
+        "equal_value_branch_and_slots": true
+      },
+      {
+        "scenario_id": 307,
+        "hour": 30,
+        "equal_value_branch_and_slots": true
+      }
+    ]
+  },
+  "inactive_historical_apis": [
+    "scenario_prerequisites.analyze_prerequisites and scenario_image_features are only the historical model-schema branch, forbidden during author-model audit.",
+    "daily_false_breakout_pipeline.predict_with_daily_false_breakout, scenario_hourly_false_breakout.predict_with_hourly_false_breakout and scenario_extended_confirmation_retest.predict_with_extended_confirmation_retest are historical standalone APIs; the active chain uses their separately propagated apply helpers.",
+    "level_structure.atr_series fallback remains for historical level APIs; author geometry passes a nonempty per-bar ATR series, and its None warmup slots are skipped rather than replaced by TR14.",
+    "scenario_intraday_accumulation_features retains an offline TR descriptor; active prerequisite path consumes validated review facts, not that descriptor.",
+    "prepare_market_training and legacy training helpers retain historical descriptor builders; new Q model fit explicitly uses AUTHOR_ATR_SCHEMA."
+  ],
+  "loader_scope": "This audit supplies a verified author-schema Q model. Public research wrapper still accepts old-schema models for historical comparison; root active checkpoint loader must require author schema and exact hash.",
+  "verification": {
+    "tests_run": 23,
+    "failures": 0,
+    "errors": 0,
+    "log_sha256": "c7dc6f184103db3a825e28ad6a4d7fdab9c9900612bd04a370af9e8f9702d89c",
+    "owned_sources_changed": false
+  },
+  "source_sha256": {
+    "knowledge_bot/__init__.py": "d1af89598a707c9f651fc873537dde100b1c6b8fdafee4f226a2b1019660b6ef",
+    "knowledge_bot/_apply_blind_predictions.py": "f4a83133ffbc41280a78d0b6a45adfd2939d78907ca7eee324453d8a84a7bcdc",
+    "knowledge_bot/_print_blind_bars.py": "b671aa97447f73e6bbcae95ec1581b2b7ea602b0f7d3c478d0d634fa6f10c0a2",
+    "knowledge_bot/active_scenario_model.py": "58af0976ad072e4507758f2758cc17d50b3baa72cdc8dc2b38e7ea3d073df6d8",
+    "knowledge_bot/align_scenario_market.py": "617f40ac4252d01f82b928e06fa9e8a60b37926c39590e756177ea33246d9b3c",
+    "knowledge_bot/analyze_breakout_by_trend.py": "1d5fb3dde7d055d647d148eb72afe802f42f4cc580da8c0f84e60ceade58cc59",
+    "knowledge_bot/analyze_chart_native.py": "4904932cfa9b9123aadb34c68ef8ab758a607f7724c1e9f830e680626826adc3",
+    "knowledge_bot/approach_context.py": "0f4feb94895b866732931d064cd20539d5e98f43ea9d684922a61bae18f67d90",
+    "knowledge_bot/audit_prior_atr_followup.py": "8dd169c54cdd2e3f8c556fb8c4919cd1744888f905c51282d925f915091cd1b5",
+    "knowledge_bot/autofill_batch_kb_labels.py": "e3492d36e574426d96a63816103718bab8a95ecc08f839c66b018b71895903e1",
+    "knowledge_bot/batch_kb_trader_audit.py": "aa93d0c6a6e0e58234609685f4d1d62fbd458e11cdca9060e252ac4ce40bcbca",
+    "knowledge_bot/binance_feed.py": "9576044df375d54e26e56cb85fe3d63ea52151b8dbe3ff61a8cfc3d0d3457587",
+    "knowledge_bot/broker_adapter.py": "f22cb491146260656e20ae746841183ccad530ba59d410dad7d091339e7bdae6",
+    "knowledge_bot/build_calibration_ground_truth_catalog.py": "a6df84ca2fb585f7d0417442cfc925d21220c3b90c57d211e80e68bb939d2654",
+    "knowledge_bot/build_frame_aware_overviews.py": "6dc3d9dc8fb1f010e0106778a68e15729b6a8a6e7a8d62102c4f9a7126313b93",
+    "knowledge_bot/build_kb_coverage_audit.py": "1aebf62ae3d9cc552addcbf5ca54c83cbbfd8617bb44041e8a467b4bee101a32",
+    "knowledge_bot/build_knowledge_base.py": "eaa363645c819aced8b0c31647c8d63cd0cd5cfb721f15bea81d8494eb19ce71",
+    "knowledge_bot/build_knowledge_inventory.py": "ae1d5919d51bcf8250094170cf290d39d7cdb0c3c3c8d24770ae6a7d933aac95",
+    "knowledge_bot/build_layer7_real_case_draft.py": "709c8daddab2aaa35f9030a33422549915416e03b2fac64284d9f9e3a9c51338",
+    "knowledge_bot/build_layer7_real_case_review_brief.py": "1383d689c95e830035a91eaa374882eee3a6e60759b7820a5ccc02136fbd108f",
+    "knowledge_bot/build_layer8_trade_review_brief.py": "068dde36eadc1b34208246c2a745b9e1bcb632af5f6f41119af67c6d2ca08d36",
+    "knowledge_bot/build_level_feedback_statistics.py": "867b2891b2e81e1e80899d660b12f9cfb0dfb24ee4401a3a91eb0dcae28e008c",
+    "knowledge_bot/build_market_training_review.py": "6892b2b4da4d1bdc7487ecf65a4af56c1401d1d184663e410ac6b161d3d4a1dd",
+    "knowledge_bot/build_multimodal_evidence_units.py": "75c52cc165f1342a919cedff3a0c801a98dc3a4bf51b0db0b48698a436209ac3",
+    "knowledge_bot/build_rulebook_skeleton.py": "cd514f5f169f35a4022e5adb63539044ac0c6df1653cc9bf2c703b73f213bc00",
+    "knowledge_bot/build_scenario_calibration_report.py": "c72eb4563d1b76cd2073b94f90c66fd74d86b8ac9b324120b1b783bbd533c065",
+    "knowledge_bot/build_scenario_training_review.py": "ed6de55037d111447b2f51d478aa38cf0630c0045d7b0bf068cea6de17b5201d",
+    "knowledge_bot/build_visual_backfill_status.py": "893be463ee9811efddaa7dce6a6eafe801ec7066f4358ef65f932d542cdc44e2",
+    "knowledge_bot/build_visual_extraction_worklist.py": "34af21b8819ea71e410049452bb6a401487525c64290754677dcb11cbd4ec252",
+    "knowledge_bot/build_visual_knowledge_observations.py": "2404995614f823905dbd443c4dff8bf6e68c1d71901a6eee106c86cd55fc79e7",
+    "knowledge_bot/build_visual_knowledge_sqlite.py": "764784729a938d5184e73f679dd3d93dd6313a3e119c30b9309415b35d752a0d",
+    "knowledge_bot/build_visual_review_inventory_report.py": "9fda1be291f6532dd36dbbddb324a3749ed471b53316fd73db975cfd082ce2e7",
+    "knowledge_bot/bybit_feed.py": "b7fd2a858163d7c236dab37912a3f2d138ea41f66c9971abe08f9c47055d800a",
+    "knowledge_bot/casebook.py": "c5b898471f9107c04bc6b50891efd96a94a14ef0873cbf64d4ab328a24e225f5",
+    "knowledge_bot/casebook_store.py": "eb7b214bb5f069327064fdc7c627998b5afe748f6b7c2735b6797aab710a436f",
+    "knowledge_bot/chart_level_modes.py": "49517071c69917043da05119a69d0c407a327e68a2e460bfd422c238da083e8a",
+    "knowledge_bot/chart_review_packet.py": "59e7b2bfa2129ea8d1155c1647ff2121e1a517b00d58a7cae354922ab6542f54",
+    "knowledge_bot/chart_vision.py": "572ebf165f5e0b4aca014bcbac323c3d751334e29be525566544fa271511c701",
+    "knowledge_bot/chat_lectures.py": "4c7a6444d52c6e3c5751794eb79ecc754237c9c65307528913d21140a914e48d",
+    "knowledge_bot/corrected_action_training.py": "eb608b053ddc0f77d2316883a1c612398217aa92ffc8666068558fd64d1114c7",
+    "knowledge_bot/daily_false_breakout_pipeline.py": "d3ca367df244700baee42dedc31dfc589d102384eef5d59f579f824211c4f81c",
+    "knowledge_bot/desktop_app.py": "3e0c353381b19c4bb6b936b723848e74d41b70b10c29aec154a2fb27c70d82c3",
+    "knowledge_bot/detector_prototype.py": "c6e1bb0af5aeed3c09e0b43b1fe0515ac2d4e7ef47390dc97f10c65c990766fc",
+    "knowledge_bot/entry_context.py": "e0cbbd2e607b437efb18f7e8ac3b6eb601e11a5364fa7c1f2e86d0ff03789ba0",
+    "knowledge_bot/evaluate_confirmation_zone_policy.py": "0975fb22f2a139b1ea9c9bf0673d1963d66f5503cce6856511c61c64e4721386",
+    "knowledge_bot/evaluate_daily_false_breakout_candidate.py": "7e16f019890f76f8043cc4caaad84bc22be63e9e7265ce3dc0613dd4ee044732",
+    "knowledge_bot/evaluate_entry_revision.py": "f16baf1b81798913d252649e4a1e02ace8e3eb2bb934e08baf5f74c7a3f8dc30",
+    "knowledge_bot/evaluate_entry_timing_reviews.py": "1e3792ebba154b1f02c861bdddc4a88a8acc7a3b105b47d45c9456a0ae39303a",
+    "knowledge_bot/evaluate_extended_confirmation_retest.py": "2f9d1c97eb5636baee9cbb3e14ee6b1da8e71d3b896e7d52dfc49e039c884ec1",
+    "knowledge_bot/evaluate_hourly_false_breakout_candidate.py": "2e9565048d9a9d6dd4e757343a5ea262ef3736315600f2d4f0ebe7f3ad4f0b78",
+    "knowledge_bot/evaluate_market_scenario_pipeline.py": "564c3c06409974c5d6b31536d82398e1dec07ea212952cb377d3b88761e22b6c",
+    "knowledge_bot/evaluate_observed_entry_candidate.py": "317b42e59b5d98591887d635f64e8f721411e6e9f5d86a1e5f82e1414a8cbf91",
+    "knowledge_bot/evaluate_prior_atr_chop_candidate.py": "61608df97ae95ead4ca76b51de8c4334ef20f80a437b7f071117453defe5ec96",
+    "knowledge_bot/evaluate_scenario_pipeline.py": "d00e5547e74ba0c2826d99f8c6491c8d065dc95fb60257137bdbf550940bbb5c",
+    "knowledge_bot/generate_blind_batch.py": "caa7ccb39494c7c14c7348e9425e825ddb03757ee43accd0047b35044a07de43",
+    "knowledge_bot/generate_blind_batch2.py": "30485c9c86fdc7baf2ef9fe3fb89a24ac66d8777ce3fcdfc7c1b0865e238db94",
+    "knowledge_bot/ingest_raw_lectures.py": "488a6f66a19289d4f37cb0d58dd50aa24ce4990e8cb1a55bdffb324c8f5f1738",
+    "knowledge_bot/ingest_scenario_archive.py": "3712659bc5cf52b7b4e722c9ae345eadcde5d5d664e7be40c759a689f183667a",
+    "knowledge_bot/ingest_supplemental_charts.py": "901a41d44b9b10cbf5b0ed02ec33706013cb3bf3f61c0188735f0d12454943b0",
+    "knowledge_bot/knowledge_base.py": "a5052483de95711b7f629f2617a1f8ef11aa7d061718c7cbb5c2c3d29c1d61f5",
+    "knowledge_bot/label_review_server.py": "7e788df233528c723a5d9da87b3be9879a3475c96b8b6a6be142a6bede57032d",
+    "knowledge_bot/lecture_terms.py": "3630790fc578bef9562c3b5bd456891fc4ee170cd1da63f0e26f014af7390a58",
+    "knowledge_bot/level_discovery.py": "0ed2c491c1dfbe924008c3ddc4aaf87f1373576075bd977537e6a16f84031712",
+    "knowledge_bot/level_evidence_strength.py": "6544b0bfe5d0b8e620be1b64d7471dc6f07a45e1b5a863b2cd62491473246695",
+    "knowledge_bot/level_history.py": "1d233c0fea8a6b66e02a03a9a5410fbe01681232ae1d76dbf08fda91c5d0045d",
+    "knowledge_bot/level_origin_context.py": "445c7f141a312a48c28ebc522bb2b2dd84156c2832f142d304359e5743085cd7",
+    "knowledge_bot/level_selection.py": "f1463ab448f73620f857264eec8839ca921458c310405eaf47ae148b3df51ce3",
+    "knowledge_bot/level_structure.py": "de8a8b41e17c9d7e800a5b7849e60949d979070b401ad44c7970840207e60d3d",
+    "knowledge_bot/link_scenarios_to_market.py": "eff128bc7a1ea858dd7c8b926bdc4693bb45377ea46f2bb41c27e6487b5bc57e",
+    "knowledge_bot/make_rag_prompt.py": "1cc75a80c433b34b9b02ebb79de5841f912925da76c865a91f43fadfacedf1d4",
+    "knowledge_bot/market_universe_review.py": "c1304c41aacb106eacab9e2ffe5618237c59c07bec81675517353494b7affc23",
+    "knowledge_bot/match_scenario_charts.py": "fdec6ceef54e884bc3792c331833a58b988216b969dd3e4cf14f48bc19b057cc",
+    "knowledge_bot/mine_lecture_multimodal_calibration_candidates.py": "f359fa0fbccbbec9590969c3441c75fadb8ebe204615d6bfdbb4c820a9759263",
+    "knowledge_bot/mine_trade_review_calibration_candidates.py": "2b04130636bcb5f9bf2572306d030e5a45f1c446b08d0ce02918bb15dc3f184d",
+    "knowledge_bot/multitimeframe_trade_review_packet.py": "887d8df7121dc1c077693f93c38af90ae1182611eb0464071facee86f3b94569",
+    "knowledge_bot/ohlc_situation_adapter.py": "d859c40317d530e3cd2a396b24ce2f3de8a372c8ed56bd33b70f9a61bee47c53",
+    "knowledge_bot/outcome_descriptor.py": "0faca9879b038622ea2935f7d90e10a12eeea002a94ad1af0d9ebcd84a6db056",
+    "knowledge_bot/permission_context.py": "50a6773f67edefde38567d5b92ce7c18ba89ae7018125e6ce92b1bc83df0dc46",
+    "knowledge_bot/portable_app.py": "34760494182d96d3dc7d221fe115cc8fcccc784e290ecd013a588d505a827353",
+    "knowledge_bot/prepare_market_training.py": "f13f4649560c1d63f1bd6312df447194f0e817b65148d725d8f8d6543c36c853",
+    "knowledge_bot/prepare_scenario_training.py": "f41a3afe6e07e876b732e7039aab48d839b0fa06f0288460f4d61495b3fc5041",
+    "knowledge_bot/promote_layer7_real_case.py": "51c8ff5df2e524220e37f7ba4eea94976b577bd42edbb4b1d9ae1c2e774e4cd6",
+    "knowledge_bot/render_layer7_case_chart.py": "4ae4239e263fd195bb3c0acb966c137a1decfd4eafbeacbaf2a8b5e160f791e9",
+    "knowledge_bot/repair_visual_ocr.py": "95561ff7d25361edb0fb6907bce4db343214d5782f71cc55ac7b273d2297b98b",
+    "knowledge_bot/research_funding_history.py": "0b026e1684b55452366bd450fe7754d22c9fd24bf1d8e33d5f45ff94bc1afc8c",
+    "knowledge_bot/research_monthly_entries.py": "2a2492de5ebcb271bde7dae691431e0488cca527493cc774d1ebb130139ff888",
+    "knowledge_bot/research_portfolio.py": "3b59f00b6d13d0946c67375f2b9c87ead59445c999972d35afa6efb32a24c8f4",
+    "knowledge_bot/research_portfolio_report.py": "4bb0ce8347c0636acaa0491a575472648e27efe49509ab1fd9f38d716035eeb8",
+    "knowledge_bot/review_bsu_distance.py": "fa5929ceb19aaf5e940669c5231271e79a64f34c479c318fb22aa8d452e626aa",
+    "knowledge_bot/review_level_structure.py": "e310dbc59c13e7238e3f2c1a02c66819495fa7fc9ad7c13425b61d025ce2c607",
+    "knowledge_bot/review_working_levels.py": "31f2131d9fd518a8fd4779912b2294c269cbb377e8cb15f0db3f436334370a0e",
+    "knowledge_bot/run_calibration_crypto_ohlc_bridge.py": "50f96eb87af4c830c7551bc0d8c739eff82d672257e4ab5caad6d8097f095ccc",
+    "knowledge_bot/run_calibration_crypto_retest_compare.py": "2306674269d3b17275b2857bed4e5cd5b10a2d8e38b0cf0cbdfb8f701e3b3d4d",
+    "knowledge_bot/run_detector_regression.py": "9385eea6de427bb66feee406d994492f005392f0a144daad5169077af35675bc",
+    "knowledge_bot/run_new_lecture_pipeline.py": "f4cbd64bebe211f3b23375c46f1930c4831e70cf5d1b8e052492744044a0e722",
+    "knowledge_bot/runtime_root.py": "d4b8bd87b6060cb89510f4b0445a8e862da77fdb590919a7f08161cf6f1457e9",
+    "knowledge_bot/scanner_daemon.py": "b8d4583275b51bb10f9a69d4e1a637e328db56b446df6d3727a827f23c056f2c",
+    "knowledge_bot/scenario_adhesion_boundary.py": "4e06ef52bc36a1fd4cf23c8f5629b4161755c98fbc928c3b5d4c09095b51516b",
+    "knowledge_bot/scenario_adhesion_boundary_context.py": "a56db57d10d131c83bb47a47d98d1afd282b5f0504b912370fdb5e0498f156b2",
+    "knowledge_bot/scenario_adhesion_features.py": "88a4e4baf9b0cab9fa520bbb2d0eb1684369409adecbe78ef7ae6325323f1250",
+    "knowledge_bot/scenario_adhesion_full_range.py": "d586f2d87cf90012b8fdfbdcedc05c8de07c6a20173db48214d9859a2613cfa9",
+    "knowledge_bot/scenario_adhesion_retrieval.py": "959ea957bc2beb0c3897dbe3cc7979fd9fd28060792977fd10080f76ac80adfb",
+    "knowledge_bot/scenario_author_atr.py": "9c491ab0302c76c2d7b9672329f7ba28419875cf0c767bc2f5d831168bc9567f",
+    "knowledge_bot/scenario_author_compression.py": "18e1f3ddc77c9bb511ee331b18ab9fc61187e1d71a16a7f026ffe9ba3e120109",
+    "knowledge_bot/scenario_author_daily_atr.py": "ff15395bed919851b30880a2f56f6bebfd2767d2a493e523dab537700ea3cf25",
+    "knowledge_bot/scenario_author_daily_geometry.py": "be2eb27af94c1bda00f14d1a7f8d42fce2e1f3b54a26968cae7b341d02abb782",
+    "knowledge_bot/scenario_author_direction_review.py": "6c7e176ffd1fa4410de70d23e9c0487f3d04a435e65a27c15804dfef45802703",
+    "knowledge_bot/scenario_author_entry.py": "8239a022f58accd0a52a86d6b8c4909a884ba26d47dfa1959df85199e2081f76",
+    "knowledge_bot/scenario_author_model_features.py": "79ef06f2369fa5a9de288dd3b877aa087347a6e336c05caeeff17fec875dcf33",
+    "knowledge_bot/scenario_author_piercing.py": "0780608ef870fb23fef570736260249a47c61fb9a7455acd517fc88c63c91999",
+    "knowledge_bot/scenario_automatic_confirmation_zone.py": "5b959bfc7e98ed3cca28affc82835ae53d489bb49e82d3fc6b84909ee993a586",
+    "knowledge_bot/scenario_breakout_approach.py": "68cea5018c281719e234e91c3826d27d02a79bb522edd89fdf02ce197320ee3d",
+    "knowledge_bot/scenario_breakout_state.py": "5dabd90b3a84b66b2e63a6cd2e8d066300a3a9ac4396adff7517c8057e7dca38",
+    "knowledge_bot/scenario_bybit_history.py": "1f098e37b8588e727282e5f66ca8b32b520931ba5ed70cf3c480afaea18ae132",
+    "knowledge_bot/scenario_chart_geometry.py": "d7ff87102f1ff0948dafd41f0c0f8624ca82599db4e142379fa2447d0e1c6e0f",
+    "knowledge_bot/scenario_checklist.py": "4a07b30198ba76ef98428579a36315d0186adf40163d62ebcb3360311e77aa41",
+    "knowledge_bot/scenario_close_at_extreme.py": "2d7a54f4b2d23db27d1579a478598c512d88a8766ed5cad8558b4523832e22ff",
+    "knowledge_bot/scenario_compression_review.py": "84463ecd2bf4f07753b017b0bc14b05f24c6b1fd5262ff3033d306b49c6bda02",
+    "knowledge_bot/scenario_confirmation_zone_policy.py": "4773a4a1e07c956bcedbaa1d1e7a10e81f8b9bc3d34d683870551d177a54742f",
+    "knowledge_bot/scenario_corpus_scope.py": "1451decd625d1164efea12945a247b2f11aa73c5a2d255b717ba0d37296b197a",
+    "knowledge_bot/scenario_daily_body_breakout.py": "ff7de4250e6f7ade95a8e9e8de615e7c12bb180ec86681f6fca22085235ebb6f",
+    "knowledge_bot/scenario_daily_direction_guard.py": "e75b1bbdfd735d51d8baa67b0b7be137ce612c6350cb9370fcbd220661839e49",
+    "knowledge_bot/scenario_daily_prerequisite_ledger.py": "620d937d7923fe3f7c026dddee4c1a98821ff3d5c7422523679fdf28b3ef318a",
+    "knowledge_bot/scenario_daily_tie_confirmation.py": "d19aaf503cabf7d4804e2543fb7050aeef78e770ad7ce8485c4bb91cdade12fc",
+    "knowledge_bot/scenario_daily_uninterrupted_approach.py": "4414817c88a0c9e762b11237c3382e4045b675cbf2fa82b90d677c4f9e21ce87",
+    "knowledge_bot/scenario_direction_model.py": "65f1d38bcca4e05c853f017a268c4088330737650242cf1f7cf00e9b7b0ba666",
+    "knowledge_bot/scenario_entry_execution.py": "2b9c71ae74954a8d73dee301a61c757e164fe8d224bae616ba0d0c0a44acc102",
+    "knowledge_bot/scenario_entry_policy.py": "757e9d6336f0a794e55325704d8914a132423d85dcba15ec7ba400871b291946",
+    "knowledge_bot/scenario_entry_revision.py": "08720fd2c9767484aeccfe5288887a29a5b56a631a1974271fbddf4f38a9e7e0",
+    "knowledge_bot/scenario_extended_confirmation_retest.py": "e7f2b19d2b25f67acf11a25e415b72696c5b9bfdc4cb1e905233681d6b9b69d3",
+    "knowledge_bot/scenario_full_bar_confirmation.py": "a57d8124b86357727776b1f76a5afdea5d3ed1e2d9ec2a711f08761725b795b1",
+    "knowledge_bot/scenario_full_h1_zone_tie.py": "c691964bce503a301304756b0459b09a331b64d5bd0f8d537d195f735e809faf",
+    "knowledge_bot/scenario_hourly_atr.py": "bcdfa41daca51c4eb968ef13f2fe6a1f1b4a36ccb5bb1916228c1b31079fdb47",
+    "knowledge_bot/scenario_hourly_false_breakout.py": "663496927704080906d362c89412441be5d476ba91496dec1bf3e8f1efc508a8",
+    "knowledge_bot/scenario_image_features.py": "0de84d215f09d9a518d7ffe4a6a6e0f4a702f576b520a7b9e78af088beb43120",
+    "knowledge_bot/scenario_intraday_accumulation_features.py": "0ee267b34e295bda12d9bd8b6d0d74fa9a92fbe3fd6e05dd485a8e7d7ff1f2f6",
+    "knowledge_bot/scenario_level_band.py": "1df4a24a073a43919e922004db164a4736d1ea0da24b3e5991e64c7fc8b2a33a",
+    "knowledge_bot/scenario_market_match.py": "8527bfe5b9c77ec4164347056381771671825b6f5c3c4d582d74aa59c10f0648",
+    "knowledge_bot/scenario_market_metadata.py": "18f87efacccf970e10ab6c15a23c540e46980bfb1bb2e533c1288b483b394efb",
+    "knowledge_bot/scenario_model.py": "9b3c553e8ee0c88d718fc4921227b1af6a883d15974a795fb0254536c2840877",
+    "knowledge_bot/scenario_no_reaction_breakout.py": "412cc96481e1b47bbc01e2cebf203ec0fd59161ad6c49b29bb61f3e0b334dd87",
+    "knowledge_bot/scenario_no_reaction_review.py": "05b56c1abc0134bec225c84355595d80c5f22fc115d002cd446f839239270f09",
+    "knowledge_bot/scenario_pre_daily_chop_confirmation.py": "74b664458cca43d4b2f152a8161e489ebc5144e6449b2f6bf5ce8afa3dde3a6b",
+    "knowledge_bot/scenario_pre_daily_reclaim.py": "3bdf931e8ee99deff5bad13324ea371a5c962e57e82dff86029a73e5fee89d70",
+    "knowledge_bot/scenario_prerequisite_majority.py": "bb3dc6331220fdeae3c0874deac396f30a986ecd7dfa3a9570580b2d31b95d61",
+    "knowledge_bot/scenario_prerequisites.py": "86cce76b3a6cf93ec1fb8de497d1d2b22e2b9b90039ba340ea0f7a8d4e4f9ae5",
+    "knowledge_bot/scenario_prior_atr_chop.py": "0d6a5fa6b2a29de4400b1e0867247e276a50d60546a8201431e07a5ab4136ce9",
+    "knowledge_bot/scenario_retained_chop_breakout.py": "6c06ea4f035fe73e840cb03928d6da01b672af308e19e7b8c9a3489c8074870a",
+    "knowledge_bot/scenario_reviewed_approach.py": "24064c46478e0fce0569b3f36f56f41c183fb3532aff8067eb0ad76d84b42f68",
+    "knowledge_bot/scenario_reviewed_confirmation_zone.py": "d798004b09d3a05a0e4aaf492275675bb71196aba4a9820964c3174930d6611f",
+    "knowledge_bot/scenario_reviewed_h1_lp_veto.py": "89569639082b758353c48362f7a6a0fe73c7a8faabd734659958fd1c54f76bf1",
+    "knowledge_bot/scenario_reviewed_reverse_lp_atr.py": "9fac06f2bfe874c4b2070f308abc0e12536d20d2126bb278faa01c496b93ba29",
+    "knowledge_bot/scenario_setup_expiry.py": "8d18b9233b777161828ac7fd84279255b492cf37d13a91d4e740fc6803947e4f",
+    "knowledge_bot/scenario_signal_journal.py": "763b06e0c5fe0a39af6d872ac995974ee23c00b146d5b85102cb6eedd359b58e",
+    "knowledge_bot/scenario_training_rules.py": "ef5641296ed4bb0365a72acc4230505db45817997e8bc7db3cb95b8a967a1ee1",
+    "knowledge_bot/scn002_spec_driven_backtest.py": "5640346cc66bb4717eae1215de98255ee408286fdc7441f1e761cdcd6ad26a41",
+    "knowledge_bot/scn002_strict_kb_backtest.py": "964469e6c42e6a5bdaeb19c326349e3926e8a82a3bb58f7c3c2daebed1d26f9b",
+    "knowledge_bot/scn003_bsu_bpu_m5_backtest.py": "846e703f9b093ea8069c83a3afa5210172c81da13025c407ef21e9291aef6ecb",
+    "knowledge_bot/search_lectures.py": "301eedc7d85a761ccc3fe2abd218667ad9405ea19d3fe6213cccb97c80d6ea26",
+    "knowledge_bot/shadow_breakout_tracker.py": "835de811d40a84f27abaa7498e4c0b14d8521304b85c268e9eff3f1222265e06",
+    "knowledge_bot/situation_analyzer.py": "0ca094a929b0c959e2051e2e9ab10dfebffb8f054d55799b9672c45c8a0a065e",
+    "knowledge_bot/train_corrected_action_candidate.py": "444f5901747c33d918161a233f8195e3d5b121415ec0cd24a290ff8fcab15cc2",
+    "knowledge_bot/train_market_context_direction.py": "15e5acfbaa36ea9a29c4fd20e33fea2a101f5692d5142c00b97f72329282b6e3",
+    "knowledge_bot/train_market_direction.py": "d986e6d8df5de374ecbfdcfddbaf56eb6da8d2db920be5396687c4fcb32a903c",
+    "knowledge_bot/train_market_scenario_models.py": "148d9a55e79f52a1ce58d30322e4b590e499a888685716e8f7931febc48a9e7c",
+    "knowledge_bot/train_scenario_entry_model.py": "75e4c97f26a8f355c796954eb890e6f856d104e4b853679dd812604b8fa11800",
+    "knowledge_bot/train_unified_setup_candidate.py": "c72c8c2aac9c90756c0e7eb57de6bb63bcf206bbc9d6f8783f71e8876bb7f05e",
+    "knowledge_bot/train_whole_approach_candidate.py": "bbb0e8d2678710553523a288e8d4e0fccaf02303714309ef3c363dbf9ae610c1",
+    "knowledge_bot/trend_direction.py": "18853d3d70339934456059fc247a8b0dd1d67e4915e559ff22fe8c6034cb5dd0",
+    "knowledge_bot/unified_setup_pipeline.py": "1582923c05c9e025ad6e46bd8136fa1a40dab34563d9003b788a224882f34700",
+    "knowledge_bot/validate_detector_casebook.py": "5ac4f6e0fd388ce9d371bedc1bfd747d425b8f0b875d49b4ff3b1039a1ebb45d",
+    "knowledge_bot/validate_kb_usage_correctness.py": "bb557f22de2437a73f8452f7305b13aa9fff863850a460213a7bebe317ad93ab",
+    "knowledge_bot/validate_layer6_golden_packets.py": "200a5be7d8812122501e608e03e12edc16fec7d1f359f6c81a7566b25ffc6433",
+    "knowledge_bot/validate_layer7_real_chart_cases.py": "019e0b0d03d538257efd79f6ee532c50a21217b1aa5a11aed0b44b50d2405b2c",
+    "knowledge_bot/validate_layer8_multitimeframe_packets.py": "78c7f9406d901b767f3fa413d138f014b991f22abca6453b2ca380692e36b27e",
+    "knowledge_bot/validate_layer9_trader_alignment.py": "1eef41df5bb656f7fdf1153e37fa74457596db670b652b87ac8a73d47760ca6f",
+    "knowledge_bot/wait_for_ocr_repair_and_rebuild.py": "ea2a1817b4de6559b7004e4b154479108fdd3d6187fd15a551b92317955ef298",
+    "knowledge_bot/web_app.py": "353b809f96e1debd79ce672605bd4b9159cc31c3cb731363dd50cfb561b78860",
+    "knowledge_bot/whole_approach_pipeline.py": "e8a90d0c3b9b22930b69f014c1f0b16d72f82d6e1c8e159204209007316021c9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ZECUSDT_1d_1704067200000_1790467200000.json": "4188e08d90d4729c97738d579962511672d64290d454f12bf78dfc3f40d55dab",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ZECUSDT_1h_1755302400000_1759104000000.json": "eba0e96a0caa0e79c21ae4a2e708d74d38bd2fe106fdc33308f8bb13e87beff4",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_WLDUSDT_1d_1704067200000_1790467200000.json": "d925261547aa88fcd4a3b3499fca6821d06626ce1baf2da7062234ced63ff25e",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_WLDUSDT_1h_1755388800000_1757635200000.json": "c413bb9218574c37d0e064ea08eb0d22a24a6e913af68b81f53149eeaf659c57",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_DOGEUSDT_1d_1704067200000_1790467200000.json": "a356b8f58b44efb8fd7dbf9f4e7ce1a126fb5516cbb36ed63d4662f41bffc6fa",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_DOGEUSDT_1h_1771977600000_1775174400000.json": "21d9a81ee3e1e3a583dd5080adeb91bd641f8d20a2bd1fda896d8f3fea9dc603",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ADAUSDT_1d_1704067200000_1790467200000.json": "584c7dd97df75c466ddab0928ffd749aad1106d5190509209d4974bcbac5113c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_ADAUSDT_1h_1771545600000_1775520000000.json": "d1d666aeb30a644ba78c8a0cacb9c8da333e5fc61847d2ce2914b47973823718",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_AAVEUSDT_1d_1704067200000_1790467200000.json": "69824f2fb0723ca1441af45f7dfb8fb8e74762e4f06fc11f8d61d55428a0c88c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_AAVEUSDT_1h_1742515200000_1747094400000.json": "e62b647e616f19d5840dddda3686e623e6dd0307e679362fd4ca31f3ebf28d4a",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_LINKUSDT_1d_1704067200000_1790467200000.json": "ec710b52f6437c31c6bba760d042cc336e634eb6619271fead475a0e8e35c8b9",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_LINKUSDT_1h_1743292800000_1747612800000.json": "f8a4aa80507a036378fbfa3fe03518656142d5b556b2177b0c86249cadc78f94",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BNBUSDT_1d_1704067200000_1790467200000.json": "335696d9a127561ee294b3ae26b81fb5cd633db2bd3914fc2864b59eb1cc73d0",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BNBUSDT_1h_1777075200000_1781654400000.json": "ea3a03585fc6108a74a88afdc2b8b56914e735d2ce2ea3b1f5a65d52f3015daf",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BNBUSDT_1h_1775001600000_1778371200000.json": "d0eea6cc33e1a2d32d9bba3dfa8a500f432f690fca8365af7a6dc59632107e6d",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_BNBUSDT_1h_1745452800000_1750032000000.json": "97995ff35205c3e5c1592b58ec8cd04c7ab47e23f41a17812f99b78cd528b3d6",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_XAUTUSDT_1d_1704067200000_1790467200000.json": "5eec72d934cc6b8831ebf256be194acc14ce5b5a55155956899cc8ff1157eaf5",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_XAUTUSDT_1h_1768003200000_1769817600000.json": "bd782e7e93bc1975c36e6be2c024b0c1ebd30239eccad2b00670ecb5c466e21f",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_TAOUSDT_1d_1704067200000_1790467200000.json": "cd5e033a13f419572db615def126c6db17b8337e67777fe03dcfc9c4d0931e5c",
+    "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/bybit_history/bybit_linear_TAOUSDT_1h_1742947200000_1745971200000.json": "91d2d3bd7f82ce9568f46c039bc657e396871f6ea40e672a918136fd28e2d5c9",
+    "tests/test_author_reverse_lp_atr_forwarding.py": "9324df229762163fc3e83427e814bc2f74f5a7258b4921969542866e2167f4af"
+  },
+  "source_changes_since_start": [],
+  "no_new_no_reaction_detector_or_adhesion_work": true,
+  "quality_statement": "Non-blind numerical/call-chain regression verification, not a profitability or execution-quality result."
+}

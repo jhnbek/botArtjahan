@@ -1,0 +1,84 @@
+{
+  "schema": "own_PN_channel_guard_causal_review_v1",
+  "status": "Design review only; proposed negative checks are not yet executed tests. Candidate source was not available at inspection.",
+  "scope": "Read-only; no code edited.",
+  "source": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/countertrend_origin_20261014/candidate/engine/level_evidence_strength.py",
+    "sha256": "412adf64e1dc9f4b48063e9d4d67c64085fe9354d8a3a4f467426b6e9b07b6e2",
+    "lines": [
+      141,
+      166
+    ]
+  },
+  "binding": "Reuse confirmed_PN_research_route: own confirming exact-price contact, matching lineage origin/kind/price, known within closed prefix and no own entry/chop role. A PN tag alone does not qualify.",
+  "supported_scope": "Separate an older independently confirmed own PN foundation from a later local-origin channel penalty. Preserve later channel observations. Not a universal PN-first selector or automatic local-origin detector for119844.9.",
+  "recommended_clock": "Compare parent-known against affected best.index (contact start), not only best.known_index (completed departure).",
+  "focus_positive_control": {
+    "origin_index": 261,
+    "channel_start": 282,
+    "PN_route_known_index": 291,
+    "affected_contact_index": 331,
+    "reaction_completed_index": 336,
+    "conditions_hold": true
+  },
+  "negative_checks": [
+    {
+      "id": "PN_tag_only",
+      "required_behavior": "PN tag without confirmed matched lineage is not sufficient."
+    },
+    {
+      "id": "wrong_parent",
+      "required_behavior": "Wrong witness origin index, wick kind or price must not qualify; pending/suppressed/entry/chop origins remain excluded."
+    },
+    {
+      "id": "origin_at_start",
+      "required_behavior": "BSU equals channel start or lies within/after window: no older-origin exception."
+    },
+    {
+      "id": "late_confirmation",
+      "required_behavior": "Parent known after affected best.index, even if before best.known_index: no retroactive qualification of reaction start."
+    },
+    {
+      "id": "partial_readiness",
+      "required_behavior": "Any affected reaction before parent readiness prevents whole-channel exemption."
+    },
+    {
+      "id": "empty_reactions",
+      "required_behavior": "No affected reaction must not qualify through vacuous all([])."
+    },
+    {
+      "id": "multiple_channels",
+      "required_behavior": "Exclude only qualifying later channels from local-origin attribution; non-exempt channels retain prior handling."
+    },
+    {
+      "id": "prefix_before_parent",
+      "required_behavior": "Closed prefix before PN confirmation must not inherit future parent or exception."
+    },
+    {
+      "id": "prefix_before_channel",
+      "required_behavior": "Channel start window is not its known_time; future channel cannot be imported into origin prefix."
+    },
+    {
+      "id": "mixed_indices",
+      "required_behavior": "Use selector full-bar indices; serialized structure indices for these cases have152-bar offset."
+    },
+    {
+      "id": "mirror",
+      "required_behavior": "High/Low reflection preserves chronology and temporal guard behavior."
+    },
+    {
+      "id": "independent_rejections",
+      "required_behavior": "Do not erase unresolved_chop or other independent rejection reasons."
+    },
+    {
+      "id": "raw_invariants",
+      "required_behavior": "Full546 keeps raw contacts/profiles, PN classification, LP exclusions and foundation admission unchanged; report changes to scores, weak_channel_interior and selection separately."
+    },
+    {
+      "id": "retained_context",
+      "required_behavior": "Store later channel separately; origin-role exception is not absence of execution risk."
+    }
+  ],
+  "same_bar_boundary": "known_index==contact_index means known after the same closed bar; it does not authorize intrabar action. Strictly prior contact semantics would require< instead.",
+  "metric_limit": "Changed winners or legacy labels do not establish profit or correctness of unknown cases."
+}

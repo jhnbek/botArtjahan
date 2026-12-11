@@ -1,0 +1,129 @@
+{
+  "schema": "latest_author_execution_policy_reconciliation_v1",
+  "created_date": "2026-10-02",
+  "supersedes_for_current_supervision": [
+    "policy_supervision_20261002/policy_supervision_audit.json:129_and195_policy_labels_and_counts",
+    "policy_supervision_20261002/partial_policy_index.json:129_and195_policy_permissions"
+  ],
+  "historical_source_files_mutated": false,
+  "author_answer_verbatim": "тогда 129 исключаем, а 195 ждем пока цена достигнет 0.2-0.3% от уровня",
+  "records": [
+    {
+      "scenario_id": 129,
+      "split": "train",
+      "source_case_retained": true,
+      "old_at_confirmation_permission": "withdrawn",
+      "current_author_entry_disposition": "skip",
+      "entry_policy_positive_permissions": [],
+      "is_positive_zone_policy_example": false,
+      "is_negative_zone_policy_example": false,
+      "is_skip_entry_supervision": true,
+      "skip_reason_available_from_latest_author": "distance_too_large_in_the_reviewed_case",
+      "market_realization": "Existing explicit after_full_H1_zone policy produces no entry through30h because no post-confirmationH1 reaches the zone. This causal replay result does not turn the author skip into a positive policy-choice label.",
+      "runtime_ID_exclusion_required_for_this_replay": false
+    },
+    {
+      "scenario_id": 195,
+      "split": "train",
+      "source_case_retained": true,
+      "old_at_confirmation_permission": "withdrawn",
+      "current_author_entry_disposition": "after_full_H1_zone",
+      "entry_policy_positive_permissions": [
+        "after_full_H1_zone"
+      ],
+      "is_positive_zone_policy_example": true,
+      "required_confirmation": "closed_full_H1_before_zone",
+      "prior_ATR_does_not_replace_confirmation": true,
+      "confirmation_known_at_ms": 1773622800000,
+      "at_confirmation_close_price": 0.2705,
+      "at_confirmation_close_label": "wait",
+      "zone_first_observed_minute_open_close_ms": 1773623640000,
+      "zone_first_observed_minute_open_close_price": 0.2688,
+      "zone_observation_action": "long",
+      "minute_observation_is_not_exact_tick_or_order_fill": true
+    }
+  ],
+  "reconciled_policy_positive_permission_counts": {
+    "at_confirmation": {
+      "train": 6,
+      "validation": 3,
+      "train_ids": [
+        64,
+        95,
+        143,
+        181,
+        32,
+        38
+      ],
+      "validation_ids": [
+        219,
+        357,
+        368
+      ],
+      "test_positive_ids": [
+        159
+      ]
+    },
+    "after_full_H1_zone": {
+      "train": 1,
+      "validation": 0,
+      "train_ids": [
+        195
+      ],
+      "validation_ids": [],
+      "test_positive_ids": [
+        159,
+        283
+      ],
+      "159_optional_not_exclusive": true
+    },
+    "author_skip_not_a_zone_policy_positive": {
+      "train": 1,
+      "validation": 0,
+      "train_ids": [
+        129
+      ]
+    },
+    "scope": "Counts reconcile only the26 previously source-reviewed fitting cases plus the separately recorded test author examples; missing labels elsewhere remain unknown."
+  },
+  "corpus_and_split_counts_unchanged": {
+    "all": 404,
+    "train": 267,
+    "validation": 62,
+    "test": 75,
+    "source_reviewed_fitting_records": 26,
+    "source_reviewed_train": 20,
+    "source_reviewed_validation": 6
+  },
+  "classifier_feasibility": {
+    "can_responsibly_fit_and_validate_binary_policy_selector": false,
+    "reason": "One newly explicit train zone example195 is now available, but validation still has zero positive zone examples. Partial permissions and optional159 do not supply mutually exclusive binary labels.129 is a skip, not a second zone-positive example.",
+    "test_used_for_fitting": false,
+    "no_universal_distance_or_colour_discriminator_inferred": true,
+    "weights_retrained_for_this_reconciliation": false,
+    "future_no_zone_information_used_as_runtime_feature": false
+  },
+  "other_current_rules_preserved": [
+    "30h shared setup lifetime",
+    "195 prior-ATR/chop full-H1 prerequisite",
+    "159 optional zone and intrabar observation semantics",
+    "283 full-H1 then observed-zone correction",
+    "95 exact03:00 confirmation",
+    "unknown alternatives not negatives",
+    "OR alternatives preserved"
+  ],
+  "data_interface_for_evaluator": {
+    "129_no_zone": "market_audit.json.results[scenario_id=129].no_later_zone_entry_before_30h_proved",
+    "129_H1_witnesses": "market_audit.json.results[scenario_id=129].H1_zone_range_witnesses",
+    "195_first_observation": "market_audit.json.results[scenario_id=195].first_observed_minute_open_close_zone_price",
+    "195_first_decision": "market_audit.json.results[scenario_id=195].first_observed_quote_policy_decision"
+  },
+  "source_sha256": {
+    "author_confirmation_distance_129_195_20261002.json": "e1a136c02897b328a2ab22c0549c6ca5b785e62a932bc631bcf4bea678b0d00e",
+    "author_setup_expiry_30h_20261002.json": "42ff3cb782abec11c569de7e6e99126dbd624bfa5bb4a5e074faf7103bb9d58e",
+    "policy_supervision_20261002/policy_supervision_audit.json": "451a96b1d6dd239417c25a5e69b017e9d3c1b27a23e96549ed4f822c3c9a13bd",
+    "policy_supervision_20261002/partial_policy_index.json": "aa10a168d7421941400bf8c46e0415ed24029ec836c705be6b673915f2e809c5",
+    "confirmation_distance_20261002/market_audit.json": "0a57c58676c20d5769644a250fac5ebe06e4d662e83afcbabb0e92ce7331e354"
+  },
+  "automatic_order_execution_allowed": false
+}

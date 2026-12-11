@@ -1,0 +1,22 @@
+{
+  "schema": "diagnostic_cutoff_correction_v1",
+  "recorded_UTC": "2026-10-16T09:16:50.754548+00:00",
+  "issue": "Initial diagnostic trace.py retained the raw openSeptember23 bar. It was outside the accepted snapshot cutoff. This affected the focused role availability timestamp and made its then-current full-array diagnostic scope imprecise.",
+  "corrected": "Filter diagnostic bars by open_time+DAY<=acceptedasof before constructing local arrays. Current focused check has549local/701fullclosed bars throughSeptember22.",
+  "unchanged": "candidate_march algorithm and all full replays already use snapshot.py closed-bar filtering; none changed. April12/13 prefix probes end before the extra raw bar and remain unaffected.",
+  "no_algorithm_change": true,
+  "preserved_initial_diagnostics": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_roles_resume_20261016/march_review/before_closed_cutoff_correction/focused_checks.json",
+      "sha256": "e89c0c987eb21b51571d3ae6f5f44c012028a8ea5c793343512d580f5c24ab14"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_roles_resume_20261016/march_review/before_closed_cutoff_correction/source_review.json",
+      "sha256": "490073127b085c1037dbdac571686c35ded38ee1cb10476d1ac46d2dffcc36f7"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/remaining_roles_resume_20261016/march_review/before_closed_cutoff_correction/witness_probe.json",
+      "sha256": "32ad476d62f783394cca237da6e573de0a34760e23a2a9ae801ea67b6530dd1e"
+    }
+  ]
+}

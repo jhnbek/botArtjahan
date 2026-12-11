@@ -1,0 +1,200 @@
+{
+  "schema": "case380_caption_KB_runtime_scope_v1",
+  "scenario_id": 380,
+  "original_images": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1D_380.jpg",
+      "sha256": "b35dfbab19bb3612caab9ad771e73bd9338bc8b5aa560be5f729e5e1942ffe53",
+      "freshly_visually_read": true
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_380.jpg",
+      "sha256": "b583af3d262d6c45a1c7b59a8041cafdca3c6102510c90f59b401c01ab2b2d4f",
+      "freshly_visually_read": true
+    }
+  ],
+  "original_caption": {
+    "authority": "original_author_image_not_new_user_correction",
+    "D1": "30 НОЯБРЯ 2025 XLM / 1) ЗАКРУГЛЕНИЕ СВЕРХУ / 2) ЗАКРЫТИЕ РЯДОМ С УРОВНЕМ / 3) ЗАКРЫТИЕ НА ЛОЯХ / 4) ПРАКТИЧЕСКИ ОТСУТСТВУЕТ ХВОСТ СНИЗУ",
+    "H1": "ЗАКРЫТИЕ ДНЕВКИ / ТВХ: ПОСЛЕ ТОГО КАК БУДЕТ ПРОЙДЕН 1 АТР НА ЧАСОВИКЕ ПОСЛЕ ПРОБИТИЯ УРОВНЯ",
+    "interpretation": "The arrow identifies daily close. Caption requests an H1-ATR distance after a SHORT level breakout; it does not timestamp a trade at00:00."
+  },
+  "historical_alignment": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/author_correction_kb_alignment_20261007/entries/all_409_cases_correction_alignment.json",
+    "sha256": "5066f3d70a75b99d0cb3a68bdcfd7856d1f19a69ab78d183c3912052f52b201a",
+    "record": {
+      "scenario_id": 380,
+      "author_correction_status": "original_no_author_correction",
+      "author_entry_group_ids": [],
+      "direction_alignment_also_required": false,
+      "original_caption_OR_review_without_new_individual_correction": false,
+      "historical_alignment_revisions": [
+        {
+          "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/anchor_reviews_market_154_409.jsonl",
+          "line": 128,
+          "sha256": "48e2d21d533a31ae8affdda048221ec79237f04f9a9ed717c1330956ea5c68f6",
+          "record": {
+            "scenario_id": 380,
+            "reviewed": true,
+            "decision_bar_x": 526,
+            "decision_timing": "before_bar_open",
+            "daily_close_bar_x": 514,
+            "usable_for_entry_training": true,
+            "approximate_decision": true,
+            "reference_level_y": 261,
+            "daily_close_verified": true,
+            "review_method": "manual_visual_h1_author_annotations",
+            "review_date": "2026-09-27",
+            "source_sha256": "b583af3d262d6c45a1c7b59a8041cafdca3c6102510c90f59b401c01ab2b2d4f",
+            "image_path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/images/1H_380.jpg",
+            "image_width": 908,
+            "image_height": 492,
+            "input_ohlc_policy": "strictly_before_marked_entry_hour",
+            "reason": "Daily-close arrow x514. Caption specifies 1 ATR below level after breakout; next red x526 is the only crossing hour and travels several prior-hour ranges below line. Marked execution hour derived from that explicit condition; exact threshold price still needs market ATR. Intrahour entry is represented conservatively by strictly preceding closed bars; execution-hour final OHLC is excluded.",
+            "explicit_entry_anchor_verified": true,
+            "missing_daily_close_only": false,
+            "wait_interval_verified": false,
+            "no_other_valid_entries_in_wait_interval": false,
+            "wait_interval_review_reason": "1 ATR/alternative confirmation condition requires historical ATR and earliest-condition validation before earlier states can be called waits.",
+            "wait_interval_requires_market_condition_check": true
+          },
+          "classification": "saved_agent_alignment_of_original_annotation_not_new_user_instruction"
+        }
+      ],
+      "baseline_label_overlay": {
+        "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/confirmation_distance_20261002/training_states.jsonl",
+        "labels": [
+          {
+            "cutoff_ms": 1764547200000,
+            "label": "short",
+            "original_label": null
+          }
+        ],
+        "caveat": "Versioned Oct2 training overlay; later260/307permissions are in case-specific latest reports and correction_groups, not silently overwritten here."
+      },
+      "global_rules_apply": [
+        "G01"
+      ],
+      "research_parameters_context": [
+        "G02"
+      ],
+      "global_learning_context_record_ids": [
+        "A10",
+        "A11",
+        "A13"
+      ],
+      "all_409_are_claimed_individually_corrected": false
+    },
+    "distinction": "Saved visual alignment is an assistant-derived pre-hour proxy, not an exact author execution timestamp."
+  },
+  "primary_context": {
+    "path": "knowledge/catalog/lectures/9377d3ab8d3e5f2af6180dedba667dfacc6f6d7cc8077915c95c579c69ebe277/source_unit-0003.md",
+    "sha256": "4e669e3cf5d4d92011c3500554a83c5edd8f9284ec293c2ea74886cd409e2b9d",
+    "context_read_lines": [
+      539,
+      607
+    ],
+    "relevant_lines": [
+      565,
+      571,
+      589
+    ],
+    "excerpts": {
+      "565": "Говори, говори, говори\\. Слушай, если на дневном таймфрейме мы увидели, что он уже от АР прошел\\. Где от АР прошел? На дневном таймфрейме нет\\. Почему он прошел? А, это просто ты сблизил\\. Да, но от АР считается не вот это вот все, а от вчерашнего закрытия сколько он прошел? Вот столько\\. А когда закроется этот бар,",
+      "571": "Тогда мы будем его учитывать как размер бара для ATR\\. Но именно сколько он прошел сегодня ATR, он прошел ATR отсюда сюда\\. Точка ATR, нулевая точка, считается от закрытия прошлого дня и до текущей цены\\. И скрипт, который я сбросил сегодня в чат, это как раз называется ATR\\.",
+      "589": "Тут уже указано 5 баров за последние 5 дней\\. И не включая паранормальные бары, это что более 1,5 АТРа в данном случае здесь\\. И не включая в расчет АТРа паранормально маленькие, что является 50% АТРа\\. И для стопа использовать 10% от АТРа, то есть 0,1\\. Это в программе так, здесь 0,1\\. И тогда мы можем видеть\\.\\.\\."
+    },
+    "interpretation": "The unfinished bar joins ATR only after close. Daily movement measured from previous daily close is a different quantity; it does not replace case380's working-level breakout distance. The filter text alone is not the complete Pine formula."
+  },
+  "full_author_formula": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/context_and_signal_resume_20261008/author_ATR_Tradingview.txt",
+    "sha256": "ffad76a1d327e0d4e19f44f4b304f05cac88ff844cde1e9eef8e479da4d01512",
+    "context_read_lines": [
+      1,
+      100
+    ],
+    "relevant_lines": [
+      6,
+      7,
+      8,
+      38,
+      60,
+      80
+    ],
+    "interpretation": "Use the supplied Pine defaults and the last closed H1; no trigger-hour future range and no TR14 fallback."
+  },
+  "current_case_candidates": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/scenario_entry_resume_20261009/learned_wait_candidates.json",
+    "sha256": "7b6dce763621fecdd1d04eb5d9d6c6d54552508eb789efdd49bc6a557bad12dc",
+    "interpretation": "The30h closed-H1 scan found no SHORT. This is a bounded M1 test of an explicitly captioned route, not permission to broaden the separate positive-D1-tie rule."
+  },
+  "state_checkpoint": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/scenario_entry_resume_20261009/source_checkpoint/TRAINING_STATE.json",
+    "sha256": "23f07b19365d0bac788e6c5d25f2b292a13254af885bd362d2b5536469fe0c89"
+  },
+  "minute_download": {
+    "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/scenario_entry_resume_20261009/case380/minute_history.json",
+    "sha256": "f086b70bd8c2644d5d4f4c3c24ed1d6b7ebfbd4d04193299ebcf3173a0050afe",
+    "symbol": "XLMUSDT",
+    "category": "linear",
+    "interval": "1m",
+    "start_ms": 1764547200000,
+    "end_ms_exclusive": 1764655200000,
+    "bars": 1800,
+    "coverage_complete": true,
+    "source": "Bybit public GET /v5/market/kline",
+    "network_attempt": "Ordinary socket denied WinError10013; approved read-only retry succeeded."
+  },
+  "code_context": [
+    {
+      "path": "knowledge_bot/unified_setup_pipeline.py",
+      "sha256": "1582923c05c9e025ad6e46bd8136fa1a40dab34563d9003b788a224882f34700",
+      "lines": [
+        123,
+        206
+      ],
+      "interpretation": "At cutoff00:00 the model chooses WAIT and the route returns before a learned entry family. Current intrahour quote is not a new model snapshot."
+    },
+    {
+      "path": "knowledge_bot/scenario_entry_execution.py",
+      "sha256": "2b9c71ae74954a8d73dee301a61c757e164fe8d224bae616ba0d0c0a44acc102",
+      "lines": [
+        61,
+        95,
+        98,
+        144
+      ],
+      "interpretation": "Existing rule-based fullH1-or-ATR continuation requires a D1 body crossing. This case's original D1 close remains above the SHORT level."
+    },
+    {
+      "path": "knowledge_bot/scenario_automatic_chop_atr.py",
+      "sha256": "679440f79de1afe3fc4b704c40f49ce7136497343020216ff3b096568ffcb4db",
+      "lines": [
+        136,
+        243
+      ],
+      "interpretation": "The independently authorized general chop supplement requires positive equal daily counts; case380 is0LONG:3SHORT. Its rejection is expected and must not be removed merely to reproduce this caption."
+    }
+  ],
+  "diagnosis_before_full_replay": {
+    "first_observed_threshold_UTC": "2025-12-01T00:19:00+00:00",
+    "observed_open": 0.24118,
+    "level": 0.24299120967674065,
+    "closed_H1_ATR": 0.00160200000000002,
+    "SHORT_threshold": 0.24138920967674063,
+    "current_action": "wait",
+    "learned_wait_probability": 0.42817690852520596,
+    "learned_short_probability": 0.4147329678220807,
+    "no_D1_body_cross": true,
+    "positive_D1_tie": false,
+    "meaning": "Concrete candidate missing execution route at an observed price; full30h replay remains the result authority."
+  },
+  "boundaries": [
+    "Do not relabel the00:00 proxy as an immediate SHORT: observed price is still above the level.",
+    "Do not use M1low as a live price or claim exact tick/fill.",
+    "Do not force model readiness, erase prior approach/confirmation restrictions, or change D1votes to manufacture the missing entry.",
+    "The original rounding item is source context; this replay does not add a rounding detector or manually count another vote.",
+    "No individual later correction of380 was found in the read correction registry. Global later author rules still apply."
+  ],
+  "runtime_labels_model_state_changed": false
+}

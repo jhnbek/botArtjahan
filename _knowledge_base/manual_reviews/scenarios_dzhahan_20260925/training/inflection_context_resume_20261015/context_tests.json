@@ -1,0 +1,86 @@
+{
+  "schema": "bounded_current_leg_context_tests_v1",
+  "recorded_utc": "2026-10-15T10:38:23.714578+00:00",
+  "tests_run": 18,
+  "passed": true,
+  "test_ids": [
+    "__main__.CurrentLegContextTests.test_actual_aug29_has_source_bound_parent_and_known_close",
+    "__main__.CurrentLegContextTests.test_ambiguous_two_sided_latest_parent_blocks",
+    "__main__.CurrentLegContextTests.test_equal_next_close_is_not_update_and_preserves_route",
+    "__main__.CurrentLegContextTests.test_exact_parent_price_hold_is_not_a_cross",
+    "__main__.CurrentLegContextTests.test_future_bars_do_not_change_known_witness",
+    "__main__.CurrentLegContextTests.test_future_confirmation_ignored_without_older_parent",
+    "__main__.CurrentLegContextTests.test_high_reflection_is_explicitly_engineering_only",
+    "__main__.CurrentLegContextTests.test_invalid_scope_returns_no_context",
+    "__main__.CurrentLegContextTests.test_latest_ready_same_side_blocks_older_opposite_fallback",
+    "__main__.CurrentLegContextTests.test_newer_future_parent_ignored_and_ready_parent_kept",
+    "__main__.CurrentLegContextTests.test_next_lower_close_denies_only_additional_context",
+    "__main__.CurrentLegContextTests.test_no_mutation_of_bars_anchors_or_parent_metadata",
+    "__main__.CurrentLegContextTests.test_no_next_closed_bar_no_witness",
+    "__main__.CurrentLegContextTests.test_origin_must_be_strict_close_extreme_of_named_leg",
+    "__main__.CurrentLegContextTests.test_parent_close_cross_invalidates_current_leg_context",
+    "__main__.CurrentLegContextTests.test_parent_confirmation_before_own_origin_is_ignored",
+    "__main__.CurrentLegContextTests.test_real_lower_wick_higher_close_preserves_original_origin",
+    "__main__.CurrentLegContextTests.test_unconfirmed_or_superseded_parent_is_not_a_ready_parent"
+  ],
+  "failures": [],
+  "errors": [],
+  "actual_Aug29_witness": {
+    "eligible": true,
+    "reason": "closed_current_leg_from_confirmed_opposite_turn",
+    "parent_index": 143,
+    "parent_kind": "H",
+    "parent_price": 123742.2,
+    "parent_confirmation_index": 148,
+    "new_leg_close_extreme": true,
+    "origin_close": 108355.3,
+    "next_close": 108780.7,
+    "next_close_extends_leg": false,
+    "known_index": 160,
+    "author_low_comparison": "Close[current] < Close[previous]",
+    "high_side_reflection_is_engineering": false
+  },
+  "parent_source": {
+    "price": 123742.2,
+    "origin_local_index": 143,
+    "origin_global_index": 295,
+    "confirmation_local_index": 148,
+    "confirmation_available_UTC": "2025-08-19T00:00:00+00:00"
+  },
+  "witness_available_UTC": "2025-08-31T00:00:00+00:00",
+  "scope": "Only the additional context helper, raw-OHLC/source provenance and a static fallback guard. No full discovery or lineage execution.",
+  "caller_contract": "Bars supplied to the helper must already be closed. The helper has no cutoff parameter; index+1 existence alone is not a timestamp closure check.",
+  "parent_provenance_contract": "The helper trusts the caller's anchor keys, prices and status. Real parent bound to frozen own wick and confirmation; independent final LP/lineage admissibility is not validated by this helper.",
+  "high_side_reflection": "Engineering symmetry test only, not a newly confirmed global author definition of updating highs.",
+  "no_new_route_veto_on_old_context": "Verified syntactically: helper is called only under not context['eligible']; no full integration outcome claimed.",
+  "implementation_changed": false,
+  "runtime_changed": false,
+  "full_discovery_run": false,
+  "production_promoted": false,
+  "source_bindings": [
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate/engine/current_leg_context.py",
+      "sha256": "f9c88ba4e883deea65b508c27f3f99ea5042113a2c39fab3f6ca8be2b1d590d5"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/candidate/engine/level_discovery.py",
+      "sha256": "d06471ccf7b633df29ee4ec5b1b5d35adf3c99e5e21f4120a20679554b75558a"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/inflection_context_resume_20261015/test_current_leg_context.py",
+      "sha256": "bf76f7a81cfeeac55823f1514ff8aa7af9cd5847e450359f3548d037379f6337"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/full_knowledge_audit_20261007/levels/current_recalculation/snapshot.json",
+      "sha256": "93a3205ca33754c421b1a9913f1fff542b9b8d204d46a863d2375334554d6a45"
+    },
+    {
+      "path": "_knowledge_base/manual_reviews/scenarios_dzhahan_20260925/training/local_chop_neighbor_20261015/preselection.json",
+      "sha256": "03dd23a697cb28e7a0be3e35443f57133ed7f4b02adaa2abe4e2b305af13671e"
+    },
+    {
+      "path": "knowledge_bot/author_bar_progression.py",
+      "sha256": "01ed8e861a3a06b15a91e22e027c4b5f03c6e5278cc323b763b9e66aec24e159"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+"""Source-backed, deliberately partial D1 prerequisite registry for research.
+
+This is not the author's complete checklist. Three distinct concepts are
+observed: compression, near-level approach close, and a completed false breakout. Raw model features are never counted as votes.
+The D1 context is frozen at the signal day's close; the entry day is excluded.
+"""
+from __future__ import annotations
+
+from .prepare_market_training import DAY, HOUR, closed_prefix
+from .scenario_author_compression import analyze_author_compression
+from .scenario_prerequisites import analyze_prerequisites
+
+
+REGISTRY = 'partial_three_D1_prerequisites_v2'
+
+
+def build_daily_prerequisite_ledger(daily, level, cutoff, signal_daily_open):
+    if (type(cutoff) is not int or cutoff % HOUR or type(signal_daily_open) is not int
+            or signal_daily_open % DAY or cutoff < signal_daily_open + DAY):
+        raise ValueError('daily_prerequisites_require_closed_signal_D1')
+    known = signal_daily_open + DAY
+    d = closed_prefix(daily, known, DAY)
+    if d[-1]['open_time_ms'] != signal_daily_open:
+        raise ValueError('daily_prerequisite_signal_bar_missing')
+    geometry = analyze_prerequisites(d, level)
+    compression = analyze_author_compression(d, level, observation_window=4)
+    bar = d[-1]
+    facts = []
+
+    def fact(code, side, confirmed, evidence):
+        facts.append(dict(prerequisite_id=code, direction=side, confirmed=confirmed,
+            known_at_ms=known, timeframe='D1', evidence=evidence))
+
+    # One compression, not three votes for its three adjacent pairs.
+    for side in ('long', 'short'):
+        rule = compression['sides'][side]
+        if rule['confirmed']:
+            fact('D1.compression', side, True, rule)
+
+    scale = geometry['scale_prior_tr']
+    distance = abs(bar['close'] - level) / scale
+    # Near/on/beyond are different relations. An actual side-changing close
+    # is not simultaneously labelled as an incoming near-level close.
+    recent_closes = [b['close'] for b in d[-4:]]
+    incoming = ('long' if bar['open'] < level and all(p < level for p in recent_closes)
+                    and recent_closes[-1] > recent_closes[0]
+                else 'short' if bar['open'] > level and all(p > level for p in recent_closes)
+                    and recent_closes[-1] < recent_closes[0]
+                else None)
+    if incoming is not None and distance < .5:
+        fact('D1.close_near_level', incoming, True,
+            dict(distance_prior_TR=distance, threshold_exclusive=.5,
+                 prior_scale=scale, close=bar['close'],
+                 scale_convention='existing_up_to14_prior_daily_TR_mean_not_reestimated_on_entry_day',
+                 source_rule='near_level_less_than_half_ATR; not_the_execution_0.3percent_limit',
+                 approach_closes=recent_closes,
+                 approach_requires_actual_four_bar_progress_toward_level=True,
+                 approach_side_assignment_is_research_convention=True))
+
+    # LP1 and LP2 describe one current false-breakout prerequisite. Never
+    # add separate votes for its returned close or several closes below.
+    for side in ('long','short'):
+        events = [e for e in geometry['evidence'][side]
+                  if e['code'] in ('false_breakout','false_breakout_two_bar')]
+        if events:
+            fact('D1.false_breakout',side,True,events)
+    for code in {f['prerequisite_id'] for f in facts}:
+        matching = [f for f in facts if f['prerequisite_id'] == code]
+        if len({f['direction'] for f in matching}) > 1:
+            for f in matching:
+                f['confirmed'] = None
+                f['ambiguous_both_directions'] = True
+    return dict(registry=REGISTRY,facts=facts,cutoff_ms=cutoff,context_known_at_ms=known,
+        signal_daily_open_time_ms=signal_daily_open,
+        context_bar_open_times=[b['open_time_ms'] for b in d[-4:]],
+        compression=compression,scale_prior_TR=scale,
+        complete_author_checklist=False,unknown_prerequisites_are_not_false=True,
+        excluded_derived_votes=['mere_close_above_or_below','three_closes_same_side',
+            'directional_body_without_separate_author_pattern','H1_entry_confirmation','D1.close_at_extreme'],
+        limitations=['Only three retained concepts are implemented.',
+            'Counts from this subset are not the total author prerequisite count.',
+            'Prior daily TR scale and near-close approach-side assignment are research conventions.',
+            'Market-relative strength, room to other levels and other contextual prerequisites are not supplied.'],
+        research_only=True,automatic_order_execution_allowed=False)
+
+
+def predict_daily_majority_candidate(daily, hourly, level, cutoff, signal_daily_open,
+                                     model, *, entry_policy='at_confirmation',
+                                     level_bounds=None, price_event=None):
+    """Experimental guard with a PARTIAL registry, never the default model.
+
+    Missing families can produce tied or incorrect subset majorities. Caller
+    must evaluate those regressions; this function does not claim to implement
+    the complete author checklist or select a missing opposite-side trigger.
+    """
+    from .scenario_pre_daily_reclaim import predict_with_pre_daily_reclaim
+    from .scenario_prerequisite_majority import count_prerequisites, apply_prerequisite_majority
+    ledger=build_daily_prerequisite_ledger(daily,level,cutoff,signal_daily_open)
+    majority=count_prerequisites(ledger['facts'],ledger['context_known_at_ms'])
+    base=predict_with_pre_daily_reclaim(daily,hourly,level,cutoff,signal_daily_open,model,
+        entry_policy=entry_policy,level_bounds=level_bounds,price_event=price_event)
+    result=apply_prerequisite_majority(base,majority)
+    return {**result,'daily_prerequisite_ledger':ledger,
+            'majority_registry_complete':False,'candidate_promoted':False}
